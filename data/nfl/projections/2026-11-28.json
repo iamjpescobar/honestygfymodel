@@ -1,5 +1,5 @@
 {
-  "generated_at_et": "2026-11-28 13:01",
+  "generated_at_et": "2026-11-28 21:57",
   "week": 12,
   "league": {
     "team_games": 334,
@@ -1092,7 +1092,7 @@
         "opp": "SEA",
         "pos": "RB",
         "gp": 10,
-        "proj": 54,
+        "proj": 53,
         "window": "Sunday Late"
       },
       {
@@ -1168,6 +1168,15 @@
         "window": "Monday Night"
       },
       {
+        "player": "Quinshon Judkins",
+        "team": "CLE",
+        "opp": "LV",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 44,
+        "window": "Sunday Night"
+      },
+      {
         "player": "David Montgomery",
         "team": "HOU",
         "opp": "BAL",
@@ -1175,15 +1184,6 @@
         "gp": 6,
         "proj": 43,
         "window": "Sunday Early"
-      },
-      {
-        "player": "Quinshon Judkins",
-        "team": "CLE",
-        "opp": "LV",
-        "pos": "RB",
-        "gp": 9,
-        "proj": 43,
-        "window": "Sunday Night"
       },
       {
         "player": "Tee Higgins",
@@ -1258,15 +1258,6 @@
         "window": "Sunday Late"
       },
       {
-        "player": "Ashton Jeanty",
-        "team": "LV",
-        "opp": "CLE",
-        "pos": "RB",
-        "gp": 11,
-        "proj": 38,
-        "window": "Sunday Night"
-      },
-      {
         "player": "Ollie Gordon II",
         "team": "MIA",
         "opp": "NYJ",
@@ -1276,13 +1267,13 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Zach Charbonnet",
-        "team": "SEA",
-        "opp": "SF",
+        "player": "Ashton Jeanty",
+        "team": "LV",
+        "opp": "CLE",
         "pos": "RB",
-        "gp": 3,
+        "gp": 11,
         "proj": 37,
-        "window": "Sunday Late"
+        "window": "Sunday Night"
       },
       {
         "player": "Braelon Allen",
@@ -1312,11 +1303,11 @@
         "window": "Sunday Late"
       },
       {
-        "player": "Jaxon Smith-Njigba",
+        "player": "Zach Charbonnet",
         "team": "SEA",
         "opp": "SF",
-        "pos": "WR",
-        "gp": 10,
+        "pos": "RB",
+        "gp": 3,
         "proj": 36,
         "window": "Sunday Late"
       },
@@ -1337,6 +1328,15 @@
         "gp": 10,
         "proj": 35,
         "window": "Sunday Early"
+      },
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "SF",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 35,
+        "window": "Sunday Late"
       },
       {
         "player": "Brian Thomas Jr.",
@@ -3241,15 +3241,6 @@
     ],
     "Passing yards": [
       {
-        "player": "Tua Tagovailoa",
-        "team": "ATL",
-        "opp": "MIN",
-        "pos": "QB",
-        "gp": 1,
-        "proj": 324.0,
-        "window": "Sunday Early"
-      },
-      {
         "player": "Joe Burrow",
         "team": "CIN",
         "opp": "NO",
@@ -3511,6 +3502,15 @@
         "window": "Sunday Early"
       },
       {
+        "player": "Jack Strand",
+        "team": "ATL",
+        "opp": "MIN",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 112.4,
+        "window": "Sunday Early"
+      },
+      {
         "player": "Quinn Ewers",
         "team": "JAX",
         "opp": "TEN",
@@ -3738,7 +3738,7 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Tua Tagovailoa",
+        "player": "Jack Strand",
         "team": "ATL",
         "opp": "MIN",
         "pos": "QB",
@@ -4345,15 +4345,6 @@
         "window": "Sunday Late"
       },
       {
-        "player": "Tua Tagovailoa",
-        "team": "ATL",
-        "opp": "MIN",
-        "pos": "QB",
-        "gp": 1,
-        "proj": 18.6,
-        "window": "Sunday Early"
-      },
-      {
         "player": "Mac Jones",
         "team": "SF",
         "opp": "SEA",
@@ -4396,6 +4387,15 @@
         "pos": "QB",
         "gp": 11,
         "proj": 18.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jack Strand",
+        "team": "ATL",
+        "opp": "MIN",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 18.05,
         "window": "Sunday Early"
       },
       {
@@ -4599,15 +4599,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Tua Tagovailoa",
-        "team": "ATL",
-        "opp": "MIN",
-        "pos": "QB",
-        "gp": 1,
-        "proj": 1.35,
-        "window": "Sunday Early"
-      },
-      {
         "player": "Geno Smith",
         "team": "NYJ",
         "opp": "MIA",
@@ -4638,6 +4629,15 @@
         "player": "Cade Klubnik",
         "team": "NYJ",
         "opp": "MIA",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 1.28,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jack Strand",
+        "team": "ATL",
+        "opp": "MIN",
         "pos": "QB",
         "gp": 1,
         "proj": 1.28,
@@ -4844,15 +4844,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Tua Tagovailoa",
-        "team": "ATL",
-        "opp": "MIN",
-        "pos": "QB",
-        "gp": 1,
-        "proj": 0.67,
-        "window": "Sunday Early"
-      },
-      {
         "player": "Trevor Lawrence",
         "team": "JAX",
         "opp": "TEN",
@@ -4903,6 +4894,15 @@
         "opp": "MIN",
         "pos": "QB",
         "gp": 8,
+        "proj": 0.64,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jack Strand",
+        "team": "ATL",
+        "opp": "MIN",
+        "pos": "QB",
+        "gp": 1,
         "proj": 0.64,
         "window": "Sunday Early"
       },
@@ -5031,7 +5031,7 @@
         "opp": "SEA",
         "pos": "RB",
         "gp": 10,
-        "proj": 18.0,
+        "proj": 17.3,
         "window": "Sunday Late"
       },
       {
@@ -5058,7 +5058,7 @@
         "opp": "MIN",
         "pos": "RB",
         "gp": 10,
-        "proj": 14.4,
+        "proj": 14.7,
         "window": "Sunday Early"
       },
       {
@@ -5107,6 +5107,15 @@
         "window": "Sunday Late"
       },
       {
+        "player": "Quinshon Judkins",
+        "team": "CLE",
+        "opp": "LV",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 11.3,
+        "window": "Sunday Night"
+      },
+      {
         "player": "David Montgomery",
         "team": "HOU",
         "opp": "BAL",
@@ -5114,15 +5123,6 @@
         "gp": 6,
         "proj": 10.9,
         "window": "Sunday Early"
-      },
-      {
-        "player": "Quinshon Judkins",
-        "team": "CLE",
-        "opp": "LV",
-        "pos": "RB",
-        "gp": 9,
-        "proj": 10.7,
-        "window": "Sunday Night"
       },
       {
         "player": "Tee Higgins",
@@ -5157,7 +5157,7 @@
         "opp": "ATL",
         "pos": "RB",
         "gp": 10,
-        "proj": 9.4,
+        "proj": 9.3,
         "window": "Sunday Early"
       },
       {
@@ -5168,15 +5168,6 @@
         "gp": 9,
         "proj": 8.7,
         "window": "Sunday Early"
-      },
-      {
-        "player": "Ashton Jeanty",
-        "team": "LV",
-        "opp": "CLE",
-        "pos": "RB",
-        "gp": 11,
-        "proj": 8.6,
-        "window": "Sunday Night"
       },
       {
         "player": "Jacory Croskey-Merritt",
@@ -5215,13 +5206,13 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Zach Charbonnet",
-        "team": "SEA",
-        "opp": "SF",
+        "player": "Ashton Jeanty",
+        "team": "LV",
+        "opp": "CLE",
         "pos": "RB",
-        "gp": 3,
+        "gp": 11,
         "proj": 7.7,
-        "window": "Sunday Late"
+        "window": "Sunday Night"
       },
       {
         "player": "Trey McBride",
@@ -5238,15 +5229,15 @@
         "opp": "ATL",
         "pos": "RB",
         "gp": 6,
-        "proj": 7.5,
+        "proj": 7.4,
         "window": "Sunday Early"
       },
       {
-        "player": "Jaxon Smith-Njigba",
+        "player": "Zach Charbonnet",
         "team": "SEA",
         "opp": "SF",
-        "pos": "WR",
-        "gp": 10,
+        "pos": "RB",
+        "gp": 3,
         "proj": 7.4,
         "window": "Sunday Late"
       },
@@ -5267,6 +5258,15 @@
         "gp": 5,
         "proj": 7.1,
         "window": "Sunday Early"
+      },
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "SF",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 7.1,
+        "window": "Sunday Late"
       },
       {
         "player": "Jakobi Meyers",
