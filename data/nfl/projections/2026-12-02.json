@@ -1,0 +1,5768 @@
+{
+  "generated_at_et": "2026-12-02 00:19",
+  "week": 13,
+  "league": {
+    "team_games": 356,
+    "td_per_point": 0.1069,
+    "points_pg": 23.1,
+    "td_pg": 2.47,
+    "ypc": 4.2,
+    "yards_per_target": 7.47,
+    "catch_rate": 0.667,
+    "carries_pg": 27.0,
+    "targets_pg": 31.2,
+    "td_per_opportunity": 0.04235,
+    "prior_strength": 272.3,
+    "prior_a": 11.5299,
+    "prior_b": 260.7487,
+    "players_fitted": 559,
+    "touches_fitted": 20734,
+    "qb_priors": {
+      "cmp": [
+        0.63724,
+        287.37
+      ],
+      "td": [
+        0.0456,
+        468.78
+      ],
+      "int": [
+        0.02267,
+        942.88
+      ]
+    },
+    "prop_spreads": {
+      "Rushing yards": {
+        "kind": "yards",
+        "cv": 0.9001,
+        "players": 221,
+        "games": 1335
+      },
+      "Carries": {
+        "kind": "count",
+        "size": 16.207,
+        "players": 228,
+        "games": 1357
+      },
+      "Receiving yards": {
+        "kind": "yards",
+        "cv": 0.8702,
+        "players": 401,
+        "games": 2768
+      },
+      "Receptions": {
+        "kind": "count",
+        "size": null,
+        "players": 401,
+        "games": 2768
+      },
+      "Targets": {
+        "kind": "count",
+        "size": 133.693,
+        "players": 405,
+        "games": 2777
+      },
+      "Passing yards": {
+        "kind": "yards",
+        "cv": 0.4454,
+        "players": 57,
+        "games": 388
+      },
+      "Pass attempts": {
+        "kind": "count",
+        "size": 21.102,
+        "players": 57,
+        "games": 388
+      },
+      "Rush + rec yards": {
+        "kind": "yards",
+        "cv": 0.8213,
+        "players": 474,
+        "games": 3339
+      },
+      "Completions": {
+        "kind": "count",
+        "size": 26.588,
+        "players": 57,
+        "games": 388
+      },
+      "Passing TDs": {
+        "kind": "count",
+        "size": null,
+        "players": 52,
+        "games": 376
+      },
+      "Interceptions": {
+        "kind": "count",
+        "size": null,
+        "players": 49,
+        "games": 366
+      }
+    },
+    "prior_weights": {
+      "share": 0.5389,
+      "catch": 0.8749,
+      "ypc": 0.0045,
+      "ypt": 0.0114,
+      "td": 1.0,
+      "qb_rate": 0.2725,
+      "ypa": 0.0
+    },
+    "prior_weight_report": {
+      "share": {
+        "weight": 0.5389,
+        "n_players": 860,
+        "loglik_gain": 12642.84
+      },
+      "catch": {
+        "weight": 0.8749,
+        "n_players": 357,
+        "loglik_gain": 72.91
+      },
+      "ypc": {
+        "weight": 0.0045,
+        "n_players": 211,
+        "loglik_gain": 58.42
+      },
+      "ypt": {
+        "weight": 0.0114,
+        "n_players": 357,
+        "loglik_gain": 471.75
+      },
+      "td": {
+        "weight": 1.0,
+        "n_players": 423,
+        "loglik_gain": 15.37
+      },
+      "qb_rate": {
+        "weight": 0.2725,
+        "n_players": 177,
+        "loglik_gain": 2.44
+      },
+      "ypa": {
+        "weight": 0.0,
+        "n_players": 59,
+        "loglik_gain": 0.0
+      }
+    },
+    "prop_validation": {
+      "n": 36632,
+      "pass_yds": {
+        "n": 810,
+        "model_brier": 0.2499,
+        "baseline_brier": 0.2954,
+        "verdict": {
+          "n": 810,
+          "diff": 0.04553,
+          "se": 0.00888,
+          "z": 5.13,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "10-19%",
+            "n": 2,
+            "predicted": 0.166,
+            "actual": 0.5
+          },
+          {
+            "band": "20-29%",
+            "n": 9,
+            "predicted": 0.252,
+            "actual": 0.556
+          },
+          {
+            "band": "30-39%",
+            "n": 27,
+            "predicted": 0.354,
+            "actual": 0.407
+          },
+          {
+            "band": "40-49%",
+            "n": 523,
+            "predicted": 0.464,
+            "actual": 0.486
+          },
+          {
+            "band": "50-59%",
+            "n": 125,
+            "predicted": 0.537,
+            "actual": 0.544
+          },
+          {
+            "band": "60-69%",
+            "n": 52,
+            "predicted": 0.637,
+            "actual": 0.635
+          },
+          {
+            "band": "70-79%",
+            "n": 35,
+            "predicted": 0.741,
+            "actual": 0.543
+          },
+          {
+            "band": "80-89%",
+            "n": 27,
+            "predicted": 0.847,
+            "actual": 0.741
+          },
+          {
+            "band": "90-99%",
+            "n": 10,
+            "predicted": 0.944,
+            "actual": 0.7
+          }
+        ]
+      },
+      "pass_cmp": {
+        "n": 811,
+        "model_brier": 0.2443,
+        "baseline_brier": 0.2834,
+        "verdict": {
+          "n": 811,
+          "diff": 0.03914,
+          "se": 0.0094,
+          "z": 4.16,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 2,
+            "predicted": 0.091,
+            "actual": 0.5
+          },
+          {
+            "band": "10-19%",
+            "n": 16,
+            "predicted": 0.165,
+            "actual": 0.312
+          },
+          {
+            "band": "20-29%",
+            "n": 35,
+            "predicted": 0.265,
+            "actual": 0.286
+          },
+          {
+            "band": "30-39%",
+            "n": 221,
+            "predicted": 0.358,
+            "actual": 0.425
+          },
+          {
+            "band": "40-49%",
+            "n": 301,
+            "predicted": 0.441,
+            "actual": 0.439
+          },
+          {
+            "band": "50-59%",
+            "n": 83,
+            "predicted": 0.542,
+            "actual": 0.506
+          },
+          {
+            "band": "60-69%",
+            "n": 49,
+            "predicted": 0.647,
+            "actual": 0.653
+          },
+          {
+            "band": "70-79%",
+            "n": 35,
+            "predicted": 0.743,
+            "actual": 0.629
+          },
+          {
+            "band": "80-89%",
+            "n": 27,
+            "predicted": 0.861,
+            "actual": 0.63
+          },
+          {
+            "band": "90-99%",
+            "n": 42,
+            "predicted": 0.962,
+            "actual": 0.786
+          }
+        ]
+      },
+      "pass_att": {
+        "n": 811,
+        "model_brier": 0.2522,
+        "baseline_brier": 0.2953,
+        "verdict": {
+          "n": 811,
+          "diff": 0.0431,
+          "se": 0.00943,
+          "z": 4.57,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 2,
+            "predicted": 0.069,
+            "actual": 0.5
+          },
+          {
+            "band": "10-19%",
+            "n": 11,
+            "predicted": 0.149,
+            "actual": 0.455
+          },
+          {
+            "band": "20-29%",
+            "n": 22,
+            "predicted": 0.257,
+            "actual": 0.409
+          },
+          {
+            "band": "30-39%",
+            "n": 202,
+            "predicted": 0.369,
+            "actual": 0.465
+          },
+          {
+            "band": "40-49%",
+            "n": 379,
+            "predicted": 0.439,
+            "actual": 0.443
+          },
+          {
+            "band": "50-59%",
+            "n": 58,
+            "predicted": 0.543,
+            "actual": 0.534
+          },
+          {
+            "band": "60-69%",
+            "n": 49,
+            "predicted": 0.648,
+            "actual": 0.51
+          },
+          {
+            "band": "70-79%",
+            "n": 20,
+            "predicted": 0.75,
+            "actual": 0.75
+          },
+          {
+            "band": "80-89%",
+            "n": 25,
+            "predicted": 0.841,
+            "actual": 0.6
+          },
+          {
+            "band": "90-99%",
+            "n": 43,
+            "predicted": 0.962,
+            "actual": 0.767
+          }
+        ]
+      },
+      "pass_td": {
+        "n": 811,
+        "model_brier": 0.2281,
+        "baseline_brier": 0.2818,
+        "verdict": {
+          "n": 811,
+          "diff": 0.05376,
+          "se": 0.00945,
+          "z": 5.69,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 19,
+            "predicted": 0.051,
+            "actual": 0.053
+          },
+          {
+            "band": "10-19%",
+            "n": 64,
+            "predicted": 0.166,
+            "actual": 0.219
+          },
+          {
+            "band": "20-29%",
+            "n": 104,
+            "predicted": 0.246,
+            "actual": 0.298
+          },
+          {
+            "band": "30-39%",
+            "n": 151,
+            "predicted": 0.366,
+            "actual": 0.404
+          },
+          {
+            "band": "40-49%",
+            "n": 264,
+            "predicted": 0.443,
+            "actual": 0.417
+          },
+          {
+            "band": "50-59%",
+            "n": 58,
+            "predicted": 0.528,
+            "actual": 0.603
+          },
+          {
+            "band": "60-69%",
+            "n": 30,
+            "predicted": 0.674,
+            "actual": 0.7
+          },
+          {
+            "band": "70-79%",
+            "n": 112,
+            "predicted": 0.75,
+            "actual": 0.625
+          },
+          {
+            "band": "80-89%",
+            "n": 9,
+            "predicted": 0.819,
+            "actual": 0.889
+          }
+        ]
+      },
+      "pass_int": {
+        "n": 811,
+        "model_brier": 0.2309,
+        "baseline_brier": 0.2763,
+        "verdict": {
+          "n": 811,
+          "diff": 0.04539,
+          "se": 0.00756,
+          "z": 6.01,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 22,
+            "predicted": 0.054,
+            "actual": 0.136
+          },
+          {
+            "band": "10-19%",
+            "n": 120,
+            "predicted": 0.161,
+            "actual": 0.192
+          },
+          {
+            "band": "20-29%",
+            "n": 40,
+            "predicted": 0.236,
+            "actual": 0.125
+          },
+          {
+            "band": "30-39%",
+            "n": 85,
+            "predicted": 0.367,
+            "actual": 0.506
+          },
+          {
+            "band": "40-49%",
+            "n": 402,
+            "predicted": 0.454,
+            "actual": 0.475
+          },
+          {
+            "band": "50-59%",
+            "n": 142,
+            "predicted": 0.526,
+            "actual": 0.472
+          }
+        ]
+      },
+      "rush_yds": {
+        "n": 2142,
+        "model_brier": 0.2539,
+        "baseline_brier": 0.2843,
+        "verdict": {
+          "n": 2142,
+          "diff": 0.03031,
+          "se": 0.00498,
+          "z": 6.08,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 24,
+            "predicted": 0.044,
+            "actual": 0.417
+          },
+          {
+            "band": "10-19%",
+            "n": 40,
+            "predicted": 0.157,
+            "actual": 0.475
+          },
+          {
+            "band": "20-29%",
+            "n": 66,
+            "predicted": 0.251,
+            "actual": 0.424
+          },
+          {
+            "band": "30-39%",
+            "n": 194,
+            "predicted": 0.359,
+            "actual": 0.397
+          },
+          {
+            "band": "40-49%",
+            "n": 936,
+            "predicted": 0.476,
+            "actual": 0.448
+          },
+          {
+            "band": "50-59%",
+            "n": 777,
+            "predicted": 0.518,
+            "actual": 0.432
+          },
+          {
+            "band": "60-69%",
+            "n": 83,
+            "predicted": 0.633,
+            "actual": 0.578
+          },
+          {
+            "band": "70-79%",
+            "n": 13,
+            "predicted": 0.75,
+            "actual": 0.769
+          },
+          {
+            "band": "80-89%",
+            "n": 6,
+            "predicted": 0.813,
+            "actual": 0.667
+          },
+          {
+            "band": "90-99%",
+            "n": 3,
+            "predicted": 1.0,
+            "actual": 0.667
+          }
+        ]
+      },
+      "carries": {
+        "n": 1474,
+        "model_brier": 0.2598,
+        "baseline_brier": 0.2863,
+        "verdict": {
+          "n": 1474,
+          "diff": 0.02658,
+          "se": 0.00617,
+          "z": 4.31,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 47,
+            "predicted": 0.056,
+            "actual": 0.404
+          },
+          {
+            "band": "10-19%",
+            "n": 74,
+            "predicted": 0.156,
+            "actual": 0.419
+          },
+          {
+            "band": "20-29%",
+            "n": 122,
+            "predicted": 0.26,
+            "actual": 0.344
+          },
+          {
+            "band": "30-39%",
+            "n": 241,
+            "predicted": 0.36,
+            "actual": 0.465
+          },
+          {
+            "band": "40-49%",
+            "n": 762,
+            "predicted": 0.454,
+            "actual": 0.466
+          },
+          {
+            "band": "50-59%",
+            "n": 129,
+            "predicted": 0.534,
+            "actual": 0.535
+          },
+          {
+            "band": "60-69%",
+            "n": 53,
+            "predicted": 0.65,
+            "actual": 0.396
+          },
+          {
+            "band": "70-79%",
+            "n": 26,
+            "predicted": 0.738,
+            "actual": 0.538
+          },
+          {
+            "band": "80-89%",
+            "n": 12,
+            "predicted": 0.854,
+            "actual": 0.833
+          },
+          {
+            "band": "90-99%",
+            "n": 8,
+            "predicted": 0.964,
+            "actual": 0.5
+          }
+        ]
+      },
+      "targets": {
+        "n": 6120,
+        "model_brier": 0.243,
+        "baseline_brier": 0.2845,
+        "verdict": {
+          "n": 6120,
+          "diff": 0.04148,
+          "se": 0.00273,
+          "z": 15.22,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 177,
+            "predicted": 0.055,
+            "actual": 0.22
+          },
+          {
+            "band": "10-19%",
+            "n": 357,
+            "predicted": 0.158,
+            "actual": 0.331
+          },
+          {
+            "band": "20-29%",
+            "n": 680,
+            "predicted": 0.256,
+            "actual": 0.374
+          },
+          {
+            "band": "30-39%",
+            "n": 1484,
+            "predicted": 0.355,
+            "actual": 0.393
+          },
+          {
+            "band": "40-49%",
+            "n": 2011,
+            "predicted": 0.443,
+            "actual": 0.421
+          },
+          {
+            "band": "50-59%",
+            "n": 1050,
+            "predicted": 0.529,
+            "actual": 0.517
+          },
+          {
+            "band": "60-69%",
+            "n": 196,
+            "predicted": 0.643,
+            "actual": 0.556
+          },
+          {
+            "band": "70-79%",
+            "n": 100,
+            "predicted": 0.744,
+            "actual": 0.69
+          },
+          {
+            "band": "80-89%",
+            "n": 51,
+            "predicted": 0.851,
+            "actual": 0.824
+          },
+          {
+            "band": "90-99%",
+            "n": 14,
+            "predicted": 0.927,
+            "actual": 0.714
+          }
+        ]
+      },
+      "scrim_yds": {
+        "n": 6628,
+        "model_brier": 0.2512,
+        "baseline_brier": 0.2872,
+        "verdict": {
+          "n": 6628,
+          "diff": 0.03599,
+          "se": 0.00295,
+          "z": 12.21,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 19,
+            "predicted": 0.036,
+            "actual": 0.632
+          },
+          {
+            "band": "10-19%",
+            "n": 49,
+            "predicted": 0.158,
+            "actual": 0.429
+          },
+          {
+            "band": "20-29%",
+            "n": 128,
+            "predicted": 0.257,
+            "actual": 0.445
+          },
+          {
+            "band": "30-39%",
+            "n": 363,
+            "predicted": 0.36,
+            "actual": 0.399
+          },
+          {
+            "band": "40-49%",
+            "n": 3079,
+            "predicted": 0.477,
+            "actual": 0.438
+          },
+          {
+            "band": "50-59%",
+            "n": 2517,
+            "predicted": 0.52,
+            "actual": 0.449
+          },
+          {
+            "band": "60-69%",
+            "n": 285,
+            "predicted": 0.639,
+            "actual": 0.575
+          },
+          {
+            "band": "70-79%",
+            "n": 129,
+            "predicted": 0.743,
+            "actual": 0.597
+          },
+          {
+            "band": "80-89%",
+            "n": 55,
+            "predicted": 0.846,
+            "actual": 0.8
+          },
+          {
+            "band": "90-99%",
+            "n": 4,
+            "predicted": 1.0,
+            "actual": 1.0
+          }
+        ]
+      },
+      "rec_yds": {
+        "n": 6001,
+        "model_brier": 0.2555,
+        "baseline_brier": 0.2841,
+        "verdict": {
+          "n": 6001,
+          "diff": 0.02857,
+          "se": 0.00307,
+          "z": 9.31,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 121,
+            "predicted": 0.039,
+            "actual": 0.554
+          },
+          {
+            "band": "10-19%",
+            "n": 116,
+            "predicted": 0.152,
+            "actual": 0.379
+          },
+          {
+            "band": "20-29%",
+            "n": 226,
+            "predicted": 0.254,
+            "actual": 0.451
+          },
+          {
+            "band": "30-39%",
+            "n": 510,
+            "predicted": 0.359,
+            "actual": 0.398
+          },
+          {
+            "band": "40-49%",
+            "n": 2722,
+            "predicted": 0.473,
+            "actual": 0.415
+          },
+          {
+            "band": "50-59%",
+            "n": 1956,
+            "predicted": 0.522,
+            "actual": 0.454
+          },
+          {
+            "band": "60-69%",
+            "n": 219,
+            "predicted": 0.643,
+            "actual": 0.511
+          },
+          {
+            "band": "70-79%",
+            "n": 96,
+            "predicted": 0.739,
+            "actual": 0.646
+          },
+          {
+            "band": "80-89%",
+            "n": 31,
+            "predicted": 0.844,
+            "actual": 0.903
+          },
+          {
+            "band": "90-99%",
+            "n": 4,
+            "predicted": 1.0,
+            "actual": 1.0
+          }
+        ]
+      },
+      "rec": {
+        "n": 6047,
+        "model_brier": 0.2385,
+        "baseline_brier": 0.2676,
+        "verdict": {
+          "n": 6047,
+          "diff": 0.02916,
+          "se": 0.00262,
+          "z": 11.15,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 188,
+            "predicted": 0.061,
+            "actual": 0.181
+          },
+          {
+            "band": "10-19%",
+            "n": 324,
+            "predicted": 0.163,
+            "actual": 0.281
+          },
+          {
+            "band": "20-29%",
+            "n": 821,
+            "predicted": 0.254,
+            "actual": 0.35
+          },
+          {
+            "band": "30-39%",
+            "n": 1523,
+            "predicted": 0.354,
+            "actual": 0.389
+          },
+          {
+            "band": "40-49%",
+            "n": 1801,
+            "predicted": 0.444,
+            "actual": 0.44
+          },
+          {
+            "band": "50-59%",
+            "n": 1106,
+            "predicted": 0.535,
+            "actual": 0.533
+          },
+          {
+            "band": "60-69%",
+            "n": 172,
+            "predicted": 0.647,
+            "actual": 0.564
+          },
+          {
+            "band": "70-79%",
+            "n": 66,
+            "predicted": 0.747,
+            "actual": 0.652
+          },
+          {
+            "band": "80-89%",
+            "n": 31,
+            "predicted": 0.853,
+            "actual": 0.839
+          },
+          {
+            "band": "90-99%",
+            "n": 15,
+            "predicted": 0.937,
+            "actual": 0.933
+          }
+        ]
+      },
+      "td": {
+        "n": 4166,
+        "model_brier": 0.1597,
+        "baseline_brier": 0.1941,
+        "verdict": {
+          "n": 4166,
+          "diff": 0.03435,
+          "se": 0.00304,
+          "z": 11.29,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 1391,
+            "predicted": 0.064,
+            "actual": 0.114
+          },
+          {
+            "band": "10-19%",
+            "n": 1497,
+            "predicted": 0.146,
+            "actual": 0.192
+          },
+          {
+            "band": "20-29%",
+            "n": 679,
+            "predicted": 0.244,
+            "actual": 0.32
+          },
+          {
+            "band": "30-39%",
+            "n": 366,
+            "predicted": 0.344,
+            "actual": 0.361
+          },
+          {
+            "band": "40-49%",
+            "n": 131,
+            "predicted": 0.451,
+            "actual": 0.458
+          },
+          {
+            "band": "50-59%",
+            "n": 72,
+            "predicted": 0.538,
+            "actual": 0.583
+          },
+          {
+            "band": "60-69%",
+            "n": 26,
+            "predicted": 0.648,
+            "actual": 0.769
+          },
+          {
+            "band": "70-79%",
+            "n": 4,
+            "predicted": 0.719,
+            "actual": 0.75
+          }
+        ]
+      },
+      "matchup": {
+        "rush": {
+          "strength": 0.0,
+          "fitted": 0.5,
+          "n_train": 584,
+          "n": 1558,
+          "verdict": {
+            "n": 1558,
+            "diff": -0.00164,
+            "se": 0.00357,
+            "z": -0.46,
+            "verdict": "fails"
+          },
+          "in_number": false
+        },
+        "rec": {
+          "strength": 0.0,
+          "fitted": 0.5,
+          "n_train": 3255,
+          "n": 8793,
+          "verdict": {
+            "n": 8793,
+            "diff": -0.00108,
+            "se": 0.00132,
+            "z": -0.81,
+            "verdict": "fails"
+          },
+          "in_number": false
+        },
+        "pass": {
+          "strength": 0.0,
+          "fitted": 0.0,
+          "n_train": 231,
+          "n": 0,
+          "verdict": {
+            "verdict": null
+          },
+          "in_number": false
+        }
+      },
+      "matchup_in_number": {
+        "rush": false,
+        "rec": false,
+        "pass": false
+      },
+      "matchup_strength": {
+        "rush": 0.0,
+        "rec": 0.0,
+        "pass": 0.0
+      },
+      "weeks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "seasons": {
+        "prior_rows": 21599,
+        "current_rows": 15033
+      }
+    },
+    "matchup_in_number": {
+      "rush": false,
+      "rec": false,
+      "pass": false
+    },
+    "matchup_strength": {
+      "rush": 0.0,
+      "rec": 0.0,
+      "pass": 0.0
+    }
+  },
+  "markets": {
+    "Anytime TD": [
+      {
+        "player": "Jahmyr Gibbs",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 71,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Christian McCaffrey",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 60,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bijan Robinson",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 59,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jonah Coleman",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 58,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "James Cook III",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 58,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Josh Jacobs",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "RB",
+        "gp": 3,
+        "proj": 54,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 53,
+        "window": "Monday Night"
+      },
+      {
+        "player": "D'Andre Swift",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 52,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyren Williams",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 49,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Bucky Irving",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 49,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 47,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tony Pollard",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 46,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 46,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Amon-Ra St. Brown",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 44,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Chase Brown",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 44,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Saquon Barkley",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 44,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Chuba Hubbard",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 44,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jacory Croskey-Merritt",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 42,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 8,
+        "proj": 41,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Cam Skattebo",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 41,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Aaron Jones Sr.",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 41,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 41,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Ja'Marr Chase",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 40,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Quinshon Judkins",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 40,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jordan Mason",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 38,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Tee Higgins",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 37,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "J.K. Dobbins",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 37,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 36,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyle Monangai",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 36,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Drake London",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 35,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jadarian Price",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 35,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Blake Corum",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 34,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Trey McBride",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 34,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "David Montgomery",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 34,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 34,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Etienne Jr.",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 33,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 33,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 32,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Omarion Hampton",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 32,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 31,
+        "window": "Thursday Night"
+      }
+    ],
+    "Rushing yards": [
+      {
+        "player": "Jahmyr Gibbs",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 105.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "James Cook III",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 100.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Bucky Irving",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 98.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bijan Robinson",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 95.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 8,
+        "proj": 83.3,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Chuba Hubbard",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 72.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Tony Pollard",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 71.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 71.0,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Christian McCaffrey",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 67.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 67.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Kyren Williams",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 66.3,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "D'Andre Swift",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 62.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Omarion Hampton",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 60.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Blake Corum",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 60.1,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Cam Skattebo",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 59.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 54.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Aaron Jones Sr.",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 52.9,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Kyle Monangai",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 52.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jonah Coleman",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 51.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Quinshon Judkins",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 50.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Saquon Barkley",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 49.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Travis Etienne Jr.",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 49.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jordan Mason",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 48.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Chase Brown",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 45.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 44.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Ollie Gordon II",
+        "team": "MIA",
+        "opp": "DEN",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 44.6,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "RB",
+        "gp": 8,
+        "proj": 44.4,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Jayden Daniels",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 44.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 42.7,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Bam Knight",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "RB",
+        "gp": 8,
+        "proj": 41.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 41.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Woody Marks",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 40.7,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "J.K. Dobbins",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 38.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Kimani Vidal",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 36.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jacory Croskey-Merritt",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 36.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Ronnie Rivers",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 36.0,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Kenny Gainwell",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 36.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 35.4,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Tyler Allgeier",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 35.3,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jadarian Price",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 35.2,
+        "window": "Monday Night"
+      }
+    ],
+    "Carries": [
+      {
+        "player": "James Cook III",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 20.5,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jahmyr Gibbs",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 19.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bucky Irving",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 19.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bijan Robinson",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 18.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 17.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tony Pollard",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 16.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "D'Andre Swift",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 15.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Christian McCaffrey",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 15.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 8,
+        "proj": 15.2,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Kyren Williams",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 15.1,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Quinshon Judkins",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 15.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Chuba Hubbard",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 14.9,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Omarion Hampton",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 14.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Cam Skattebo",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 14.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 13.9,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Jonah Coleman",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 13.5,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Aaron Jones Sr.",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 12.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Chase Brown",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 12.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Travis Etienne Jr.",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 12.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 12.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Saquon Barkley",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 12.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jordan Mason",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 11.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "J.K. Dobbins",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 11.6,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Woody Marks",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 11.5,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Josh Jacobs",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "RB",
+        "gp": 3,
+        "proj": 11.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 11.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Kyle Monangai",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 11.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Blake Corum",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 11.1,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 11.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jacory Croskey-Merritt",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 10.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "David Montgomery",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 10.8,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 10.5,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "RB",
+        "gp": 8,
+        "proj": 10.4,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Ollie Gordon II",
+        "team": "MIA",
+        "opp": "DEN",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 10.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jadarian Price",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 9.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tyler Allgeier",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 8.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Audric Estime",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 8.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kimani Vidal",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 8.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 8.0,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Kaelon Black",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 8.0,
+        "window": "Sunday Early"
+      }
+    ],
+    "Receiving yards": [
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 120.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ja'Marr Chase",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 98.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 94.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Olave",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 92.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Amon-Ra St. Brown",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 87.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Christian Watson",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 86.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Drake London",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 83.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tee Higgins",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 80.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "DeVonta Smith",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 75.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Nico Collins",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 75.0,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Malik Nabers",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 74.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tetairoa McMillan",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 73.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 73.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Carnell Tate",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 72.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Mike Evans",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 70.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Rome Odunze",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 66.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Parker Washington",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 65.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Matthew Golden",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 64.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Rashee Rice",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 64.4,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Justin Jefferson",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 63.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jameson Williams",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 62.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Trey McBride",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 61.5,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Travis Kelce",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 61.3,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "George Kittle",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 57.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Deebo Samuel Sr.",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 56.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Harold Fannin Jr.",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 56.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jalen Coker",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 55.7,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jakobi Meyers",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 55.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Caleb Douglas",
+        "team": "MIA",
+        "opp": "DEN",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 54.5,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Denzel Boston",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 53.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Khalil Shakir",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 53.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Luther Burden III",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 53.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tank Dell",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 5,
+        "proj": 53.1,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Isaiah Likely",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 51.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Dalton Kincaid",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 10,
+        "proj": 51.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Ladd McConkey",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 49.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Christian McCaffrey",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 48.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Sam LaPorta",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 48.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "KC Concepcion",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 47.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Stefon Diggs",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 47.3,
+        "window": "Sunday Early"
+      }
+    ],
+    "Receptions": [
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 7.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Trey McBride",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 7.5,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Ja'Marr Chase",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 7.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 7.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Amon-Ra St. Brown",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 7.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Chris Olave",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 6.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "DeVonta Smith",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 6.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Malik Nabers",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 5.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 5.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Justin Jefferson",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 5.3,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Carnell Tate",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 5.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tetairoa McMillan",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 5.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Rashee Rice",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 5.1,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Drake London",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 5.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Stefon Diggs",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 5.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Nico Collins",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 5.0,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Jordyn Tyson",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "WR",
+        "gp": 4,
+        "proj": 4.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Christian Watson",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Christian McCaffrey",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 4.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "George Kittle",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 4.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tee Higgins",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 4.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Isaiah Likely",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 4.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jahmyr Gibbs",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 4.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Harold Fannin Jr.",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 4.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Matthew Golden",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Max Hurleman",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "WR",
+        "gp": 1,
+        "proj": 4.5,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Chase Brown",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 4.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Sam LaPorta",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 4.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Luther Burden III",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Deebo Samuel Sr.",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 4.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Travis Kelce",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 4.2,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Keenan Allen",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Dalton Schultz",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 4.2,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Parker Washington",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 4.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jakobi Meyers",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "KC Concepcion",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jalen Coker",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 4.1,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Khalil Shakir",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.1,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Michael Pittman Jr.",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "WR",
+        "gp": 4,
+        "proj": 4.1,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Tucker Kraft",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 4.0,
+        "window": "Sunday Early"
+      }
+    ],
+    "Targets": [
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 10.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ja'Marr Chase",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 10.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Chris Olave",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 10.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 10.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Amon-Ra St. Brown",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 10.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Trey McBride",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 9.9,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Malik Nabers",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 9.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "DeVonta Smith",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 9.1,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Justin Jefferson",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 8.7,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 8.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tetairoa McMillan",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 8.5,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Drake London",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 8.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Nico Collins",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 8.0,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Carnell Tate",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 7.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Matthew Golden",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 7.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Christian Watson",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 7.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "DK Metcalf",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 7.2,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Rashee Rice",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 7.1,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Parker Washington",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 7.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tee Higgins",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 7.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jordyn Tyson",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "WR",
+        "gp": 4,
+        "proj": 7.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Stefon Diggs",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 6.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Isaiah Likely",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 6.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Mike Evans",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 6.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Emeka Egbuka",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 6.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Caleb Douglas",
+        "team": "MIA",
+        "opp": "DEN",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 6.6,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Rome Odunze",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 6.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "KC Concepcion",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 6.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Harold Fannin Jr.",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 6.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "George Kittle",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 6.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaylen Waddle",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 6.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Denzel Boston",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 6.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Keenan Allen",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 6.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jalen Coker",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 6.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jameson Williams",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 6.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jakobi Meyers",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 6.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Travis Kelce",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 6.0,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Christian McCaffrey",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 6.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Harrison Wallace III",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "WR",
+        "gp": 3,
+        "proj": 6.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Sam LaPorta",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 5.9,
+        "window": "Sunday Early"
+      }
+    ],
+    "Passing yards": [
+      {
+        "player": "Joe Burrow",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 290.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Shedeur Sanders",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 274.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jared Goff",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 273.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 272.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jordan Love",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 269.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "J.J. McCarthy",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 266.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Brock Purdy",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 260.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "C.J. Stroud",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 258.6,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Caleb Williams",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 257.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 254.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bryce Young",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 250.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 246.6,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Matthew Stafford",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 244.0,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Joe Milton",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 228.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Josh Allen",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 225.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jayden Daniels",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 218.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Case Keenum",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 217.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Carson Beck",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 208.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 205.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Kirk Cousins",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 204.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Michael Penix Jr.",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 202.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jameis Winston",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 198.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Cam Ward",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 190.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyler Murray",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 188.6,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Justin Herbert",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 185.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Mac Jones",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 184.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Baker Mayfield",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 177.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bo Nix",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 176.7,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Athan Kaliakmanis",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 176.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tanner McKee",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 171.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 167.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Josh Johnson",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 163.6,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jalon Daniels",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 143.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyle McCord",
+        "team": "MIA",
+        "opp": "DEN",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 140.1,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "DJ Uiagalelei",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 136.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Davis Mills",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 117.2,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Jack Strand",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 109.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Quinn Ewers",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 80.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tyrod Taylor",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 52.8,
+        "window": "Sunday Early"
+      }
+    ],
+    "Pass attempts": [
+      {
+        "player": "Spencer Rattler",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 36.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 36.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Joe Burrow",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 35.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jordan Love",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 35.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tyrod Taylor",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 35.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Matthew Stafford",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 34.9,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Josh Johnson",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 34.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Carson Beck",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 34.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Bryce Young",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 33.6,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "C.J. Stroud",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 33.5,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Davis Mills",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 33.5,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Jared Goff",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 33.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Caleb Williams",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 32.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Case Keenum",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 32.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "J.J. McCarthy",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 32.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jameis Winston",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 32.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Shedeur Sanders",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 32.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 31.3,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Justin Fields",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 31.3,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Athan Kaliakmanis",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 31.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jayden Daniels",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 31.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tanner McKee",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 30.6,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Joe Milton",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 30.6,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Cam Ward",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 30.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 30.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Quinn Ewers",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 30.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bo Nix",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 30.1,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 28.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brock Purdy",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 28.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Mac Jones",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 28.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kirk Cousins",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 28.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Kyler Murray",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 28.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 28.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Baker Mayfield",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 28.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jalon Daniels",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 28.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Michael Penix Jr.",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 27.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jack Strand",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 27.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Josh Allen",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 27.9,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Kyle McCord",
+        "team": "MIA",
+        "opp": "DEN",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 27.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Justin Herbert",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 27.4,
+        "window": "Sunday Early"
+      }
+    ],
+    "Rush + rec yards": [
+      {
+        "player": "Jahmyr Gibbs",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 145.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bijan Robinson",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 125.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 123.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Christian McCaffrey",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 116.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "James Cook III",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 111.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Bucky Irving",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 109.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 8,
+        "proj": 100.1,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Ja'Marr Chase",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 98.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 96.3,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Chuba Hubbard",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 94.9,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 94.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Olave",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 92.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Amon-Ra St. Brown",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 88.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyren Williams",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 87.8,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Christian Watson",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 86.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "D'Andre Swift",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 85.0,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tony Pollard",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 83.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Drake London",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 83.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 83.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jonah Coleman",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 81.9,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Tee Higgins",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 80.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Cam Skattebo",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 78.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Nico Collins",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 76.2,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "DeVonta Smith",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 75.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Deebo Samuel Sr.",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 74.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Malik Nabers",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 74.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 74.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tetairoa McMillan",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 73.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Carnell Tate",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 72.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Omarion Hampton",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 71.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Mike Evans",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 70.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Chase Brown",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 69.5,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Blake Corum",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 69.3,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Quinshon Judkins",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 68.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 68.7,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Parker Washington",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 67.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 67.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Aaron Jones Sr.",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 66.9,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Rome Odunze",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 66.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Matthew Golden",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 66.6,
+        "window": "Sunday Early"
+      }
+    ],
+    "Completions": [
+      {
+        "player": "Joe Burrow",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 24.49,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 23.87,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Spencer Rattler",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 23.66,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Matthew Stafford",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 22.82,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Jordan Love",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 22.41,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tyrod Taylor",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 22.24,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Carson Beck",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 22.12,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jared Goff",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 22.07,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Josh Johnson",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 21.67,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "C.J. Stroud",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 21.41,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Bryce Young",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 21.17,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Davis Mills",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 21.04,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Caleb Williams",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 20.86,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Case Keenum",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 20.83,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 20.26,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Shedeur Sanders",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 20.09,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jayden Daniels",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 20.04,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Justin Fields",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 19.84,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "J.J. McCarthy",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 19.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jameis Winston",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 19.71,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Brock Purdy",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 19.48,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Cam Ward",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 19.38,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tanner McKee",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 19.38,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 19.33,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Athan Kaliakmanis",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 19.29,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Quinn Ewers",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 19.21,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Joe Milton",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 19.11,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Bo Nix",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 18.59,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 18.41,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Mac Jones",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 18.39,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyler Murray",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 18.32,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Kirk Cousins",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 18.23,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Josh Allen",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 17.97,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 17.84,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jalon Daniels",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 17.73,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jack Strand",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 17.64,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Baker Mayfield",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 17.47,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Justin Herbert",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 17.46,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Michael Penix Jr.",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 17.38,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyle McCord",
+        "team": "MIA",
+        "opp": "DEN",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 16.95,
+        "window": "Sunday Late"
+      }
+    ],
+    "Passing TDs": [
+      {
+        "player": "Joe Burrow",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 2.16,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 1.91,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Matthew Stafford",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.8,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Jordan Love",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.74,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "C.J. Stroud",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.74,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Jared Goff",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.72,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Brock Purdy",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 1.72,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.62,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Spencer Rattler",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 1.61,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bryce Young",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.61,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.59,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Tyrod Taylor",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 1.58,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Josh Johnson",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 1.55,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Carson Beck",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 1.53,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Caleb Williams",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 1.49,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Davis Mills",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 1.48,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Jameis Winston",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 1.47,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Case Keenum",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 1.46,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Shedeur Sanders",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 1.45,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kirk Cousins",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 1.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Justin Fields",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 1.39,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Athan Kaliakmanis",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 1.39,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 1.39,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Quinn Ewers",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 1.36,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Joe Milton",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 1.34,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Mac Jones",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 1.33,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 1.33,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jayden Daniels",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 1.31,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "J.J. McCarthy",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 1.31,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Josh Allen",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.28,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jack Strand",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 1.23,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jalon Daniels",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 1.22,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tanner McKee",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 1.22,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Bo Nix",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.21,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "DJ Uiagalelei",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 1.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Baker Mayfield",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 1.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyler Murray",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 1.19,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Michael Penix Jr.",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 1.17,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Cam Ward",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 1.14,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Justin Herbert",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 1.13,
+        "window": "Sunday Early"
+      }
+    ],
+    "Interceptions": [
+      {
+        "player": "Josh Johnson",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 0.86,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Carson Beck",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 0.85,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Spencer Rattler",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 0.83,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tyrod Taylor",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 0.82,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Matthew Stafford",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 0.8,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 0.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jordan Love",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 0.77,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jameis Winston",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 0.77,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "J.J. McCarthy",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 0.76,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Shedeur Sanders",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 0.75,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Case Keenum",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 0.73,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Justin Herbert",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 0.73,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Davis Mills",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 0.73,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 0.73,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Athan Kaliakmanis",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 0.72,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bryce Young",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 0.72,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Joe Burrow",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 0.71,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jalon Daniels",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 0.71,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Michael Penix Jr.",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 0.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Caleb Williams",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 0.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Josh Allen",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 0.7,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Quinn Ewers",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 0.69,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Justin Fields",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 0.68,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Tanner McKee",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 0.68,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Joe Milton",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 0.68,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 0.67,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kirk Cousins",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 0.67,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Baker Mayfield",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "QB",
+        "gp": 7,
+        "proj": 0.66,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 0.66,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jared Goff",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 0.65,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jack Strand",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 0.65,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Mac Jones",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 4,
+        "proj": 0.65,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyle McCord",
+        "team": "MIA",
+        "opp": "DEN",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 0.65,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Brock Purdy",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "QB",
+        "gp": 10,
+        "proj": 0.64,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bo Nix",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 0.64,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "C.J. Stroud",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 0.64,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Kyler Murray",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 0.63,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jayden Daniels",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "QB",
+        "gp": 9,
+        "proj": 0.62,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Cam Ward",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "QB",
+        "gp": 11,
+        "proj": 0.62,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "DJ Uiagalelei",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "QB",
+        "gp": 2,
+        "proj": 0.62,
+        "window": "Sunday Early"
+      }
+    ],
+    "2+ TDs": [
+      {
+        "player": "Jahmyr Gibbs",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 35.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Christian McCaffrey",
+        "team": "SF",
+        "opp": "NYG",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 23.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bijan Robinson",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 22.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "James Cook III",
+        "team": "BUF",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 21.9,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jonah Coleman",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 21.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Josh Jacobs",
+        "team": "GB",
+        "opp": "NO",
+        "pos": "RB",
+        "gp": 3,
+        "proj": 18.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 17.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "D'Andre Swift",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 16.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyren Williams",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 14.8,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Bucky Irving",
+        "team": "TB",
+        "opp": "LAC",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 14.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 13.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 12.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tony Pollard",
+        "team": "TEN",
+        "opp": "WSH",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 12.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Chuba Hubbard",
+        "team": "CAR",
+        "opp": "MIN",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 11.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Amon-Ra St. Brown",
+        "team": "DET",
+        "opp": "ATL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 11.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Saquon Barkley",
+        "team": "PHI",
+        "opp": "ARI",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 11.4,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Chase Brown",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 11.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jacory Croskey-Merritt",
+        "team": "WSH",
+        "opp": "TEN",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 10.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Aaron Jones Sr.",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 10.1,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "BUF",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 10.1,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 8,
+        "proj": 9.9,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Cam Skattebo",
+        "team": "NYG",
+        "opp": "SF",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 9.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Ja'Marr Chase",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 9.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Quinshon Judkins",
+        "team": "CLE",
+        "opp": "CIN",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 9.2,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jordan Mason",
+        "team": "MIN",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 8.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "J.K. Dobbins",
+        "team": "DEN",
+        "opp": "MIA",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 7.9,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Tee Higgins",
+        "team": "CIN",
+        "opp": "CLE",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 7.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 7.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kyle Monangai",
+        "team": "CHI",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 7.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jadarian Price",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 7.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Drake London",
+        "team": "ATL",
+        "opp": "DET",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 6.9,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Blake Corum",
+        "team": "LAR",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 6.7,
+        "window": "Thursday Night"
+      },
+      {
+        "player": "Trey McBride",
+        "team": "ARI",
+        "opp": "PHI",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 6.7,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "David Montgomery",
+        "team": "HOU",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 6.6,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 6.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Etienne Jr.",
+        "team": "NO",
+        "opp": "GB",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 6.3,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "HOU",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 6.3,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Omarion Hampton",
+        "team": "LAC",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 5.7,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "CHI",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 5.6,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 5.4,
+        "window": "Thursday Night"
+      }
+    ]
+  }
+}
