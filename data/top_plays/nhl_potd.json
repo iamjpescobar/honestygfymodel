@@ -1189,6 +1189,7 @@
    "why": "3.39 shots and 1.70 points a game over 112 games (this season + last, pulled toward the forward average) \u00b7 ice time 25.2 min over his last 5 vs 23.2 on his rate \u2192 shots x1.04 \u00b7 WSH matchup sets tonight's shot volume x1.00 and scoring x0.99 (in the number) \u00b7 WSH allows the 2nd-fewest of 32 shots to centres (8.1 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.53 expected shots, 1.80 expected points \u00b7 PP1 by minutes (5.3 PP min a game over his last 5; context, not in the number)"
   },
   {
+   "actual": 0.0,
    "at_least": 1,
    "date": "2026-12-04",
    "fair": -228,
@@ -1203,11 +1204,32 @@
    "p_cal": 0.6951,
    "player": "Tage Thompson",
    "player_id": "4024988",
-   "result": null,
+   "result": "miss",
    "start": "2026-12-04T21:00:00-05:00",
    "stat": "pts",
    "team": "Buffalo Sabres",
    "why": "3.39 shots and 0.99 points a game over 109 games (this season + last, pulled toward the forward average) \u00b7 ice time 19.9 min over his last 5 vs 19.4 on his rate \u2192 shots x1.01 \u00b7 VAN matchup sets tonight's shot volume x1.08 and scoring x1.25 (in the number) \u00b7 VAN allows the 6th-most of 32 shots to centres (10.4 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.71 expected shots, 1.26 expected points \u00b7 PP1 by minutes (3.4 PP min a game over his last 5; context, not in the number)"
+  },
+  {
+   "at_least": 1,
+   "date": "2026-12-05",
+   "fair": -254,
+   "game": "Dallas Stars @ Vancouver Canucks",
+   "game_id": "401892870",
+   "label": "Pts O0.5",
+   "logged_at": "2026-12-05T16:53:11+00:00",
+   "market": "pt1",
+   "matchup": null,
+   "matchup_tier": null,
+   "p": 0.7727,
+   "p_cal": 0.7178,
+   "player": "Mikko Rantanen",
+   "player_id": "3899938",
+   "result": null,
+   "start": "2026-12-05T22:00:00-05:00",
+   "stat": "pts",
+   "team": "Dallas Stars",
+   "why": "2.12 shots and 1.14 points a game over 92 games (this season + last, pulled toward the forward average) \u00b7 ice time 21.2 min over his last 5 vs 20.2 on his rate \u2192 shots x1.02 \u00b7 VAN matchup sets tonight's shot volume x1.07 and scoring x1.25 (in the number) \u00b7 VAN allows the 1st-most of 32 shots to wingers (12.7 a game vs 10.3; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 2.32 expected shots, 1.48 expected points \u00b7 PP1 by minutes (3.9 PP min a game over his last 5; context, not in the number)"
   }
  ]
 }
