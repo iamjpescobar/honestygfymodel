@@ -1211,6 +1211,7 @@
    "why": "3.39 shots and 0.99 points a game over 109 games (this season + last, pulled toward the forward average) \u00b7 ice time 19.9 min over his last 5 vs 19.4 on his rate \u2192 shots x1.01 \u00b7 VAN matchup sets tonight's shot volume x1.08 and scoring x1.25 (in the number) \u00b7 VAN allows the 6th-most of 32 shots to centres (10.4 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.71 expected shots, 1.26 expected points \u00b7 PP1 by minutes (3.4 PP min a game over his last 5; context, not in the number)"
   },
   {
+   "actual": 3.0,
    "at_least": 1,
    "date": "2026-12-05",
    "fair": -254,
@@ -1225,11 +1226,32 @@
    "p_cal": 0.7178,
    "player": "Mikko Rantanen",
    "player_id": "3899938",
-   "result": null,
+   "result": "hit",
    "start": "2026-12-05T22:00:00-05:00",
    "stat": "pts",
    "team": "Dallas Stars",
    "why": "2.12 shots and 1.14 points a game over 92 games (this season + last, pulled toward the forward average) \u00b7 ice time 21.2 min over his last 5 vs 20.2 on his rate \u2192 shots x1.02 \u00b7 VAN matchup sets tonight's shot volume x1.07 and scoring x1.25 (in the number) \u00b7 VAN allows the 1st-most of 32 shots to wingers (12.7 a game vs 10.3; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 2.32 expected shots, 1.48 expected points \u00b7 PP1 by minutes (3.9 PP min a game over his last 5; context, not in the number)"
+  },
+  {
+   "at_least": 1,
+   "date": "2026-12-06",
+   "fair": -450,
+   "game": "Edmonton Oilers @ Chicago Blackhawks",
+   "game_id": "401892874",
+   "label": "Pts O0.5",
+   "logged_at": "2026-12-06T16:53:45+00:00",
+   "market": "pt1",
+   "matchup": null,
+   "matchup_tier": null,
+   "p": 0.855,
+   "p_cal": 0.8181,
+   "player": "Connor McDavid",
+   "player_id": "3895074",
+   "result": null,
+   "start": "2026-12-06T19:00:00-05:00",
+   "stat": "pts",
+   "team": "Edmonton Oilers",
+   "why": "3.40 shots and 1.71 points a game over 113 games (this season + last, pulled toward the forward average) \u00b7 ice time 24.5 min over his last 5 vs 23.2 on his rate \u2192 shots x1.03 \u00b7 CHI matchup sets tonight's shot volume x1.07 and scoring x1.08 (in the number) \u00b7 CHI allows the 2nd-most of 32 shots to centres (11.0 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.74 expected shots, 1.93 expected points \u00b7 PP1 by minutes (4.5 PP min a game over his last 5; context, not in the number)"
   }
  ]
 }
