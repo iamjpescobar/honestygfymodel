@@ -1,0 +1,2142 @@
+{
+  "generated_at_et": "2026-12-07 12:01",
+  "week": 13,
+  "league": {
+    "team_games": 382,
+    "td_per_point": 0.1066,
+    "points_pg": 23.0,
+    "td_pg": 2.45,
+    "ypc": 4.18,
+    "yards_per_target": 7.52,
+    "catch_rate": 0.666,
+    "carries_pg": 27.0,
+    "targets_pg": 31.1,
+    "td_per_opportunity": 0.04211,
+    "prior_strength": 256.0,
+    "prior_a": 10.778,
+    "prior_b": 245.188,
+    "players_fitted": 568,
+    "touches_fitted": 22229,
+    "qb_priors": {
+      "cmp": [
+        0.63614,
+        405.15
+      ],
+      "td": [
+        0.0459,
+        643.01
+      ],
+      "int": [
+        0.02295,
+        900.73
+      ]
+    },
+    "prop_spreads": {
+      "Rushing yards": {
+        "kind": "yards",
+        "cv": 0.9087,
+        "players": 229,
+        "games": 1436
+      },
+      "Carries": {
+        "kind": "count",
+        "size": 14.87,
+        "players": 236,
+        "games": 1458
+      },
+      "Receiving yards": {
+        "kind": "yards",
+        "cv": 0.8653,
+        "players": 407,
+        "games": 2974
+      },
+      "Receptions": {
+        "kind": "count",
+        "size": null,
+        "players": 407,
+        "games": 2974
+      },
+      "Targets": {
+        "kind": "count",
+        "size": 96.96,
+        "players": 413,
+        "games": 2988
+      },
+      "Passing yards": {
+        "kind": "yards",
+        "cv": 0.4436,
+        "players": 60,
+        "games": 420
+      },
+      "Pass attempts": {
+        "kind": "count",
+        "size": 18.736,
+        "players": 60,
+        "games": 420
+      },
+      "Rush + rec yards": {
+        "kind": "yards",
+        "cv": 0.8126,
+        "players": 484,
+        "games": 3590
+      },
+      "Completions": {
+        "kind": "count",
+        "size": 22.967,
+        "players": 60,
+        "games": 420
+      },
+      "Passing TDs": {
+        "kind": "count",
+        "size": null,
+        "players": 55,
+        "games": 408
+      },
+      "Interceptions": {
+        "kind": "count",
+        "size": null,
+        "players": 53,
+        "games": 399
+      }
+    },
+    "prior_weights": {
+      "share": 0.5345,
+      "catch": 0.8154,
+      "ypc": 0.0042,
+      "ypt": 0.0102,
+      "td": 1.0,
+      "qb_rate": 0.3878,
+      "ypa": 0.0
+    },
+    "prior_weight_report": {
+      "share": {
+        "weight": 0.5345,
+        "n_players": 870,
+        "loglik_gain": 13560.19
+      },
+      "catch": {
+        "weight": 0.8154,
+        "n_players": 358,
+        "loglik_gain": 72.99
+      },
+      "ypc": {
+        "weight": 0.0042,
+        "n_players": 218,
+        "loglik_gain": 50.55
+      },
+      "ypt": {
+        "weight": 0.0102,
+        "n_players": 358,
+        "loglik_gain": 429.77
+      },
+      "td": {
+        "weight": 1.0,
+        "n_players": 429,
+        "loglik_gain": 17.52
+      },
+      "qb_rate": {
+        "weight": 0.3878,
+        "n_players": 180,
+        "loglik_gain": 2.92
+      },
+      "ypa": {
+        "weight": 0.0,
+        "n_players": 60,
+        "loglik_gain": 0.0
+      }
+    },
+    "prop_validation": {
+      "n": 37911,
+      "pass_yds": {
+        "n": 835,
+        "model_brier": 0.2494,
+        "baseline_brier": 0.295,
+        "verdict": {
+          "n": 835,
+          "diff": 0.04561,
+          "se": 0.0087,
+          "z": 5.24,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "10-19%",
+            "n": 2,
+            "predicted": 0.164,
+            "actual": 0.5
+          },
+          {
+            "band": "20-29%",
+            "n": 10,
+            "predicted": 0.254,
+            "actual": 0.5
+          },
+          {
+            "band": "30-39%",
+            "n": 28,
+            "predicted": 0.352,
+            "actual": 0.429
+          },
+          {
+            "band": "40-49%",
+            "n": 538,
+            "predicted": 0.464,
+            "actual": 0.485
+          },
+          {
+            "band": "50-59%",
+            "n": 128,
+            "predicted": 0.537,
+            "actual": 0.539
+          },
+          {
+            "band": "60-69%",
+            "n": 53,
+            "predicted": 0.637,
+            "actual": 0.642
+          },
+          {
+            "band": "70-79%",
+            "n": 36,
+            "predicted": 0.742,
+            "actual": 0.528
+          },
+          {
+            "band": "80-89%",
+            "n": 29,
+            "predicted": 0.849,
+            "actual": 0.759
+          },
+          {
+            "band": "90-99%",
+            "n": 11,
+            "predicted": 0.945,
+            "actual": 0.727
+          }
+        ]
+      },
+      "pass_cmp": {
+        "n": 837,
+        "model_brier": 0.2437,
+        "baseline_brier": 0.2842,
+        "verdict": {
+          "n": 837,
+          "diff": 0.04056,
+          "se": 0.00922,
+          "z": 4.4,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 2,
+            "predicted": 0.097,
+            "actual": 0.5
+          },
+          {
+            "band": "10-19%",
+            "n": 12,
+            "predicted": 0.16,
+            "actual": 0.333
+          },
+          {
+            "band": "20-29%",
+            "n": 38,
+            "predicted": 0.26,
+            "actual": 0.289
+          },
+          {
+            "band": "30-39%",
+            "n": 228,
+            "predicted": 0.359,
+            "actual": 0.421
+          },
+          {
+            "band": "40-49%",
+            "n": 315,
+            "predicted": 0.441,
+            "actual": 0.435
+          },
+          {
+            "band": "50-59%",
+            "n": 86,
+            "predicted": 0.543,
+            "actual": 0.535
+          },
+          {
+            "band": "60-69%",
+            "n": 49,
+            "predicted": 0.648,
+            "actual": 0.612
+          },
+          {
+            "band": "70-79%",
+            "n": 34,
+            "predicted": 0.739,
+            "actual": 0.647
+          },
+          {
+            "band": "80-89%",
+            "n": 30,
+            "predicted": 0.86,
+            "actual": 0.633
+          },
+          {
+            "band": "90-99%",
+            "n": 43,
+            "predicted": 0.965,
+            "actual": 0.791
+          }
+        ]
+      },
+      "pass_att": {
+        "n": 837,
+        "model_brier": 0.2514,
+        "baseline_brier": 0.2963,
+        "verdict": {
+          "n": 837,
+          "diff": 0.04487,
+          "se": 0.00924,
+          "z": 4.85,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 2,
+            "predicted": 0.076,
+            "actual": 0.5
+          },
+          {
+            "band": "10-19%",
+            "n": 12,
+            "predicted": 0.158,
+            "actual": 0.417
+          },
+          {
+            "band": "20-29%",
+            "n": 22,
+            "predicted": 0.259,
+            "actual": 0.409
+          },
+          {
+            "band": "30-39%",
+            "n": 203,
+            "predicted": 0.37,
+            "actual": 0.468
+          },
+          {
+            "band": "40-49%",
+            "n": 400,
+            "predicted": 0.439,
+            "actual": 0.45
+          },
+          {
+            "band": "50-59%",
+            "n": 55,
+            "predicted": 0.542,
+            "actual": 0.509
+          },
+          {
+            "band": "60-69%",
+            "n": 50,
+            "predicted": 0.641,
+            "actual": 0.52
+          },
+          {
+            "band": "70-79%",
+            "n": 26,
+            "predicted": 0.753,
+            "actual": 0.769
+          },
+          {
+            "band": "80-89%",
+            "n": 23,
+            "predicted": 0.851,
+            "actual": 0.565
+          },
+          {
+            "band": "90-99%",
+            "n": 44,
+            "predicted": 0.964,
+            "actual": 0.773
+          }
+        ]
+      },
+      "pass_td": {
+        "n": 837,
+        "model_brier": 0.2279,
+        "baseline_brier": 0.282,
+        "verdict": {
+          "n": 837,
+          "diff": 0.05408,
+          "se": 0.00927,
+          "z": 5.83,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 19,
+            "predicted": 0.051,
+            "actual": 0.053
+          },
+          {
+            "band": "10-19%",
+            "n": 63,
+            "predicted": 0.165,
+            "actual": 0.206
+          },
+          {
+            "band": "20-29%",
+            "n": 109,
+            "predicted": 0.245,
+            "actual": 0.303
+          },
+          {
+            "band": "30-39%",
+            "n": 157,
+            "predicted": 0.365,
+            "actual": 0.414
+          },
+          {
+            "band": "40-49%",
+            "n": 270,
+            "predicted": 0.443,
+            "actual": 0.419
+          },
+          {
+            "band": "50-59%",
+            "n": 61,
+            "predicted": 0.53,
+            "actual": 0.59
+          },
+          {
+            "band": "60-69%",
+            "n": 32,
+            "predicted": 0.674,
+            "actual": 0.688
+          },
+          {
+            "band": "70-79%",
+            "n": 117,
+            "predicted": 0.75,
+            "actual": 0.641
+          },
+          {
+            "band": "80-89%",
+            "n": 9,
+            "predicted": 0.819,
+            "actual": 0.889
+          }
+        ]
+      },
+      "pass_int": {
+        "n": 837,
+        "model_brier": 0.2307,
+        "baseline_brier": 0.2753,
+        "verdict": {
+          "n": 837,
+          "diff": 0.04465,
+          "se": 0.00746,
+          "z": 5.99,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 22,
+            "predicted": 0.053,
+            "actual": 0.136
+          },
+          {
+            "band": "10-19%",
+            "n": 126,
+            "predicted": 0.16,
+            "actual": 0.19
+          },
+          {
+            "band": "20-29%",
+            "n": 40,
+            "predicted": 0.236,
+            "actual": 0.125
+          },
+          {
+            "band": "30-39%",
+            "n": 86,
+            "predicted": 0.366,
+            "actual": 0.512
+          },
+          {
+            "band": "40-49%",
+            "n": 416,
+            "predicted": 0.456,
+            "actual": 0.474
+          },
+          {
+            "band": "50-59%",
+            "n": 147,
+            "predicted": 0.526,
+            "actual": 0.476
+          }
+        ]
+      },
+      "rush_yds": {
+        "n": 2209,
+        "model_brier": 0.2545,
+        "baseline_brier": 0.2838,
+        "verdict": {
+          "n": 2209,
+          "diff": 0.0293,
+          "se": 0.00486,
+          "z": 6.03,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 25,
+            "predicted": 0.041,
+            "actual": 0.44
+          },
+          {
+            "band": "10-19%",
+            "n": 40,
+            "predicted": 0.159,
+            "actual": 0.5
+          },
+          {
+            "band": "20-29%",
+            "n": 69,
+            "predicted": 0.253,
+            "actual": 0.42
+          },
+          {
+            "band": "30-39%",
+            "n": 199,
+            "predicted": 0.36,
+            "actual": 0.397
+          },
+          {
+            "band": "40-49%",
+            "n": 970,
+            "predicted": 0.476,
+            "actual": 0.447
+          },
+          {
+            "band": "50-59%",
+            "n": 800,
+            "predicted": 0.518,
+            "actual": 0.43
+          },
+          {
+            "band": "60-69%",
+            "n": 84,
+            "predicted": 0.632,
+            "actual": 0.583
+          },
+          {
+            "band": "70-79%",
+            "n": 13,
+            "predicted": 0.746,
+            "actual": 0.769
+          },
+          {
+            "band": "80-89%",
+            "n": 6,
+            "predicted": 0.81,
+            "actual": 0.667
+          },
+          {
+            "band": "90-99%",
+            "n": 3,
+            "predicted": 1.0,
+            "actual": 0.667
+          }
+        ]
+      },
+      "carries": {
+        "n": 1519,
+        "model_brier": 0.2611,
+        "baseline_brier": 0.2875,
+        "verdict": {
+          "n": 1519,
+          "diff": 0.02633,
+          "se": 0.00603,
+          "z": 4.37,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 45,
+            "predicted": 0.056,
+            "actual": 0.422
+          },
+          {
+            "band": "10-19%",
+            "n": 75,
+            "predicted": 0.154,
+            "actual": 0.44
+          },
+          {
+            "band": "20-29%",
+            "n": 131,
+            "predicted": 0.259,
+            "actual": 0.366
+          },
+          {
+            "band": "30-39%",
+            "n": 255,
+            "predicted": 0.36,
+            "actual": 0.459
+          },
+          {
+            "band": "40-49%",
+            "n": 778,
+            "predicted": 0.453,
+            "actual": 0.465
+          },
+          {
+            "band": "50-59%",
+            "n": 133,
+            "predicted": 0.534,
+            "actual": 0.541
+          },
+          {
+            "band": "60-69%",
+            "n": 58,
+            "predicted": 0.649,
+            "actual": 0.397
+          },
+          {
+            "band": "70-79%",
+            "n": 24,
+            "predicted": 0.735,
+            "actual": 0.542
+          },
+          {
+            "band": "80-89%",
+            "n": 12,
+            "predicted": 0.85,
+            "actual": 0.833
+          },
+          {
+            "band": "90-99%",
+            "n": 8,
+            "predicted": 0.963,
+            "actual": 0.5
+          }
+        ]
+      },
+      "targets": {
+        "n": 6322,
+        "model_brier": 0.2422,
+        "baseline_brier": 0.2832,
+        "verdict": {
+          "n": 6322,
+          "diff": 0.04104,
+          "se": 0.00266,
+          "z": 15.44,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 181,
+            "predicted": 0.056,
+            "actual": 0.221
+          },
+          {
+            "band": "10-19%",
+            "n": 370,
+            "predicted": 0.159,
+            "actual": 0.322
+          },
+          {
+            "band": "20-29%",
+            "n": 700,
+            "predicted": 0.257,
+            "actual": 0.37
+          },
+          {
+            "band": "30-39%",
+            "n": 1532,
+            "predicted": 0.355,
+            "actual": 0.392
+          },
+          {
+            "band": "40-49%",
+            "n": 2093,
+            "predicted": 0.443,
+            "actual": 0.419
+          },
+          {
+            "band": "50-59%",
+            "n": 1079,
+            "predicted": 0.53,
+            "actual": 0.525
+          },
+          {
+            "band": "60-69%",
+            "n": 205,
+            "predicted": 0.646,
+            "actual": 0.556
+          },
+          {
+            "band": "70-79%",
+            "n": 96,
+            "predicted": 0.746,
+            "actual": 0.677
+          },
+          {
+            "band": "80-89%",
+            "n": 52,
+            "predicted": 0.849,
+            "actual": 0.808
+          },
+          {
+            "band": "90-99%",
+            "n": 14,
+            "predicted": 0.926,
+            "actual": 0.714
+          }
+        ]
+      },
+      "scrim_yds": {
+        "n": 6845,
+        "model_brier": 0.2514,
+        "baseline_brier": 0.2867,
+        "verdict": {
+          "n": 6845,
+          "diff": 0.03526,
+          "se": 0.00288,
+          "z": 12.23,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 23,
+            "predicted": 0.04,
+            "actual": 0.652
+          },
+          {
+            "band": "10-19%",
+            "n": 48,
+            "predicted": 0.16,
+            "actual": 0.417
+          },
+          {
+            "band": "20-29%",
+            "n": 130,
+            "predicted": 0.257,
+            "actual": 0.446
+          },
+          {
+            "band": "30-39%",
+            "n": 392,
+            "predicted": 0.36,
+            "actual": 0.401
+          },
+          {
+            "band": "40-49%",
+            "n": 3149,
+            "predicted": 0.477,
+            "actual": 0.438
+          },
+          {
+            "band": "50-59%",
+            "n": 2606,
+            "predicted": 0.521,
+            "actual": 0.449
+          },
+          {
+            "band": "60-69%",
+            "n": 305,
+            "predicted": 0.639,
+            "actual": 0.557
+          },
+          {
+            "band": "70-79%",
+            "n": 129,
+            "predicted": 0.743,
+            "actual": 0.605
+          },
+          {
+            "band": "80-89%",
+            "n": 59,
+            "predicted": 0.847,
+            "actual": 0.814
+          },
+          {
+            "band": "90-99%",
+            "n": 4,
+            "predicted": 1.0,
+            "actual": 1.0
+          }
+        ]
+      },
+      "rec_yds": {
+        "n": 6201,
+        "model_brier": 0.2554,
+        "baseline_brier": 0.2836,
+        "verdict": {
+          "n": 6201,
+          "diff": 0.02814,
+          "se": 0.003,
+          "z": 9.39,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 126,
+            "predicted": 0.039,
+            "actual": 0.548
+          },
+          {
+            "band": "10-19%",
+            "n": 117,
+            "predicted": 0.151,
+            "actual": 0.385
+          },
+          {
+            "band": "20-29%",
+            "n": 241,
+            "predicted": 0.255,
+            "actual": 0.432
+          },
+          {
+            "band": "30-39%",
+            "n": 525,
+            "predicted": 0.36,
+            "actual": 0.402
+          },
+          {
+            "band": "40-49%",
+            "n": 2800,
+            "predicted": 0.473,
+            "actual": 0.416
+          },
+          {
+            "band": "50-59%",
+            "n": 2026,
+            "predicted": 0.522,
+            "actual": 0.456
+          },
+          {
+            "band": "60-69%",
+            "n": 236,
+            "predicted": 0.643,
+            "actual": 0.517
+          },
+          {
+            "band": "70-79%",
+            "n": 94,
+            "predicted": 0.738,
+            "actual": 0.628
+          },
+          {
+            "band": "80-89%",
+            "n": 33,
+            "predicted": 0.842,
+            "actual": 0.879
+          },
+          {
+            "band": "90-99%",
+            "n": 3,
+            "predicted": 1.0,
+            "actual": 1.0
+          }
+        ]
+      },
+      "rec": {
+        "n": 6248,
+        "model_brier": 0.2382,
+        "baseline_brier": 0.2663,
+        "verdict": {
+          "n": 6248,
+          "diff": 0.02804,
+          "se": 0.00256,
+          "z": 10.97,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 188,
+            "predicted": 0.061,
+            "actual": 0.181
+          },
+          {
+            "band": "10-19%",
+            "n": 336,
+            "predicted": 0.163,
+            "actual": 0.271
+          },
+          {
+            "band": "20-29%",
+            "n": 850,
+            "predicted": 0.254,
+            "actual": 0.351
+          },
+          {
+            "band": "30-39%",
+            "n": 1569,
+            "predicted": 0.354,
+            "actual": 0.388
+          },
+          {
+            "band": "40-49%",
+            "n": 1855,
+            "predicted": 0.444,
+            "actual": 0.441
+          },
+          {
+            "band": "50-59%",
+            "n": 1153,
+            "predicted": 0.535,
+            "actual": 0.528
+          },
+          {
+            "band": "60-69%",
+            "n": 179,
+            "predicted": 0.646,
+            "actual": 0.575
+          },
+          {
+            "band": "70-79%",
+            "n": 72,
+            "predicted": 0.746,
+            "actual": 0.667
+          },
+          {
+            "band": "80-89%",
+            "n": 32,
+            "predicted": 0.854,
+            "actual": 0.812
+          },
+          {
+            "band": "90-99%",
+            "n": 14,
+            "predicted": 0.938,
+            "actual": 0.929
+          }
+        ]
+      },
+      "td": {
+        "n": 4384,
+        "model_brier": 0.1599,
+        "baseline_brier": 0.193,
+        "verdict": {
+          "n": 4384,
+          "diff": 0.03309,
+          "se": 0.00294,
+          "z": 11.27,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 1490,
+            "predicted": 0.064,
+            "actual": 0.115
+          },
+          {
+            "band": "10-19%",
+            "n": 1568,
+            "predicted": 0.146,
+            "actual": 0.194
+          },
+          {
+            "band": "20-29%",
+            "n": 708,
+            "predicted": 0.244,
+            "actual": 0.321
+          },
+          {
+            "band": "30-39%",
+            "n": 374,
+            "predicted": 0.343,
+            "actual": 0.358
+          },
+          {
+            "band": "40-49%",
+            "n": 139,
+            "predicted": 0.45,
+            "actual": 0.46
+          },
+          {
+            "band": "50-59%",
+            "n": 74,
+            "predicted": 0.538,
+            "actual": 0.595
+          },
+          {
+            "band": "60-69%",
+            "n": 27,
+            "predicted": 0.649,
+            "actual": 0.778
+          },
+          {
+            "band": "70-79%",
+            "n": 4,
+            "predicted": 0.719,
+            "actual": 0.75
+          }
+        ]
+      },
+      "matchup": {
+        "rush": {
+          "strength": 0.0,
+          "fitted": 0.5,
+          "n_train": 584,
+          "n": 1625,
+          "verdict": {
+            "n": 1625,
+            "diff": -0.0005,
+            "se": 0.00344,
+            "z": -0.15,
+            "verdict": "fails"
+          },
+          "in_number": false
+        },
+        "rec": {
+          "strength": 0.0,
+          "fitted": 0.5,
+          "n_train": 3255,
+          "n": 9194,
+          "verdict": {
+            "n": 9194,
+            "diff": 0.00125,
+            "se": 0.00127,
+            "z": 0.99,
+            "verdict": "thin"
+          },
+          "in_number": false
+        },
+        "pass": {
+          "strength": 0.0,
+          "fitted": 0.0,
+          "n_train": 231,
+          "n": 0,
+          "verdict": {
+            "verdict": null
+          },
+          "in_number": false
+        }
+      },
+      "matchup_in_number": {
+        "rush": false,
+        "rec": false,
+        "pass": false
+      },
+      "matchup_strength": {
+        "rush": 0.0,
+        "rec": 0.0,
+        "pass": 0.0
+      },
+      "weeks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seasons": {
+        "prior_rows": 21599,
+        "current_rows": 16312
+      }
+    },
+    "matchup_in_number": {
+      "rush": false,
+      "rec": false,
+      "pass": false
+    },
+    "matchup_strength": {
+      "rush": 0.0,
+      "rec": 0.0,
+      "pass": 0.0
+    }
+  },
+  "markets": {
+    "Anytime TD": [
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 58,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 52,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 51,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 38,
+        "window": "Monday Night"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 34,
+        "window": "Monday Night"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 33,
+        "window": "Monday Night"
+      },
+      {
+        "player": "AJ Barner",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 26,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rashid Shaheed",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 20,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cooper Kupp",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 20,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ryan Flournoy",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 19,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tory Horton",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 19,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jashaun Corbin",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 18,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Luepke",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "FB",
+        "gp": 8,
+        "proj": 8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brevyn Spann-Ford",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brady Russell",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "FB",
+        "gp": 2,
+        "proj": 7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "James Mitchell",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 1,
+        "proj": 6,
+        "window": "Monday Night"
+      }
+    ],
+    "Rushing yards": [
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 67.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 54.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 41.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jashaun Corbin",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 21.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 14.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 11.7,
+        "window": "Monday Night"
+      }
+    ],
+    "Carries": [
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 17.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 12.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 11.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jashaun Corbin",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 4.0,
+        "window": "Monday Night"
+      }
+    ],
+    "Receiving yards": [
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 120.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 94.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 73.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ryan Flournoy",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 40.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "James Mitchell",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 1,
+        "proj": 39.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cooper Kupp",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 31.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "AJ Barner",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 22.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rashid Shaheed",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 22.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tory Horton",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 18.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brady Russell",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "FB",
+        "gp": 2,
+        "proj": 15.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 15.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brevyn Spann-Ford",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 13.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 8.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 5.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Luepke",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "FB",
+        "gp": 8,
+        "proj": 3.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jashaun Corbin",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 3.0,
+        "window": "Monday Night"
+      }
+    ],
+    "Receptions": [
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 7.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 7.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 5.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ryan Flournoy",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 3.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "AJ Barner",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 3.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cooper Kupp",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 2.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rashid Shaheed",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 2.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 2.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "James Mitchell",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 1,
+        "proj": 2.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tory Horton",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 1.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 1.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brevyn Spann-Ford",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 1.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 1.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Luepke",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "FB",
+        "gp": 8,
+        "proj": 0.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brady Russell",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "FB",
+        "gp": 2,
+        "proj": 0.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jashaun Corbin",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 0.6,
+        "window": "Monday Night"
+      }
+    ],
+    "Targets": [
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 10.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 10.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 8.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ryan Flournoy",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "AJ Barner",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 4.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rashid Shaheed",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 4.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cooper Kupp",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 3.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tory Horton",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 3.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brevyn Spann-Ford",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 2.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "James Mitchell",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 1,
+        "proj": 2.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 1.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 1.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brady Russell",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "FB",
+        "gp": 2,
+        "proj": 1.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Luepke",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "FB",
+        "gp": 8,
+        "proj": 1.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jashaun Corbin",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 0.6,
+        "window": "Monday Night"
+      }
+    ],
+    "Passing yards": [
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 272.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 205.2,
+        "window": "Monday Night"
+      }
+    ],
+    "Pass attempts": [
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 36.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 28.9,
+        "window": "Monday Night"
+      }
+    ],
+    "Rush + rec yards": [
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 123.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 94.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 83.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 74.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 60.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 50.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ryan Flournoy",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 41.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "James Mitchell",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 1,
+        "proj": 39.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cooper Kupp",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 31.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rashid Shaheed",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 27.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jashaun Corbin",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 24.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "AJ Barner",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 23.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tory Horton",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 18.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brady Russell",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "FB",
+        "gp": 2,
+        "proj": 15.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brevyn Spann-Ford",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 13.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Luepke",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "FB",
+        "gp": 8,
+        "proj": 8.4,
+        "window": "Monday Night"
+      }
+    ],
+    "Completions": [
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 23.85,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 18.46,
+        "window": "Monday Night"
+      }
+    ],
+    "Passing TDs": [
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 1.88,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 1.39,
+        "window": "Monday Night"
+      }
+    ],
+    "Interceptions": [
+      {
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "QB",
+        "gp": 8,
+        "proj": 0.81,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 0.73,
+        "window": "Monday Night"
+      }
+    ],
+    "2+ TDs": [
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 21.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaxon Smith-Njigba",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 16.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 16.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 8.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 6.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 6.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "AJ Barner",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 3.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cooper Kupp",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 2.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rashid Shaheed",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 2.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tory Horton",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "WR",
+        "gp": 6,
+        "proj": 2.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ryan Flournoy",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 1.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jashaun Corbin",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 1.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brevyn Spann-Ford",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 0.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Luepke",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "FB",
+        "gp": 8,
+        "proj": 0.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "James Mitchell",
+        "team": "DAL",
+        "opp": "SEA",
+        "pos": "TE",
+        "gp": 1,
+        "proj": 0.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brady Russell",
+        "team": "SEA",
+        "opp": "DAL",
+        "pos": "FB",
+        "gp": 2,
+        "proj": 0.2,
+        "window": "Monday Night"
+      }
+    ]
+  }
+}
