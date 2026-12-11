@@ -46,7 +46,32 @@ rows = [r for r in rows if not av.is_out(r.get("status"))]
 rows.sort(key=lambda r: -((r.get("mu") or {}).get(stat) or 0))
 rows = rows[:60]
 
-with card("nbap_board"):
+# 12-11: player cards (engines/nba_cards) — faces, the projection beside
+# DraftKings' line and his usual line, colored hit-rate chips, the chance
+# pill. The table (where prices are typed) is one tap away.
+from engines import nba_cards as _cards  # noqa: E402
+
+view = st.segmented_control("View", ["Cards", "Table"], default="Cards",
+                            key="nbap_view") or "Cards"
+if view == "Cards":
+    _html = []
+    for r in rows[:30]:
+        _hl = nv.his_line(r, stat)
+        _ln, _src = _cards.card_line(r, stat, _hl)
+        _ch = nv.chance(r, stat, _ln, model, side)[0] if (model and _ln is not None) else None
+        _fair = (mm.fmt_american(mm.fair_american(_ch)) if _ch is not None and 0 < _ch < 1
+                 else None)
+        _html.append(_cards.html(_cards.card_data(
+            r, stat, side, _hl, _ch, _fair, nv.trend_values(r, stat), nv.h2h_values(r, stat),
+            nv.tags(r)), slab))
+    st.markdown(_cards.css(COLOR) + f'<div class="lc-cards">{"".join(_html)}</div>',
+                unsafe_allow_html=True)
+    st.caption(f"Line = DraftKings' when posted (tagged DK line), else his usual line. Chips = "
+               f"how often he went {side.lower()} it: vs tonight's opponent, last 5 / 10 / 20 and "
+               f"all season (regular games). Switch to Table to type your book's prices.")
+
+with (card("nbap_board") if view == "Table" else
+      st.expander("Full table — type your book's prices here", expanded=False)):
     st.markdown(f'<div class="pf-card-title" style="color:{COLOR["gold"]};">{slab} — '
                 f'{len(rows)} players · tested: {mv.trust_label(ver.get(stat))}</div>',
                 unsafe_allow_html=True)

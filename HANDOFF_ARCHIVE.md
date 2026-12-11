@@ -10,6 +10,46 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — A-F letters adjusted for how much of a defense's standing is real (no A or F from a ranking that does not repeat), and split into A+ .. F- so a C still shows its lean. 2026-10-28 (2)
+
+Izzy compared with HOF after the defense-vs-position letters went live
+(14:04 nightly). PHI @ IND points: Siakam / Toppin (F) read "F" here,
+"B-" on HOF. Cause: last season's fitted weight for forwards is 0.0026
+(centres 0.007 — rosters change), so the blend WAS this season's 4 games
+(PHI 25.8 pts/g to forwards, 29th; last season 18th), and a rank cut in
+fifths spreads A-F however noisy the gaps are (points allowed to forwards:
+split-half reliability 0.003 — none).
+
+Now defense_matchup.reliability_grade (used by card(), so NBA, NHL, NFL):
+  p1 = R / (n - (n-1) R)            R split-half, n games a team last season
+  r  = m p1 / (1 + (m-1) p1)        m = n_cur + weight x n_prior
+  z  = sqrt(r) (value - mean) / sd  across defenses on that basis
+  cut at +-0.253 / +-0.842 (normal fifths) = the old rank cut when r = 1.
+_summarise ships "spread" (mean, sd per basis) and "games_full"; the card
+ships "grade_reliability" and "n_eff"; rank stays on the card. MLB starter
+cards (no reliability) keep the rank letter.
+Last season's NBA table: forwards' points / centres' points all C; guards'
+assists (R 0.81) still spread A-F. Early in a season most C / F letters
+read C and spread as this season's games build — by design.
+Expect FEWER A/F than HOF; the by_grade check (Site vs DraftKings) is the
+test of whether letters carry information.
+tests/test_grade_reliability.py (controls: no sqrt(r); n_eff without last
+season; card keeping the rank letter — all red).
+
+PLUS / MINUS (same batch). Izzy: "don't ignore C grades — I don't use
+anything else than our site ... make sure ours is super sharp". Every letter
+is now one of fifteen (A+ A A- B+ ... F-): matchup_grade.label_from_q /
+grade_pm (rank cards: MLB starter / lineup, rank fallback) and the
+reliability z through the normal (q = 1 - Phi(z)). A C+ leans soft without
+the evidence for a B; C- leans tough. matchup_grade.base() gives the A-F
+letter for colours (model_view.matchup_css), the per-letter check
+(by_grade) and the Under flip; flip() mirrors the sign too (A+ <-> F-,
+C+ <-> C-). Graded rows saved before 10-28 carry plain letters — base()
+reads both. Controls (red): flip keeping the sign; by_grade without base();
+five steps instead of fifteen.
+
+---
+
 ## PICK UP HERE — Matchup letters checked league by league: NBA letters now defense vs position (were a rank of near-ties over 33 teams); MLB batter letters by the hitter's hand where that tested better. 2026-10-28
 
 Izzy: "are players getting their grades from what the team allows in

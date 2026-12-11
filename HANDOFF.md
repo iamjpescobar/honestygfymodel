@@ -154,6 +154,32 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — NBA Props opens on PLAYER CARDS (face + team logo, Proj / DK line / his usual line, colored hit-rate chips H2H-L5-L10-L20-Season, chance + worth-it pill); the table is one tap away. First piece of the site-wide visual pass. 2026-12-11 (4)
+
+Izzy (12-11, comparing with the HOF app): the site reads like a
+spreadsheet — no faces, wide tables, long text first. Plan agreed, in
+order: (1) NBA Props cards [DONE], (2) a compact page top on every page
+(Sync + one-line injury note + "How to read" as a small info toggle, long
+captions inside it), (3) the same cards on NHL / NFL props and Bet Finder
+results, (4) a slate home screen (tonight's games as cards, top plays).
+
+**engines/nba_cards (pure):** card_line = DK's two-sided main line when
+the projection was pulled to it (r["line_pull"]), else his usual line;
+hit_rate side-aware, a window with no games -> None ("—", never 0%);
+chips over REGULAR games (H2H vs tonight's opponent via nv.h2h_values);
+tones 60%+ good / 40-60 mid / under 40 bad (site blue scale, bad = outline
++ faint text so it reads apart from mid); html() escapes every string;
+headshot https://a.espncdn.com/i/headshots/nba/players/full/{pid}.png and
+logo .../teamlogos/nba/500/{abbr}.png, hidden on error (blocked in the
+sandbox — look checked with blanks there; confirm on the live site).
+**NBA Props:** "View" Cards | Table (Cards default, first 30 players by
+projection); in Cards the table (prices typed there) sits in an expander.
+
+Tests: test_nba_cards. Controls red: an empty window read as 0%; unders
+counted like overs.
+
+---
+
 ## PICK UP HERE — Matchup-letter lead TESTED and DEAD: letters add nothing to DraftKings' price walk-forward and betting them loses 5.6-8.9%. NBA Props gets a "DK line" column. 2026-12-11 (3)
 
 Walk-forward (each night: per-letter shift = sum(hit - DK fair) / (n +
@@ -643,43 +669,3 @@ test_matchup_grade). Controls (all red): card letter first again; exhibition
 clubs kept; NHL cuts read upside down; position letter left in place; SOG on
 the goal ratio; anchor b peeking at the scored night; gate without MIN_TEST;
 anchoring with one price.
-
----
-
-## PICK UP HERE — A-F letters adjusted for how much of a defense's standing is real (no A or F from a ranking that does not repeat), and split into A+ .. F- so a C still shows its lean. 2026-10-28 (2)
-
-Izzy compared with HOF after the defense-vs-position letters went live
-(14:04 nightly). PHI @ IND points: Siakam / Toppin (F) read "F" here,
-"B-" on HOF. Cause: last season's fitted weight for forwards is 0.0026
-(centres 0.007 — rosters change), so the blend WAS this season's 4 games
-(PHI 25.8 pts/g to forwards, 29th; last season 18th), and a rank cut in
-fifths spreads A-F however noisy the gaps are (points allowed to forwards:
-split-half reliability 0.003 — none).
-
-Now defense_matchup.reliability_grade (used by card(), so NBA, NHL, NFL):
-  p1 = R / (n - (n-1) R)            R split-half, n games a team last season
-  r  = m p1 / (1 + (m-1) p1)        m = n_cur + weight x n_prior
-  z  = sqrt(r) (value - mean) / sd  across defenses on that basis
-  cut at +-0.253 / +-0.842 (normal fifths) = the old rank cut when r = 1.
-_summarise ships "spread" (mean, sd per basis) and "games_full"; the card
-ships "grade_reliability" and "n_eff"; rank stays on the card. MLB starter
-cards (no reliability) keep the rank letter.
-Last season's NBA table: forwards' points / centres' points all C; guards'
-assists (R 0.81) still spread A-F. Early in a season most C / F letters
-read C and spread as this season's games build — by design.
-Expect FEWER A/F than HOF; the by_grade check (Site vs DraftKings) is the
-test of whether letters carry information.
-tests/test_grade_reliability.py (controls: no sqrt(r); n_eff without last
-season; card keeping the rank letter — all red).
-
-PLUS / MINUS (same batch). Izzy: "don't ignore C grades — I don't use
-anything else than our site ... make sure ours is super sharp". Every letter
-is now one of fifteen (A+ A A- B+ ... F-): matchup_grade.label_from_q /
-grade_pm (rank cards: MLB starter / lineup, rank fallback) and the
-reliability z through the normal (q = 1 - Phi(z)). A C+ leans soft without
-the evidence for a B; C- leans tough. matchup_grade.base() gives the A-F
-letter for colours (model_view.matchup_css), the per-letter check
-(by_grade) and the Under flip; flip() mirrors the sign too (A+ <-> F-,
-C+ <-> C-). Graded rows saved before 10-28 carry plain letters — base()
-reads both. Controls (red): flip keeping the sign; by_grade without base();
-five steps instead of fifteen.
