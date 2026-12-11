@@ -168,6 +168,19 @@ def render_note(league):
         return
     x = LAST.get(league) or {}
     if x.get("out"):
-        st.warning(txt)
+        # 12-11: one compact line that opens to the names, instead of a
+        # banner as tall as three cards
+        from html import escape
+        from styles.kc_theme import COLOR
+        n = len(x["out"]) if hasattr(x["out"], "__len__") else None
+        head = (f"\u26a0 {n} ruled out since this morning \u2014 removed from every board"
+                if n else "\u26a0 Ruled out since this morning \u2014 removed from every board")
+        st.markdown(
+            f'<details style="border:1px solid {COLOR["warn_border"]};border-radius:8px;'
+            f'padding:6px 12px;margin:2px 0 10px;background:{COLOR["warn_dim"]};">'
+            f'<summary style="cursor:pointer;color:{COLOR["warn"]};font-weight:600;'
+            f'font-size:.9rem;">{escape(head)}</summary>'
+            f'<div style="color:{COLOR["text"]};font-size:.88rem;margin-top:6px;">'
+            f'{escape(txt)}</div></details>', unsafe_allow_html=True)
     else:
         st.caption(txt)

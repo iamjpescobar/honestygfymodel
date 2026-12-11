@@ -48,7 +48,7 @@ def sync_latest_button(key: str, include_data_package: bool = False,
         "Clears every cached value so schedules, lineups, weather, and boards refetch "
         "from their live sources right now."
     )
-    if st.button(label, key=key, help=help_txt):
+    if st.button(label, key=key, help=help_txt, type="tertiary"):
         if include_data_package:
             before = _manifest_stamp()
             with st.spinner("Pulling tonight's latest data build\u2026"):

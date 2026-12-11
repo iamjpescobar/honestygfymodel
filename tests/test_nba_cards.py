@@ -87,7 +87,7 @@ check("no grade: the card says so", "No matchup grade" in c.html(
     c.card_data(row, "pts", "Over", 21.5, 0.5, "+100", tv, []), "Points"))
 page = (ROOT / "app" / "views" / "NBA_Props.py").read_text()
 check("NBA Props opens on Cards with the table one tap away",
-      'st.segmented_control("View", ["Cards", "Table"], default="Cards"' in page
+      'v1.segmented_control("View", ["Cards", "Table"], default="Cards"' in page
       and "_cards.html(_cards.card_data(" in page and "Full table — type your book's prices" in page)
 check("the cards filter by game (the Game box), by grade for the side picked, and by count",
       'gsel == "All games" or r["game"] == gsel' in page

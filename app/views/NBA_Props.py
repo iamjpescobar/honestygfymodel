@@ -51,15 +51,16 @@ rows = rows[:60]
 # pill. The table (where prices are typed) is one tap away.
 from engines import nba_cards as _cards  # noqa: E402
 
-view = st.segmented_control("View", ["Cards", "Table"], default="Cards",
+v1, v2, v3 = st.columns([1, 2, 1])
+view = v1.segmented_control("View", ["Cards", "Table"], default="Cards",
                             key="nbap_view") or "Cards"
 if view == "Cards":
     # 12-11: filter the cards by the matchup letter (for the side picked)
-    # and choose how many to show — the Game box above filters by game
-    f1, f2 = st.columns([2, 1])
-    _gsel = f1.multiselect("Matchup grade", ["A", "B", "C", "D", "F"],
+    # and choose how many to show — the Game box above filters by game;
+    # all three on one line so the first cards show without scrolling
+    _gsel = v2.multiselect("Matchup grade", ["A", "B", "C", "D", "F"],
                            placeholder="All grades", key="nbap_grade_f")
-    _howmany = f2.selectbox("Show", ["Top 30", "Top 60", "Everyone"], key="nbap_count")
+    _howmany = v3.selectbox("Show", ["Top 30", "Top 60", "Everyone"], key="nbap_count")
     _crows = [r for r in nv.all_props(games) if gsel == "All games" or r["game"] == gsel]
     _crows = [r for r in _crows if not av.is_out(r.get("status"))]
     _crows.sort(key=lambda r: -((r.get("mu") or {}).get(stat) or 0))

@@ -10,6 +10,48 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Live tested for every NBA stat (play-by-play rebounds / assists / threes), anchored calls that beat DraftKings get past THIN, NHL goal ratings' search un-pinned with a nightly form check. 2026-10-29 (2)
+
+Izzy: "simulators as close as possible to the outcome ... some projections
+seemed a bit low ... Bet Finder and Live — running fully or capped?"
+
+**Measured:** NBA offered projection vs box since 10-27 (2 nights): pts
+x1.025, reb x1.030, ast x1.035, 3PM x1.086 (DK lines sat on the actuals).
+A POOLED level factor (all stats, walk-forward) did NOT help on 10-28
+(z -0.20; 10-28 came in x1.02) — not proven, not forced; offered_level keeps
+testing nightly. NHL runs slightly high (SOG x0.956). The simulators' player
+means ARE the projections, so they follow these numbers.
+Sim inputs (published 10-29): team ratings start from last season x
+carryover and move with this season's games by shrink k — NBA carry 0.956
+k 3.2, NFL 0.404 / 3.7, NHL shots 0.879 / 7.1, NHL goals 1.0 / 400 (ON the
+old search edge).
+
+**Changes:**
+- game_model.K_MAX 400 -> 5000 (a fit pinned to its edge); form_check:
+  fitted k vs k = 20 walk-forward on this season, shipped as model
+  "form_check", printed `NHL goal ratings vs this-season form ...`.
+- nba_pbp: "qstats" {pid: {reb|ast|tpm: [q1..q4, ot]}} — rebound plays
+  (participant 0), assists (made FG, participant 1, text says assist), made
+  threes (scoreValue 3); "qstats_ok" = stats whose per-player sums equal the
+  box score for EVERY player (a misread format is left out, never guessed).
+  nba_quarters.live_check now per stat (pts, reb, ast, tpm, combos from
+  parts); Live lists the tested stats. LAST SEASON'S prior_pbp.json has no
+  qstats until the "NBA prior play-by-play" workflow is re-run; this
+  season's games get them nightly. Log: `NBA play-by-play stat counts that
+  match the box score: reb in N ...`.
+- Bet Finder: a no_edge / behind market's THIN cap is lifted for a call
+  that is ANCHORED and whose market's anchored chances beat DK's own on the
+  walk-forward (market_anchor.beats_book). None qualify yet.
+- NHL Live has never been tested: the one-time "NHL live test" workflow
+  (data/nhl/live_check.json) has not been run — run it.
+
+Tests: test_nba_live_stats, test_form_check, test_market_anchor (+beats_book),
+test_book_grade (cap wiring). Controls red: qstats_ok not checking the box;
+assists to the shooter; live_check ignoring qstats_ok; K_MAX at 400;
+form_check with one k; beats_book ignoring "used".
+
+---
+
 ## PICK UP HERE — Matchup letters rebuilt on what predicts (NBA: beat-their-projection vs the defense; NHL: the matchup in the number), and chances anchored to DraftKings where it has proven to beat them. 2026-10-29
 
 Izzy: "how do we improve the grading ... and matchup grades as well".

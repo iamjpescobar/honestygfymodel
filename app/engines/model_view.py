@@ -924,7 +924,12 @@ def staking_controls(key):
     ss.setdefault("lc_kelly", "1/4 Kelly")
     ss.setdefault("lc_cap", "2%")
     ss.setdefault("lc_slate_cap", "10%")
-    with st.expander("Your bankroll & staking", expanded=not ss["lc_bankroll"]):
+    # 12-11: a compact button showing the current settings, not a panel
+    # that opened itself on every page while the bankroll was 0
+    _br = ss["lc_bankroll"]
+    _lab = (f"Bankroll & staking · ${_br:,.0f} · {ss['lc_kelly']} · max {ss['lc_cap']}"
+            if _br else "Bankroll & staking · not set (value only, no stakes)")
+    with st.popover(_lab, width="content"):
         c1, c2, c3, c4 = st.columns(4)
         c1.number_input("Bankroll ($)", min_value=0.0, step=50.0, key="lc_bankroll",
                         help="Leave at 0 to see value without stake sizes.")

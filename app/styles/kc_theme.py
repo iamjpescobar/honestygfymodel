@@ -397,7 +397,7 @@ def _theme_css() -> str:
             font-size:var(--lc-text-body);
             font-weight: 500;
             color: {COLOR["text_muted"]};
-            margin-bottom: 1.6rem;
+            margin-bottom: 0.6rem;
         }}
         .lc-rule {{
             width: 64px;
@@ -406,7 +406,7 @@ def _theme_css() -> str:
             /* was `auto` both sides to centre under a centred title; the
                title is left-aligned now, so the rule anchors to the same
                left edge instead of floating mid-page. */
-            margin: 14px auto 1.6rem 0;
+            margin: 8px auto 0.9rem 0;
         }}
 
         /* Section labels — replaces default h3/subheader look everywhere */
@@ -1285,7 +1285,9 @@ def how_to_read(lines, title="How to read this page"):
     """
     import streamlit as st
 
-    with st.expander(title):
+    # 12-11: a small "ⓘ" button that opens the explanation, instead of a
+    # full-width panel at the top of every board
+    with st.popover(f"\u24d8 {title}"):
         for term, body in lines:
             st.markdown(
                 f'<div style="margin-bottom:var(--lc-space-md);">'
