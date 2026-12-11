@@ -10,6 +10,51 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Four follow-ups: the projection level learns from the graded DraftKings lines (gated); NHL saves checked; the MLB runs check made same-sample; NHL fitting 2.2x faster with identical output. 2026-10-27 (2)
+
+Izzy, after the team-minutes fix: "Let's finish all of them".
+
+**1. Offered projection level (engines/offered_level).** Graded rows carry
+our offered projection and what the player did (since 10-26). Per base stat:
+factor = 1 + (sum actual / sum ours - 1) x n/(n+150), clipped 0.85-1.20;
+tested walk-forward by night (each night scaled by the factor from the
+nights BEFORE it, squared error vs unscaled, paired verdict); USED only on
+"beats" with 150+ test lines. NBA (pts reb ast tpm; combos re-summed) learns
+only from 2026-10-27 on (`LEVEL_SINCE`): the team-minutes fix already moved
+every NBA projection ~6%, and learning from the earlier nights would
+correct it twice. NHL (sog, a; points follow) re-prices each skater's
+stored chances and expected shots / points from the scaled means
+(`nhl_refresh`, same distributions as nhl_model.probs). Nightly prints
+`[verify] OFFERED LEVEL NBA/NHL ... -> USED / not used`. On the record as
+of 10-27 nothing is used (one night graded; NBA none since the fix). Until it
+switches on, NBA rebounds / assists still lean a little low vs DraftKings.
+tests/test_offered_level.py.
+
+**2. NHL saves:** graded record site Brier 0.2247 vs book 0.2441 (n=26). No
+change.
+
+**3. MLB "simulator 6% high" (4.43 vs 4.17) was the check, not the
+simulator:** it set the first 40 games' simulation beside EVERY game's runs
+(two samples) with no error bar; 40 games carry about +-0.35 runs.
+`runs_check` now compares the same games and prints se, z, verdict ("in
+line" under 2 se). On the test season: 4.5 vs 5.05 +- 0.31 -> in line. The
+simulator is unchanged. Season over; read the line in spring before
+touching run levels. tests/test_mlb_sim.py.
+
+**4. NHL nightly speed:** ~8 of the NHL step's ~9 minutes were the fits
+(ice time, PP weight, shot factors) calling nhl_model.probs millions of
+times. model_math.nb_pmf now keeps the lgamma table per (size, length), and
+probs(only=...) builds only the family a fit reads. Build on last season's
+file: 228 s -> 103 s, output byte-identical (compared JSON).
+tests/test_nhl_fit_speed.py checks equality float for float.
+
+Negative controls (all red by exit code): factor reading the same night;
+gate ignoring MIN_TEST; combos not re-summed; runs check reading every
+game's actual; nb table keyed on size alone; only= building points from
+goals alone.
+
+---
+
 ## PICK UP HERE — Found why the offered NBA projections ran low: the team-minutes scale counted the whole roster tonight but only who played when it was tested. Fixed to the tested definition. 2026-10-27
 
 **Suite 174, FAILING: none.** tests/test_nba_context.py +2 checks

@@ -14,6 +14,8 @@ Negative controls, confirmed red by exit code when written (rule 4):
   - alt-ladder rows ("*") fitted too -> "alt ladders are left out" fails
   - weights() handing out a fit that did not pass -> "only a fit that beat
     the raw chance is handed out" fails
+  - (12-11 later) applied on a pulled projection -> "... never on a
+    projection already pulled" fails
 """
 import random
 import sys
@@ -75,8 +77,11 @@ grd = (ROOT / "book_props_grade.py").read_text()
 bfv = (ROOT / "app" / "views" / "Bet_Finder.py").read_text()
 check("the nightly fits it and ships it in the scorecard",
       "recal[lg] = rc.fit(rows, rc.SINCE.get(lg))" in grd and '"recal": recal' in grd)
-check("the Bet Finder's Our model uses it at DraftKings' main line, on the pre-anchor chance",
-      "_ch_model = ch" in bfv and "_rc_side(_ch_model, side, sport, stat) if _main else None" in bfv
+check("the pulled flag travels with each Bet Finder row",
+      '"_pulled": bool(r.get("line_pull"))' in bfv)
+check("the Bet Finder's Our model uses it at DraftKings' main line, on the pre-anchor chance, "
+      "and never on a projection already pulled toward DK's line",
+      "_ch_model = ch" in bfv and "if _main and not r.get(\"_pulled\") else None" in bfv
       and "over = ch if side == \"Over\" else 1.0 - ch" in bfv)
 src = (ROOT / "app" / "engines" / "record_calibration.py").read_text()
 check("the measurement is written beside the code", "z 9.7" in src and "b = 0.04" in src)

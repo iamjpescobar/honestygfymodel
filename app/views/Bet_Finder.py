@@ -272,7 +272,7 @@ def _nba_groups(item):
                          "_grade_rank": r.get("grade_rank") or {},
                          "_overall_rank": r.get("overall_rank") or {},
                          "_pmfs": nm.player_pmfs(r.get("mu"), model.get("sizes")),
-                         "_pid": r.get("pid")})
+                         "_pid": r.get("pid"), "_pulled": bool(r.get("line_pull"))})
     stats = tuple((s, lab, (0.5,)) for s, lab in nm.PAGE_STATS
                   if s != "q1pts" or ((model.get("test") or {}).get("q1pts")))
     away, home = g.get("away_abbr"), g.get("home_abbr")
@@ -701,7 +701,11 @@ else:
                         # 12-11 (engines/record_calibration): at DraftKings' main
                         # line "Our model" is our chance recalibrated on the
                         # graded record — the raw one ran ~3x too far from 50%
-                        _ours = (_rc_side(_ch_model, side, sport, stat) if _main else None)
+                        # 12-11 later: not when the projection was already pulled
+                        # toward DK's line (engines/line_pull) — the fit was made on
+                        # unpulled chances, so it would correct the same thing twice
+                        _ours = (_rc_side(_ch_model, side, sport, stat)
+                                 if _main and not r.get("_pulled") else None)
                         row.update(ours=_ours if _ours is not None else ch, chance=_fair,
                                    worth=mm.fair_american(_fair), basis="dk_fair",
                                    ours_recal=_ours is not None)

@@ -154,6 +154,22 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — recal.zip AND accuracy.zip were both pushed (12-11): the Bet Finder's "Our model" recalibration now skips rows whose projection was pulled toward DK's line, so the two never correct the same thing twice. 2026-12-11 (2)
+
+recal (engines/record_calibration, commit 6b3054c2) was meant to be
+dropped once line_pull existed, but it was installed first. Its fit is
+made on UNPULLED captured chances; applied to a chance from a pulled
+projection it would pull toward the book a second time. Now: Bet Finder
+rows carry "_pulled" (bool(r["line_pull"])), and _rc_side is used only
+when the row was NOT pulled — i.e. as a fallback when line_pull is not
+used for that stat or DK had no two-sided line. The nightly keeps fitting
+and printing both ("RECALIBRATED CHANCES", "PULL TO DRAFTKINGS LINE").
+
+Tests: test_record_calibration (+2). Control red: recal applied on a pulled
+projection.
+
+---
+
 ## PICK UP HERE — NBA projections pulled toward DraftKings' line (fixes stars under-projected: x1.083 at 25+ point lines) on every NBA page, and an alt-line helper on NBA Props for the "3-4 under the projection" way Izzy bets. Six-week audit inside. 2026-12-11
 
 Izzy (12-11): "check for improvements ... accuracy and legitimacy"; "a
@@ -698,48 +714,3 @@ the same letter everywhere: it grades the DEFENSE vs that kind of player):**
   they should is a separate test (rule 1).
 tests/test_mlb_platoon.py (controls: rank by side not hand; switch hitter
 as same-side; gate ignoring the test — all red), test_matchup_grade.py.
-
----
-
-## PICK UP HERE — Four follow-ups: the projection level learns from the graded DraftKings lines (gated); NHL saves checked; the MLB runs check made same-sample; NHL fitting 2.2x faster with identical output. 2026-10-27 (2)
-
-Izzy, after the team-minutes fix: "Let's finish all of them".
-
-**1. Offered projection level (engines/offered_level).** Graded rows carry
-our offered projection and what the player did (since 10-26). Per base stat:
-factor = 1 + (sum actual / sum ours - 1) x n/(n+150), clipped 0.85-1.20;
-tested walk-forward by night (each night scaled by the factor from the
-nights BEFORE it, squared error vs unscaled, paired verdict); USED only on
-"beats" with 150+ test lines. NBA (pts reb ast tpm; combos re-summed) learns
-only from 2026-10-27 on (`LEVEL_SINCE`): the team-minutes fix already moved
-every NBA projection ~6%, and learning from the earlier nights would
-correct it twice. NHL (sog, a; points follow) re-prices each skater's
-stored chances and expected shots / points from the scaled means
-(`nhl_refresh`, same distributions as nhl_model.probs). Nightly prints
-`[verify] OFFERED LEVEL NBA/NHL ... -> USED / not used`. On the record as
-of 10-27 nothing is used (one night graded; NBA none since the fix). Until it
-switches on, NBA rebounds / assists still lean a little low vs DraftKings.
-tests/test_offered_level.py.
-
-**2. NHL saves:** graded record site Brier 0.2247 vs book 0.2441 (n=26). No
-change.
-
-**3. MLB "simulator 6% high" (4.43 vs 4.17) was the check, not the
-simulator:** it set the first 40 games' simulation beside EVERY game's runs
-(two samples) with no error bar; 40 games carry about +-0.35 runs.
-`runs_check` now compares the same games and prints se, z, verdict ("in
-line" under 2 se). On the test season: 4.5 vs 5.05 +- 0.31 -> in line. The
-simulator is unchanged. Season over; read the line in spring before
-touching run levels. tests/test_mlb_sim.py.
-
-**4. NHL nightly speed:** ~8 of the NHL step's ~9 minutes were the fits
-(ice time, PP weight, shot factors) calling nhl_model.probs millions of
-times. model_math.nb_pmf now keeps the lgamma table per (size, length), and
-probs(only=...) builds only the family a fit reads. Build on last season's
-file: 228 s -> 103 s, output byte-identical (compared JSON).
-tests/test_nhl_fit_speed.py checks equality float for float.
-
-Negative controls (all red by exit code): factor reading the same night;
-gate ignoring MIN_TEST; combos not re-summed; runs check reading every
-game's actual; nb table keyed on size alone; only= building points from
-goals alone.
