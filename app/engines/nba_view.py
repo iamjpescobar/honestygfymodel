@@ -214,6 +214,14 @@ def long_shots(games, model):
     return rows
 
 
+def dk_line(row, stat):
+    """DraftKings' two-sided main line for this player and base stat tonight
+    — the one his projection was pulled toward (engines/line_pull) — as
+    text, or "—"."""
+    ln = ((row.get("line_pull") or {}).get(stat) or {}).get("line")
+    return "—" if ln is None else f"{ln:g}"
+
+
 def his_line(row, stat):
     """A book-like line for him: his last-10 regular-season average at the
     half point (what the model was tested against), else his projection's."""

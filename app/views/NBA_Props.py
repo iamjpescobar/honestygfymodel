@@ -56,9 +56,13 @@ with card("nbap_board"):
         "Team": r["team"], "Def vs pos": nv.grade(r, stat, side),
         "Overall D": nv.overall(r, stat), "Min": round(r["min"]),
         "Proj": round(r["mu"][stat], 1),
+        # 12-11: DraftKings' main line where it has one (the line the
+        # projection was pulled toward, engines/line_pull), else "—"
+        "DK line": nv.dk_line(r, stat),
         "Line": nv.his_line(r, stat), "Your price": None} for r in rows])
     ed = st.data_editor(base, key=f"nbap_ed_{gsel}_{stat}", hide_index=True, width="stretch",
-                        disabled=["Player", "Team", "Def vs pos", "Overall D", "Min", "Proj"],
+                        disabled=["Player", "Team", "Def vs pos", "Overall D", "Min", "Proj",
+                                  "DK line"],
                         column_config={
                             "Line": st.column_config.NumberColumn(
                                 help="Starts at his last-10 average set at the half point (how "

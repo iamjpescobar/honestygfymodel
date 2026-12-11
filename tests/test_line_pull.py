@@ -93,13 +93,18 @@ g = [["2026-11-01", "e", str(i), "pts", 20.5, .5, .5, 1, -110, -110, "C", 20.0, 
      for i, a in enumerate([18, 15, 25, 30])]
 check("the record counts clears of the alt line", al.record(g, "pts", 3.5, None) == (0.75, 4))
 
+from engines import nba_view as nv  # noqa: E402
+check("NBA Props shows DraftKings' line where the projection was pulled, else a dash",
+      nv.dk_line(r1, "pts") == "26.5" and nv.dk_line(r2, "pts") == "—"
+      and nv.dk_line(r1, "reb") == "—")
 src = (ROOT / "nba_precompute.py").read_text()
 view = (ROOT / "app" / "engines" / "nba_view.py").read_text()
 page = (ROOT / "app" / "views" / "NBA_Props.py").read_text()
 check("the nightly fits it; every NBA page's loader applies it before the late-news bump",
       'model["line_pull"] = lp.fit(' in src
       and view.index("pull_rows(games, model)") < view.index("_nc.late_out_bump("))
-check("NBA Props shows the alt-line helper", "_al.alt_line(" in page and "_al.verdict(" in page)
+check("NBA Props shows the alt-line helper and the DK line column",
+      "_al.alt_line(" in page and "_al.verdict(" in page and '"DK line": nv.dk_line(r, stat)' in page)
 
 print(f"\n{len(fails)} failed" if fails else "\nall passed")
 sys.exit(1 if fails else 0)

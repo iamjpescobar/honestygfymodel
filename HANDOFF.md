@@ -154,6 +154,25 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Matchup-letter lead TESTED and DEAD: letters add nothing to DraftKings' price walk-forward and betting them loses 5.6-8.9%. NBA Props gets a "DK line" column. 2026-12-11 (3)
+
+Walk-forward (each night: per-letter shift = sum(hit - DK fair) / (n +
+300) from the nights before; DK's chance + shift, scored on that night):
+- NBA n 17,948: Brier DK 0.24826, DK + letter 0.24838 -> fails z -0.75.
+  Betting the letter's side (shift 2+ pts) at DK's own price: 9,349 bets
+  roi -5.6% (z -5.81), both halves negative. The 12-11 "A overs -2.7"
+  read was NBA unders beating DK fair at EVERY letter (A -2.2 ... D -1.3,
+  F +0.1), not the letter.
+- NHL n 12,497: 0.23287 vs 0.23295 -> fails z -0.59; 2,790 bets roi -8.9%.
+Letters stay context only, every sport. Don't revisit without new data.
+
+**NBA Props:** a "DK line" column (nba_view.dk_line: the two-sided main
+line from r["line_pull"], else "—") beside Proj and his usual line.
+
+Tests: test_line_pull (+1). Control red: dk_line falling back to his line.
+
+---
+
 ## PICK UP HERE — recal.zip AND accuracy.zip were both pushed (12-11): the Bet Finder's "Our model" recalibration now skips rows whose projection was pulled toward DK's line, so the two never correct the same thing twice. 2026-12-11 (2)
 
 recal (engines/record_calibration, commit 6b3054c2) was meant to be
@@ -664,53 +683,3 @@ letter for colours (model_view.matchup_css), the per-letter check
 C+ <-> C-). Graded rows saved before 10-28 carry plain letters — base()
 reads both. Controls (red): flip keeping the sign; by_grade without base();
 five steps instead of fifteen.
-
----
-
-## PICK UP HERE — Matchup letters checked league by league: NBA letters now defense vs position (were a rank of near-ties over 33 teams); MLB batter letters by the hitter's hand where that tested better. 2026-10-28
-
-Izzy: "are players getting their grades from what the team allows in
-general or by the position ... I see players with the same exact grades".
-
-**What each league's letter is (and the same position + same opponent =
-the same letter everywhere: it grades the DEFENSE vs that kind of player):**
-- NHL: by position already — centres / wingers / defencemen
-  (nhl_model.dvp_group). LW and RW are one group (W). Correct; no change.
-- NFL: by position already (QB / RB / WR / TE). No change.
-- NBA: WAS WRONG. The letter ranked the projection's opponent factor —
-  team-wide on pts / reb / ast (by position predicted WORSE: z -0.92 pts,
-  -1.63 reb, -0.64 ast, -0.13 3s on last season's final 45 days), and
-  within a percent or two of 1.0 for nearly every team, so a letter was a
-  rank of near-ties (Dean Wade @ IND: x0.999 -> "B"; HOF showed "A") — and
-  it ranked 33 "teams" (ESPN ids 111386 / 132374 / 132375, exhibition
-  clubs). Now nba_context.dvp_table: what each defense ALLOWED to G / F / C
-  a game, this season + last (defense_matchup, same engine as NHL / NFL),
-  preseason left out, a defense needs 20+ games (drops exhibition clubs).
-  The projection's factor is unchanged (tested); the nightly prints both
-  `NBA opponent factor in the projection: ...` and `NBA matchup letters:
-  defense vs position over 30 teams; ... reliability`.
-  Last season: IND allowed forwards 41.16 pts/g vs 41.14 league (11th, B);
-  split-half reliability of pts allowed: G 0.57, C 0.40, F 0.003 — a
-  forward's points letter does not repeat (in any app). ESPN gives only
-  G / F / C. tests/test_nba_dvp.py (controls: no 20-game filter;
-  preseason kept; one group for all — all red).
-- MLB: WAS WRONG for the ask — every hitter facing a starter got that
-  starter's overall letter. Now defense_matchup.fit_platoon tests, per stat,
-  the starter's rate against the hitter's side (same / opposite arm; switch
-  hitters = opposite) vs his overall rate: season in thirds, select on the
-  middle, test on the last, squared error per PA, adopted at z >= 2.
-  On the 2026 season (tested 08-12..10-27): tb own split z 2.38, bb own
-  z 2.90, hr league gap z 2.46, singles league gap z 2.71 -> adopted;
-  hits (z 1.42), strikeouts (z 1.65), doubles (fails) -> overall.
-  The letter ranks the starter among EVERY starter against hitters of that
-  hand (a RHP vs lefties is compared with LHPs vs lefties — ranking by
-  "same side" across both arms would mix lefty and righty hitters).
-  On 2026 data ~2/3 of starters now give lefties and righties different
-  letters on tb / hr / bb / singles. The card says "left-handed batters" /
-  "right-handed batters" / "switch hitters" and basis "platoon".
-  Batter hands ship in prop_model.json "batter_hand" (S = 10%+ from each
-  side). Pitcher-prop letters (tonight's lineup) unchanged.
-  The props' CHANCES do not use the hand split (only the letter); whether
-  they should is a separate test (rule 1).
-tests/test_mlb_platoon.py (controls: rank by side not hand; switch hitter
-as same-side; gate ignoring the test — all red), test_matchup_grade.py.
