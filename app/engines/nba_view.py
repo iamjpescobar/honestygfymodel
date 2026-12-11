@@ -15,6 +15,11 @@ def load():
     from engines.slate_guard import payload_field
     games, _d, _cur = li.load_slate_live("nba")
     model = payload_field("nba", "model") or {}
+    # PULL TO THE LINE (12-11, engines/line_pull): where DraftKings has a
+    # two-sided main line tonight, each projection moves the tested share of
+    # the way to it — the book knows stars' levels better than the model.
+    # Before the late-news bump, which then moves the pulled numbers.
+    pull_rows(games, model)
     # LATE NEWS (10-30): a player ruled out since the nightly leaves the
     # board (the live check) AND his teammates get the tested teammate-out
     # bump, so their projections move with the news (nba_context.late_out_bump)
@@ -25,6 +30,35 @@ def load():
             if outs and g.get(f"{side}_props"):
                 _nc.late_out_bump(g[f"{side}_props"], outs, (model or {}).get("context"))
     return games or [], model, (lambda k, default=None: payload_field("nba", k, default))
+
+
+def pull_rows(games, model, board=None):
+    """Apply model["line_pull"] to every prop row with tonight's DraftKings
+    board (book_props); returns the player-stats moved (0 when no fit is
+    in use or no board is published)."""
+    from engines import line_pull as lp
+    fitted = (model or {}).get("line_pull")
+    if not fitted or not any(x.get("used") is not None for x in fitted.values()):
+        return 0
+    if board is None:
+        try:
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            from engines import book_props as bp
+            from engines import slate_guard as sg
+            board, _ = bp.load_board("nba", [sg._PUBLISHED, sg._REPO],
+                                     datetime.now(ZoneInfo("America/New_York")).date().isoformat())
+        except Exception:  # noqa: BLE001
+            board = None
+    if not board:
+        return 0
+    from engines import book_props as bp
+    look = (lambda pid, st: bp.lookup(board, "nba", pid, st))
+    moved = 0
+    for g in games or []:
+        for side in ("away", "home"):
+            moved += lp.apply_rows(g.get(f"{side}_props"), look, fitted, nm.COMBOS)
+    return moved
 
 
 def calibration(model):

@@ -939,6 +939,17 @@ def main(today=None):
             model["offered_level"] = level_block
         except Exception as exc:  # noqa: BLE001
             print(f"::warning::NBA offered level failed: {type(exc).__name__}: {exc}")
+        # 12-11 (engines/line_pull): how far to pull each projection toward
+        # DraftKings' line — fitted and tested here, applied by the pages
+        # (nba_view.load) at tonight's lines; the shipped rows stay unpulled
+        try:
+            import json as _j
+            from engines import line_pull as lp
+            _gp = ROOT / "data" / "props" / "graded" / "nba.json"
+            model["line_pull"] = lp.fit(_j.loads(_gp.read_text()) if _gp.exists() else [])
+            print(lp.line(model["line_pull"]))
+        except Exception as exc:  # noqa: BLE001
+            print(f"::warning::NBA line pull failed: {type(exc).__name__}: {exc}")
     n_fb = 0
     if first_block and first_book:
         for g in slate:

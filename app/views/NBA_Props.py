@@ -137,6 +137,76 @@ with card("nbap_board"):
                "model had not seen. " + nv.in_the_number(model) + " An early-season player is "
                "mostly last season's numbers until his own games pile up.")
 
+# ---------------- alt-line helper (12-11) ----------------
+# Izzy goes 3-4 under the projection: price that way of betting
+from engines import nba_alt_lines as _al  # noqa: E402
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _graded_nba():
+    import json as _json
+    from pathlib import Path as _P
+    from engines import slate_guard as _sg
+    for root in (_sg._PUBLISHED, _sg._REPO):
+        p = _P(root) / "props" / "graded" / "nba.json"
+        if p.exists():
+            try:
+                return _json.loads(p.read_text())
+            except Exception:  # noqa: BLE001
+                continue
+    return []
+
+
+if stat in _al.DEFAULT_UNDER:
+    with card("nbap_alt"):
+        st.markdown(f'<div class="pf-card-title" style="color:{COLOR["gold"]};">Alt-line '
+                    f'helper — {slab} under the projection</div>', unsafe_allow_html=True)
+        under = st.slider("How far under his projection", 0.5, 6.0,
+                          float(_al.DEFAULT_UNDER[stat]), 0.5, key=f"nbap_alt_u_{stat}")
+        hit, n_rec = _al.record(_graded_nba(), stat, under)
+        if hit is not None and n_rec:
+            st.caption(f"On the graded record, a line {under:g} under our projection cleared "
+                       f"**{100 * hit:.0f}%** of the time for {slab.lower()} ({n_rec:,} games) "
+                       f"— fair price {mm.fmt_american(mm.fair_american(hit)) if 0 < hit < 1 else '—'}. "
+                       "Only take it when your book pays better than the row's fair price.")
+        alt = []
+        for r in rows[:25]:
+            ln = _al.alt_line((r.get("mu") or {}).get(stat), under)
+            if ln is None:
+                continue
+            ch = nv.chance(r, stat, ln, model, "Over")[0]
+            alt.append({"Player": r["name"], "Proj": round(r["mu"][stat], 1),
+                        "Alt line": f"Over {ln:g}",
+                        "Chance": None if ch is None else round(100 * ch),
+                        "Worth it at": (mm.fmt_american(mm.fair_american(ch))
+                                        if ch and 0 < ch < 1 else "—"),
+                        "Your price": None, "_ch": ch})
+        if alt:
+            adf = pd.DataFrame([{k: v for k, v in x.items() if k != "_ch"} for x in alt])
+            aed = st.data_editor(adf, key=f"nbap_alt_ed_{gsel}_{stat}_{under}", hide_index=True,
+                                 width="stretch",
+                                 disabled=["Player", "Proj", "Alt line", "Chance", "Worth it at"],
+                                 column_config={
+                                     "Chance": st.column_config.NumberColumn(format="%d%%"),
+                                     "Your price": st.column_config.NumberColumn(
+                                         help="Your book's price for this alt line, e.g. -220.",
+                                         step=5, format="%d")})
+            calls = []
+            for i, x in enumerate(alt):
+                v, e = _al.verdict(x["_ch"], aed.at[i, "Your price"]
+                                   if not pd.isna(aed.at[i, "Your price"]) else None)
+                if v:
+                    calls.append(f"<b>{x['Player']}</b> {x['Alt line']} at "
+                                 f"{mm.fmt_american(aed.at[i, 'Your price'])}: "
+                                 f"<b style='color:{COLOR['stat_high'] if e > 0 else COLOR['error']};'>"
+                                 f"{v}</b> ({e:+.1f} pts)")
+            if calls:
+                st.markdown("<br>".join(calls), unsafe_allow_html=True)
+            st.caption("Chance = the model's own at that line, on his projection (pulled toward "
+                       "DraftKings' line where one is posted). Rebounds, assists and threes "
+                       "start 1-1.5 under: 3-4 under clears 90%+ and books price it at -1,000 "
+                       "or shorter, which adds almost nothing to a parlay.")
+
 # ---------------- his trend ----------------
 with card("nbap_trend"):
     st.markdown(f'<div class="pf-card-title" style="color:{COLOR["gold"]};">His trend</div>',
