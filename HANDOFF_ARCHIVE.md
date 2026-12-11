@@ -10,6 +10,73 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Matchup letters are what the defense allows to the player's POSITION in every league (Izzy's call), shown HOF-style: "Def vs pos  D · -4% (9th vs PG)" + "Overall D  1st" (1st = toughest); NBA on FIVE positions. 2026-10-30
+
+Izzy (after MEM @ POR, 10-29: every Memphis player read C- on points and
+he skipped Boozer, who went 15/9/8): "I need that to be vs the defense ...
+players to have their own grade ... make sure it's what the defense allows
+to the position."
+
+**Now:**
+- NBA (nba_context.apply_tonight): LETTER = defense_matchup card for his
+  G / F / C group (this season + last, reliability-adjusted, A+..F-); the
+  opponent-factor rank (10-29) is context in ctx["grade"][st]["factor_grade"]
+  and fills a stat with no card. r["grade_size"][st] = the card's
+  effect_pct.
+- NHL (nhl_model.letter_cards): LETTER = the C / W / D card's; tonight's
+  matchup letter / ratio ride on the card as "matchup_grade" /
+  "matchup_ratio"; a stat with no card takes the matchup letter
+  (letter_basis "matchup").
+- NFL unchanged (QB / RB / WR / TE cards).
+- defense_matchup.card adds "effect_pct" = reliability_at_n x vs_league_pct
+  (a few games read small); badge() = "B+ · +4%"; matchup_grade.with_size
+  (Under flips letter AND sign), base() reads "B+ · +4%".
+- Column "Matchup" -> "Def vs pos" (Bet Finder, NBA Props, NBA Trends);
+  caption says it is a matchup read, not a pick.
+
+**Measured and on record (so the next session does not re-litigate it):**
+walk-forward on last season, points vs the projection by letter — raw
+"allowed to his position" A +0.4 B +1.6 C -1.4 D -0.9 F -3.3%; the team
+opponent factor A +4.7 B +1.8 C -1.3 D -4.3 F -5.1%. NHL: the team matchup
+(SOG A +6.0 .. F -9.4) vs raw C/W/D (A +5.0 .. F -9.3, goals out of order).
+Izzy chose position letters knowing this; the MATCHUP GRADE line in the
+nightly (Site vs DraftKings, per letter: site / book / hit) is the live
+check. If A / F stop separating there, show him the numbers.
+Note: within a team, the same position still shares a letter on a stat
+(it grades the DEFENSE vs that position). A per-player matchup (style /
+role) was offered and declined for now.
+
+HOF (screenshot 10-30, Trae Young Reb+Ast vs CHA): shows the defense's rank
+vs his position AND overall, 1st = toughest (vs PG reb 7th / ast 9th; overall
+reb 1st) and graded it "D"; reading those ranks on fifteen steps gave D- / D
+before Izzy said D. So every row now carries matchup_grade.tough_rank of its
+position card ("grade_rank") and of the "ALL" card ("overall_rank",
+nba_context.dvp_overall; NHL rows "dvp_all"): "Def vs pos" reads
+"D · -4% (9th)", and an "Overall D" column sits beside it (Bet Finder, NBA
+Props, NBA Trends).
+
+FIVE NBA POSITIONS (same batch; Izzy: "a team might be tough against a PG on
+one thing but weak against a SG"). ESPN gives G / F / C (last season 274 G,
+218 F, 87 C, 3 others), so nba_context.positions5 assigns from how he plays:
+guards at/above the guards' median assists per 36 (regulars, 300+ min) are
+PG, below SG; forwards at/above the forwards' median rebounds per 36 are PF,
+below SF; C stays; an ESPN five-position label is kept. Last season: PG at
+4.41 ast/36, PF at 7.04 reb/36; 131 PG / 145 SG / 118 SF / 101 PF / 87 C
+(Trae, Curry, Booker PG; Klay SG; LeBron SF; Giannis, Tatum, Draymond PF).
+dvp_table(five=True) default; the table carries pos_of / pos_cuts; row_pos
+grades tonight's row at the SAME position. Split-half reliability of points
+allowed: PG 0.54, SG 0.40, SF 0.00, PF 0.00, C 0.40 (3-pos: G 0.57, F 0.003)
+— the guard split is real; forwards stay noise and read near C. Rank text
+says the position: "9th vs PG". dvp_table(five=False) keeps G / F / C.
+
+Tests: test_nba_letters, test_nhl_letters, test_matchup_grade (rewritten).
+Controls red: factor letter first; NHL card letter overwritten; Under not
+flipping the size's sign; tough_rank counted from the softest; overall read
+from the position group (test_overall_rank); guard split on rebounds; tonight's
+row graded at its ESPN group (test_nba_positions5).
+
+---
+
 ## PICK UP HERE — Live tested for every NBA stat (play-by-play rebounds / assists / threes), anchored calls that beat DraftKings get past THIN, NHL goal ratings' search un-pinned with a nightly form check. 2026-10-29 (2)
 
 Izzy: "simulators as close as possible to the outcome ... some projections

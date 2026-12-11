@@ -121,6 +121,85 @@ def _f1(x, nd=1):
     return "—" if x is None else f"{x:.{nd}f}"
 
 
+# ---------------- skater cards (12-11, engines/nhl_cards) ----------------
+# The NBA card layout for tonight's skaters: one market at a time, filtered
+# by game / matchup letter / how many. Chance = DraftKings' fair one when DK
+# posts that exact line (NHL props have trailed DK), else our model's.
+from engines import nba_cards as _nc  # noqa: E402
+from engines import nhl_cards as _hc  # noqa: E402
+
+
+def _nhl_board():
+    try:
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo as _Z
+        from engines import book_props as _bp
+        from engines import slate_guard as _sg
+        bd, _ = _bp.load_board("nhl", [_sg._PUBLISHED, _sg._REPO],
+                               _dt.now(_Z("America/New_York")).date().isoformat())
+        return bd
+    except Exception:  # noqa: BLE001
+        return None
+
+
+_live = [g for g in (games or []) if g.get("game_type") != "preseason"]
+if _live:
+    with card("nhl_cards"):
+        st.markdown(f'<div class="pf-card-title" style="color:{_ACCENT};">Skater cards</div>',
+                    unsafe_allow_html=True)
+        _labels = ["All games"] + [f"{g.get('away_abbr') or g.get('away')} @ "
+                                   f"{g.get('home_abbr') or g.get('home')}" for g in _live]
+        c1, c2, c3, c4 = st.columns([2, 2, 2, 1])
+        _gl = c1.selectbox("Game", _labels, key="nhlc_game")
+        _ml = c2.selectbox("Market", _hc.LABELS, index=1, key="nhlc_mkt")
+        _gr = c3.multiselect("Matchup grade", ["A", "B", "C", "D", "F"],
+                             placeholder="All grades", key="nhlc_grade")
+        _cnt = c4.selectbox("Show", ["Top 24", "Top 48", "Everyone"], key="nhlc_count")
+        _mk = _hc.market(_ml)
+        _bd = _nhl_board()
+        _cards = []
+        for i, g in enumerate(_live):
+            lab = _labels[i + 1]
+            if _gl != "All games" and _gl != lab:
+                continue
+            for side, other in (("away", "home"), ("home", "away")):
+                _team = g.get(f"{side}_abbr") or g.get(side)
+                _opp = g.get(f"{other}_abbr") or g.get(other)
+                _keys = {str(x) for x in (g.get(other), g.get(f"{other}_abbr"),
+                                          g.get(f"{other}_id")) if x}
+                _logs = {str(x.get("pid")): x for x in g.get(f"{side}_skaters") or []}
+                for p in g.get(f"{side}_props") or []:
+                    if (p.get("probs") or {}).get(_mk[0]) is None:
+                        continue
+                    _bl = None
+                    if _bd:
+                        try:
+                            from engines import book_props as _bp
+                            _bl = _bp.lookup(_bd, "nhl", p.get("pid"), _mk[3])
+                        except Exception:  # noqa: BLE001
+                            _bl = None
+                    _cards.append(_hc.card(p, _logs.get(str(p.get("pid"))), _mk, _team, _opp,
+                                           _keys, _bl))
+        if _gr:
+            _cards = [c for c in _cards if _nc.grade_letter(c["grade"]) in _gr]
+        _cards.sort(key=lambda c: -(c["chance"] or 0))
+        _n_all = len(_cards)
+        _cap = {"Top 24": 24, "Top 48": 48}.get(_cnt)
+        _cards = _cards[:_cap] if _cap else _cards
+        if not _cards:
+            st.info("No skaters match these filters.")
+        else:
+            st.markdown(_nc.css(COLOR) + '<div class="lc-cards">'
+                        + "".join(_nc.html(c, _mk[1]) for c in _cards) + "</div>",
+                        unsafe_allow_html=True)
+        st.caption(f"{len(_cards)} of {_n_all} skaters, highest chance first. DK FAIR = "
+                   "DraftKings' chance with the vig taken out when DK posts this exact line "
+                   "(every NHL prop market has trailed DK on the graded record) — our model's "
+                   "in small print; otherwise our model's own. Chips = how often he cleared the "
+                   "line: vs tonight's opponent and his last 5 / 10 games (this season), and his "
+                   "season rate where the nightly keeps one. The letter is context only — it "
+                   "did not beat DraftKings' price night by night.")
+
 _val = model.get("validation")
 _blend = model.get("blend")
 

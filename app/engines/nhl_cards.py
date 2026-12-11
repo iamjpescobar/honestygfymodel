@@ -1,0 +1,103 @@
+"""
+NHL skater cards (12-11) — the NBA card layout (engines/nba_cards) for the
+NHL Model page: one market at a time (shots 1.5-4.5, points 0.5, goals
+0.5), each skater's face and team, his expected number, ice time and
+power-play unit, the matchup letter, hit-rate chips from his own games and
+the chance pill.
+
+The chance pill is DraftKings' no-vig chance when DK posts that exact line
+with both prices tonight (every NHL prop market has trailed DraftKings on
+the graded record), our model's in small print; otherwise our model's own
+chance, labelled so. Chips: L5 / L10 from his last-10 log (this season),
+H2H = his games vs tonight's opponent in that log, Season = the season
+rate the nightly ships for 2+ / 3+ shots and 1+ points (other markets:
+"—", never a guess). Fewer than 3 games: shown, neutral.
+
+Pure — no streamlit.
+"""
+from engines import nba_cards as nc
+
+# (key in row["probs"], label, line, stat in the log / DK / dvp, season-rate field)
+MARKETS = (("sog2", "Shots on goal", 1.5, "sog", "sog2_rate"),
+           ("sog3", "Shots on goal", 2.5, "sog", "sog3_rate"),
+           ("sog4", "Shots on goal", 3.5, "sog", None),
+           ("pt1", "Points", 0.5, "pts", "pt1_rate"),
+           ("g1", "Goals", 0.5, "g", None))
+LABELS = [f"{lab} O{ln:g}" for _k, lab, ln, _s, _r in MARKETS]
+
+
+def market(label):
+    return next(m for m in MARKETS if f"{m[1]} O{m[2]:g}" == label)
+
+
+def chips(log, line, stat, opp_keys, season_rate, gp):
+    vals = [g.get(stat) for g in (log or [])]
+    out = []
+    h2h = [g.get(stat) for g in (log or []) if str(g.get("opp")) in opp_keys]
+    r, k = nc.hit_rate(h2h, line)
+    out.append(("H2H", r, k))
+    for lab, n in (("L5", 5), ("L10", 10)):
+        r, k = nc.hit_rate(vals[-n:], line)
+        out.append((lab, r, k))
+    out.append(("Season", season_rate, gp or 0) if season_rate is not None else ("Season", None, 0))
+    return out
+
+
+def dk_pair(book_line, line):
+    """(over, under) when DraftKings' main line IS the card's line, both
+    prices posted; else None."""
+    if not book_line or book_line.get("line") is None:
+        return None
+    if abs(float(book_line["line"]) - line) > 1e-9:
+        return None
+    if book_line.get("over") is None or book_line.get("under") is None:
+        return None
+    return book_line["over"], book_line["under"]
+
+
+def card(row, skater, mkt, team, opp, opp_keys, book_line=None):
+    """A card dict for nba_cards.html()."""
+    key, lab, line, stat, rate_f = mkt
+    sk = skater or {}
+    model = (row.get("probs") or {}).get(key)
+    chance, basis = model, "model"
+    pair = dk_pair(book_line, line)
+    if pair:
+        f = nc.dk_fair({"line_pull": {stat: {"over": pair[0], "under": pair[1]}}}, stat, "Over")
+        if f is not None:
+            chance, basis = f, "dk"
+    dv = (row.get("dvp") or {}).get(stat) or (row.get("dvp") or {}).get("sog") or {}
+    from engines import defense_matchup as dm
+    gtxt = dm.badge(dv) if dv else "—"
+    if dv.get("rank") and dv.get("of") and gtxt != "—":
+        gtxt = f"{gtxt} ({_ord(dv['rank'])} of {dv['of']})"
+    od = ((row.get("dvp_all") or {}).get(stat) or {}).get("rank")
+    ice = row.get("ice") or {}
+    pp = row.get("pp") or {}
+    unit = pp.get("unit")
+    exp = {"sog": row.get("exp_sog"), "pts": row.get("exp_pts")}.get(stat)
+    if exp is None:
+        exp = (row.get("mu") or {}).get(stat)
+    flags = " · ".join(x for x in (row.get("pos"), unit if unit not in (None, "-") else None) if x)
+    return {"league": "nhl", "pid": row.get("pid"), "name": row.get("name") or "",
+            "team": team or "", "opp": opp or "", "min": None, "status": row.get("status"),
+            "tags": flags, "proj": exp, "dk": None, "usual": None, "line": line,
+            "line_src": "DK" if pair else None, "side": "Over",
+            "chance": chance, "fair": nc.fair_price(chance), "basis": basis, "model": model,
+            "grade": gtxt, "overall": _ord(od) if od else "—",
+            "sub": f"{team} vs {opp} · TOI {_n(ice.get('recent'))} min",
+            "nums": [("Expected", _n(exp, 2)), ("Line", f"{line:g}"),
+                     ("PP min", _n(pp.get('l5') if pp.get('l5') is not None else pp.get('season')))],
+            "chips": chips(sk.get("log"), line, stat, opp_keys, sk.get(rate_f) if rate_f else None,
+                           sk.get("gp"))}
+
+
+def _n(x, nd=1):
+    return "—" if x is None else f"{x:.{nd}f}"
+
+
+def _ord(n):
+    if n is None:
+        return "—"
+    n = int(n)
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"

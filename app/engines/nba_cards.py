@@ -23,8 +23,8 @@ CSS the shared style (injected once by the page).
 from html import escape
 
 WINDOWS = (("H2H", None), ("L5", 5), ("L10", 10), ("L20", 20), ("Season", None))
-HEADSHOT = "https://a.espncdn.com/i/headshots/nba/players/full/{pid}.png"
-LOGO = "https://a.espncdn.com/i/teamlogos/nba/500/{abbr}.png"
+HEADSHOT = "https://a.espncdn.com/i/headshots/{league}/players/full/{pid}.png"
+LOGO = "https://a.espncdn.com/i/teamlogos/{league}/500/{abbr}.png"
 GOOD, MID = 0.60, 0.40          # chip / pill colors: 60%+ green, 40-60 amber, under 40 red
 MIN_CHIP_GAMES = 3              # fewer games: shown, but neutral (one game proves nothing)
 
@@ -132,8 +132,12 @@ def _num(x, nd=1):
 def html(c, stat_label):
     """One card's markup (all text escaped)."""
     e = escape
-    face = HEADSHOT.format(pid=e(str(c["pid"] or "")))
-    logo = LOGO.format(abbr=e(str(c["team"]).lower()))
+    lg = c.get("league") or "nba"      # 12-11: the NHL / NFL cards reuse this layout
+    face = HEADSHOT.format(league=lg, pid=e(str(c["pid"] or "")))
+    logo = LOGO.format(league=lg, abbr=e(str(c["team"]).lower()))
+    nums = c.get("nums") or [("Proj", _num(c["proj"])), ("DK line", _num(c["dk"])),
+                             ("His usual", _num(c["usual"]))]
+    nums_html = "".join(f'<div><span>{e(k)}</span><b>{e(str(v))}</b></div>' for k, v in nums)
     status = (f'<span class="lc-c-status">{e(str(c["status"]))}</span>' if c.get("status")
               else "")
     tags = f'<span class="lc-c-tags">{e(c["tags"])}</span>' if c.get("tags") else ""
@@ -163,12 +167,10 @@ def html(c, stat_label):
         f'onerror="this.style.display=\'none\'"/></div>'
         f'<div class="lc-c-who"><div class="lc-c-name">{e(c["name"])}</div>'
         f'<div class="lc-c-bet">{bet}{src}</div>'
-        f'<div class="lc-c-sub">{e(c["team"])} vs {e(c["opp"])} · ~{_num(c["min"], 0)} min</div>'
+        f'<div class="lc-c-sub">{e(c.get("sub") or f"{c['team']} vs {c['opp']} · ~{_num(c['min'], 0)} min")}</div>'
         + (f'<div class="lc-c-flags">{status}{tags}</div>' if (status or tags) else "")
         + f'</div>{pill}</div>'
-        f'<div class="lc-c-nums"><div><span>Proj</span><b>{_num(c["proj"])}</b></div>'
-        f'<div><span>DK line</span><b>{_num(c["dk"])}</b></div>'
-        f'<div><span>His usual</span><b>{_num(c["usual"])}</b></div></div>'
+        f'<div class="lc-c-nums">{nums_html}</div>'
         + _grade_html(c)
         +
         f'<div class="lc-c-chips">{chip_html}</div>'
@@ -221,7 +223,7 @@ def css(color):
 .lc-c-pill span{{font-size:.68rem;opacity:.9;white-space:nowrap;}}
 .lc-c-pill em{{font-size:.6rem;font-style:normal;text-transform:uppercase;letter-spacing:.06em;opacity:.75;}}
 .lc-c-pill i{{font-size:.62rem;font-style:normal;opacity:.65;white-space:nowrap;}}
-.lc-c-nums{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:{c['bg']};
+.lc-c-nums{{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;background:{c['bg']};
   border-radius:10px;padding:8px 10px;}}
 .lc-c-nums div{{display:grid;justify-items:center;}}
 .lc-c-nums span{{font-size:.68rem;color:{c['text_muted']};text-transform:uppercase;letter-spacing:.06em;}}
@@ -229,7 +231,7 @@ def css(color):
 .lc-c-grade{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;color:{c['text_muted']};}}
 .lc-c-gl{{font-weight:800;font-size:.95rem;border-radius:6px;padding:1px 8px;min-width:30px;text-align:center;}}
 .lc-c-od{{margin-left:auto;font-size:.74rem;}}
-.lc-c-chips{{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}}
+.lc-c-chips{{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px;}}
 .lc-c-chip{{display:grid;justify-items:center;border-radius:8px;padding:5px 2px;}}
 .lc-c-chip span{{font-size:.66rem;opacity:.85;}}
 .lc-c-chip b{{font-size:.95rem;font-variant-numeric:tabular-nums;}}
