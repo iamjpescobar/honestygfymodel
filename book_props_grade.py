@@ -75,7 +75,7 @@ def main():
     from engines import espn_feed as ef
     today = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
     from engines import matchup_grade as mg
-    card, grades, bias, anchor = {}, {}, {}, {}
+    card, grades, bias, anchor, recal = {}, {}, {}, {}, {}
     for lg in LEAGUES:
         try:
             new, done, waiting = grade_league(lg, ef.fetch_summary, today)
@@ -99,6 +99,15 @@ def main():
                 print(ma.line(lg, anchor[lg]))
         except Exception as exc:  # noqa: BLE001
             print(f"::warning::DraftKings anchor {lg} failed: {type(exc).__name__}: {exc}")
+        # 12-11: our chances recalibrated on this record (main lines),
+        # tested walk-forward; the Bet Finder's "Our model" uses it
+        try:
+            from engines import record_calibration as rc
+            recal[lg] = rc.fit(rows, rc.SINCE.get(lg))
+            if recal[lg]:
+                print(rc.line(lg, recal[lg]))
+        except Exception as exc:  # noqa: BLE001
+            print(f"::warning::recalibration {lg} failed: {type(exc).__name__}: {exc}")
         if bias[lg]:
             print(f"  [verify] OFFERED PROJECTION vs BOX {lg}: " + "; ".join(
                 f"{s} ours {x['ours']} vs actual {x['actual']} (x{x['ratio']}, DK line "
@@ -114,7 +123,8 @@ def main():
                   f"{f['n']} plays, {f['hits']} hit, {f['units']:+} units (roi {f['roi']})")
     PROPS.mkdir(parents=True, exist_ok=True)
     (PROPS / "scorecard.json").write_text(json.dumps({"as_of": today, "leagues": card, "grades": grades,
-                                                      "bias": bias, "anchor": anchor},
+                                                      "bias": bias, "anchor": anchor,
+                                                      "recal": recal},
                                                      indent=1, default=str))
     return 0
 

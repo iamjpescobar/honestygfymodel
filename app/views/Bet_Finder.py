@@ -363,6 +363,24 @@ def _anchor_b(sport, stat, main):
         return None
 
 
+def _rc_side(ch, side, sport, stat):
+    """Our chance for this side recalibrated on the DraftKings record
+    (12-11, engines/record_calibration — fitted on OVER chances at the
+    book's main line), or None when no tested fit is in use."""
+    try:
+        from engines import book_grade as _bg
+        from engines import record_calibration as _rc
+        from engines import slate_guard as _sg
+        w = _rc.weights(_bg.load_scorecard([_sg._PUBLISHED, _sg._REPO]), sport.lower(), stat)
+    except Exception:  # noqa: BLE001
+        return None
+    if not w or ch is None:
+        return None
+    over = ch if side == "Over" else 1.0 - ch
+    v = _rc.apply(over, w)
+    return v if side == "Over" else 1.0 - v
+
+
 def _anchor_beats(sport, stat, main):
     """True when this market's anchored chances beat DraftKings' own on the
     walk-forward test — the market has then earned its way past THIN."""
@@ -661,6 +679,7 @@ else:
                 # both of the book's prices are in, the chance keeps only the
                 # share of our disagreement with DraftKings that has proven real
                 _main = bool(_bk(r)) and abs(ln - float(_bk(r)["line"])) < 1e-9
+                _ch_model = ch          # our delivered chance, before any anchoring
                 ch, _anc = bf.anchor_chance(ch, _yp, _os, _anchor_b(sport, stat, _main))
                 if _anc:
                     basis = "anchored"
@@ -679,8 +698,13 @@ else:
                     _fair = bf.dk_fair(_bp.price_at(_bk(r), ln, side),
                                        _bp.price_at(_bk(r), ln, other)) if _bk(r) else None
                     if _fair is not None:
-                        row.update(ours=ch, chance=_fair, worth=mm.fair_american(_fair),
-                                   basis="dk_fair")
+                        # 12-11 (engines/record_calibration): at DraftKings' main
+                        # line "Our model" is our chance recalibrated on the
+                        # graded record — the raw one ran ~3x too far from 50%
+                        _ours = (_rc_side(_ch_model, side, sport, stat) if _main else None)
+                        row.update(ours=_ours if _ours is not None else ch, chance=_fair,
+                                   worth=mm.fair_american(_fair), basis="dk_fair",
+                                   ours_recal=_ours is not None)
                         ch = _fair
                         _sup = dict(bf.DK_FAIR_SUPPORT, n=_mk.get("n") or 0)
                     else:
@@ -690,6 +714,12 @@ else:
                     res.append(dict(row, price=bf.valid_price(_yp), support=_sup, **j))
             res.sort(key=lambda x: (bf.CALL_ORDER[x["tier"]], -x["edge"]))
 
+            if any(x.get("ours_recal") for x in ref):
+                st.caption("**Our model** at DraftKings' line is our chance recalibrated on "
+                           "the graded record: on NBA main lines the raw chance ran about three "
+                           "times too far from 50% (and toward the under), so it is pulled to "
+                           "what such calls really hit. Close to DK's here means our "
+                           "disagreement with the book has not been real.")
             if any(x.get("basis") == "dk_fair" for x in ref):
                 st.caption("**Priced at DraftKings' fair chance**: this market has not beaten "
                            "DraftKings on the graded record, so the chance is DK's own (its two "

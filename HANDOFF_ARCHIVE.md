@@ -10,6 +10,43 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Found why the offered NBA projections ran low: the team-minutes scale counted the whole roster tonight but only who played when it was tested. Fixed to the tested definition. 2026-10-27
+
+**Suite 174, FAILING: none.** tests/test_nba_context.py +2 checks
+(control red: rotation_total summing the whole roster).
+
+READ 10-27 nightly (13:43 UTC):
+  OFFERED PROJECTION vs BOX (10-26 games, first night with the projection
+  captured), actual / ours: NBA pts x1.063 (DK line 14.54 vs ours 13.3),
+  reb x1.172, ast x1.108, pr x1.116, pa x1.099, pra x1.093, ra x1.086
+  (n 71-110); NHL a x1.234, pts x1.132 (n 65), sog x0.966, sv x1.023.
+  MATCHUP GRADE nba (n ~140 a letter): over hit A 0.43, B 0.49, C 0.49,
+  D 0.49, F 0.53 vs site ~0.38 each — no letter effect yet; nhl too small.
+  Timing: 35.0 -> 30.5 min. NPB ~0 (fail-fast works). Summary cache:
+  restored 19 MB, saved. NHL still 8.9 min: the season fetch is ~1 min
+  now; the rest is FITTING (5 min in the game model + props validation
+  after the environment line, 3 min in periods) — CPU, not network.
+CAUSE (measured on the published 10-27 games.json): every NBA row's
+ctx.vol was 0.83-0.97 (mean 0.887). nba_context.vol_factor scales by
+(220 / team total)^0.5, the total TESTED as the projected minutes of the
+players who PLAYED (2025-26: median 10 players, 235 min) but SERVED as
+every roster player projected 10+ (10-27: 11-15 players, 234-321 min).
+Doncic 27.3 projected vs 34.3 season. FIX: ctx.rot_n = rotation_size()
+(median count projected 10+ who played, measured on the fit; 10), and
+apply_tonight's total = rotation_total(rows, rot_n) = the rot_n biggest
+projected minutes. On 10-27 that moves the scale from ~0.89 to ~0.94
+(about +6% on every NBA projection, the size of the pts gap). Printed:
+"[verify] NBA team minutes counted over the top N projected players".
+NEXT: the OFFERED PROJECTION line over the next nights — NBA pts should
+sit near x1.00; reb ran x1.17, more than this explains (look at the reb
+rate / opponent factor next if it stays high). NHL assists / points
+x1.13-1.23 on one night: watch before touching.
+
+FILES: app/engines/nba_context.py, nba_precompute.py,
+tests/test_nba_context.py, HANDOFF.md, HANDOFF_ARCHIVE.md
+
+---
+
 ## PICK UP HERE — Speed and space audit: finished games fetched once, NPB fails fast, prop day files kept 14 days, First Basket / UFC stop waiting on the network one call at a time. 2026-10-26 (4)
 
 **Suite 174, FAILING: none.** New tests/test_summary_cache.py (controls

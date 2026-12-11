@@ -54,7 +54,8 @@ src = (ROOT / "app" / "views" / "Bet_Finder.py").read_text()
 check("the Bet Finder prices unproven markets at DK's fair chance, ours beside it",
       'if _mk["status"] in ("no_edge", "behind")' in src
       and "_fair = bf.dk_fair(_bp.price_at(_bk(r), ln, side)," in src
-      and 'row.update(ours=ch, chance=_fair' in src and '"Our model"' in src)
+      and "row.update(ours=_ours if _ours is not None else ch, chance=_fair," in src
+      and '"Our model"' in src)
 check("no DK pair at the line: still THIN at most",
       "_sup = dict(_sup or {}, untested=True)" in src)
 

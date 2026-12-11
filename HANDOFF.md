@@ -154,6 +154,44 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Our chances recalibrated on the DraftKings record: NBA main-line chances ran ~3x too far from 50% (slope 0.31) and toward the under; the Bet Finder's "Our model" at DK's main line now shows the recalibrated number. Six-week audit numbers inside. 2026-12-11
+
+Izzy (12-11): "check for improvements ... accuracy and legitimacy". Read
+from data/props/scorecard.json (as of 12-10) and graded/*.json:
+- Every NBA / NHL main prop market still loses to DraftKings (NBA z -2.7
+  to -4.7 on 2,900-3,900 lines; NHL z -2.2 to -3.4 on 5,300-6,000). The
+  Bet Finder's DK-fair pricing (11-03) stays right. Flagged plays (3+ pts
+  off DK) lose ~1-5% at DK prices; no side / threshold / half of the
+  season holds a profit (NHL overs 10+ pts above DK: roi +3.3%, z 0.57).
+- Projection level (offered_level): NBA pts x1.026 z 1.83, reb x1.038
+  z 1.67, ast x1.054 z 1.19, tpm x1.058 z 0.35 -> still not used.
+- Our delivered NBA over chance on DK main lines: 43.8% average vs 48.5%
+  hit; logistic slope 0.31. Walk-forward per stat: Brier 0.25402 ->
+  0.24914 (DK 0.24841), z 9.7. Alt ladders WORSE (z -2.4), NHL thin
+  (z 1.9) -> main lines only, NBA only for now (nightly decides).
+  Points b = 0.04: at DK's main line our points chance is ~a coin flip.
+
+**Now (engines/record_calibration):** fit(graded, since) per stat on
+two-sided main lines, walk-forward by night (MIN_TRAIN 200, MIN_TEST 300,
+z >= 2) -> {a, b, n, n_test, test, used}; book_props_grade ships it as
+scorecard["recal"] with a "[verify] RECALIBRATED CHANCES" line. Bet Finder:
+_ch_model = the chance before anchoring; on DK-fair rows at DK's main line
+"Our model" = _rc_side(...) (over chance through the fit, flipped for
+unders), caption explains. The capture (book_grade.capture) stays RAW so
+the record never grades its own correction. NOT applied on research pages:
+they price his usual line (last-10), a different context.
+
+LEADS (not built — test walk-forward first): matchup letter vs DK's own
+chance — NBA overs vs A defenses hit 46.9% vs DK fair 49.6% (-2.7, n
+5,076), F +0.2: the book over-adjusts for soft defenses. NHL now sorts
+the other way: A +1.7, F -2.0 vs DK fair. Neither clears the vig at DK
+prices.
+
+Tests: test_record_calibration (+ test_bet_finder_dk_fair string). Controls
+red: ladders fitted too; weights() handing out an unproven fit.
+
+---
+
 ## PICK UP HERE — NFL Projections and NFL Simulator crashed on a quarterback with pass attempts but no passing yards (TypeError None / float); fixed: no yards-per-attempt when either piece is missing. 2026-11-22
 
 Izzy (11-22, Sunday): NFL Projections (Rushing yards) and the NFL
@@ -697,40 +735,3 @@ Negative controls (all red by exit code): factor reading the same night;
 gate ignoring MIN_TEST; combos not re-summed; runs check reading every
 game's actual; nb table keyed on size alone; only= building points from
 goals alone.
-
----
-
-## PICK UP HERE — Found why the offered NBA projections ran low: the team-minutes scale counted the whole roster tonight but only who played when it was tested. Fixed to the tested definition. 2026-10-27
-
-**Suite 174, FAILING: none.** tests/test_nba_context.py +2 checks
-(control red: rotation_total summing the whole roster).
-
-READ 10-27 nightly (13:43 UTC):
-  OFFERED PROJECTION vs BOX (10-26 games, first night with the projection
-  captured), actual / ours: NBA pts x1.063 (DK line 14.54 vs ours 13.3),
-  reb x1.172, ast x1.108, pr x1.116, pa x1.099, pra x1.093, ra x1.086
-  (n 71-110); NHL a x1.234, pts x1.132 (n 65), sog x0.966, sv x1.023.
-  MATCHUP GRADE nba (n ~140 a letter): over hit A 0.43, B 0.49, C 0.49,
-  D 0.49, F 0.53 vs site ~0.38 each — no letter effect yet; nhl too small.
-  Timing: 35.0 -> 30.5 min. NPB ~0 (fail-fast works). Summary cache:
-  restored 19 MB, saved. NHL still 8.9 min: the season fetch is ~1 min
-  now; the rest is FITTING (5 min in the game model + props validation
-  after the environment line, 3 min in periods) — CPU, not network.
-CAUSE (measured on the published 10-27 games.json): every NBA row's
-ctx.vol was 0.83-0.97 (mean 0.887). nba_context.vol_factor scales by
-(220 / team total)^0.5, the total TESTED as the projected minutes of the
-players who PLAYED (2025-26: median 10 players, 235 min) but SERVED as
-every roster player projected 10+ (10-27: 11-15 players, 234-321 min).
-Doncic 27.3 projected vs 34.3 season. FIX: ctx.rot_n = rotation_size()
-(median count projected 10+ who played, measured on the fit; 10), and
-apply_tonight's total = rotation_total(rows, rot_n) = the rot_n biggest
-projected minutes. On 10-27 that moves the scale from ~0.89 to ~0.94
-(about +6% on every NBA projection, the size of the pts gap). Printed:
-"[verify] NBA team minutes counted over the top N projected players".
-NEXT: the OFFERED PROJECTION line over the next nights — NBA pts should
-sit near x1.00; reb ran x1.17, more than this explains (look at the reb
-rate / opponent factor next if it stays high). NHL assists / points
-x1.13-1.23 on one night: watch before touching.
-
-FILES: app/engines/nba_context.py, nba_precompute.py,
-tests/test_nba_context.py, HANDOFF.md, HANDOFF_ARCHIVE.md
