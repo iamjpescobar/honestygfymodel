@@ -54,8 +54,23 @@ from engines import nba_cards as _cards  # noqa: E402
 view = st.segmented_control("View", ["Cards", "Table"], default="Cards",
                             key="nbap_view") or "Cards"
 if view == "Cards":
+    # 12-11: filter the cards by the matchup letter (for the side picked)
+    # and choose how many to show — the Game box above filters by game
+    f1, f2 = st.columns([2, 1])
+    _gsel = f1.multiselect("Matchup grade", ["A", "B", "C", "D", "F"],
+                           placeholder="All grades", key="nbap_grade_f")
+    _howmany = f2.selectbox("Show", ["Top 30", "Top 60", "Everyone"], key="nbap_count")
+    _crows = [r for r in nv.all_props(games) if gsel == "All games" or r["game"] == gsel]
+    _crows = [r for r in _crows if not av.is_out(r.get("status"))]
+    _crows.sort(key=lambda r: -((r.get("mu") or {}).get(stat) or 0))
+    if _gsel:
+        _crows = [r for r in _crows if _cards.grade_letter(nv.grade(r, stat, side)) in _gsel]
+    _cap = {"Top 30": 30, "Top 60": 60}.get(_howmany)
+    _shown_rows = _crows[:_cap] if _cap else _crows
+    if not _shown_rows:
+        st.info("No players match these filters.")
     _html = []
-    for r in rows[:30]:
+    for r in _shown_rows:
         _hl = nv.his_line(r, stat)
         _ln, _src = _cards.card_line(r, stat, _hl)
         _ch = nv.chance(r, stat, _ln, model, side)[0] if (model and _ln is not None) else None
@@ -63,10 +78,14 @@ if view == "Cards":
                  else None)
         _html.append(_cards.html(_cards.card_data(
             r, stat, side, _hl, _ch, _fair, nv.trend_values(r, stat), nv.h2h_values(r, stat),
-            nv.tags(r)), slab))
+            nv.tags(r), nv.grade(r, stat, side), nv.overall(r, stat)), slab))
     st.markdown(_cards.css(COLOR) + f'<div class="lc-cards">{"".join(_html)}</div>',
                 unsafe_allow_html=True)
-    st.caption(f"Line = DraftKings' when posted (tagged DK line), else his usual line. Chips = "
+    st.caption(f"{len(_shown_rows)} of {len(_crows)} players, highest projection first (ruled-out "
+               f"players left out). Line = DraftKings' when posted (tagged DK line), else his usual line. At DK's "
+               f"line the pill is DraftKings' fair chance (the vig taken out) — the book has beaten "
+               f"our model there — with our model's in small print; beat its worth-it price at "
+               f"your book. Chips = "
                f"how often he went {side.lower()} it: vs tonight's opponent, last 5 / 10 / 20 and "
                f"all season (regular games). Switch to Table to type your book's prices.")
 

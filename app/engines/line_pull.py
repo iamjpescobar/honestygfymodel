@@ -116,7 +116,8 @@ def apply_rows(rows, lookup, fitted, combos=None):
                 continue
             raw = mu[st]
             mu[st] = round(raw + s * (float(bk["line"]) - raw), 3)
-            done[st] = {"raw": round(raw, 2), "line": float(bk["line"])}
+            done[st] = {"raw": round(raw, 2), "line": float(bk["line"]),
+                        "over": bk.get("over"), "under": bk.get("under")}
         if not done:
             continue
         moved += len(done)

@@ -76,6 +76,8 @@ r1, r2 = rows
 check("a star's projection moves most of the way to the book's line",
       abs(r1["mu"]["pts"] - (20 + 0.9 * 6.5)) < 1e-6 and r1["line_pull"]["pts"]["raw"] == 20.0)
 check("a stat without a tested pull stays put", r1["mu"]["reb"] == 5.0)
+check("the pull keeps DK's two prices for the card's fair chance",
+      r1["line_pull"]["pts"]["over"] == -110 and r1["line_pull"]["pts"]["under"] == -110)
 check("combos follow their parts", abs(r1["mu"]["pra"] - (r1["mu"]["pts"] + 5 + 4)) < 1e-6)
 check("the row says why", "pulled toward DraftKings' line" in r1["why"])
 check("a one-sided (ladder) line pulls nothing", r2["mu"]["pts"] == 10.0

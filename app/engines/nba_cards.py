@@ -9,7 +9,11 @@ spreadsheet — no faces, wide tables, everything the same weight. The data
 is the site's own (nba_view rows); this module only lays it out.
 
 The card's line is DraftKings' main line when the projection was pulled to
-one (engines/line_pull), else his usual line (nba_view.his_line). Hit
+one (engines/line_pull), else his usual line (nba_view.his_line). At DK's
+line the pill shows DraftKings' no-vig chance ("DK fair", our model's in
+small print) — the book's chance beat ours there on the graded record; at
+his usual line it shows our model's. A chip on fewer than 3 games is shown
+but neutral. Hit
 rates count REGULAR games only, side-aware (an under "hits" below the
 line); a window with no games shows "—", never 0%.
 
@@ -22,6 +26,7 @@ WINDOWS = (("H2H", None), ("L5", 5), ("L10", 10), ("L20", 20), ("Season", None))
 HEADSHOT = "https://a.espncdn.com/i/headshots/nba/players/full/{pid}.png"
 LOGO = "https://a.espncdn.com/i/teamlogos/nba/500/{abbr}.png"
 GOOD, MID = 0.60, 0.40          # chip / pill colors: 60%+ green, 40-60 amber, under 40 red
+MIN_CHIP_GAMES = 3              # fewer games: shown, but neutral (one game proves nothing)
 
 
 def hit_rate(values, line, side="Over"):
@@ -54,20 +59,69 @@ def chips(trend_vals, h2h_vals, line, side="Over"):
     return out
 
 
-def tone(p):
-    if p is None:
+def fair_price(p):
+    """American odds for a chance (the site's worth-it convention)."""
+    if p is None or not 0 < p < 1:
+        return None
+    a = -100.0 * p / (1 - p) if p >= 0.5 else 100.0 * (1 - p) / p
+    return f"{a:+.0f}"
+
+
+def tone(p, games=None):
+    if p is None or (games is not None and games < MIN_CHIP_GAMES):
         return "na"
     return "good" if p >= GOOD else ("mid" if p >= MID else "bad")
 
 
-def card_data(row, stat, side, his_line, chance, fair, trend_vals, h2h_vals, tags=""):
+def dk_fair(row, stat, side):
+    """DraftKings' no-vig chance for this side at its main line (12-11):
+    on the graded record the book's chance beat ours at its own line, and
+    with the projection pulled to that line our model's over sat a few
+    points under 50% for everyone (overs there hit ~48.5%). None without
+    both of DK's prices."""
+    lp = (row.get("line_pull") or {}).get(stat) or {}
+    o, u = lp.get("over"), lp.get("under")
+    try:
+        o, u = float(o), float(u)
+    except (TypeError, ValueError):
+        return None
+    if -100 < o < 100 or -100 < u < 100:
+        return None
+    po = 100.0 / (o + 100.0) if o > 0 else -o / (-o + 100.0)
+    pu = 100.0 / (u + 100.0) if u > 0 else -u / (-u + 100.0)
+    p_over = po / (po + pu)
+    return p_over if side == "Over" else 1.0 - p_over
+
+
+def grade_letter(grade_text):
+    """The base letter (A-F) of a "Def vs pos" text like "A- · +17% (...)",
+    or None for "—"."""
+    g = (grade_text or "").strip()
+    return g[0] if g[:1] in ("A", "B", "C", "D", "F") else None
+
+
+def grade_tone(letter):
+    """Soft matchup for the side picked = good; the letter is already
+    flipped for unders by nba_view.grade."""
+    return {"A": "good", "B": "good", "C": "mid", "D": "bad", "F": "bad"}.get(letter, "na")
+
+
+def card_data(row, stat, side, his_line, chance, fair, trend_vals, h2h_vals, tags="",
+              grade_text="—", overall="—"):
     line, src = card_line(row, stat, his_line)
     dk = ((row.get("line_pull") or {}).get(stat) or {}).get("line")
+    model = chance
+    basis = "model"
+    if src == "DK":
+        f = dk_fair(row, stat, side)
+        if f is not None:
+            chance, fair, basis = f, fair_price(f), "dk"
     return {"pid": row.get("pid"), "name": row.get("name") or "", "team": row.get("team") or "",
             "opp": row.get("opp") or "", "min": row.get("min"), "status": row.get("status"),
             "tags": tags.strip(" ·"), "proj": (row.get("mu") or {}).get(stat),
             "dk": dk, "usual": his_line, "line": line, "line_src": src, "side": side,
-            "chance": chance, "fair": fair,
+            "chance": chance, "fair": fair, "basis": basis, "model": model,
+            "grade": grade_text or "—", "overall": overall or "—",
             "chips": chips(trend_vals, h2h_vals, line, side) if line is not None else []}
 
 
@@ -88,11 +142,16 @@ def html(c, stat_label):
            else "No line")
     src = ' <span class="lc-c-src">DK line</span>' if c["line_src"] == "DK" else ""
     ch = c["chance"]
-    pill = (f'<div class="lc-c-pill lc-{tone(ch)}"><b>{100 * ch:.0f}%</b>'
-            f'<span>worth it at {e(c["fair"] or "—")}</span></div>' if ch is not None
-            else '<div class="lc-c-pill lc-na"><b>—</b><span>no chance</span></div>')
+    if ch is None:
+        pill = '<div class="lc-c-pill lc-na"><b>—</b><span>no chance</span></div>'
+    else:
+        basis = ("DK fair" if c.get("basis") == "dk" else "our model")
+        sub = (f'<i>model {100 * c["model"]:.0f}%</i>' if c.get("basis") == "dk"
+               and c.get("model") is not None else "")
+        pill = (f'<div class="lc-c-pill lc-{tone(ch)}"><em>{basis}</em><b>{100 * ch:.0f}%</b>'
+                f'<span>worth it at {e(c["fair"] or "—")}</span>{sub}</div>')
     chip_html = "".join(
-        f'<div class="lc-c-chip lc-{tone(r)}"><span>{e(lab)}</span>'
+        f'<div class="lc-c-chip lc-{tone(r, k)}"><span>{e(lab)}</span>'
         f'<b>{"—" if r is None else f"{100 * r:.0f}%"}</b>'
         f'<i>{k} g</i></div>' for lab, r, k in c["chips"])
     return (
@@ -110,8 +169,26 @@ def html(c, stat_label):
         f'<div class="lc-c-nums"><div><span>Proj</span><b>{_num(c["proj"])}</b></div>'
         f'<div><span>DK line</span><b>{_num(c["dk"])}</b></div>'
         f'<div><span>His usual</span><b>{_num(c["usual"])}</b></div></div>'
+        + _grade_html(c)
+        +
         f'<div class="lc-c-chips">{chip_html}</div>'
         f'</div>')
+
+
+def _grade_html(c):
+    """The matchup strip: the Def-vs-pos letter (colored for the side
+    picked), its size / rank text, and the defense's overall rank."""
+    g = c.get("grade") or "—"
+    letter = grade_letter(g)
+    if not letter:
+        return ('<div class="lc-c-grade"><span class="lc-c-gl lc-na">—</span>'
+                '<span>No matchup grade</span></div>')
+    head, _sep, rest = g.partition(" · ")
+    od = c.get("overall")
+    return (f'<div class="lc-c-grade"><span class="lc-c-gl lc-{grade_tone(letter)}">'
+            f'{escape(head)}</span><span>Def vs pos {escape(rest)}</span>'
+            + (f'<span class="lc-c-od">Overall D {escape(str(od))}</span>' if od and od != "—"
+               else "") + '</div>')
 
 
 def css(color):
@@ -142,11 +219,16 @@ def css(color):
 .lc-c-pill{{display:grid;justify-items:center;padding:6px 10px;border-radius:10px;min-width:84px;}}
 .lc-c-pill b{{font-size:1.25rem;line-height:1.1;}}
 .lc-c-pill span{{font-size:.68rem;opacity:.9;white-space:nowrap;}}
+.lc-c-pill em{{font-size:.6rem;font-style:normal;text-transform:uppercase;letter-spacing:.06em;opacity:.75;}}
+.lc-c-pill i{{font-size:.62rem;font-style:normal;opacity:.65;white-space:nowrap;}}
 .lc-c-nums{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:{c['bg']};
   border-radius:10px;padding:8px 10px;}}
 .lc-c-nums div{{display:grid;justify-items:center;}}
 .lc-c-nums span{{font-size:.68rem;color:{c['text_muted']};text-transform:uppercase;letter-spacing:.06em;}}
 .lc-c-nums b{{font-size:1.05rem;color:{c['text']};font-variant-numeric:tabular-nums;}}
+.lc-c-grade{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;color:{c['text_muted']};}}
+.lc-c-gl{{font-weight:800;font-size:.95rem;border-radius:6px;padding:1px 8px;min-width:30px;text-align:center;}}
+.lc-c-od{{margin-left:auto;font-size:.74rem;}}
 .lc-c-chips{{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}}
 .lc-c-chip{{display:grid;justify-items:center;border-radius:8px;padding:5px 2px;}}
 .lc-c-chip span{{font-size:.66rem;opacity:.85;}}

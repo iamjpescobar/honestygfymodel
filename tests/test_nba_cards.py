@@ -11,6 +11,12 @@ Plain script — exits non-zero on failure. No network.
 Negative controls, confirmed red by exit code when written (rule 4):
   - a window with no games read as 0% -> "no games: a dash, never 0%" fails
   - unders counted like overs -> "an under hits below the line" fails
+  - (12-11 later) the pill keeping our model's chance at DK's line -> "at
+    DraftKings' line the pill is DK's fair chance" fails
+  - a 1-game window colored like a real one -> "fewer than 3 games:
+    shown, but neutral" fails
+  - (12-11 grades) any text read as a letter -> "the grade filter reads
+    the letter, and '—' is no grade" fails
 """
 import sys
 from pathlib import Path
@@ -54,10 +60,39 @@ check("the card shows the line, the DK tag, the chance pill and the flags",
 check("no chance: the pill says so", "no chance" in c.html(dict(d, chance=None), "Points"))
 check("tones: 60%+ good, 40-60 mid, under 40 bad, missing na",
       [c.tone(x) for x in (0.6, 0.5, 0.39, None)] == ["good", "mid", "bad", "na"])
+# 12-11 later: DK's fair chance at DK's line; neutral chips on tiny samples
+pr = dict(row, line_pull={"pts": {"raw": 22.0, "line": 23.5, "over": -110, "under": -110}})
+check("DK's no-vig chance from both prices", abs(c.dk_fair(pr, "pts", "Over") - 0.5) < 1e-9
+      and c.dk_fair(row, "pts", "Over") is None)
+dd = c.card_data(pr, "pts", "Over", 21.5, 0.44, "+127", tv, [], "")
+check("at DraftKings' line the pill is DK's fair chance, our model's in small print",
+      dd["basis"] == "dk" and abs(dd["chance"] - 0.5) < 1e-9 and dd["model"] == 0.44
+      and "DK fair" in c.html(dd, "Points") and "model 44%" in c.html(dd, "Points"))
+du = c.card_data({"mu": {"pts": 20}}, "pts", "Over", 21.5, 0.44, "+127", tv, [], "")
+check("at his usual line the pill stays our model's", du["basis"] == "model" and du["chance"] == 0.44)
+check("fewer than 3 games: shown, but neutral",
+      c.tone(1.0, 1) == "na" and c.tone(1.0, 3) == "good"
+      and 'lc-na"><span>H2H</span><b>100%</b>' in c.html(c.card_data(
+          row, "pts", "Over", 21.5, 0.5, "+100", tv, [("h", 30, "REG")], ""), "Points"))
+check("the grade filter reads the letter, and '—' is no grade",
+      c.grade_letter("A- · +17% (25th vs C · 22 g)") == "A" and c.grade_letter("F+ · x") == "F"
+      and c.grade_letter("—") is None and c.grade_letter("") is None)
+dg = c.card_data(row, "pts", "Over", 21.5, 0.5, "+100", tv, [], "",
+                 "A- · +17% (25th vs C · 22 g)", "19th")
+hg = c.html(dg, "Points")
+check("the card shows the matchup letter, its size / rank and Overall D",
+      'lc-c-gl lc-good">A-</span>' in hg and "Def vs pos +17% (25th vs C · 22 g)" in hg
+      and "Overall D 19th" in hg)
+check("no grade: the card says so", "No matchup grade" in c.html(
+    c.card_data(row, "pts", "Over", 21.5, 0.5, "+100", tv, []), "Points"))
 page = (ROOT / "app" / "views" / "NBA_Props.py").read_text()
 check("NBA Props opens on Cards with the table one tap away",
       'st.segmented_control("View", ["Cards", "Table"], default="Cards"' in page
       and "_cards.html(_cards.card_data(" in page and "Full table — type your book's prices" in page)
+check("the cards filter by game (the Game box), by grade for the side picked, and by count",
+      'gsel == "All games" or r["game"] == gsel' in page
+      and "_cards.grade_letter(nv.grade(r, stat, side)) in _gsel" in page
+      and '"Top 30", "Top 60", "Everyone"' in page)
 
 print(f"\n{len(fails)} failed" if fails else "\nall passed")
 sys.exit(1 if fails else 0)
