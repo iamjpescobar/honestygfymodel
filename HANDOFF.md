@@ -154,6 +154,29 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — NFL Projections gets PLAYER CARDS (visual pass #3, NFL): the shared card layout for football in place of the plain top-5 boxes — projection on the pill (no book price in the free feed), season average, matchup multiplier + implied points, hit-rate chips at the half-point nearest his projection. 2026-12-11 (8)
+
+- engines/nfl_cards.py (pure): line_near (74.2 -> 74.5), chips L3/L5/Season/H2H from
+  the player's game log (H2H matched on the log's FULL team name — nfl_projection rows now
+  carry "_opp_name"), card(). Markets the log does not carry (carries, attempts,
+  completions, QB rate markets) show "—" chips, never a guess. Anytime TD: chance + fair
+  price on the pill, chips = games he scored.
+- engines/nba_cards.html: optional c["pill_text"/"pill_label"/"pill_sub"] (projection pill),
+  c["bet_text"], c["strip"] (a sport's own matchup line). NBA/NHL cards unchanged.
+- NFL_Projections: "Cards to show" Top 12 / Top 24 / Everyone, sorted as the board; the
+  table and "check a prop at your price" are below as before.
+- tests/test_nfl_cards.py (controls: H2H on abbreviation only -> red; chip guessed for a
+  market not in the log -> red). test_nfl_projection's name-key check now guards the new path.
+- HOTFIX in this batch: NBA Props and NHL Model crashed on Render with "SyntaxError: f-string:
+  unterminated string" in nba_cards.py — a quote nested inside an f-string is Python 3.12+
+  only and Render runs 3.11 (the sandbox runs 3.13, so every test passed). The card's sub line
+  is now built outside the f-string. NEW tests/test_py311_syntax.py compiles every .py with
+  python3.11 when present, else a token check for that construct (control: the 12-11 line in a
+  temp file -> red on both paths). Write f-strings 3.11-safe.
+- Next on the visual plan: Bet Finder results as cards, then the slate home screen.
+
+---
+
 ## PICK UP HERE — NHL Model gets SKATER CARDS (visual pass #3, NHL): the NBA card layout for hockey — one market at a time, DK's fair chance when DK posts that exact line, chips from his own games, the matchup letter; filters for game / market / grade / count. 2026-12-11 (7)
 
 engines/nhl_cards (pure) builds card dicts for engines/nba_cards.html,
@@ -545,39 +568,3 @@ scratch counted.
 
 ---
 
-## PICK UP HERE — The matchup letter follows THIS SEASON'S rank vs his position (HOF's way), with the games behind it: "A+ · +17% (30th vs PF · 5 g)"; positions from ESPN depth charts. 2026-10-30 (2)
-
-Izzy (10-30, CHA @ WSH): "On HOF Naz has A+ but ours is a C+ — why can't we
-get them like that?" Two causes, measured on the 01:48 build:
-1. Naz Reid: ESPN's ROSTER lists him C, so he was graded vs C (WAS 9th-most
-   allowed to C); HOF lists him PF (WAS 30th vs PF = softest). FIXED (same
-   batch): nba_precompute.fetch_depth_slots reads all 30 ESPN team DEPTH
-   CHARTS ({base}/teams/{id}/depthcharts) and nba_context.depth_slots maps
-   pid -> PG/SG/SF/PF/C (a player at two slots keeps the higher; athletes
-   by id or by $ref link); positions5(slots) puts the depth slot FIRST, then
-   an ESPN five-position label, then the play-style rule. Log: "... N from
-   ESPN depth charts (M listed)". FORMAT NOT VERIFIED from here (ESPN is
-   blocked in the sandbox): if M is 0 on the next nightly, the depth-chart
-   JSON differs — read the probe, fix depth_slots; until then everything
-   falls back to the play-style positions (no broken letters).
-2. THE REAL BUG: the letter was reliability_grade's (shrunk for thin
-   samples). Anthony Davis read "C · +0% (30th vs PF)" — CHA allowed PFs
-   34.2 pts/g this season, +16.7% vs league, rank softest — because PF
-   split-half reliability is 0.00 and last season's weight 0.0, so the
-   letter AND the size collapsed to C / 0% while the printed rank said
-   softest. A letter contradicting its own rank.
-
-**Now (defense_matchup.card):** basis = this season ("cur") once a game is
-played, else last season, else the blend; letter = grade_pm(rank, of) on
-that basis (fifteen steps); size "effect_pct" = vs_league_pct on that basis;
-"games" = games it rests on. The shrunk letter / reliability stay on the
-card as "blend_grade" / "grade_reliability" / "blend" / "blend_rank".
-Every league's position cards (NBA five positions, NHL C/W/D, NFL) follow.
-Labels: "A+ · +17% (30th vs PF · 5 g)" (nba_context grade_rank, Bet
-Finder); "±0%" instead of "-0%". The by-letter check in the nightly
-(MATCHUP GRADE) keeps measuring whether these letters separate.
-
-Tests: test_defense_matchup / test_grade_reliability / test_overall_rank
-rewritten to the rule; test_nba_depth_positions. Controls red: letter taken
-from the shrunk grade; games count dropped from the label; depth slots
-ignored; a twice-listed player keeping the lower slot.

@@ -141,12 +141,22 @@ def html(c, stat_label):
     status = (f'<span class="lc-c-status">{e(str(c["status"]))}</span>' if c.get("status")
               else "")
     tags = f'<span class="lc-c-tags">{e(c["tags"])}</span>' if c.get("tags") else ""
+    # built outside the f-string: quotes nested inside an f-string are
+    # Python 3.12+ only, and Render runs 3.11 (12-11 crash on NBA Props)
+    sub = c.get("sub") or f'{c["team"]} vs {c["opp"]} · ~{_num(c["min"], 0)} min'
     side_word = "Over" if c["side"] == "Over" else "Under"
     bet = (f'{side_word} {_num(c["line"])} {e(stat_label)}' if c["line"] is not None
            else "No line")
+    if c.get("bet_text"):
+        bet = e(c["bet_text"])
     src = ' <span class="lc-c-src">DK line</span>' if c["line_src"] == "DK" else ""
     ch = c["chance"]
-    if ch is None:
+    if c.get("pill_text"):
+        # 12-11 (NFL): no book price to price against — the pill carries
+        # the projection itself
+        pill = (f'<div class="lc-c-pill lc-na"><em>{e(c.get("pill_label") or "Proj")}</em>'
+                f'<b>{e(c["pill_text"])}</b><span>{e(c.get("pill_sub") or "")}</span></div>')
+    elif ch is None:
         pill = '<div class="lc-c-pill lc-na"><b>—</b><span>no chance</span></div>'
     else:
         basis = ("DK fair" if c.get("basis") == "dk" else "our model")
@@ -167,7 +177,7 @@ def html(c, stat_label):
         f'onerror="this.style.display=\'none\'"/></div>'
         f'<div class="lc-c-who"><div class="lc-c-name">{e(c["name"])}</div>'
         f'<div class="lc-c-bet">{bet}{src}</div>'
-        f'<div class="lc-c-sub">{e(c.get("sub") or f"{c['team']} vs {c['opp']} · ~{_num(c['min'], 0)} min")}</div>'
+        f'<div class="lc-c-sub">{e(sub)}</div>'
         + (f'<div class="lc-c-flags">{status}{tags}</div>' if (status or tags) else "")
         + f'</div>{pill}</div>'
         f'<div class="lc-c-nums">{nums_html}</div>'
@@ -179,7 +189,10 @@ def html(c, stat_label):
 
 def _grade_html(c):
     """The matchup strip: the Def-vs-pos letter (colored for the side
-    picked), its size / rank text, and the defense's overall rank."""
+    picked), its size / rank text, and the defense's overall rank — or a
+    sport's own matchup line (c["strip"], NFL)."""
+    if c.get("strip"):
+        return f'<div class="lc-c-grade"><span>{escape(c["strip"])}</span></div>'
     g = c.get("grade") or "—"
     letter = grade_letter(g)
     if not letter:

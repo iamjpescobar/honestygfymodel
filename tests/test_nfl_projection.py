@@ -363,10 +363,11 @@ check("neither is appended to a list any more",
 
 # A card key must not be a player's name: names are not unique, and a
 # duplicate key takes the whole page down rather than drawing one card
-# badly.
+# badly. Since 12-11 the cards are plain HTML (engines/nfl_cards) with no
+# widget key at all; the check stays so a keyed-by-name card never returns.
 _view = (ROOT / "app" / "views" / "NFL_Projections.py").read_text()
-check("projection cards are keyed by position, not by player name",
-      "nfl_proj_{_i}" in _view and 'nfl_proj_{r["Player"]}' not in _view)
+check("projection cards are never keyed by player name",
+      'nfl_proj_{r["Player"]}' not in _view and "_fc.card(r, market)" in _view)
 
 # THE EXIT GATE MUST BE THE LAST THING IN THIS FILE. Checks appended
 # below it would record into `failures` after the only code that reads

@@ -377,6 +377,8 @@ def projection_rows(games, league, market):
                                 ("Rushing yards", "Carries") else proj.get("rec_matchup")),
                     "Implied pts": implied,
                     "_p": p, "_proj": proj, "_note": note,
+                    # the log's "opp" is the full display name (H2H chip)
+                    "_opp_name": g.get(other) or "",
                     "_window": g.get("window") or "", "_final": g.get("status") == "final",
                 })
     out.sort(key=lambda r: -(r["Proj"] if r["Proj"] is not None else -1))

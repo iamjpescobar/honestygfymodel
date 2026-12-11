@@ -141,35 +141,21 @@ else:
                 f'text-transform:uppercase; font-size:var(--lc-text-caption); '
                 f'margin:var(--lc-space-lg) 0 var(--lc-space-sm);">'
                 f'Top of the board — {market}</div>', unsafe_allow_html=True)
-            # KEYED BY POSITION IN THE LIST, not by name. A player's name
-            # is not unique — the league has had two Michael Thomases and
-            # two Josh Allens — and Streamlit raises on a duplicate key,
-            # which takes the WHOLE page down rather than drawing one card
-            # oddly. A board bug should never be able to do that.
-            for _i, r in enumerate(rows[:5]):
-                with card(f'nfl_proj_{_i}'):
-                    unit = "%" if MARKETS[market][1] == "%" else ""
-                    st.markdown(
-                        f'<div style="display:flex; justify-content:space-between; '
-                        f'align-items:baseline; gap:10px; flex-wrap:wrap;">'
-                        f'<div style="font-weight:800; font-size:var(--lc-text-body-lg);">'
-                        f'{r["Player"]} <span style="color:{COLOR["text_faint"]}; '
-                        f'font-size:var(--lc-text-tiny);">{r["Pos"]} · {r["Team"]} '
-                        f'vs {r["Opp"]} · {r["_window"]} · {r["GP"]} GP</span></div>'
-                        f'<div style="font-family:\'JetBrains Mono\',monospace; '
-                        f'font-size:1.3rem; font-weight:800; color:{_ACCENT};">'
-                        f'{r["Proj"]:g}{unit}</div></div>'
-                        f'<div style="color:{COLOR["text_muted"]}; '
-                        f'font-size:var(--lc-text-small); line-height:1.7;">'
-                        f'{why(r, market)}</div>', unsafe_allow_html=True)
-                    chips = []
-                    if r.get("Status"):
-                        chips.append(badge(r["Status"], "bad"))
-                    if (r.get("_proj") or {}).get("unadjusted"):
-                        chips.append(badge("no opponent sample — unadjusted", "neutral"))
-                    if chips:
-                        st.markdown(" ".join(chips), unsafe_allow_html=True)
-
+            # 12-11 (engines/nfl_cards): the shared player-card layout —
+            # face, projection, season average, matchup, hit-rate chips
+            from engines import nba_cards as _nc
+            from engines import nfl_cards as _fc
+            _ncnt = st.selectbox("Cards to show", ["Top 12", "Top 24", "Everyone"],
+                                 key="nfl_proj_cards")
+            _cap = {"Top 12": 12, "Top 24": 24}.get(_ncnt)
+            _crow = rows[:_cap] if _cap else rows
+            st.markdown(_nc.css(COLOR) + '<div class="lc-cards">'
+                        + "".join(_nc.html(_fc.card(r, market), market) for r in _crow)
+                        + "</div>", unsafe_allow_html=True)
+            st.caption("Chips = how often he cleared the half-point line nearest his projection "
+                       "(last 3, last 5, the season, vs tonight's opponent) from his game log; "
+                       "carries / attempts / completions are not in the log and show —. No "
+                       "sportsbook price for NFL props in the free feed — check your book's.")
             cols = ["Player", "Pos", "Team", "Opp", "Status", "GP", "Proj"] + _EXTRA[market]
             df = pd.DataFrame([{c: r.get(c) for c in cols} for r in rows])
             df = df.dropna(axis=1, how="all")
