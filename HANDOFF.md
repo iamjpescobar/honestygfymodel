@@ -154,6 +154,34 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Visual plan finished: Bet Finder verdict cards, a "Tonight's slate" hero on Home (NBA / NHL / NFL), plus three fixes from Izzy's live screenshots (NHL season chip read 7500%, "O2.5" read as "02.5", NFL "Active" tagged yellow) and actions/cache v5. 2026-12-12
+
+- FIX engines/nhl_cards: the nightly ships season rates in PERCENT (nhl_precompute._rate,
+  75.0 = 75%); the chip divided by nothing -> "7500%". Now /100. The test fixture had used
+  0.55 (a share), which is how it slipped — fixture now 55.0, plus a check that the precompute
+  really ships percent. Market labels "Shots on goal over 2.5" (an O in the mono font read 0).
+- FIX engines/nba_cards: QUIET_STATUS (active / healthy / available / probable) is not a flag.
+- engines/verdict_cards.py (pure): every typed price on Bet Finder as a card — the call (SKIP
+  for no value), your price / worth it at / edge, and a bar of our chance against what your
+  price needs, tinted in the call's colour only when our chance clears it (a CHECK never wears a
+  bet colour). Footer: Def vs pos, book, our model, stake, DK-fair / anchored basis; the guard
+  note. Players AND game lines; "Full numbers table" expander keeps every column. Adds no number.
+- engines/slate_home.py (pure) + Home._render_slate (first on Home): every NBA / NHL game
+  tonight and the NFL week as tiles — logos, time (LIVE + clock in progress), split win-chance
+  bar, projected score + total, market's chance when a moneyline is posted. NO pick / lean /
+  edge colour: these game models have not beaten the market (no false STRONG). Disk only
+  (slate_guard / nfl_week; rule 5). Jump links to NBA Props / NHL Model / NFL Projections. The
+  MLB best-games card stays quiet when MLB has no slate and the slate hero drew games.
+- Tests: test_verdict_cards (controls: bar always "ahead"; SKIP shown as a dash),
+  test_slate_home (controls: finals kept; missing chance shown as 50%), test_nhl_cards /
+  test_nfl_cards additions (controls: no /100; empty QUIET_STATUS). test_best_games: the hero
+  may be the slate or MLB's (both forward-looking), still above last night (control: last night
+  moved first -> red). test_live_injuries exempts Home (team numbers only; no network on Home).
+- .github/workflows/nightly-data.yml: actions/cache@v4 -> v5 (Node 24; same inputs).
+- The visual plan (cards on NBA / NHL / NFL / Bet Finder, compact tops, slate home) is DONE.
+
+---
+
 ## PICK UP HERE — NFL Projections gets PLAYER CARDS (visual pass #3, NFL): the shared card layout for football in place of the plain top-5 boxes — projection on the pill (no book price in the free feed), season average, matchup multiplier + implied points, hit-rate chips at the half-point nearest his projection. 2026-12-11 (8)
 
 - engines/nfl_cards.py (pure): line_near (74.2 -> 74.5), chips L3/L5/Season/H2H from
@@ -537,34 +565,6 @@ rank) predicts points vs the projection; in the letter only if it beats.
 Tests: test_nba_research. Controls red: axes assumed fixed; a blocked shot
 credited to the blocker; a defense counting its own shots; zone ranks
 reversed.
-
----
-
-## PICK UP HERE — NBA late scratches now move their teammates: a player ruled Out after the nightly is dropped AND his teammates get the tested teammate-out bump, on every NBA page. 2026-10-30 (3)
-
-Izzy (10-30): "feed the NBA the news DraftKings has". Before this, the live
-injury overlay (engines/live_injuries, LIVE_TTL 600 s) took a late scratch
-off the board, but his teammates kept their morning numbers while the book
-moved their lines.
-
-**Now:** live_injuries.overlay keeps each removed NBA row as
-g["{side}_out_live_rows"] = [{pid, name, min, mu}]. nba_view.load() calls
-nba_context.late_out_bump(rows, outs, model["context"]) per side: the SAME
-bump() the nightly uses for players already out (ctx["out"], fitted and
-tested), with the scratch's projected minutes / stats as the absence. A
-scratch under ROT_MIN moves nobody; a stat with no fitted bump stays put;
-combos are re-summed from their parts; each moved row gets late_news and a
-why note "<name> ruled out since this morning: pts +x%". Pages through
-nv.load(): Live, NBA, Next Man Up, First Basket, Milestones, Bet Finder,
-Long Shots, NBA Sim, NBA Trends, NBA Props. Chances are recomputed from mu
-at view time, so they follow.
-
-NOT measured separately: the bump's size is the nightly's tested one; the
-late-news path just applies it at the right time. Confirmed starters /
-minutes from the book are NOT fed yet — measure value first.
-
-Tests: test_nba_late_news. Controls red: bump not applied; a deep-bench
-scratch counted.
 
 ---
 

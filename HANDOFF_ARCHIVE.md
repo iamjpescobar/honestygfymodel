@@ -10,6 +10,37 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — NBA late scratches now move their teammates: a player ruled Out after the nightly is dropped AND his teammates get the tested teammate-out bump, on every NBA page. 2026-10-30 (3)
+
+Izzy (10-30): "feed the NBA the news DraftKings has". Before this, the live
+injury overlay (engines/live_injuries, LIVE_TTL 600 s) took a late scratch
+off the board, but his teammates kept their morning numbers while the book
+moved their lines.
+
+**Now:** live_injuries.overlay keeps each removed NBA row as
+g["{side}_out_live_rows"] = [{pid, name, min, mu}]. nba_view.load() calls
+nba_context.late_out_bump(rows, outs, model["context"]) per side: the SAME
+bump() the nightly uses for players already out (ctx["out"], fitted and
+tested), with the scratch's projected minutes / stats as the absence. A
+scratch under ROT_MIN moves nobody; a stat with no fitted bump stays put;
+combos are re-summed from their parts; each moved row gets late_news and a
+why note "<name> ruled out since this morning: pts +x%". Pages through
+nv.load(): Live, NBA, Next Man Up, First Basket, Milestones, Bet Finder,
+Long Shots, NBA Sim, NBA Trends, NBA Props. Chances are recomputed from mu
+at view time, so they follow.
+
+NOT measured separately: the bump's size is the nightly's tested one; the
+late-news path just applies it at the right time. Confirmed starters /
+minutes from the book are NOT fed yet — measure value first.
+
+Tests: test_nba_late_news. Controls red: bump not applied; a deep-bench
+scratch counted.
+
+---
+
+---
+
+
 ## PICK UP HERE — The matchup letter follows THIS SEASON'S rank vs his position (HOF's way), with the games behind it: "A+ · +17% (30th vs PF · 5 g)"; positions from ESPN depth charts. 2026-10-30 (2)
 
 Izzy (10-30, CHA @ WSH): "On HOF Naz has A+ but ours is a C+ — why can't we

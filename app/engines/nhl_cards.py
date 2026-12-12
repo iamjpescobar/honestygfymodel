@@ -23,11 +23,11 @@ MARKETS = (("sog2", "Shots on goal", 1.5, "sog", "sog2_rate"),
            ("sog4", "Shots on goal", 3.5, "sog", None),
            ("pt1", "Points", 0.5, "pts", "pt1_rate"),
            ("g1", "Goals", 0.5, "g", None))
-LABELS = [f"{lab} O{ln:g}" for _k, lab, ln, _s, _r in MARKETS]
+LABELS = [f"{lab} over {ln:g}" for _k, lab, ln, _s, _r in MARKETS]
 
 
 def market(label):
-    return next(m for m in MARKETS if f"{m[1]} O{m[2]:g}" == label)
+    return next(m for m in MARKETS if f"{m[1]} over {m[2]:g}" == label)
 
 
 def chips(log, line, stat, opp_keys, season_rate, gp):
@@ -39,6 +39,10 @@ def chips(log, line, stat, opp_keys, season_rate, gp):
     for lab, n in (("L5", 5), ("L10", 10)):
         r, k = nc.hit_rate(vals[-n:], line)
         out.append((lab, r, k))
+    # the nightly ships the season rate in PERCENT (nhl_precompute._rate:
+    # 75.0 = 75%) — the chip wants a share (12-12: chips read "7500%")
+    if season_rate is not None:
+        season_rate = season_rate / 100.0
     out.append(("Season", season_rate, gp or 0) if season_rate is not None else ("Season", None, 0))
     return out
 

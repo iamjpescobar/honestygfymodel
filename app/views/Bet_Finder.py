@@ -739,8 +739,14 @@ else:
                 n_bet = sum(1 for x in res if x["call"] == "BET")
                 st.markdown(f"**{n_bet} BET{'s' if n_bet != 1 else ''}** out of "
                             f"{len(res)} price{'s' if len(res) != 1 else ''} typed")
-                _results_table(res, key=f"bf_res_{ed_key}")
-                _notes(res)
+                # 12-12 (engines/verdict_cards): each typed price as a card —
+                # the call, your price vs worth-it, and our chance against the
+                # chance your price needs; every column stays in the table
+                from engines import verdict_cards as _vc
+                st.markdown(_vc.css(COLOR) + _vc.html(res, labels[stat], mv.TIER_STYLE),
+                            unsafe_allow_html=True)
+                with st.expander("Full numbers table"):
+                    _results_table(res, key=f"bf_res_{ed_key}")
                 if n_bet and st.button("Add these BETs to tonight's card",
                                        key=f"bf_add_{ed_key}"):
                     k = _add_to_card(res, sport, game_label, labels[stat])
@@ -813,8 +819,14 @@ else:
                                      line=0.0, side=it["name"], **j))
             lres.sort(key=lambda x: (bf.CALL_ORDER[x["tier"]], -x["edge"]))
             if lres:
-                _results_table(lres, key=f"bf_lres_{lk}", line_col=False)
-                _notes(lres)
+                from engines import verdict_cards as _vc
+                st.markdown(_vc.css(COLOR) + _vc.html(
+                    [dict(x, side=None, line=None, line_label="Game line",
+                          worth=x.get("worth") if x.get("worth") is not None
+                          else mm.fair_american(x["chance"])) for x in lres],
+                    "Game line", mv.TIER_STYLE), unsafe_allow_html=True)
+                with st.expander("Full numbers table"):
+                    _results_table(lres, key=f"bf_lres_{lk}", line_col=False)
                 if any(x["call"] == "BET" for x in lres) and st.button(
                         "Add these BETs to tonight's card", key=f"bf_ladd_{lk}"):
                     k = _add_to_card(lres, sport, game_label, "game line")

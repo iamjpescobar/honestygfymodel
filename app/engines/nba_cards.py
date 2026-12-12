@@ -29,6 +29,9 @@ GOOD, MID = 0.60, 0.40          # chip / pill colors: 60%+ green, 40-60 amber, u
 MIN_CHIP_GAMES = 3              # fewer games: shown, but neutral (one game proves nothing)
 
 
+QUIET_STATUS = {"active", "healthy", "available", "probable", "-", "—"}
+
+
 def hit_rate(values, line, side="Over"):
     """(share of games that cleared, games) or (None, 0) with no games."""
     vals = [v for v in values if v is not None]
@@ -138,7 +141,10 @@ def html(c, stat_label):
     nums = c.get("nums") or [("Proj", _num(c["proj"])), ("DK line", _num(c["dk"])),
                              ("His usual", _num(c["usual"]))]
     nums_html = "".join(f'<div><span>{e(k)}</span><b>{e(str(v))}</b></div>' for k, v in nums)
-    status = (f'<span class="lc-c-status">{e(str(c["status"]))}</span>' if c.get("status")
+    # "Active" / "Healthy" is the normal case, not a flag (12-12: NFL cards
+    # showed a yellow "Active" tag)
+    status = (f'<span class="lc-c-status">{e(str(c["status"]))}</span>'
+              if c.get("status") and str(c["status"]).strip().lower() not in QUIET_STATUS
               else "")
     tags = f'<span class="lc-c-tags">{e(c["tags"])}</span>' if c.get("tags") else ""
     # built outside the f-string: quotes nested inside an f-string are

@@ -502,7 +502,55 @@ def _goto_sport(sport, page_title, key, label):
 # ----------------------------------------------------------------------
 # Sections
 # ----------------------------------------------------------------------
-def _render_best_games():
+def _render_slate():
+    """TONIGHT'S SLATE (12-12, engines/slate_home) — every NBA and NHL game
+    tonight and this week's NFL games as tiles: logos, time, the model's
+    win chance and projected score, the market's chance when posted.
+
+    No pick and no edge colour: these game models have not beaten the
+    market on the graded record, so the tile shows the numbers the game
+    pages already print and nothing that reads as a call. Off disk only
+    (rule 5): slate_guard for NBA / NHL, nfl_week for the NFL week.
+    Returns how many games it drew, so the MLB hero below can stay quiet
+    out of season.
+    """
+    from engines import slate_home as sh
+    from engines.nfl_week import load_week
+    secs, n = [], 0
+    for lg, sport, page, label in (("nba", "NBA", "Props", "Open NBA Props"),
+                                   ("nhl", "NHL", "Model", "Open NHL Model")):
+        try:
+            games, _d, _cur = load_slate(lg)
+        except Exception:  # noqa: BLE001
+            games = []
+        ts = sh.tiles(lg, games)
+        if ts:
+            secs.append((sport, ts, page, label))
+    try:
+        payload, state = load_week()
+    except Exception:  # noqa: BLE001
+        payload, state = None, "missing"
+    nfl = sorted(sh.tiles("nfl", (payload or {}).get("games") if state == "current" else []),
+                 key=lambda t: t["sort"])
+    if nfl:
+        secs.append(("NFL", nfl, "Projections", "Open NFL Projections"))
+    if not secs:
+        return 0
+    st.markdown(_section_tag("Tonight's slate"), unsafe_allow_html=True)
+    st.markdown(sh.css(COLOR), unsafe_allow_html=True)
+    for sport, ts, page, label in secs:
+        title = "NFL — this week" if sport == "NFL" else f"{sport} — tonight"
+        st.markdown(sh.section_html(title, ts, ""), unsafe_allow_html=True)
+        _goto_sport(sport, page, f"home_slate_{sport}", f"{label} →")
+        n += len(ts)
+    st.caption("Win chance and projected score are the game model's own, as on each sport's "
+               "game page; the market's chance shows beside it once a moneyline is posted. "
+               "Not picks — these game models have not beaten the market on the graded record, "
+               "so the bets worth looking at are on the props pages.")
+    return n
+
+
+def _render_best_games(quiet_if_empty=False):
     """ITEM C — the slate's best games, at the very top of the page.
 
     RULE 10, WHICH IS WHY THIS IS THE HERO AND LAST NIGHT'S RESULTS ARE
@@ -541,6 +589,10 @@ def _render_best_games():
     """
     games, slate_date, is_current = load_slate("mlb")
 
+    if not games and quiet_if_empty:
+        # 12-12: out of season the slate hero above carries the page; an
+        # "MLB board not built yet" card on top of it reads as a fault
+        return
     if not games:
         # A CARD, NOT A BARE CAPTION.
         #
@@ -1387,7 +1439,8 @@ def render():
     # deliberately still four sections down, because a headline naming a
     # player and an outcome reads as a suggestion for tonight no matter
     # what label sits above it.
-    _render_best_games()
+    _n_slate = _render_slate()
+    _render_best_games(quiet_if_empty=bool(_n_slate))
 
     _render_pulse(record, today)
 

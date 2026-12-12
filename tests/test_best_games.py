@@ -259,8 +259,13 @@ for node in ast.walk(render):
 calls.sort()
 order = [name for _ln, name in calls]
 
-assert order and order[0] == "_render_best_games", (
-    f"the hero card must be the first thing render() draws; order was {order}")
+# 12-12: the slate hero (_render_slate — NBA / NHL / NFL games tonight)
+# may lead; it is forward-looking too, which is the property this guards.
+FORWARD = ("_render_slate", "_render_best_games")
+assert order and order[0] in FORWARD, (
+    f"a forward-looking hero must be the first thing render() draws; order was {order}")
+assert all(order.index(f) < order.index("_render_last_night") for f in FORWARD if f in order), (
+    "every forward-looking hero sits above last night's results")
 assert "_render_last_night" in order, "Home still reports last night somewhere"
 assert order.index("_render_best_games") < order.index("_render_last_night"), (
     "DESIGN RULE: past results must never sit where they could read as a "

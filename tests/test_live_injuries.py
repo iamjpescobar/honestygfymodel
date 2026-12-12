@@ -108,6 +108,11 @@ bad = []
 for p in (ROOT / "app" / "views").glob("*.py"):
     if p.name == "Results.py":
         continue
+    # Home (12-12) reads the NFL week for its slate tiles: team numbers
+    # only, no player on them for a scratch to remove — and Home makes no
+    # network calls (rule 5), which the live check would break.
+    if p.name == "Home.py":
+        continue
     src = p.read_text(encoding="utf-8")
     if re.search(r'(?<![\w.])load_slate\("nhl"\)', src) or re.search(r"(?<![\w.])load_week\(\)", src):
         bad.append(p.name)

@@ -31,10 +31,12 @@ row = {"pid": "1", "name": "Auston Matthews", "pos": "C", "exp_sog": 3.4,
        "probs": {"sog3": 0.61, "sog4": 0.35}, "ice": {"recent": 20.1}, "pp": {"unit": "PP1", "l5": 3.2},
        "dvp": {"sog": {"grade": "B+", "effect_pct": 4.0, "rank": 20, "of": 32}},
        "dvp_all": {"sog": {"rank": 12}}}
-sk = {"gp": 20, "sog3_rate": 0.55,
+# the nightly ships season rates in PERCENT (nhl_precompute._rate) — the
+# fixture must too (12-12: a 0.55 fixture hid "7500%" chips on the site)
+sk = {"gp": 20, "sog3_rate": 55.0,
       "log": [{"opp": "Boston Bruins" if i == 3 else "X", "sog": s}
               for i, s in enumerate([3, 4, 2, 5, 1, 3, 4, 2, 3, 6], 1)]}
-m25 = hc.market("Shots on goal O2.5")
+m25 = hc.market("Shots on goal over 2.5")
 c = hc.card(row, sk, m25, "TOR", "BOS", {"Boston Bruins"}, {"line": 2.5, "over": -110, "under": -110})
 check("DK's fair chance at DK's own line, our model's in small print",
       c["basis"] == "dk" and abs(c["chance"] - 0.5) < 1e-9 and c["model"] == 0.61)
@@ -47,7 +49,13 @@ ch = dict((lab, (r, k)) for lab, r, k in c["chips"])
 check("chips: H2H vs tonight's opponent, L5 / L10 from his log, season rate",
       ch["H2H"] == (0.0, 1) and ch["L5"] == (0.8, 5) and ch["L10"] == (0.7, 10)
       and ch["Season"] == (0.55, 20))
-c4 = hc.card(row, sk, hc.market("Shots on goal O3.5"), "TOR", "BOS", {"Boston Bruins"})
+check("season rate read as percent: every chip is a share between 0 and 1",
+      all(r is None or 0 <= r <= 1 for _, r, _ in c["chips"]))
+check("the precompute really ships percent (guards the fixture above)",
+      "100.0 * sum(" in (ROOT / "nhl_precompute.py").read_text())
+check("market labels spell out 'over' (an O read as a zero: 'O2.5' -> '02.5')",
+      all(" over " in lab and " O" not in lab for lab in hc.LABELS))
+c4 = hc.card(row, sk, hc.market("Shots on goal over 3.5"), "TOR", "BOS", {"Boston Bruins"})
 check("no season rate: a dash, never a guess", dict((l, (r, k)) for l, r, k in c4["chips"])[
     "Season"] == (None, 0))
 check("the matchup letter, its rank and Overall D",

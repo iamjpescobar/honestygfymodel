@@ -63,6 +63,10 @@ check("renders with an NFL headshot and the projection pill",
       "headshots/nfl/players/full/4427366.png" in h and "74.2" in h and "Proj rushing yards" in h)
 check("names are escaped", "&lt;b&gt;" in nc.html(fc.card(dict(row, Player="<b>x"), "Rushing yards"), "x"))
 
+check("'Active' is not flagged; 'Questionable' is (12-12 screenshot)",
+      "lc-c-status" not in nc.html(fc.card(dict(row, Status="Active"), "Rushing yards"), "x")
+      and "Questionable" in nc.html(fc.card(dict(row, Status="Questionable"), "Rushing yards"), "x"))
+
 src = (ROOT / "app" / "views" / "NFL_Projections.py").read_text()
 check("NFL Projections draws the cards", "_fc.card(r, market)" in src and "nfl_proj_cards" in src)
 
