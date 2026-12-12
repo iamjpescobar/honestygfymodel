@@ -53,3 +53,12 @@ showSidebarNavigation = false
 # Streamlit without putting a proxy in front of it.
 [server]
 enableStaticServing = true
+# HOLD A DROPPED SESSION FOR AN HOUR (12-12). Safari drops the connection
+# while the iPad sleeps or the tab sits in the background. Streamlit's
+# default keeps a disconnected session only 120 s, so coming back after a
+# few minutes of research started a NEW session — back on Home, every
+# filter reset (Izzy: "I rush my research to avoid it"). Within an hour the
+# same session reattaches: same page, same stat, typed prices intact.
+# Past an hour (or after a redeploy) app.py's URL memory still lands you on
+# the same page. One instance, no load balancer, so no stickiness needed.
+disconnectedSessionTTL = 3600

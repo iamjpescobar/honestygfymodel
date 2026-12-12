@@ -154,6 +154,31 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — No more getting sent Home mid-research: a dropped connection is held for an hour, and the URL remembers sport + page (?sport=NBA&page=Props) so even a brand-new session lands back where you were. 2026-12-12 (3)
+
+- THE BUG (Izzy, for weeks): researching on Props / Sim / Model, then changing the stat, sent
+  him to Home. Cause: Safari drops the websocket while the iPad sleeps or the tab is in the
+  background; Streamlit keeps a disconnected session only 120 s (server.disconnectedSessionTTL
+  default), so the next tap started a NEW session — and a new session lands on Home with every
+  widget reset. Not a page bug; it hit every page.
+- FIX 1 app/.streamlit/config.toml [server] disconnectedSessionTTL = 3600: back within an hour,
+  the same session reattaches (page, stat, typed prices intact). Streamlit 1.59 reads the
+  script-level app/.streamlit/config.toml (that is how the dark theme reaches Render); one
+  instance, no load balancer, so no stickiness needed. Memory: a held session is small.
+- FIX 2 app.py: _remember_place(sport, page) writes ?sport=&page= BEFORE each page draws (a page
+  may st.stop() part-way, so an end-of-file write would be skipped — the first version did
+  that and the test caught it). A session's FIRST run reads them back (MLB -> lc_nav_radio,
+  others -> lc_sub_<SPORT>); unknown sport -> Home; Home clears them. Only the first run reads,
+  so going Home mid-session is never undone. Touches no other query parameter.
+- tests/test_remember_place.py runs the REAL app.py in AppTest with the login stubbed
+  (controls: restore block removed; per-page writes removed; TTL line removed -> all red).
+  Also checked in a real browser: tap a page pill -> URL follows; reload (new session) ->
+  same page, not Home.
+- Not remembered past the hour: the stat / side / game boxes (they reset to defaults on a new
+  session). If that bites, the same URL mechanism can carry them.
+
+---
+
 ## PICK UP HERE — Tap a chip to see its games: on every NBA / NHL / NFL card the H2H / L5 / L10 / L20 / Season chips open into the games behind them (date or week, opponent, his number as a bar against the line, ✓ / ✗). NHL nightly now keeps each skater's WHOLE season log. 2026-12-12 (2)
 
 - engines/nba_cards: window_games (the same games chips() counts, newest first), games_html
@@ -501,37 +526,6 @@ checked in the feed). Next: a nightly re-check on this season's games as
 they grade; a triple-double correction once there are enough of them.
 
 Tests: test_nba_doubles (+6). Control red: the blend without the record.
-
----
-
-## PICK UP HERE — Double-doubles / triple-doubles on NBA Trends: his record game by game (chips per window, how he got them) and the simulator's chance tonight, read THIN (untested). 2026-11-02 (2)
-
-Izzy (11-02, needed before 7 PM): "how can I research double doubles and
-triple doubles?" Nothing on the site covered them.
-
-**engines/nba_doubles:** game_cats = how many of pts / reb / ast reached 10
-in a game (a missing stat drops the game — never 0); history from the
-shipped trend rows; how_he_got_them ("PTS+REB 5"); sim_chance = share of
-SIMULATED games with 2+ (3+) at 10+ — the same simulated game, never
-marginals multiplied (his stats rise together on big-minute nights).
-
-**Page (NBA_Trends card "Double-double / Triple-double"):** tonight's
-chance from nba_sim.simulate run for that one player in his game (game
-model mu / sds, sim links, model sizes; cached 15 min), labelled "· THIN"
-with "worth it at" (shown 1-99% only); chips Season / L20 / L10 / L5 / H2H on
-the games he HAD it (window_hit_chips with line 1.5 / 2.5 on the count of
-categories); a bar chart of categories at 10+ with the double-double mark.
-
-UNTESTED: the sim's links were tested on parlays of DIFFERENT players, not
-one player's stats together (they move together only through minutes /
-blowout / pace in the sim, so it may run LOW on doubles). Next: a
-walk-forward check of sim double-double chances vs last season's results
-(prior_season games) before the THIN label can lift; DraftKings
-double-double lines are not in our prop feed (not checked yet). Steals /
-blocks not projected or counted.
-
-Tests: test_nba_doubles. Controls red: a missing stat read as 0; the
-chance as marginals multiplied.
 
 ---
 

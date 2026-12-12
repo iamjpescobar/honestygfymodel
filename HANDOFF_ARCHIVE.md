@@ -10,6 +10,40 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Double-doubles / triple-doubles on NBA Trends: his record game by game (chips per window, how he got them) and the simulator's chance tonight, read THIN (untested). 2026-11-02 (2)
+
+Izzy (11-02, needed before 7 PM): "how can I research double doubles and
+triple doubles?" Nothing on the site covered them.
+
+**engines/nba_doubles:** game_cats = how many of pts / reb / ast reached 10
+in a game (a missing stat drops the game — never 0); history from the
+shipped trend rows; how_he_got_them ("PTS+REB 5"); sim_chance = share of
+SIMULATED games with 2+ (3+) at 10+ — the same simulated game, never
+marginals multiplied (his stats rise together on big-minute nights).
+
+**Page (NBA_Trends card "Double-double / Triple-double"):** tonight's
+chance from nba_sim.simulate run for that one player in his game (game
+model mu / sds, sim links, model sizes; cached 15 min), labelled "· THIN"
+with "worth it at" (shown 1-99% only); chips Season / L20 / L10 / L5 / H2H on
+the games he HAD it (window_hit_chips with line 1.5 / 2.5 on the count of
+categories); a bar chart of categories at 10+ with the double-double mark.
+
+UNTESTED: the sim's links were tested on parlays of DIFFERENT players, not
+one player's stats together (they move together only through minutes /
+blowout / pace in the sim, so it may run LOW on doubles). Next: a
+walk-forward check of sim double-double chances vs last season's results
+(prior_season games) before the THIN label can lift; DraftKings
+double-double lines are not in our prop feed (not checked yet). Steals /
+blocks not projected or counted.
+
+Tests: test_nba_doubles. Controls red: a missing stat read as 0; the
+chance as marginals multiplied.
+
+---
+
+---
+
+
 ## PICK UP HERE — NBA Trends gets a research section: a shot-profile court (his zones vs tonight's defense by zone, ranked), team ranks (pace, rating, paint / 3PT / FT points, rebounds), L20 / H2H windows and a minutes line. Display only. 2026-11-02
 
 Izzy (11-02, a competitor screenshot): "make our NBA research page similar

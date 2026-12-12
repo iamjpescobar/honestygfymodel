@@ -147,7 +147,41 @@ except Exception:
 # them. It sits beside the sport switcher as its own destination, and a
 # new session lands there.
 # -------------------------
+# WHERE YOU WERE survives a dropped connection (12-12). Safari drops the
+# websocket while the iPad sleeps or the tab is in the background; past the
+# server's disconnectedSessionTTL the next tap starts a NEW session, and a
+# new session used to land on Home — mid-research, every time (Izzy). The
+# sport and page now ride in the URL (?sport=NBA&page=Props, written at the
+# bottom of this file), and a new session that finds them goes straight
+# back there. Only a session's FIRST run reads them, so clicking around
+# never fights the URL. Unknown values fall through to Home.
+PLACE_SPORTS = ("MLB", "KBO", "NPB", "WNBA", "NBA", "NHL", "NFL", "UFC")
+if "lc_view" not in st.session_state:
+    _qs, _qpage = st.query_params.get("sport"), st.query_params.get("page")
+    if _qs in PLACE_SPORTS:
+        st.session_state["lc_sport_seg"] = _qs
+        st.session_state["lc_sport"] = _qs
+        st.session_state["lc_view"] = "sport"
+        if _qpage:
+            # MLB's rail nav reads lc_nav_radio; the other sports' page
+            # pills read lc_sub_<SPORT>. A page that no longer exists
+            # falls back to the sport's first page in both.
+            st.session_state["lc_nav_radio" if _qs == "MLB" else f"lc_sub_{_qs}"] = _qpage
 st.session_state.setdefault("lc_view", "home")
+
+
+def _remember_place(sport=None, page=None):
+    """Write ?sport=&page= for the page about to be drawn (nothing on Home).
+    Called BEFORE each page renders: a page may st.stop() part-way (no
+    slate yet), and a write at the end of this file would then never run.
+    Only changes what differs, and touches no other query parameter."""
+    want = {k: v for k, v in (("sport", sport), ("page", page)) if v}
+    for _k in ("sport", "page"):
+        if want.get(_k) != st.query_params.get(_k):
+            if _k in want:
+                st.query_params[_k] = want[_k]
+            elif _k in st.query_params:
+                del st.query_params[_k]
 
 # A HOME CARD CAN ASK FOR A SPORT CHANGE, and this is the only place it
 # can be granted.
@@ -722,6 +756,7 @@ if st.session_state.get("lc_view") == "home":
     st.session_state["lc_nav_radio"] = None
     st.session_state["lc_active_page"] = None
 
+    _remember_place()
     _main_col, _right_col = st.columns([8, 2])
     with _main_col:
         load_page_module("views/Home.py")
@@ -741,6 +776,7 @@ elif selected_sport == "MLB":
     active_page = st.session_state.get("lc_nav_radio") or st.session_state.get("lc_active_page")
     if active_page not in menu_titles:
         active_page = menu_titles[0] if menu_titles else None
+    _remember_place("MLB", active_page)
 
     # Layout: main content + persistent right sidebar
     main_col, right_col = st.columns([8, 2])
@@ -798,6 +834,7 @@ else:
                 st.session_state[_key] = _pick
                 st.rerun()
 
+            _remember_place(selected_sport, _active)
             _path = dict(_subpages).get(_active, _subpages[0][1])
             load_page_module(_path)
         else:
@@ -807,6 +844,7 @@ else:
             # raised a bare KeyError here and rendered a blank page with
             # no way back. Fall back to the default sport instead.
             _path = SPORT_PAGES.get(selected_sport)
+            _remember_place(selected_sport if _path else None)
             if _path:
                 load_page_module(_path)
             else:
