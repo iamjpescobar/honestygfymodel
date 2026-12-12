@@ -471,7 +471,10 @@ def skater_summaries(skaters, regular_ids):
         # (no PP time) and "column missing" never read as the same thing
         s["pptoi_n"] = sum(1 for g in gs if g.get("pptoi") is not None)
         s["log"] = [{"date": g["date"], "opp": g.get("opp"), "sog": g.get("sog"),
-                     "pts": g.get("pts"), "toi": g.get("toi")} for g in gs[-10:]]
+                     "pts": g.get("pts"), "toi": g.get("toi")} for g in gs]
+        # 12-12: the WHOLE regular season (was the last 10) — the card's H2H
+        # chip counts every game vs tonight's opponent, and every chip opens
+        # into its games. NHL Shots' "Last 10 games" table takes [-10:].
         out[pid] = s
     return out
 

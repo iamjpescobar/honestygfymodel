@@ -53,6 +53,21 @@ def chips(log, market, line, opp_keys):
     return out
 
 
+def chip_games(log, market, opp_keys):
+    """{window: [(label, value)] newest first} — the games behind each chip."""
+    read = LOG.get(market)
+    if read is None:
+        return {}
+    gs = [(g, read(g)) for g in (log or [])]
+    gs = [(g, v) for g, v in gs if v is not None]
+    lab = (lambda g: f"Wk {g.get('week')} {str(g.get('opp') or '').split(' ')[-1]}".strip())
+    out = {"L3": [(lab(g), v) for g, v in gs[-3:]][::-1],
+           "L5": [(lab(g), v) for g, v in gs[-5:]][::-1],
+           "Season": [(lab(g), v) for g, v in gs][::-1],
+           "H2H": [(lab(g), v) for g, v in gs if str(g.get("opp")) in opp_keys][::-1]}
+    return out
+
+
 def card(row, market, unit=""):
     p = row.get("_p") or {}
     proj = row.get("Proj")
@@ -88,4 +103,6 @@ def card(row, market, unit=""):
                      ("GP", f"{row.get('GP') or 0:.0f}")],
             "strip": strip or "No matchup sample yet",
             "chips": chips(p.get("log"), market, line,
-                           {x for x in (row.get("_opp_name"), row.get("Opp")) if x})}
+                           {x for x in (row.get("_opp_name"), row.get("Opp")) if x}),
+            "chip_games": chip_games(p.get("log"), market,
+                                     {x for x in (row.get("_opp_name"), row.get("Opp")) if x})}

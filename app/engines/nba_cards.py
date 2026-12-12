@@ -62,6 +62,41 @@ def chips(trend_vals, h2h_vals, line, side="Over"):
     return out
 
 
+def window_games(trend_vals, h2h_vals):
+    """{window: [(game label, value), ...] newest first} — the games behind
+    each chip (12-12: tap a chip to see them). Same games chips() counts."""
+    reg = [(lb, v) for lb, v, t in trend_vals if t != "PRE" and v is not None]
+    out = {"H2H": [(lb, v) for lb, v, _t in h2h_vals if v is not None][::-1]}
+    for lab, n in WINDOWS:
+        if lab != "H2H":
+            out[lab] = (reg[-n:] if n else reg)[::-1]
+    return out
+
+
+def _cleared(v, line, side):
+    return v > line if side == "Over" else v < line
+
+
+def games_html(games, line, side, label):
+    """The panel a chip opens: one row per game, newest first — his number
+    as a bar against a mark at the line, and whether it cleared."""
+    e = escape
+    if not games or line is None:
+        return ""
+    top = max([abs(v) for _l, v in games] + [line]) * 1.15 or 1.0
+    hits = sum(1 for _l, v in games if _cleared(v, line, side))
+    rows = "".join(
+        f'<div class="lc-g{" lc-g-hit" if _cleared(v, line, side) else ""}">'
+        f'<span class="lc-g-l">{e(str(lb))}</span>'
+        f'<span class="lc-g-bar"><i style="width:{max(0.0, min(100.0, 100 * v / top)):.1f}%"></i>'
+        f'<u style="left:{100 * line / top:.1f}%"></u></span>'
+        f'<b>{e(_num(v))}</b><em>{"✓" if _cleared(v, line, side) else "✗"}</em></div>'
+        for lb, v in games)
+    return (f'<div class="lc-g-panel"><div class="lc-g-head">{e(label)}: {side.lower()} '
+            f'{line:g} in <b>{hits} of {len(games)}</b> · newest first · tap again to close</div>'
+            f'{rows}</div>')
+
+
 def fair_price(p):
     """American odds for a chance (the site's worth-it convention)."""
     if p is None or not 0 < p < 1:
@@ -125,7 +160,8 @@ def card_data(row, stat, side, his_line, chance, fair, trend_vals, h2h_vals, tag
             "dk": dk, "usual": his_line, "line": line, "line_src": src, "side": side,
             "chance": chance, "fair": fair, "basis": basis, "model": model,
             "grade": grade_text or "—", "overall": overall or "—",
-            "chips": chips(trend_vals, h2h_vals, line, side) if line is not None else []}
+            "chips": chips(trend_vals, h2h_vals, line, side) if line is not None else [],
+            "chip_games": window_games(trend_vals, h2h_vals) if line is not None else {}}
 
 
 def _num(x, nd=1):
@@ -170,10 +206,21 @@ def html(c, stat_label):
                and c.get("model") is not None else "")
         pill = (f'<div class="lc-c-pill lc-{tone(ch)}"><em>{basis}</em><b>{100 * ch:.0f}%</b>'
                 f'<span>worth it at {e(c["fair"] or "—")}</span>{sub}</div>')
-    chip_html = "".join(
-        f'<div class="lc-c-chip lc-{tone(r, k)}"><span>{e(lab)}</span>'
-        f'<b>{"—" if r is None else f"{100 * r:.0f}%"}</b>'
-        f'<i>{k} g</i></div>' for lab, r, k in c["chips"])
+    # 12-12: a chip with games behind it opens (a native <details>, no page
+    # reload) into those games — date / opponent, his number against the
+    # line, cleared or not
+    chip_html = ""
+    for lab, r, k in c["chips"]:
+        val = "—" if r is None else f"{100 * r:.0f}%"
+        gl = (c.get("chip_games") or {}).get(lab) or []
+        panel = games_html(gl, c.get("line"), c.get("side") or "Over", lab) if k else ""
+        if panel:
+            chip_html += (f'<details class="lc-c-chipd"><summary class="lc-c-chip lc-{tone(r, k)}">'
+                          f'<span>{e(lab)}</span><b>{val}</b><i>{k} g ▾</i></summary>'
+                          f'{panel}</details>')
+        else:
+            chip_html += (f'<div class="lc-c-chip lc-{tone(r, k)}"><span>{e(lab)}</span>'
+                          f'<b>{val}</b><i>{k} g</i></div>')
     return (
         f'<div class="lc-card">'
         f'<div class="lc-c-top">'
@@ -255,6 +302,25 @@ def css(color):
 .lc-c-chip span{{font-size:.66rem;opacity:.85;}}
 .lc-c-chip b{{font-size:.95rem;font-variant-numeric:tabular-nums;}}
 .lc-c-chip i{{font-size:.6rem;font-style:normal;opacity:.7;}}
+.lc-c-chipd{{display:block;min-width:0;}}
+.lc-c-chipd[open]{{grid-column:1/-1;order:99;}}
+.lc-c-chipd summary{{cursor:pointer;list-style:none;}}
+.lc-c-chipd summary::-webkit-details-marker{{display:none;}}
+.lc-c-chipd[open] summary{{outline:2px solid {c['accent']};outline-offset:-2px;}}
+.lc-g-panel{{margin-top:6px;background:{c['bg']};border:1px solid {c['border']};border-radius:10px;
+  padding:8px 10px;max-height:300px;overflow-y:auto;}}
+.lc-g-head{{font-size:.74rem;color:{c['text_muted']};margin-bottom:6px;}}
+.lc-g-head b{{color:{c['text']};}}
+.lc-g{{display:grid;grid-template-columns:92px 1fr 38px 16px;align-items:center;gap:8px;
+  font-size:.78rem;color:{c['text_muted']};padding:2px 0;}}
+.lc-g-l{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}}
+.lc-g b{{text-align:right;color:{c['text']};font-variant-numeric:tabular-nums;}}
+.lc-g em{{font-style:normal;color:{c['text_faint']};}}
+.lc-g-hit em{{color:{c['stat_high']};}}
+.lc-g-bar{{position:relative;height:8px;background:{c['surface_raised']};border-radius:4px;}}
+.lc-g-bar i{{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:{c['text_faint']};}}
+.lc-g-hit .lc-g-bar i{{background:{c['stat_high']};}}
+.lc-g-bar u{{position:absolute;top:-3px;width:2px;height:14px;background:{c['text']};}}
 .lc-good{{background:{c['stat_high_dim']};color:{c['stat_high']};
   box-shadow:inset 0 0 0 1px {c['stat_high']}55;}}
 .lc-mid{{background:{c['stat_mid_dim']};color:{c['stat_mid_text']};}}

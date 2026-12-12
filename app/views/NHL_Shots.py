@@ -116,7 +116,7 @@ else:
             if log:
                 ldf = pd.DataFrame([{"Date": x.get("date"), "Opp": x.get("opp"),
                                      "SOG": x.get("sog"), "PTS": x.get("pts"),
-                                     "TOI": x.get("toi")} for x in log])
+                                     "TOI": x.get("toi")} for x in log[-10:]])
                 st.dataframe(style_stat_table(ldf, favor_high=["SOG", "PTS"]).format(
                     {"SOG": "{:.0f}", "PTS": "{:.0f}", "TOI": "{:.1f}"}, na_rep="\u2014"),
                     hide_index=True, width="stretch")

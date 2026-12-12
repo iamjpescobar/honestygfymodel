@@ -154,6 +154,24 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Tap a chip to see its games: on every NBA / NHL / NFL card the H2H / L5 / L10 / L20 / Season chips open into the games behind them (date or week, opponent, his number as a bar against the line, ✓ / ✗). NHL nightly now keeps each skater's WHOLE season log. 2026-12-12 (2)
+
+- engines/nba_cards: window_games (the same games chips() counts, newest first), games_html
+  (panel; "cleared" is strictly past the line, as in hit_rate), card_data["chip_games"]; html()
+  draws a chip with games as a native <details>/<summary> (no page reload, no JS). An opened chip
+  moves below the row at full width (CSS order:99 — the row stays intact; Safari-safe, no
+  display:contents). A chip with no games stays a plain chip.
+- engines/nhl_cards.chip_games: H2H / L5 / L10 from the log; Season only when the log holds the
+  whole season (older 10-game logs: the season chip stays the rate, not tappable).
+- nhl_precompute: skater "log" = the whole regular season (was the last 10) — so the NHL H2H
+  chip now counts every game vs tonight's opponent, not just ones in his last 10. NHL Shots'
+  "Last 10 games" table takes log[-10:]. Takes effect after the next nightly.
+- engines/nfl_cards.chip_games: "Wk N Team", L3 / L5 / Season / H2H; markets not in the log
+  open nothing.
+- tests/test_chip_games.py (controls: panel oldest-first -> red; ">=" on the line -> red).
+
+---
+
 ## PICK UP HERE — Visual plan finished: Bet Finder verdict cards, a "Tonight's slate" hero on Home (NBA / NHL / NFL), plus three fixes from Izzy's live screenshots (NHL season chip read 7500%, "O2.5" read as "02.5", NFL "Active" tagged yellow) and actions/cache v5. 2026-12-12
 
 - FIX engines/nhl_cards: the nightly ships season rates in PERCENT (nhl_precompute._rate,
@@ -514,57 +532,6 @@ blocks not projected or counted.
 
 Tests: test_nba_doubles. Controls red: a missing stat read as 0; the
 chance as marginals multiplied.
-
----
-
-## PICK UP HERE — NBA Trends gets a research section: a shot-profile court (his zones vs tonight's defense by zone, ranked), team ranks (pace, rating, paint / 3PT / FT points, rebounds), L20 / H2H windows and a minutes line. Display only. 2026-11-02
-
-Izzy (11-02, a competitor screenshot): "make our NBA research page similar
-to this — I love that shot profile thing". Play types (spot up, PnR) were
-NOT built: Synergy tracking is a paid feed and the NBA stats site blocks
-servers — anything made up would be a guess dressed as data.
-
-**Data (nightly, no new fetch):** nba_box.parse now also reads FG / FT /
-3PT made-att and OREB (fgm, fga, ftm, fta, tpa, oreb; the model's game
-tuple is unchanged). nba_pbp.parse adds shots(): each field goal's zone —
-rim (<= 4 ft), paint, mid, corner3 (within 9 ft of the basket along the
-floor = below the break), above3 — from ESPN's shot coordinates, with the
-basket FOUND from where layups / dunks sit (either axis, either end), used
-only when 70%+ of a game's shots land within 3 ft of the distance written
-in the play; otherwise zones from that written distance ("three" / "two"
-when the side / distance is unknown). A blocked shot is the shooter's
-(named after "blocks" in the text). shots_ok = players whose shots equal
-their box FGA / FGM; teams_shots_ok = teams where everyone does — only
-those games count (missing is not zero). team_box = team box totals.
-**ESPN's coordinate format is NOT verified** (blocked in the sandbox): read
-the "[verify] NBA SHOTS this season" line — games by coordinates vs by
-written distance, coordinate agreement, players / teams matching the box.
-If "by coordinates" is 0, the feed's shape differs: everything falls back to
-the written distance (no corner / above-break split) until fixed.
-
-**Research (engines/nba_research, built by nba_precompute.build_research
-into games.json "research"):** per season (cur; last once the
-"NBA prior play-by-play" workflow is RE-RUN, it re-reads 2025-26 with
-shots): the slate players' zones, each defense's opponents' FG% by zone
-ranked 1st = lowest (toughest, like Overall D), league FG% by zone, and
-team ranks — possessions = FGA - OREB + TO + 0.44 FTA; pace per 48;
-rating per 100; paint points = 2 x made rim + paint shots (checked games);
-offense 1st = most, defense 1st = least allowed, pace 1st = fastest.
-
-**Page (NBA_Trends, engines/nba_research_view):** season radio, the court
-(base64 SVG <img>: tint = his share, white box = share, #rank badge red top
-third / green bottom third), the zone table, the team-ranks table with an
-offense-vs-defense flip; chart windows L5 / L10 / L20 / Season / H2H (his
-regular games vs tonight's opponent, both seasons) and a "Minutes line"
-toggle (trend_chart: WINDOW_N L20, chips extra=, bars second=).
-
-NOT in any projection, chance or letter. Next: after a few weeks of shots,
-walk-forward test whether a zone matchup (his rim share x their rim FG%
-rank) predicts points vs the projection; in the letter only if it beats.
-
-Tests: test_nba_research. Controls red: axes assumed fixed; a blocked shot
-credited to the blocker; a defense counting its own shots; zone ranks
-reversed.
 
 ---
 

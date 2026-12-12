@@ -47,6 +47,25 @@ def chips(log, line, stat, opp_keys, season_rate, gp):
     return out
 
 
+def _short(name):
+    """'Boston Bruins' -> 'Bruins' (the log stores full display names)."""
+    return str(name or "").split(" ")[-1]
+
+
+def chip_games(log, stat, opp_keys, gp):
+    """{window: [(label, value)] newest first} — the games behind each chip.
+    Season only when the log holds the whole season (older nightlies kept
+    the last 10: then the season chip is the rate alone, not clickable)."""
+    gs = [g for g in (log or []) if g.get(stat) is not None]
+    lab = (lambda g: f"{str(g.get('date') or '')[5:].replace('-', '/')} {_short(g.get('opp'))}".strip())
+    out = {"H2H": [(lab(g), g[stat]) for g in gs if str(g.get("opp")) in opp_keys][::-1],
+           "L5": [(lab(g), g[stat]) for g in gs[-5:]][::-1],
+           "L10": [(lab(g), g[stat]) for g in gs[-10:]][::-1]}
+    if gp and len(log or []) >= gp:
+        out["Season"] = [(lab(g), g[stat]) for g in gs][::-1]
+    return out
+
+
 def dk_pair(book_line, line):
     """(over, under) when DraftKings' main line IS the card's line, both
     prices posted; else None."""
@@ -93,7 +112,8 @@ def card(row, skater, mkt, team, opp, opp_keys, book_line=None):
             "nums": [("Expected", _n(exp, 2)), ("Line", f"{line:g}"),
                      ("PP min", _n(pp.get('l5') if pp.get('l5') is not None else pp.get('season')))],
             "chips": chips(sk.get("log"), line, stat, opp_keys, sk.get(rate_f) if rate_f else None,
-                           sk.get("gp"))}
+                           sk.get("gp")),
+            "chip_games": chip_games(sk.get("log"), stat, opp_keys, sk.get("gp"))}
 
 
 def _n(x, nd=1):
