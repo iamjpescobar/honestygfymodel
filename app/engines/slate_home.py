@@ -23,8 +23,11 @@ def _abbr(g, side):
     return str(g.get(f"{side}_abbr") or g.get(side) or "?")
 
 
-def tile(league, g):
-    """One game -> the tile's numbers, or None for a game already final."""
+def tile(league, g, split=None):
+    """One game -> the tile's numbers, or None for a game already final.
+    split: engines/splits.moneyline_pair for this game ({'bets': (away,
+    home), 'money': (away, home)}) or None — missing is shown as nothing,
+    never as 0%."""
     st = str(g.get("status") or "").lower()
     if st == "final" or g.get("game_type") == "preseason":
         return None
@@ -40,12 +43,33 @@ def tile(league, g):
             "score": ((pj.get("away_score"), pj.get("home_score"))
                       if pj.get("home_score") is not None else None),
             "total": pj.get("total"),
-            "market_home": mh, "sort": g.get("kickoff_et") or g.get("date") or ""}
+            "market_home": mh, "split": split,
+            "sort": g.get("kickoff_et") or g.get("date") or ""}
 
 
-def tiles(league, games):
-    out = [t for t in (tile(league, g) for g in games or []) if t]
+def tiles(league, games, split_games=None):
+    """Tiles for a league's games; split_games = engines/splits.parse output
+    from today's snapshot (each tile gets its own game's moneyline split)."""
+    from engines import splits as sp
+    out = []
+    for g in games or []:
+        pair = None
+        if split_games:
+            mine = {"away": g.get("away"), "home": g.get("home"),
+                    "away_abbr": _abbr(g, "away"), "home_abbr": _abbr(g, "home")}
+            pair = sp.moneyline_pair(sp.match(mine, split_games))
+        t = tile(league, g, pair)
+        if t:
+            out.append(t)
     return out
+
+
+def _pub_row(label, pair):
+    a = round(100 * pair[0])
+    return (f'<div class="sh-pub"><span class="sh-pl">{label}</span>'
+            f'<div class="sh-pbar"><div class="sh-pa" style="width:{a}%"></div>'
+            f'<div class="sh-ph" style="width:{100 - a}%"></div></div>'
+            f'<span class="sh-pv">{a}% · {100 - a}%</span></div>')
 
 
 def _pct(x):
@@ -82,6 +106,9 @@ def tile_html(t):
             f'{logo(t["home"])}</div></div>{bar}'
             + (f'<div class="sh-sub">{proj}</div>' if proj else "")
             + (f'<div class="sh-sub">{mkt}</div>' if mkt else "")
+            + (f'<div class="sh-pubs"><div class="sh-pubh">Public at DraftKings · moneyline</div>'
+               f'{_pub_row("Bets", t["split"]["bets"])}{_pub_row("Money", t["split"]["money"])}'
+               f'</div>' if t.get("split") else "")
             + "</div>")
 
 
@@ -112,4 +139,11 @@ def css(c):
 .sh-h{{background:{c['accent']};}}
 .sh-sub{{font-size:.72rem;color:{c['text_muted']};}}
 .sh-empty{{font-size:.85rem;color:{c['text_faint']};}}
+.sh-pubs{{margin-top:8px;padding-top:6px;border-top:1px solid {c['border']};}}
+.sh-pubh{{font-size:.64rem;color:{c['text_faint']};letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px;}}
+.sh-pub{{display:grid;grid-template-columns:40px 1fr 66px;align-items:center;gap:6px;font-size:.7rem;color:{c['text_muted']};}}
+.sh-pbar{{display:flex;height:5px;border-radius:3px;overflow:hidden;background:{c['surface_raised']};}}
+.sh-pa{{background:{c['text_faint']};}}
+.sh-ph{{background:{c['text']};opacity:.55;}}
+.sh-pv{{text-align:right;font-variant-numeric:tabular-nums;color:{c['text']};}}
 </style>"""

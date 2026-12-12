@@ -502,6 +502,10 @@ def _goto_sport(sport, page_title, key, label):
 # ----------------------------------------------------------------------
 # Sections
 # ----------------------------------------------------------------------
+def _today_et_iso():
+    return datetime.now(EASTERN).date().isoformat()
+
+
 def _render_slate():
     """TONIGHT'S SLATE (12-12, engines/slate_home) — every NBA and NHL game
     tonight and this week's NFL games as tiles: logos, time, the model's
@@ -515,23 +519,41 @@ def _render_slate():
     out of season.
     """
     from engines import slate_home as sh
+    from engines import slate_guard as _sg
+    from engines import splits as _sp
     from engines.nfl_week import load_week
     secs, n = [], 0
+    _today = _today_et_iso()
+
+    def _splits(lg):
+        """Today's DraftKings splits snapshot (splits_log.py) — off disk,
+        and only if it was taken today: an old snapshot is not shown."""
+        snap = _sp.load(lg, [_sg._PUBLISHED, _sg._REPO]) or {}
+        if str(snap.get("fetched_at_et") or "")[:10] != _today:
+            return None, None
+        return snap.get("games"), snap.get("fetched_at_et")
+    _asof = []
     for lg, sport, page, label in (("nba", "NBA", "Props", "Open NBA Props"),
                                    ("nhl", "NHL", "Model", "Open NHL Model")):
         try:
             games, _d, _cur = load_slate(lg)
         except Exception:  # noqa: BLE001
             games = []
-        ts = sh.tiles(lg, games)
+        _sg_games, _at = _splits(lg)
+        ts = sh.tiles(lg, games, _sg_games)
+        if _at and any(t.get("split") for t in ts):
+            _asof.append(_at)
         if ts:
             secs.append((sport, ts, page, label))
     try:
         payload, state = load_week()
     except Exception:  # noqa: BLE001
         payload, state = None, "missing"
-    nfl = sorted(sh.tiles("nfl", (payload or {}).get("games") if state == "current" else []),
-                 key=lambda t: t["sort"])
+    _nfl_sp, _nat = _splits("nfl")
+    nfl = sorted(sh.tiles("nfl", (payload or {}).get("games") if state == "current" else [],
+                          _nfl_sp), key=lambda t: t["sort"])
+    if _nat and any(t.get("split") for t in nfl):
+        _asof.append(_nat)
     if nfl:
         secs.append(("NFL", nfl, "Projections", "Open NFL Projections"))
     if not secs:
@@ -547,6 +569,18 @@ def _render_slate():
                "game page; the market's chance shows beside it once a moneyline is posted. "
                "Not picks — these game models have not beaten the market on the graded record, "
                "so the bets worth looking at are on the props pages.")
+    if _asof:
+        _t = max(_asof)[11:16]
+        try:
+            _t = datetime.strptime(_t, "%H:%M").strftime("%-I:%M %p")
+        except ValueError:
+            pass
+        st.caption(f"**Public at DraftKings** = DraftKings customers' share of the BETS (tickets) "
+                   f"and of the MONEY on each side of the moneyline, as of {_t} ET (refreshed "
+                   "with the site through the day). When money and bets disagree, bigger bettors "
+                   "are on the other side from the crowd. Context, not a pick: the betting public "
+                   "at the most recreational US book has not won long-run — the site archives "
+                   "these to grade it before it ever counts as a signal.")
     return n
 
 

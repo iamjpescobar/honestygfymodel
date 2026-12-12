@@ -154,6 +154,35 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Public betting splits ON the Home slate tiles: DraftKings' bets % and money % on each moneyline side, refreshed 5x a day with the daytime pick job, archived per game for grading. Step 2 of 2. 2026-12-12 (5)
+
+- MEASURED (splits_probe run 2026-12-12): the splits are in the page HTML. Game block =
+  'class="tb-se-title flex'; title <h5> "AWAY Team @ HOME Team" (NHL text; NBA / NFL with a
+  logo <img> before each name — abbreviation in the file name) linking
+  sportsbook.draftkings.com/event/<id>; start "Sat 12/12 · 5:10 PM ET"; market sections
+  (div.py-2.5) labelled Moneyline / Spread | Puck Line / Total; two tb-slipline rows each:
+  selection, odds (unicode minus), handle %, bets %. Event groups: NBA 42648, NHL 42133 (both
+  tb_edate=today), NFL 88808 (n7days); 10 games per page, tb_page=N. Parsed 8 NBA / 10 NHL /
+  10 NFL (page 1) games, all with 3 markets; all 56 DK team names matched exactly one ESPN
+  team by nickname.
+- app/engines/splits.py (pure): parse, pages, nickname, match (both sides, in order; nickname
+  or abbreviation), moneyline_pair (sides BY NAME — DK lists the favourite first), load.
+- splits_log.py: runs in slate-picks.yml BEFORE its commit (that job already commits + deploys
+  10:35 / 11:35 / 1:05 / 5:05 / 7:05 ET -> no extra deploys, Home stays network-free, rule 5).
+  Writes data/splits/<league>.json (latest) + data/splits/archive/<league>.json (each game's
+  latest snapshot, with fetch + start time, 180 days). Drops a market whose sides do not sum to
+  ~100%; a failed / empty read keeps the previous file; always exits 0 (never costs the picks).
+- engines/slate_home + Home: two thin grey bars per tile (Bets, Money; away | home, same order
+  as the win bar), only from a snapshot taken TODAY (ET), only for a matched game — missing
+  shows nothing, never 0%. No pick colour. Caption says what it is and that it is context.
+- tests/test_splits.py on REAL markup (tests/fixtures/dk_splits_sample.html: one NHL text-title
+  game, one NBA logo-title game). Controls: sides by position -> red; empty read overwriting
+  the file -> red.
+- NEXT (needs weeks of archive): grade "fade / follow the public" and "money vs bets gap" on our
+  graded game results (moneyline first). Only a tested edge may ever colour these bars.
+
+---
+
 ## PICK UP HERE — Public betting splits, step 1 of 2: a MANUAL probe of DraftKings Network's free splits page (bets % / handle % per side) so the reader for the Home slate tiles is written against the real markup. Nothing on the site changes. 2026-12-12 (4)
 
 - Izzy wants the public's bets % / money % on each side of the Home game tiles. Free source:
@@ -469,58 +498,6 @@ passing-yards projection for that QB (missing is not zero), the rest of
 his line and every other player unchanged.
 
 Tests: test_nfl_qb_missing_yards. Control red: the old division.
-
----
-
-## PICK UP HERE — Bet Finder: markets that have not beaten DraftKings are priced at DK's own no-vig chance (bets = a better price than DK's fair one); NHL audit — every NHL prop market behind or even with DK, letters don't sort results on DK lines, game picks not logged since 10-04. 2026-11-03
-
-Izzy (11-03, NHL-only night): "check Bet Finder, models and all of the NHL
-things". Read from data/props/scorecard.json (as of 11-03):
-- NHL vs DraftKings, Brier site vs book: a 1,296 lines z -1.8; pts 1,289
-  z -2.04 (BEHIND); sog 1,067 z -0.66; g* 1,212 z -1.57; sv 90 z -1.28;
-  ladders sog* (93, z +2.18) and sv* (5) the only "beats" (too few).
-- The FLAGGED plays (site 3+ pts off DK, book_grade.EDGE_FLAG) at DK's
-  prices: a 770 plays -46.4 u, pts 731 -46.5, sog 643 -23.4, g* 139 -33.6,
-  sv 62 -6.8 (roi -4% to -24%). NBA the same (pts 777 -38.9, pr 730 -45.1,
-  reb 739 -30.7, tpm 591 -23.9, roi 0 to -6%). Those were THIN BETs with a
-  stake on the Bet Finder.
-- Izzy chose (AskUserQuestion): price at DK's fair.
-
-**Now (bet_finder.dk_fair / DK_FAIR_SUPPORT, views/Bet_Finder.py):** a
-market whose status is "no_edge" / "behind" (book_grade.market_status) and
-not an anchored-beats call takes DraftKings' de-vigged chance from DK's
-two prices AT THAT LINE (book_props.price_at; not the reader's typed
-prices) as the chance; our model's chance rides along ("Our model" column,
-row["ours"]); support in_range False -> VALUE at most, never STRONG. DK's
-own price -> SKIP (the vig); a better price at the reader's book -> BET.
-No DK pair at the line -> the old THIN cap. "beats" / "grading" markets
-unchanged. Market banner text says so.
-
-NHL findings NOT changed (report only):
-- MATCHUP GRADE nhl on DK lines (hit rate by letter): A 42.2% (n 685), B
-  46.0%, C 37.8%, D 37.1%, F 42.9% — the letter does not sort results at
-  the book's lines. Context only; don't lean on it for NHL props.
-- Projection level: assists x1.093 / points x1.070 under the box (n ~990),
-  but the level test does not beat (a z 0.46, pts z -1.17) -> stays off.
-  Saves over-projected ~5% (24.4 vs 23.3, n 66).
-- data/model_picks/nhl.json: 23 picks, all 10-03 / 10-04, none since —
-  either no market-anchored value or the logging broke; read "[verify] NHL
-  value picks logged this run" in the next nightly log.
-
-ALSO (11-04, same batch — dk_fair was not pushed yet): NBA shot profile,
-last season re-read by the prior workflow: 1,230 of 1,235 games by
-coordinates, 160,748 / 161,281 within 3 ft of the written distance — the
-coordinate reading is VERIFIED. League FG% by zone came out rim 65.2%,
-paint 44.3%, mid 41.2%, corner 3 38.5%, above-break 3 35.0% (NBA-like).
-But only 1,506 / 2,470 team-games had EVERY player's shots match the box
-(usually one shot off for one player — 771 teams +1 FGA), so
-nba_research.defense_zones now counts each opponent whose own shots check
-out (shots_ok) instead of whole teams: every team-game counts, unchecked
-players left out. Paint points (team_ranks) still need the whole team.
-
-Tests: test_bet_finder_dk_fair; test_nba_research (+1). Controls red:
-dk_fair from one price; the support allowing the full range (STRONG); the
-defense counting an unchecked player's shots.
 
 ---
 
