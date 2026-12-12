@@ -154,6 +154,28 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Public betting splits, step 1 of 2: a MANUAL probe of DraftKings Network's free splits page (bets % / handle % per side) so the reader for the Home slate tiles is written against the real markup. Nothing on the site changes. 2026-12-12 (4)
+
+- Izzy wants the public's bets % / money % on each side of the Home game tiles. Free source:
+  dknetwork.draftkings.com/draftkings-sportsbook-betting-splits/ — DraftKings' own Bets % and
+  Handle % for moneyline / spread / total; a text fetch showed the numbers are in the page
+  (URL params tb_eg league, tb_edate window, tb_emt market, tb_page). The dev sandbox cannot
+  reach the host, so the markup is unseen — hence the probe (rule 1).
+- splits_probe.py + .github/workflows/splits-probe.yml (workflow_dispatch only; commits
+  nothing; raw HTML kept 7 days as artifact 'splits-probe', upload-artifact@v6 = Node 24).
+  Prints: league ids from the page's own selector (fallbacks NFL 88808 / NBA 42648 /
+  NHL 42133), tb_edate / tb_emt values, per league the raw HTML around the first game and the
+  first NN% cell, classes on % cells, embedded JSON / API URLs, pagination.
+- tests/test_splits_probe.py: the helpers on a hand-made page (control: selector reader keeps
+  one link -> red). The probe itself needs the network.
+- STEP 2 (after the run log): the reader, a daytime splits job (thin at 3 AM — needs its own
+  schedule, noon to first game), two small bars per Home tile (bets / money, moneyline first),
+  NO side colouring, and a nightly archive so "fade / follow the public" can be GRADED on our
+  game results before it is ever shown as a signal (VSiN's long-run DK-splits study: the
+  recreational majority does not win long-run, with exceptions — measure ours).
+
+---
+
 ## PICK UP HERE — No more getting sent Home mid-research: a dropped connection is held for an hour, and the URL remembers sport + page (?sport=NBA&page=Props) so even a brand-new session lands back where you were. 2026-12-12 (3)
 
 - THE BUG (Izzy, for weeks): researching on Props / Sim / Model, then changing the stat, sent
@@ -499,33 +521,6 @@ players left out. Paint points (team_ranks) still need the whole team.
 Tests: test_bet_finder_dk_fair; test_nba_research (+1). Controls red:
 dk_fair from one price; the support allowing the full range (STRONG); the
 defense counting an unchecked player's shots.
-
----
-
-## PICK UP HERE — Double-double chance TESTED and fixed: the simulator alone ran low and was no better than his record; a measured blend of the two beats both on last season's unseen 45 days. Triple-double stays the simulator's, THIN (it predicted half). 2026-11-02 (3)
-
-Measured 11-02 (scratch scripts, local): nm.fit on data/nba/prior_season.json
-(38 s), nba_sim.build links / sds, nc.context_rows walk-forward rows, the
-test window's 6,652 player-games; nba_sim.simulate per player (n 4,000).
-- double-double happened 7.95%; simulator 6.9% (its <2% games: 0.5% said,
-  1.8% happened); simulator = independent marginals (Brier 0.05890 vs
-  0.05886) — it adds no within-player link beyond minutes / pace.
-- his record (last 30 regular games, shrunk 10 games to 7.95%) Brier 0.05889.
-- BLEND logit p = 0.3 + 0.3 logit(sim) + 0.8 logit(record), fitted on the
-  first 23 days (grid, log loss), scored on the last 22: log loss 0.2194 vs
-  sim 0.2325 / record 0.2242; paired by date (Brier) z 2.94 vs sim, 3.01 vs
-  record. Calibration on the unseen half 0.009/0.018 at the bottom, then
-  0.142/0.142, 0.259/0.264, 0.617/0.635.
-- triple-double: 45 happened, simulator 23. Not corrected (45 events).
-
-**Now:** nba_doubles.dd_chance(sim_dd, history) — the page's double-double
-chance, labelled "tested"; triple-double = the simulator's, "THIN · runs
-low". Constants DD_A/B/C, DD_K, DD_LEAGUE, DD_RECORD_N with the numbers
-beside them. Not on Bet Finder / Props (no DraftKings double-double lines
-checked in the feed). Next: a nightly re-check on this season's games as
-they grade; a triple-double correction once there are enough of them.
-
-Tests: test_nba_doubles (+6). Control red: the blend without the record.
 
 ---
 

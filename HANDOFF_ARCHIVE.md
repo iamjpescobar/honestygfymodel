@@ -10,6 +10,36 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Double-double chance TESTED and fixed: the simulator alone ran low and was no better than his record; a measured blend of the two beats both on last season's unseen 45 days. Triple-double stays the simulator's, THIN (it predicted half). 2026-11-02 (3)
+
+Measured 11-02 (scratch scripts, local): nm.fit on data/nba/prior_season.json
+(38 s), nba_sim.build links / sds, nc.context_rows walk-forward rows, the
+test window's 6,652 player-games; nba_sim.simulate per player (n 4,000).
+- double-double happened 7.95%; simulator 6.9% (its <2% games: 0.5% said,
+  1.8% happened); simulator = independent marginals (Brier 0.05890 vs
+  0.05886) — it adds no within-player link beyond minutes / pace.
+- his record (last 30 regular games, shrunk 10 games to 7.95%) Brier 0.05889.
+- BLEND logit p = 0.3 + 0.3 logit(sim) + 0.8 logit(record), fitted on the
+  first 23 days (grid, log loss), scored on the last 22: log loss 0.2194 vs
+  sim 0.2325 / record 0.2242; paired by date (Brier) z 2.94 vs sim, 3.01 vs
+  record. Calibration on the unseen half 0.009/0.018 at the bottom, then
+  0.142/0.142, 0.259/0.264, 0.617/0.635.
+- triple-double: 45 happened, simulator 23. Not corrected (45 events).
+
+**Now:** nba_doubles.dd_chance(sim_dd, history) — the page's double-double
+chance, labelled "tested"; triple-double = the simulator's, "THIN · runs
+low". Constants DD_A/B/C, DD_K, DD_LEAGUE, DD_RECORD_N with the numbers
+beside them. Not on Bet Finder / Props (no DraftKings double-double lines
+checked in the feed). Next: a nightly re-check on this season's games as
+they grade; a triple-double correction once there are enough of them.
+
+Tests: test_nba_doubles (+6). Control red: the blend without the record.
+
+---
+
+---
+
+
 ## PICK UP HERE — Double-doubles / triple-doubles on NBA Trends: his record game by game (chips per window, how he got them) and the simulator's chance tonight, read THIN (untested). 2026-11-02 (2)
 
 Izzy (11-02, needed before 7 PM): "how can I research double doubles and

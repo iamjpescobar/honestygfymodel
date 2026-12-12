@@ -1,0 +1,33 @@
+name: Betting splits probe
+
+# Manual only (12-12). Prints what DraftKings Network's free betting-splits
+# page serves for NBA / NHL / NFL — league ids, date / market parameters,
+# the raw markup around the first game and the first "%" cell, and any
+# embedded JSON — so the reader for the Home tiles' public bets % / money %
+# is written against the real page (rule 1: measure first). See
+# splits_probe.py.
+#
+# Touches nothing: no commit, no release, no deploy hook. Read the run
+# log (or download the 'splits-probe' artifact for the raw HTML).
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -c requirements.txt requests
+      - name: Read the splits page
+        run: python splits_probe.py
+      - name: Keep the raw HTML
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: splits-probe
+          path: splits_probe_out/
+          retention-days: 7
