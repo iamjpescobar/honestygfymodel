@@ -154,6 +154,29 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Yards per carry and per target now shrunk toward the league like yards per attempt — shipped only after a 2025 walk-forward showed it predicts better (rushing RMSE 19.27 -> 17.26, receiving 20.50 -> 19.09). Closes the 12-13 open item. 2026-12-13 (2)
+
+- WALK-FORWARD (2025 logs in the repo): each week 4-18 predicted from earlier weeks only, the
+  prior refitted on those weeks, ACTUAL volume (so only the rate is judged). Raw vs shrunk vs
+  league: rushing 19.27 / 17.26 / 17.28; receiving 20.50 / 19.09 / 19.44; passing (the 12-13
+  ypa fix) 56.85 / 50.12 / 51.12. Shrunk wins in every evidence band incl. 100+ carries /
+  targets. ypc is nearly pure noise (shrunk ~= league) — a known NFL result.
+- nfl_precompute: rate_prior(logs, sec, nk, yk, min_n) (the normal-normal fit, generalised;
+  qb_ypa_prior unchanged), skill_rate_priors -> league["rate_priors"] {"ypc", "ypt"} nightly;
+  merge_prior ships ypc_n / yards_per_target_n (evidence at each rate's own fitted weight).
+- app/engines/nfl_projection: shrink_rate (shared with ypa), _evidence (x_n, else this
+  season's tot.car / tot.tgt), RATE_PRIOR_2025 = {"ypc": (4.357, 277.7), "ypt": (7.369, 74.1)}
+  = skill_rate_priors on 2025 (fallback until a file carries the fit). Applied BEFORE the
+  matchup multiplier; rows carry ypc_raw / ypc_n / ypt_raw / ypt_n; why() says it.
+- EFFECT: top backs' rushing projections come down a few yards (a 5+ ypc back is pulled
+  toward 4.36), small samples stop producing outliers; receivers move less (k = 74 targets).
+- tests/test_nfl_rate_shrink.py re-runs the walk-forward as a guard (controls: raw ypc in the
+  projection -> red; shrink_rate returning raw -> red). test_nfl_projection's rushing
+  mechanics checks start from the shrunk rate (fixture carries ypc_n); so does
+  test_defense_matchup's "failed multiplier" check (its own control still red).
+
+---
+
 ## PICK UP HERE — NFL QB projections fixed: only the STARTER gets his team's pass attempts, and yards per attempt is shrunk toward the league (Flacco was projected for 839.5 passing yards). 2026-12-13
 
 - Izzy's screenshot: Flacco 839.5, Rudolph 284.9 (season avg 107.5), Sanders 282.1 (101.6).
@@ -475,52 +498,6 @@ and printing both ("RECALIBRATED CHANCES", "PULL TO DRAFTKINGS LINE").
 
 Tests: test_record_calibration (+2). Control red: recal applied on a pulled
 projection.
-
----
-
-## PICK UP HERE — NBA projections pulled toward DraftKings' line (fixes stars under-projected: x1.083 at 25+ point lines) on every NBA page, and an alt-line helper on NBA Props for the "3-4 under the projection" way Izzy bets. Six-week audit inside. 2026-12-11
-
-Izzy (12-11): "check for improvements ... accuracy and legitimacy"; "a
-player of elite caliber can be overpriced on our end ... matchup and
-performance should influence that"; he researches NBA by going 3-4 under
-our projection. Read from the graded record (from 10-27):
-- Every NBA / NHL main prop market still loses to DraftKings (NBA z -2.7
-  to -4.7 on 2,900-3,900 lines; NHL z -2.2 to -3.4). DK-fair pricing on
-  the Bet Finder (11-03) stays. No side / threshold / half-season of
-  disagreement holds a profit. Our delivered NBA over chance at DK main
-  lines: 43.8% vs 48.5% hit, logistic slope 0.31 (a recalibration was
-  built and DROPPED unshipped — the pull below fixes the cause).
-- STARS: grouped by DK's line, actual / ours x0.956 (pts < 10) ... x1.067
-  (20-25) ... x1.083 (25+); reb 10+ x1.079; PRA 35+ x1.091. Scaling by OUR
-  projection's size does not fix it (power ~1.0, test not better): the
-  book's line carries the information.
-
-**Now (engines/line_pull):** mu' = mu + s (DK line - mu), s per stat by
-least squares, walk-forward by night (MIN_TEST 300, z >= 2). 12-11: pts s
-0.91 z 5.87, reb 0.83 z 4.28, ast 0.62 z 2.89, tpm 0.38 z 2.14 -> all
-USED; chances at the line from the pulled mean: points Brier 0.2556
-served -> 0.2514 (DK 0.2497). nba_precompute fits model["line_pull"]
-(verify "PULL TO DRAFTKINGS LINE NBA"); nba_view.load -> pull_rows()
-applies it at tonight's TWO-SIDED DK main lines (book_props board),
-before the late-news bump; combos re-summed; r["line_pull"] + a why
-note. The shipped rows and book_grade.capture stay UNPULLED so the record
-keeps grading the model and s stays learnable. NHL not pulled (lines at
-0.5 / 1.5 are not means; our NHL means beat them z 6-8).
-
-**engines/nba_alt_lines + NBA Props "Alt-line helper":** line = floor(mu -
-under) + 0.5; defaults 3.5 under for pts / pra / pr / pa, 1.5 reb / ast /
-ra, 1.0 tpm (3.5 under clears 91-94% for reb / ast: fair -1,000+). Per
-player: the model's chance at that line (nv.chance on the pulled mu),
-worth it at, "Your price" -> Worth it / Too expensive; the record line
-(3.5 under our projection: pts 70.9% fair -244, pa 70.1%, pra 68.0%, pr
-67.8%). NOTE engines/alt_lines is the GAME-line module — different file.
-
-LEADS (not built): matchup letter vs DK's own chance — NBA overs vs A
-defenses hit 46.9% vs DK fair 49.6% (-2.7, n 5,076); NHL A +1.7, F -2.0.
-Neither clears the vig at DK prices; test walk-forward before use.
-
-Tests: test_line_pull. Controls red: a one-sided line pulled; s fitted on
-the night it scores; the alt line rounded up.
 
 ---
 

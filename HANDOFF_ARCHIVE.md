@@ -10,6 +10,55 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — NBA projections pulled toward DraftKings' line (fixes stars under-projected: x1.083 at 25+ point lines) on every NBA page, and an alt-line helper on NBA Props for the "3-4 under the projection" way Izzy bets. Six-week audit inside. 2026-12-11
+
+Izzy (12-11): "check for improvements ... accuracy and legitimacy"; "a
+player of elite caliber can be overpriced on our end ... matchup and
+performance should influence that"; he researches NBA by going 3-4 under
+our projection. Read from the graded record (from 10-27):
+- Every NBA / NHL main prop market still loses to DraftKings (NBA z -2.7
+  to -4.7 on 2,900-3,900 lines; NHL z -2.2 to -3.4). DK-fair pricing on
+  the Bet Finder (11-03) stays. No side / threshold / half-season of
+  disagreement holds a profit. Our delivered NBA over chance at DK main
+  lines: 43.8% vs 48.5% hit, logistic slope 0.31 (a recalibration was
+  built and DROPPED unshipped — the pull below fixes the cause).
+- STARS: grouped by DK's line, actual / ours x0.956 (pts < 10) ... x1.067
+  (20-25) ... x1.083 (25+); reb 10+ x1.079; PRA 35+ x1.091. Scaling by OUR
+  projection's size does not fix it (power ~1.0, test not better): the
+  book's line carries the information.
+
+**Now (engines/line_pull):** mu' = mu + s (DK line - mu), s per stat by
+least squares, walk-forward by night (MIN_TEST 300, z >= 2). 12-11: pts s
+0.91 z 5.87, reb 0.83 z 4.28, ast 0.62 z 2.89, tpm 0.38 z 2.14 -> all
+USED; chances at the line from the pulled mean: points Brier 0.2556
+served -> 0.2514 (DK 0.2497). nba_precompute fits model["line_pull"]
+(verify "PULL TO DRAFTKINGS LINE NBA"); nba_view.load -> pull_rows()
+applies it at tonight's TWO-SIDED DK main lines (book_props board),
+before the late-news bump; combos re-summed; r["line_pull"] + a why
+note. The shipped rows and book_grade.capture stay UNPULLED so the record
+keeps grading the model and s stays learnable. NHL not pulled (lines at
+0.5 / 1.5 are not means; our NHL means beat them z 6-8).
+
+**engines/nba_alt_lines + NBA Props "Alt-line helper":** line = floor(mu -
+under) + 0.5; defaults 3.5 under for pts / pra / pr / pa, 1.5 reb / ast /
+ra, 1.0 tpm (3.5 under clears 91-94% for reb / ast: fair -1,000+). Per
+player: the model's chance at that line (nv.chance on the pulled mu),
+worth it at, "Your price" -> Worth it / Too expensive; the record line
+(3.5 under our projection: pts 70.9% fair -244, pa 70.1%, pra 68.0%, pr
+67.8%). NOTE engines/alt_lines is the GAME-line module — different file.
+
+LEADS (not built): matchup letter vs DK's own chance — NBA overs vs A
+defenses hit 46.9% vs DK fair 49.6% (-2.7, n 5,076); NHL A +1.7, F -2.0.
+Neither clears the vig at DK prices; test walk-forward before use.
+
+Tests: test_line_pull. Controls red: a one-sided line pulled; s fitted on
+the night it scores; the alt line rounded up.
+
+---
+
+---
+
+
 ## PICK UP HERE — NFL Projections and NFL Simulator crashed on a quarterback with pass attempts but no passing yards (TypeError None / float); fixed: no yards-per-attempt when either piece is missing. 2026-11-22
 
 Izzy (11-22, Sunday): NFL Projections (Rushing yards) and the NFL

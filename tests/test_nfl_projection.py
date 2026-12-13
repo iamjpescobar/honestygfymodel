@@ -62,14 +62,20 @@ SOFT_RUN = {"ypc_allowed": 5.04, "ypt_allowed": 7.8, "catch_rate_allowed": 0.65}
 NEUTRAL = {"ypc_allowed": 4.2, "ypt_allowed": 7.8, "catch_rate_allowed": 0.65}
 RB = {"pid": "r1", "role": "RB", "gp": 2, "carry_share": 0.50, "target_share": 0.10,
       "ypc": 4.5, "yards_per_target": 6.0, "catch_rate": 0.75,
-      "td_total": 3, "td_games": 2, "td_share": 0.375, "team_td_total": 8}
+      "td_total": 3, "td_games": 2, "td_share": 0.375, "team_td_total": 8,
+      "ypc_n": 26.0, "yards_per_target_n": 6.6}
+# 12-13: ypc is shrunk toward the league (26 carries of evidence) BEFORE the
+# matchup multiplier; the multiplier math checked below is unchanged
+_YPC = proj.shrink_rate(4.5, 26.0, proj.RATE_PRIOR_2025["ypc"])
 
 p1 = proj.project_player(RB, TEAM, SOFT_RUN, LEAGUE, 27.0)
 check("expected carries = share x team carries", p1["carries"] == 13.0)
 check("matchup multiplier is allowed / league (5.04/4.2 = 1.2)",
       p1["rush_matchup"] == 1.2)
-check("adjusted ypc = own rate x multiplier", p1["ypc_adj"] == 5.4)
-check("rush yards = carries x adjusted rate", p1["rush_yds"] == 70.2)
+check("adjusted ypc = shrunk rate x multiplier", p1["ypc_adj"] == round(_YPC * 1.2, 2))
+check("rush yards = carries x adjusted rate", p1["rush_yds"] == round(13.0 * p1["ypc_adj"], 1))
+check("26 carries of 4.5 barely move off the league's 4.36 (prior worth ~278 carries)",
+      4.36 < _YPC < 4.38 and p1["ypc_raw"] == 4.5 and p1["ypc_n"] == 26.0)
 check("expected targets = share x team targets", p1["targets"] == 3.3)
 check("receptions apply the catch-rate matchup", p1["rec"] == round(3.3 * 0.75, 1))
 check("scrimmage yards add the two projections",
@@ -82,9 +88,9 @@ check("anytime % is 1 - exp(-lambda)",
       p1["anytime_pct"] == round(100 * (1 - math.exp(-_lam))))
 
 p2 = proj.project_player(RB, TEAM, NEUTRAL, LEAGUE, 27.0)
-check("a league-average defence leaves the rate untouched", p2["ypc_adj"] == 4.5)
+check("a league-average defence leaves the rate untouched", p2["ypc_adj"] == round(_YPC, 2))
 p3 = proj.project_player(RB, TEAM, {}, LEAGUE, 27.0)
-check("an unmeasured defence leaves the rate untouched", p3["ypc_adj"] == 4.5)
+check("an unmeasured defence leaves the rate untouched", p3["ypc_adj"] == round(_YPC, 2))
 check("...and the row says it is unadjusted", p3.get("unadjusted") is True)
 check("a measured defence is NOT flagged unadjusted", "unadjusted" not in p1)
 

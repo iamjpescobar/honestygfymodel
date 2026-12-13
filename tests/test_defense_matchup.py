@@ -193,7 +193,10 @@ on = nproj.project_player(pl, team, opp, league, None)
 off = nproj.project_player(pl, team, opp, dict(league, matchup_in_number={"rush": False,
                                                                           "rec": True, "pass": True}), None)
 check("a failed multiplier is out of the number (and its ratio still shown)",
-      on["rush_yds"] > off["rush_yds"] and abs(off["ypc_adj"] - 4.0) < 1e-9
+      # 12-13: the rate is shrunk toward the league first (no evidence on
+      # this fixture -> the league's), the multiplier then left out
+      on["rush_yds"] > off["rush_yds"]
+      and abs(off["ypc_adj"] - round(nproj.shrink_rate(4.0, 0, nproj.RATE_PRIOR_2025["ypc"]), 2)) < 1e-9
       and off["rush_matchup"] == on["rush_matchup"])
 check("an older games.json (no flags) keeps every multiplier on",
       on["matchup_in_number"] == {"rush": True, "rec": True, "pass": True})

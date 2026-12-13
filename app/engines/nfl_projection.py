@@ -56,6 +56,28 @@ import math
 # QB-to-QB sd of 0.63). Used only until the nightly ships its own fit
 # (league["qb_priors"]["ypa"]).
 YPA_PRIOR_2025 = (7.019, 216.2)
+# Same fit for yards per carry / per target (nfl_precompute.skill_rate_priors
+# on 2025), the fallback until the nightly ships league["rate_priors"].
+# Walk-forward on 2025 before shipping: rushing RMSE 19.27 -> 17.26,
+# receiving 20.50 -> 19.09, better in every evidence band.
+RATE_PRIOR_2025 = {"ypc": (4.357, 277.7), "ypt": (7.369, 74.1)}
+
+
+def shrink_rate(raw, n, prior):
+    """(raw * n + mean * k) / (n + k): his rate pulled toward the league by
+    the measured prior, harder the less evidence n he has."""
+    mu, k = prior
+    n = max(n or 0.0, 0.0)
+    return (raw * n + mu * k) / (n + k)
+
+
+def _evidence(p, key, tot_key, per_game_key):
+    n = p.get(key)
+    if n is None:
+        n = (p.get("tot") or {}).get(tot_key)
+    if n is None:
+        n = (p.get(per_game_key) or 0) * (p.get("gp") or 0)
+    return n
 
 # Every market the board can rank, and what each row needs to exist.
 # A market a player has no sample for returns None and renders as an
@@ -211,14 +233,23 @@ def project_player(p, team, opp, league, implied_pts):
     out["matchup_in_number"] = {k: bool(use.get(k, True)) for k in ("rush", "rec", "pass")}
     out["matchup_strength"] = {k: a.get(k, 1.0) for k in ("rush", "rec", "pass")}
 
+    # 12-13: yards per carry / target SHRUNK toward the league before the
+    # matchup (shrink_rate; tested walk-forward, see RATE_PRIOR_2025).
+    rp = (league or {}).get("rate_priors") or {}
     if out.get("carries") is not None and p.get("ypc") is not None:
-        out["ypc_adj"] = round(p["ypc"] * rush_mult, 2)
+        n = _evidence(p, "ypc_n", "car", "carries_pg")
+        ypc = shrink_rate(p["ypc"], n, rp.get("ypc") or RATE_PRIOR_2025["ypc"])
+        out["ypc_raw"], out["ypc_n"] = p["ypc"], round(n, 1)
+        out["ypc_adj"] = round(ypc * rush_mult, 2)
         out["rush_yds"] = round(out["carries"] * out["ypc_adj"], 1)
     if out.get("targets") is not None:
         if p.get("catch_rate") is not None:
             out["rec"] = round(out["targets"] * p["catch_rate"] * catch_mult, 1)
         if p.get("yards_per_target") is not None:
-            out["ypt_adj"] = round(p["yards_per_target"] * rec_mult, 2)
+            n = _evidence(p, "yards_per_target_n", "tgt", "targets_pg")
+            ypt = shrink_rate(p["yards_per_target"], n, rp.get("ypt") or RATE_PRIOR_2025["ypt"])
+            out["ypt_raw"], out["ypt_n"] = p["yards_per_target"], round(n, 1)
+            out["ypt_adj"] = round(ypt * rec_mult, 2)
             out["rec_yds"] = round(out["targets"] * out["ypt_adj"], 1)
     if out.get("rush_yds") is not None or out.get("rec_yds") is not None:
         out["scrim_yds"] = round((out.get("rush_yds") or 0)
@@ -245,12 +276,12 @@ def project_player(p, team, opp, league, implied_pts):
             # nfl_precompute, fitted nightly; until a file carries it, the
             # 2025 season's own fit: 7.02 yards, prior worth 216 attempts —
             # per-attempt sd 9.2 against a true QB-to-QB sd of 0.63).
-            mu, k = ((league or {}).get("qb_priors") or {}).get("ypa") or YPA_PRIOR_2025
             n = p.get("ypa_n")
             if n is None:
                 n = ((p.get("tot") or {}).get("pa_att")
                      or (p.get("pass_att") or 0) * (p.get("pass_gp") or 0))
-            ypa = (ypa * n + mu * k) / (n + k)
+            ypa = shrink_rate(ypa, n, ((league or {}).get("qb_priors") or {}).get("ypa")
+                              or YPA_PRIOR_2025)
             out["ypa_raw"] = round(p["pass_yds"] / p["pass_att"], 2)
             out["ypa_n"] = round(n, 1)
             out["ypa_adj"] = round(ypa * pass_mult, 2)
@@ -464,7 +495,8 @@ def why(row, market):
         bits.append(f'{(p.get("carry_share") or 0) * 100:.0f}% of {row["Team"]}’s '
                     f'carries → {proj["carries"]:.1f} a game')
         if proj.get("ypc_adj") and p.get("ypc"):
-            bits.append(f'{p["ypc"]:.2f} yds a carry, {row["Opp"]} allows '
+            bits.append(f'{p["ypc"]:.2f} yds a carry on {proj.get("ypc_n", 0):.0f} carries, '
+                        f'pulled toward the league’s average, then {row["Opp"]} allows '
                         f'{proj.get("rush_matchup", 1):.2f}x the league '
                         f'→ {proj["ypc_adj"]:.2f}')
     if market in ("Receiving yards", "Receptions", "Targets", "Rush + rec yards") \
@@ -472,7 +504,8 @@ def why(row, market):
         bits.append(f'{(p.get("target_share") or 0) * 100:.0f}% of {row["Team"]}’s '
                     f'targets → {proj["targets"]:.1f} a game')
         if proj.get("ypt_adj") and p.get("yards_per_target"):
-            bits.append(f'{p["yards_per_target"]:.2f} yds a target, {row["Opp"]} allows '
+            bits.append(f'{p["yards_per_target"]:.2f} yds a target on {proj.get("ypt_n", 0):.0f} '
+                        f'targets, pulled toward the league’s average, then {row["Opp"]} allows '
                         f'{proj.get("rec_matchup", 1):.2f}x → {proj["ypt_adj"]:.2f}')
     if market in ("Passing yards", "Pass attempts") and proj.get("pass_att"):
         bits.append(f'{proj["pass_att"]:.0f} attempts at {proj.get("ypa_adj", 0):.2f} '
