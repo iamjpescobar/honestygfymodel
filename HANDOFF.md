@@ -154,6 +154,46 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — NFL QB projections fixed: only the STARTER gets his team's pass attempts, and yards per attempt is shrunk toward the league (Flacco was projected for 839.5 passing yards). 2026-12-13
+
+- Izzy's screenshot: Flacco 839.5, Rudolph 284.9 (season avg 107.5), Sanders 282.1 (101.6).
+  TWO BUGS: (1) the nightly lists up to 2 QBs per side (SIDE_ROLE_CAP) and project_player
+  handed EVERY one the team's full attempts — today's log had two "starters" on most teams
+  (Flacco + Burrow, Keenum + Williams, Milton + McKee...). (2) yards per attempt was RAW while
+  cmp / td / int were shrunk; merge_prior fits separate last-season weights for qb_rate and
+  ypa, so Flacco got a starter's attempts from 2025 but a ypa from 1 throw (23 yds / 1 att):
+  36.5 x 23 = 839.5.
+- FIX app/engines/nfl_projection: mark_qb_starters (called from attach_td_shares, so every
+  caller — Projections, Sim, model_view, TD Edge, nfl_prop_check — gets it): starter = most
+  attempts (else passing yards) in the team's most recent game, skipping anyone ruled out;
+  a side's only QB starts; no log -> most attempts per game. The backup gets NO passing
+  projection (qb_backup flag; missing, not guessed). ypa shrunk normal-normal EB:
+  (ypa*n + mu*k)/(n + k), n = p["ypa_n"] (new) else this season's attempts (tot.pa_att) else
+  pass_att*pass_gp. why() says how much it was pulled.
+- MEASURED (rule 1), 2025's 96 passers: league 7.02 ypa, per-attempt sd 9.2, true QB-to-QB sd
+  0.63 -> prior worth k = 216 attempts. nfl_precompute.qb_ypa_prior fits it NIGHTLY into
+  league.qb_priors.ypa (None if the season cannot support a fit); YPA_PRIOR_2025 =
+  (7.019, 216.2) is that same function on 2025 — the fallback until a file carries the fit.
+- nfl_precompute also logs pass_att per game (starter by attempts, not yards) and ships
+  ypa_n (attempts ypa rests on, at ITS fitted weight).
+- tests/test_nfl_qb_starter.py (controls: backup check removed -> red; ypa raw -> red).
+  test_nfl_two_seasons' strength checks start from the shrunk rate now (its own control still red).
+- Takes effect on the next deploy for today's games (view-time); the nightly fit + logged
+  attempts from the next nightly.
+- ALSO IN THIS BATCH — kickoff-window filter on NFL Projections ("Kickoff": All / Early · 1 PM
+  / Late · 4 PM / Sunday Night / Monday Night ...; nfl_week.window_options + WINDOW_LABEL;
+  only windows with games left; a picked window gone final resets to All).
+  tests/test_nfl_window_filter.py (control: alphabetical order -> red). Checked in AppTest on
+  the real page: Flacco off the board, Burrow 267.5, "Sunday Night" leaves only that game.
+- AUDIT of the other markets on the 12-13 board: sane (Gibbs 100.7 rush, JSN 114.7 rec,
+  Chase 7.6 rec); every QB market had the two-starter bug (fixed above). OPEN, NOT SHIPPED:
+  ypc / ypt are not shrunk either. Measured on 2025: ypc league 4.36, per-carry sd 6.6, true
+  RB sd 0.40 -> k = 278 carries; ypt 7.37, sd 9.5, true sd 1.1 -> k = 74 targets. k = 278
+  would pull even a full-season back noticeably -> changes EVERY rushing / receiving number,
+  so it must pass a walk-forward test (nfl_prop_check) before it ships.
+
+---
+
 ## PICK UP HERE — Public betting splits ON the Home slate tiles: DraftKings' bets % and money % on each moneyline side, refreshed 5x a day with the daytime pick job, archived per game for grading. Step 2 of 2. 2026-12-12 (5)
 
 - MEASURED (splits_probe run 2026-12-12): the splits are in the page HTML. Game block =
@@ -481,23 +521,6 @@ Neither clears the vig at DK prices; test walk-forward before use.
 
 Tests: test_line_pull. Controls red: a one-sided line pulled; s fitted on
 the night it scores; the alt line rounded up.
-
----
-
-## PICK UP HERE — NFL Projections and NFL Simulator crashed on a quarterback with pass attempts but no passing yards (TypeError None / float); fixed: no yards-per-attempt when either piece is missing. 2026-11-22
-
-Izzy (11-22, Sunday): NFL Projections (Rushing yards) and the NFL
-Simulator (MIN @ SF) showed "TypeError: unsupported operand type(s) for /:
-'NoneType' and 'float'" at nfl_projection.project_player line 226,
-ypa = p.get("pass_yds") / p.get("pass_att"). One QB in the feed carried
-attempts with no yards; every page projecting a whole roster
-(projection_rows, nfl_sim, model_view, edge_boards) died on him.
-
-**Now:** ypa only when pass_att is truthy AND pass_yds is not None — no
-passing-yards projection for that QB (missing is not zero), the rest of
-his line and every other player unchanged.
-
-Tests: test_nfl_qb_missing_yards. Control red: the old division.
 
 ---
 

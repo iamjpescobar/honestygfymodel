@@ -50,6 +50,13 @@ It is labelled on the board and it is what the probe checks first.
 """
 import math
 
+# 2025 regular season, every passer (data/nfl/prior_logs.json), measured
+# 12-13 by nfl_precompute.qb_ypa_prior: league yards per attempt, and the
+# prior's strength in attempts (per-attempt sd 9.2 against a true
+# QB-to-QB sd of 0.63). Used only until the nightly ships its own fit
+# (league["qb_priors"]["ypa"]).
+YPA_PRIOR_2025 = (7.019, 216.2)
+
 # Every market the board can rank, and what each row needs to exist.
 # A market a player has no sample for returns None and renders as an
 # em-dash — never a zero, which would read as a real projection of
@@ -221,7 +228,9 @@ def project_player(p, team, opp, league, implied_pts):
     # A quarterback's attempts are his team's pass attempts; targets are
     # the honest proxy the box score gives us (they differ by throwaways
     # and spikes, which is why this says "attempts" and not "dropbacks").
-    if p.get("role") == "QB" and team_tgt:
+    if p.get("role") == "QB" and p.get("qb_starter") is False:
+        out["qb_backup"] = True        # no team volume for the backup (see mark_qb_starters)
+    elif p.get("role") == "QB" and team_tgt:
         out["pass_att"] = round(team_tgt, 1)
         # 11-22: a quarterback can carry attempts with NO passing yards in
         # the feed (a backup's line, a partial box) — missing is not zero,
@@ -229,6 +238,21 @@ def project_player(p, team, opp, league, implied_pts):
         ypa = ((p["pass_yds"] / p["pass_att"])
                if p.get("pass_att") and p.get("pass_yds") is not None else None)
         if ypa:
+            # 12-13: SHRUNK toward the league, like completions / TDs /
+            # INTs below. Raw, one 23-yard throw made Flacco a 23-yards-
+            # per-attempt passer and an 839-yard projection. Normal-normal
+            # empirical Bayes, both numbers MEASURED (qb_ypa_prior in
+            # nfl_precompute, fitted nightly; until a file carries it, the
+            # 2025 season's own fit: 7.02 yards, prior worth 216 attempts —
+            # per-attempt sd 9.2 against a true QB-to-QB sd of 0.63).
+            mu, k = ((league or {}).get("qb_priors") or {}).get("ypa") or YPA_PRIOR_2025
+            n = p.get("ypa_n")
+            if n is None:
+                n = ((p.get("tot") or {}).get("pa_att")
+                     or (p.get("pass_att") or 0) * (p.get("pass_gp") or 0))
+            ypa = (ypa * n + mu * k) / (n + k)
+            out["ypa_raw"] = round(p["pass_yds"] / p["pass_att"], 2)
+            out["ypa_n"] = round(n, 1)
             out["ypa_adj"] = round(ypa * pass_mult, 2)
             out["pass_yds"] = round(out["pass_att"] * out["ypa_adj"], 1)
         # Completions, passing TDs, interceptions: his per-attempt rate,
@@ -267,6 +291,47 @@ def project_player(p, team, opp, league, implied_pts):
     return out
 
 
+# A QUARTERBACK'S VOLUME IS HIS TEAM'S — BUT ONLY ONE OF THEM THROWS IT
+# (12-13). The nightly lists up to two passers per side, and every one of
+# them was handed his team's FULL pass attempts: Cincinnati's Flacco and
+# Burrow both projected as starters, and a backup's handful of mop-up
+# throws became a 280-yard line (Rudolph, Sanders). Only the expected
+# starter gets the team's attempts now; the other quarterback gets no
+# passing projection at all (a missing number, never a guessed one).
+#
+# THE STARTER = whoever threw the most in his team's most recent game
+# (attempts when the log carries them, else passing yards), skipping
+# anyone ruled out. Measured by what happened, not a depth-chart label.
+def _passing_in(g):
+    v = g.get("pass_att")
+    return v if v is not None else g.get("pass_yds")
+
+
+def mark_qb_starters(games):
+    """Set p["qb_starter"] True / False on every QB row, in place."""
+    from engines import availability as av
+    for g in games or []:
+        for side in ("away", "home"):
+            qbs = [p for p in (g.get(f"{side}_players") or []) if p.get("role") == "QB"]
+            if not qbs:
+                continue
+            live = [p for p in qbs if not av.is_out(p.get("status"))] or qbs
+            weeks = [x.get("week") for p in live for x in (p.get("log") or [])
+                     if x.get("week") is not None and (_passing_in(x) or 0) > 0]
+            best = None
+            if weeks:
+                last = max(weeks)
+                in_last = [(max((_passing_in(x) or 0) for x in (p.get("log") or [])
+                                if x.get("week") == last), p) for p in live
+                           if any(x.get("week") == last for x in (p.get("log") or []))]
+                if in_last:
+                    best = max(in_last, key=lambda t: t[0])[1]
+            if best is None:
+                best = max(live, key=lambda p: (p.get("pass_att") or 0))
+            for p in qbs:
+                p["qb_starter"] = p is best
+
+
 def attach_td_shares(games, league=None):
     """Each player's expected share of his team's touchdowns, in place.
 
@@ -291,6 +356,7 @@ def attach_td_shares(games, league=None):
     Falls back to the old realised-share method only when no prior has
     been fitted, so an old data file still renders rather than blanking.
     """
+    mark_qb_starters(games)
     a = (league or {}).get("prior_a")
     b = (league or {}).get("prior_b")
     for g in games or []:
@@ -411,6 +477,10 @@ def why(row, market):
     if market in ("Passing yards", "Pass attempts") and proj.get("pass_att"):
         bits.append(f'{proj["pass_att"]:.0f} attempts at {proj.get("ypa_adj", 0):.2f} '
                     f'yards each after the {row["Opp"]} adjustment')
+        if proj.get("ypa_raw") is not None:
+            bits.append(f'his own {proj["ypa_raw"]:.2f} yards per attempt rests on '
+                        f'{proj.get("ypa_n", 0):.0f} attempts, so it is pulled toward the league '
+                        f'average — the fewer the attempts, the harder')
     if market in ("Completions", "Passing TDs", "Interceptions") and proj.get("pass_att"):
         stat = {"Completions": "cmp", "Passing TDs": "td", "Interceptions": "int"}[market]
         if proj.get(f"{stat}_rate") is not None:

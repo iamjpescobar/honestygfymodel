@@ -128,6 +128,19 @@ else:
         if hide_final:
             rows = [r for r in rows if not r["_final"]]
 
+        # 12-13: research the slate by kickoff window (Early 1 PM / Late 4 PM
+        # / Night ...) — only windows that still have games are offered
+        from engines.nfl_week import WINDOW_LABEL, window_options
+        _wins = window_options(r["_window"] for r in rows)
+        if st.session_state.get("nfl_proj_window") not in (None, "All", *_wins):
+            st.session_state["nfl_proj_window"] = "All"   # its games went final
+        if len(_wins) > 1:
+            _pick = st.segmented_control(
+                "Kickoff", ["All"] + _wins, default="All", key="nfl_proj_window",
+                format_func=lambda w: WINDOW_LABEL.get(w, w))
+            if _pick and _pick != "All":
+                rows = [r for r in rows if r["_window"] == _pick]
+
         _notes = sorted({r["_note"] for r in rows if r.get("_note")})
         for n in _notes:
             st.caption(f"⚠ {n}")

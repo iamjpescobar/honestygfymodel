@@ -10,6 +10,26 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — NFL Projections and NFL Simulator crashed on a quarterback with pass attempts but no passing yards (TypeError None / float); fixed: no yards-per-attempt when either piece is missing. 2026-11-22
+
+Izzy (11-22, Sunday): NFL Projections (Rushing yards) and the NFL
+Simulator (MIN @ SF) showed "TypeError: unsupported operand type(s) for /:
+'NoneType' and 'float'" at nfl_projection.project_player line 226,
+ypa = p.get("pass_yds") / p.get("pass_att"). One QB in the feed carried
+attempts with no yards; every page projecting a whole roster
+(projection_rows, nfl_sim, model_view, edge_boards) died on him.
+
+**Now:** ypa only when pass_att is truthy AND pass_yds is not None — no
+passing-yards projection for that QB (missing is not zero), the rest of
+his line and every other player unchanged.
+
+Tests: test_nfl_qb_missing_yards. Control red: the old division.
+
+---
+
+---
+
+
 ## PICK UP HERE — Bet Finder: markets that have not beaten DraftKings are priced at DK's own no-vig chance (bets = a better price than DK's fair one); NHL audit — every NHL prop market behind or even with DK, letters don't sort results on DK lines, game picks not logged since 10-04. 2026-11-03
 
 Izzy (11-03, NHL-only night): "check Bet Finder, models and all of the NHL

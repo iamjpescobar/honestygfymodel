@@ -75,6 +75,19 @@ WINDOW_ORDER = ["Tuesday", "Wednesday", "Thursday Night", "Friday",
                 "Sunday Late", "Sunday Night", "Monday Night"]
 
 
+# 12-13: the short label a kickoff-window filter shows (NFL Projections)
+WINDOW_LABEL = {"Sunday Morning": "Morning · 9:30 AM", "Sunday Early": "Early · 1 PM",
+                "Sunday Late": "Late · 4 PM", "Sunday Night": "Sunday Night",
+                "Monday Night": "Monday Night", "Thursday Night": "Thursday Night"}
+
+
+def window_options(windows):
+    """The windows present, in the order the week plays them (unknown last)."""
+    have = {w for w in windows if w}
+    return ([w for w in WINDOW_ORDER if w in have]
+            + sorted(w for w in have if w not in WINDOW_ORDER))
+
+
 def _read_all():
     best = None
     for root in (_PUBLISHED, _REPO):

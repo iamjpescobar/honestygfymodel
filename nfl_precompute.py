@@ -379,6 +379,10 @@ def merge_prior(p, prev, weights):
             ypa = comb("ypa", "pa_yds", "pa_att")
             if ypa is not None:
                 q["pass_yds"] = round(ypa * q["pass_att"], 1)
+                # 12-13: the attempts that yards-per-attempt actually rests
+                # on (its OWN fitted weight, not qb_rate's) — the projection
+                # shrinks by this, not by pass_att x pass_gp
+                q["ypa_n"] = round((t.get("pa_att") or 0) + wy * (t0.get("pa_att") or 0), 1)
     # Touchdowns: the opportunity-based estimator reads opps x td_games
     # as touches and td_total as scores — both become weighted sums.
     w = weights.get("td") or 0.0
@@ -546,7 +550,55 @@ def qb_rate_priors(logs):
         mean, s = mm.fit_beta_prior(o)
         if mean is not None:
             out[k] = [round(mean, 5), round(s, 2)]
+    ypa = qb_ypa_prior(logs)
+    if ypa:
+        out["ypa"] = ypa
     return {"qb_priors": out} if out else {}
+
+
+def qb_ypa_prior(logs, min_att=100):
+    """[league yards per attempt, prior strength in attempts] — 12-13.
+
+    Yards per attempt is a mean of a noisy continuous quantity, not a
+    success rate, so it gets the normal-normal empirical-Bayes prior
+    rather than a beta: the per-ATTEMPT variance s2 is measured from each
+    passer's game-to-game residuals, the true QB-to-QB variance t2 from
+    the spread of season averages minus their noise, and the prior is
+    worth k = s2 / t2 attempts. On 2025's 96 passers: 7.02 yards, sd 9.2
+    per attempt, true sd 0.63 -> k = 213 (one 23-yard throw is NOT a
+    23-yards-per-attempt quarterback — the 839-yard Flacco projection).
+    None when the season cannot support a fit (t2 <= 0 or too few)."""
+    qbs = []
+    for rec in (logs or {}).values():
+        gs = [g.get("passing") for g in (rec.get("games") or {}).values()
+              if (g.get("passing") or {}).get("att")]
+        if gs:
+            qbs.append(gs)
+    tot_att = sum(g["att"] for gs in qbs for g in gs)
+    if not tot_att:
+        return None
+    mu = sum((g.get("yds") or 0) for gs in qbs for g in gs) / tot_att
+    ss = cnt = nq = 0
+    big = []
+    for gs in qbs:
+        att = sum(g["att"] for g in gs)
+        if att < min_att:
+            continue
+        y = sum((g.get("yds") or 0) for g in gs) / att
+        nq += 1
+        for g in gs:
+            ss += ((g.get("yds") or 0) - g["att"] * y) ** 2 / g["att"]
+            cnt += 1
+        big.append((y, att))
+    if nq < 8 or cnt <= nq:
+        return None
+    s2 = ss / (cnt - nq)
+    w = sum(a for _y, a in big)
+    m = sum(y * a for y, a in big) / w
+    t2 = sum(a * (y - m) ** 2 for y, a in big) / w - s2 * len(big) / w
+    if t2 <= 0:
+        return None
+    return [round(mu, 3), round(s2 / t2, 1)]
 
 
 def td_opportunity_prior(logs):
@@ -929,6 +981,9 @@ def player_summaries(logs, usage=None):
         s["log"] = [
             {"week": g.get("week"), "opp": g.get("opp"),
              "pass_yds": (g.get("passing") or {}).get("yds"),
+             # 12-13: attempts too — the starter is whoever THREW most in
+             # the team's latest game (nfl_projection.mark_qb_starters)
+             "pass_att": (g.get("passing") or {}).get("att"),
              "rush_yds": (g.get("rushing") or {}).get("yds"),
              "rec_yds": (g.get("receiving") or {}).get("yds"),
              "rec": (g.get("receiving") or {}).get("rec"),

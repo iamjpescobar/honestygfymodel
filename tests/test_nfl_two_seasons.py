@@ -98,7 +98,11 @@ league = {"yards_per_target": 6.0, "ypc": 4.3, "td_per_point": 0.11,
 full = nproj.project_player(p, team, opp, league, 21.0)["pass_yds"]
 half = nproj.project_player(p, team, opp, dict(league, matchup_strength={"pass": 0.5}),
                             21.0)["pass_yds"]
-plain = 33.0 * (220.0 / 33.0)
+# 12-13: yards per attempt is shrunk toward the league before the matchup
+# (nfl_projection.YPA_PRIOR_2025; 165 attempts of evidence here) — the
+# strength math below is unchanged, it just starts from the shrunk rate
+_mu, _k = nproj.YPA_PRIOR_2025
+plain = 33.0 * ((220.0 / 33.0) * 165.0 + _mu * _k) / (165.0 + _k)
 check("half strength moves the projection by the square root",
       abs(half - plain * (8.46 / 6.0) ** 0.5) < 0.6 and full > half > plain)
 off = nproj.project_player(p, team, opp, dict(league, matchup_strength={"pass": 0.0}),
