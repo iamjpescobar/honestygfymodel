@@ -1365,6 +1365,7 @@
    "why": "3.55 shots and 1.32 points a game over 115 games (this season + last, pulled toward the forward average) \u00b7 ice time 20.6 min over his last 5 vs 21.6 on his rate \u2192 shots x0.98 \u00b7 LA matchup sets tonight's shot volume x1.03 and scoring x1.00 (in the number) \u00b7 LA allows the 2nd-most of 32 shots to centres (11.2 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.57 expected shots, 1.28 expected points \u00b7 PP1 by minutes (3.2 PP min a game over his last 5; context, not in the number)"
   },
   {
+   "actual": 1.0,
    "at_least": 1,
    "date": "2026-12-12",
    "fair": -260,
@@ -1379,11 +1380,32 @@
    "p_cal": 0.7221,
    "player": "Connor McDavid",
    "player_id": "3895074",
-   "result": null,
+   "result": "hit",
    "start": "2026-12-12T19:00:00-05:00",
    "stat": "pts",
    "team": "Edmonton Oilers",
    "why": "3.41 shots and 1.72 points a game over 116 games (this season + last, pulled toward the forward average) \u00b7 ice time 23.7 min over his last 5 vs 23.2 on his rate \u2192 shots x1.01 \u00b7 OTT matchup sets tonight's shot volume x0.92 and scoring x0.89 (in the number) \u00b7 OTT allows the 11th-fewest of 32 shots to centres (9.2 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.17 expected shots, 1.56 expected points \u00b7 PP1 by minutes (2.7 PP min a game over his last 5; context, not in the number)"
+  },
+  {
+   "at_least": 1,
+   "date": "2026-12-13",
+   "fair": -188,
+   "game": "Tampa Bay Lightning @ St. Louis Blues",
+   "game_id": "401892925",
+   "label": "Pts O0.5",
+   "logged_at": "2026-12-13T09:41:10+00:00",
+   "market": "pt1",
+   "matchup": null,
+   "matchup_tier": null,
+   "p": 0.6601,
+   "p_cal": 0.6522,
+   "player": "Jake Guentzel",
+   "player_id": "3042083",
+   "result": null,
+   "start": "2026-12-13T20:00:00-05:00",
+   "stat": "pts",
+   "team": "Tampa Bay Lightning",
+   "why": "2.67 shots and 1.04 points a game over 112 games (this season + last, pulled toward the forward average) \u00b7 ice time 21.7 min over his last 5 vs 20.5 on his rate \u2192 shots x1.03 \u00b7 STL matchup sets tonight's shot volume x1.05 and scoring x0.99 (in the number) \u00b7 STL allows the 11th-most of 32 shots to centres (9.8 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 2.88 expected shots, 1.08 expected points \u00b7 PP1 by minutes (3.6 PP min a game over his last 5; context, not in the number)"
   }
  ]
 }
