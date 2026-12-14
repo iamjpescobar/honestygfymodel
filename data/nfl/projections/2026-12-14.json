@@ -1,0 +1,2288 @@
+{
+  "generated_at_et": "2026-12-14 03:16",
+  "week": 14,
+  "league": {
+    "team_games": 412,
+    "td_per_point": 0.1068,
+    "points_pg": 23.1,
+    "td_pg": 2.47,
+    "ypc": 4.19,
+    "yards_per_target": 7.53,
+    "catch_rate": 0.667,
+    "carries_pg": 27.1,
+    "targets_pg": 31.2,
+    "td_per_opportunity": 0.04243,
+    "prior_strength": 248.5,
+    "prior_a": 10.5417,
+    "prior_b": 237.9142,
+    "players_fitted": 575,
+    "touches_fitted": 23993,
+    "qb_priors": {
+      "cmp": [
+        0.63717,
+        402.1
+      ],
+      "td": [
+        0.04639,
+        918.27
+      ],
+      "int": [
+        0.02283,
+        804.79
+      ],
+      "ypa": [
+        7.186,
+        312.2
+      ]
+    },
+    "rate_priors": {
+      "ypc": [
+        4.188,
+        124.0
+      ],
+      "ypt": [
+        7.518,
+        76.9
+      ]
+    },
+    "prop_spreads": {
+      "Rushing yards": {
+        "kind": "yards",
+        "cv": 0.9531,
+        "players": 235,
+        "games": 1551
+      },
+      "Carries": {
+        "kind": "count",
+        "size": 14.185,
+        "players": 242,
+        "games": 1573
+      },
+      "Receiving yards": {
+        "kind": "yards",
+        "cv": 0.8575,
+        "players": 420,
+        "games": 3225
+      },
+      "Receptions": {
+        "kind": "count",
+        "size": null,
+        "players": 420,
+        "games": 3225
+      },
+      "Targets": {
+        "kind": "count",
+        "size": 100.288,
+        "players": 425,
+        "games": 3237
+      },
+      "Passing yards": {
+        "kind": "yards",
+        "cv": 0.4374,
+        "players": 62,
+        "games": 456
+      },
+      "Pass attempts": {
+        "kind": "count",
+        "size": 17.178,
+        "players": 62,
+        "games": 456
+      },
+      "Rush + rec yards": {
+        "kind": "yards",
+        "cv": 0.8195,
+        "players": 496,
+        "games": 3889
+      },
+      "Completions": {
+        "kind": "count",
+        "size": 20.113,
+        "players": 62,
+        "games": 456
+      },
+      "Passing TDs": {
+        "kind": "count",
+        "size": null,
+        "players": 56,
+        "games": 443
+      },
+      "Interceptions": {
+        "kind": "count",
+        "size": null,
+        "players": 53,
+        "games": 430
+      }
+    },
+    "prior_weights": {
+      "share": 0.5478,
+      "catch": 0.8361,
+      "ypc": 0.0043,
+      "ypt": 0.0107,
+      "td": 1.0,
+      "qb_rate": 0.3355,
+      "ypa": 0.0
+    },
+    "prior_weight_report": {
+      "share": {
+        "weight": 0.5478,
+        "n_players": 886,
+        "loglik_gain": 14724.18
+      },
+      "catch": {
+        "weight": 0.8361,
+        "n_players": 362,
+        "loglik_gain": 76.39
+      },
+      "ypc": {
+        "weight": 0.0043,
+        "n_players": 221,
+        "loglik_gain": 52.09
+      },
+      "ypt": {
+        "weight": 0.0107,
+        "n_players": 362,
+        "loglik_gain": 479.31
+      },
+      "td": {
+        "weight": 1.0,
+        "n_players": 434,
+        "loglik_gain": 18.72
+      },
+      "qb_rate": {
+        "weight": 0.3355,
+        "n_players": 183,
+        "loglik_gain": 2.35
+      },
+      "ypa": {
+        "weight": 0.0,
+        "n_players": 61,
+        "loglik_gain": 0.0
+      }
+    },
+    "prop_validation": {
+      "n": 39196,
+      "pass_yds": {
+        "n": 775,
+        "model_brier": 0.2408,
+        "baseline_brier": 0.2885,
+        "verdict": {
+          "n": 775,
+          "diff": 0.04767,
+          "se": 0.00855,
+          "z": 5.57,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 2,
+            "predicted": 0.091,
+            "actual": 0.0
+          },
+          {
+            "band": "10-19%",
+            "n": 9,
+            "predicted": 0.17,
+            "actual": 0.111
+          },
+          {
+            "band": "20-29%",
+            "n": 27,
+            "predicted": 0.265,
+            "actual": 0.519
+          },
+          {
+            "band": "30-39%",
+            "n": 108,
+            "predicted": 0.363,
+            "actual": 0.463
+          },
+          {
+            "band": "40-49%",
+            "n": 337,
+            "predicted": 0.455,
+            "actual": 0.466
+          },
+          {
+            "band": "50-59%",
+            "n": 166,
+            "predicted": 0.539,
+            "actual": 0.566
+          },
+          {
+            "band": "60-69%",
+            "n": 69,
+            "predicted": 0.644,
+            "actual": 0.623
+          },
+          {
+            "band": "70-79%",
+            "n": 25,
+            "predicted": 0.756,
+            "actual": 0.8
+          },
+          {
+            "band": "80-89%",
+            "n": 19,
+            "predicted": 0.846,
+            "actual": 0.789
+          },
+          {
+            "band": "90-99%",
+            "n": 13,
+            "predicted": 0.933,
+            "actual": 0.923
+          }
+        ]
+      },
+      "pass_cmp": {
+        "n": 775,
+        "model_brier": 0.238,
+        "baseline_brier": 0.2767,
+        "verdict": {
+          "n": 775,
+          "diff": 0.03873,
+          "se": 0.0082,
+          "z": 4.72,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "10-19%",
+            "n": 13,
+            "predicted": 0.159,
+            "actual": 0.308
+          },
+          {
+            "band": "20-29%",
+            "n": 34,
+            "predicted": 0.262,
+            "actual": 0.324
+          },
+          {
+            "band": "30-39%",
+            "n": 229,
+            "predicted": 0.36,
+            "actual": 0.419
+          },
+          {
+            "band": "40-49%",
+            "n": 312,
+            "predicted": 0.439,
+            "actual": 0.446
+          },
+          {
+            "band": "50-59%",
+            "n": 75,
+            "predicted": 0.54,
+            "actual": 0.56
+          },
+          {
+            "band": "60-69%",
+            "n": 44,
+            "predicted": 0.649,
+            "actual": 0.659
+          },
+          {
+            "band": "70-79%",
+            "n": 25,
+            "predicted": 0.743,
+            "actual": 0.68
+          },
+          {
+            "band": "80-89%",
+            "n": 21,
+            "predicted": 0.857,
+            "actual": 0.81
+          },
+          {
+            "band": "90-99%",
+            "n": 22,
+            "predicted": 0.962,
+            "actual": 0.864
+          }
+        ]
+      },
+      "pass_att": {
+        "n": 775,
+        "model_brier": 0.2472,
+        "baseline_brier": 0.2857,
+        "verdict": {
+          "n": 775,
+          "diff": 0.03858,
+          "se": 0.00813,
+          "z": 4.75,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 1,
+            "predicted": 0.076,
+            "actual": 0.0
+          },
+          {
+            "band": "10-19%",
+            "n": 11,
+            "predicted": 0.163,
+            "actual": 0.364
+          },
+          {
+            "band": "20-29%",
+            "n": 23,
+            "predicted": 0.26,
+            "actual": 0.478
+          },
+          {
+            "band": "30-39%",
+            "n": 194,
+            "predicted": 0.371,
+            "actual": 0.474
+          },
+          {
+            "band": "40-49%",
+            "n": 404,
+            "predicted": 0.438,
+            "actual": 0.448
+          },
+          {
+            "band": "50-59%",
+            "n": 47,
+            "predicted": 0.54,
+            "actual": 0.553
+          },
+          {
+            "band": "60-69%",
+            "n": 39,
+            "predicted": 0.64,
+            "actual": 0.615
+          },
+          {
+            "band": "70-79%",
+            "n": 16,
+            "predicted": 0.757,
+            "actual": 0.875
+          },
+          {
+            "band": "80-89%",
+            "n": 17,
+            "predicted": 0.851,
+            "actual": 0.647
+          },
+          {
+            "band": "90-99%",
+            "n": 23,
+            "predicted": 0.957,
+            "actual": 0.826
+          }
+        ]
+      },
+      "pass_td": {
+        "n": 775,
+        "model_brier": 0.2244,
+        "baseline_brier": 0.2788,
+        "verdict": {
+          "n": 775,
+          "diff": 0.05441,
+          "se": 0.00889,
+          "z": 6.12,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 18,
+            "predicted": 0.051,
+            "actual": 0.056
+          },
+          {
+            "band": "10-19%",
+            "n": 59,
+            "predicted": 0.164,
+            "actual": 0.203
+          },
+          {
+            "band": "20-29%",
+            "n": 107,
+            "predicted": 0.246,
+            "actual": 0.29
+          },
+          {
+            "band": "30-39%",
+            "n": 145,
+            "predicted": 0.365,
+            "actual": 0.441
+          },
+          {
+            "band": "40-49%",
+            "n": 256,
+            "predicted": 0.443,
+            "actual": 0.445
+          },
+          {
+            "band": "50-59%",
+            "n": 60,
+            "predicted": 0.53,
+            "actual": 0.6
+          },
+          {
+            "band": "60-69%",
+            "n": 27,
+            "predicted": 0.672,
+            "actual": 0.741
+          },
+          {
+            "band": "70-79%",
+            "n": 94,
+            "predicted": 0.75,
+            "actual": 0.702
+          },
+          {
+            "band": "80-89%",
+            "n": 9,
+            "predicted": 0.819,
+            "actual": 0.889
+          }
+        ]
+      },
+      "pass_int": {
+        "n": 775,
+        "model_brier": 0.2312,
+        "baseline_brier": 0.2763,
+        "verdict": {
+          "n": 775,
+          "diff": 0.04517,
+          "se": 0.00734,
+          "z": 6.15,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 15,
+            "predicted": 0.048,
+            "actual": 0.2
+          },
+          {
+            "band": "10-19%",
+            "n": 115,
+            "predicted": 0.161,
+            "actual": 0.174
+          },
+          {
+            "band": "20-29%",
+            "n": 38,
+            "predicted": 0.235,
+            "actual": 0.132
+          },
+          {
+            "band": "30-39%",
+            "n": 75,
+            "predicted": 0.364,
+            "actual": 0.533
+          },
+          {
+            "band": "40-49%",
+            "n": 386,
+            "predicted": 0.457,
+            "actual": 0.487
+          },
+          {
+            "band": "50-59%",
+            "n": 146,
+            "predicted": 0.526,
+            "actual": 0.5
+          }
+        ]
+      },
+      "rush_yds": {
+        "n": 2350,
+        "model_brier": 0.2465,
+        "baseline_brier": 0.289,
+        "verdict": {
+          "n": 2350,
+          "diff": 0.04251,
+          "se": 0.00602,
+          "z": 7.06,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 37,
+            "predicted": 0.036,
+            "actual": 0.27
+          },
+          {
+            "band": "10-19%",
+            "n": 57,
+            "predicted": 0.158,
+            "actual": 0.298
+          },
+          {
+            "band": "20-29%",
+            "n": 84,
+            "predicted": 0.258,
+            "actual": 0.286
+          },
+          {
+            "band": "30-39%",
+            "n": 224,
+            "predicted": 0.358,
+            "actual": 0.366
+          },
+          {
+            "band": "40-49%",
+            "n": 692,
+            "predicted": 0.457,
+            "actual": 0.392
+          },
+          {
+            "band": "50-59%",
+            "n": 758,
+            "predicted": 0.543,
+            "actual": 0.483
+          },
+          {
+            "band": "60-69%",
+            "n": 288,
+            "predicted": 0.641,
+            "actual": 0.486
+          },
+          {
+            "band": "70-79%",
+            "n": 114,
+            "predicted": 0.745,
+            "actual": 0.702
+          },
+          {
+            "band": "80-89%",
+            "n": 35,
+            "predicted": 0.82,
+            "actual": 0.771
+          },
+          {
+            "band": "90-99%",
+            "n": 61,
+            "predicted": 1.0,
+            "actual": 0.689
+          }
+        ]
+      },
+      "carries": {
+        "n": 1562,
+        "model_brier": 0.2603,
+        "baseline_brier": 0.2866,
+        "verdict": {
+          "n": 1562,
+          "diff": 0.0263,
+          "se": 0.00593,
+          "z": 4.43,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 48,
+            "predicted": 0.058,
+            "actual": 0.417
+          },
+          {
+            "band": "10-19%",
+            "n": 76,
+            "predicted": 0.157,
+            "actual": 0.434
+          },
+          {
+            "band": "20-29%",
+            "n": 137,
+            "predicted": 0.259,
+            "actual": 0.372
+          },
+          {
+            "band": "30-39%",
+            "n": 263,
+            "predicted": 0.36,
+            "actual": 0.46
+          },
+          {
+            "band": "40-49%",
+            "n": 806,
+            "predicted": 0.453,
+            "actual": 0.459
+          },
+          {
+            "band": "50-59%",
+            "n": 129,
+            "predicted": 0.538,
+            "actual": 0.535
+          },
+          {
+            "band": "60-69%",
+            "n": 59,
+            "predicted": 0.649,
+            "actual": 0.407
+          },
+          {
+            "band": "70-79%",
+            "n": 24,
+            "predicted": 0.735,
+            "actual": 0.542
+          },
+          {
+            "band": "80-89%",
+            "n": 13,
+            "predicted": 0.853,
+            "actual": 0.846
+          },
+          {
+            "band": "90-99%",
+            "n": 7,
+            "predicted": 0.971,
+            "actual": 0.429
+          }
+        ]
+      },
+      "rec_yds": {
+        "n": 6549,
+        "model_brier": 0.2375,
+        "baseline_brier": 0.2909,
+        "verdict": {
+          "n": 6549,
+          "diff": 0.05343,
+          "se": 0.00363,
+          "z": 14.74,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 193,
+            "predicted": 0.039,
+            "actual": 0.192
+          },
+          {
+            "band": "10-19%",
+            "n": 171,
+            "predicted": 0.152,
+            "actual": 0.292
+          },
+          {
+            "band": "20-29%",
+            "n": 296,
+            "predicted": 0.254,
+            "actual": 0.291
+          },
+          {
+            "band": "30-39%",
+            "n": 721,
+            "predicted": 0.355,
+            "actual": 0.354
+          },
+          {
+            "band": "40-49%",
+            "n": 1811,
+            "predicted": 0.457,
+            "actual": 0.373
+          },
+          {
+            "band": "50-59%",
+            "n": 1685,
+            "predicted": 0.546,
+            "actual": 0.464
+          },
+          {
+            "band": "60-69%",
+            "n": 889,
+            "predicted": 0.644,
+            "actual": 0.551
+          },
+          {
+            "band": "70-79%",
+            "n": 462,
+            "predicted": 0.747,
+            "actual": 0.634
+          },
+          {
+            "band": "80-89%",
+            "n": 283,
+            "predicted": 0.846,
+            "actual": 0.799
+          },
+          {
+            "band": "90-99%",
+            "n": 38,
+            "predicted": 1.0,
+            "actual": 0.974
+          }
+        ]
+      },
+      "targets": {
+        "n": 6549,
+        "model_brier": 0.2417,
+        "baseline_brier": 0.2822,
+        "verdict": {
+          "n": 6549,
+          "diff": 0.04047,
+          "se": 0.0026,
+          "z": 15.57,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 186,
+            "predicted": 0.056,
+            "actual": 0.22
+          },
+          {
+            "band": "10-19%",
+            "n": 384,
+            "predicted": 0.16,
+            "actual": 0.312
+          },
+          {
+            "band": "20-29%",
+            "n": 720,
+            "predicted": 0.257,
+            "actual": 0.365
+          },
+          {
+            "band": "30-39%",
+            "n": 1592,
+            "predicted": 0.355,
+            "actual": 0.392
+          },
+          {
+            "band": "40-49%",
+            "n": 2150,
+            "predicted": 0.443,
+            "actual": 0.42
+          },
+          {
+            "band": "50-59%",
+            "n": 1114,
+            "predicted": 0.53,
+            "actual": 0.52
+          },
+          {
+            "band": "60-69%",
+            "n": 235,
+            "predicted": 0.644,
+            "actual": 0.574
+          },
+          {
+            "band": "70-79%",
+            "n": 98,
+            "predicted": 0.744,
+            "actual": 0.684
+          },
+          {
+            "band": "80-89%",
+            "n": 56,
+            "predicted": 0.85,
+            "actual": 0.804
+          },
+          {
+            "band": "90-99%",
+            "n": 14,
+            "predicted": 0.927,
+            "actual": 0.714
+          }
+        ]
+      },
+      "scrim_yds": {
+        "n": 7206,
+        "model_brier": 0.2405,
+        "baseline_brier": 0.2923,
+        "verdict": {
+          "n": 7206,
+          "diff": 0.05186,
+          "se": 0.00346,
+          "z": 14.98,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 137,
+            "predicted": 0.042,
+            "actual": 0.19
+          },
+          {
+            "band": "10-19%",
+            "n": 145,
+            "predicted": 0.151,
+            "actual": 0.29
+          },
+          {
+            "band": "20-29%",
+            "n": 303,
+            "predicted": 0.256,
+            "actual": 0.323
+          },
+          {
+            "band": "30-39%",
+            "n": 737,
+            "predicted": 0.358,
+            "actual": 0.35
+          },
+          {
+            "band": "40-49%",
+            "n": 1946,
+            "predicted": 0.457,
+            "actual": 0.391
+          },
+          {
+            "band": "50-59%",
+            "n": 2173,
+            "predicted": 0.546,
+            "actual": 0.471
+          },
+          {
+            "band": "60-69%",
+            "n": 946,
+            "predicted": 0.645,
+            "actual": 0.535
+          },
+          {
+            "band": "70-79%",
+            "n": 459,
+            "predicted": 0.746,
+            "actual": 0.651
+          },
+          {
+            "band": "80-89%",
+            "n": 309,
+            "predicted": 0.849,
+            "actual": 0.809
+          },
+          {
+            "band": "90-99%",
+            "n": 51,
+            "predicted": 1.0,
+            "actual": 0.784
+          }
+        ]
+      },
+      "rec": {
+        "n": 6474,
+        "model_brier": 0.2381,
+        "baseline_brier": 0.2653,
+        "verdict": {
+          "n": 6474,
+          "diff": 0.02721,
+          "se": 0.0025,
+          "z": 10.87,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 194,
+            "predicted": 0.061,
+            "actual": 0.175
+          },
+          {
+            "band": "10-19%",
+            "n": 340,
+            "predicted": 0.163,
+            "actual": 0.268
+          },
+          {
+            "band": "20-29%",
+            "n": 892,
+            "predicted": 0.254,
+            "actual": 0.355
+          },
+          {
+            "band": "30-39%",
+            "n": 1615,
+            "predicted": 0.354,
+            "actual": 0.387
+          },
+          {
+            "band": "40-49%",
+            "n": 1911,
+            "predicted": 0.444,
+            "actual": 0.443
+          },
+          {
+            "band": "50-59%",
+            "n": 1205,
+            "predicted": 0.536,
+            "actual": 0.525
+          },
+          {
+            "band": "60-69%",
+            "n": 191,
+            "predicted": 0.647,
+            "actual": 0.586
+          },
+          {
+            "band": "70-79%",
+            "n": 79,
+            "predicted": 0.747,
+            "actual": 0.684
+          },
+          {
+            "band": "80-89%",
+            "n": 32,
+            "predicted": 0.854,
+            "actual": 0.812
+          },
+          {
+            "band": "90-99%",
+            "n": 15,
+            "predicted": 0.937,
+            "actual": 0.933
+          }
+        ]
+      },
+      "td": {
+        "n": 4631,
+        "model_brier": 0.1603,
+        "baseline_brier": 0.1931,
+        "verdict": {
+          "n": 4631,
+          "diff": 0.03282,
+          "se": 0.00283,
+          "z": 11.6,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 1586,
+            "predicted": 0.064,
+            "actual": 0.113
+          },
+          {
+            "band": "10-19%",
+            "n": 1656,
+            "predicted": 0.145,
+            "actual": 0.196
+          },
+          {
+            "band": "20-29%",
+            "n": 747,
+            "predicted": 0.244,
+            "actual": 0.321
+          },
+          {
+            "band": "30-39%",
+            "n": 387,
+            "predicted": 0.343,
+            "actual": 0.367
+          },
+          {
+            "band": "40-49%",
+            "n": 148,
+            "predicted": 0.45,
+            "actual": 0.48
+          },
+          {
+            "band": "50-59%",
+            "n": 79,
+            "predicted": 0.537,
+            "actual": 0.582
+          },
+          {
+            "band": "60-69%",
+            "n": 24,
+            "predicted": 0.65,
+            "actual": 0.792
+          },
+          {
+            "band": "70-79%",
+            "n": 4,
+            "predicted": 0.719,
+            "actual": 0.75
+          }
+        ]
+      },
+      "matchup": {
+        "rush": {
+          "strength": 0.0,
+          "fitted": 0.25,
+          "n_train": 603,
+          "n": 1747,
+          "verdict": {
+            "n": 1747,
+            "diff": 0.00159,
+            "se": 0.00109,
+            "z": 1.45,
+            "verdict": "thin"
+          },
+          "in_number": false
+        },
+        "rec": {
+          "strength": 0.0,
+          "fitted": 0.0,
+          "n_train": 3317,
+          "n": 0,
+          "verdict": {
+            "verdict": null
+          },
+          "in_number": false
+        },
+        "pass": {
+          "strength": 0.0,
+          "fitted": 0.0,
+          "n_train": 209,
+          "n": 0,
+          "verdict": {
+            "verdict": null
+          },
+          "in_number": false
+        }
+      },
+      "matchup_in_number": {
+        "rush": false,
+        "rec": false,
+        "pass": false
+      },
+      "matchup_strength": {
+        "rush": 0.0,
+        "rec": 0.0,
+        "pass": 0.0
+      },
+      "weeks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "seasons": {
+        "prior_rows": 21570,
+        "current_rows": 17626
+      }
+    },
+    "matchup_in_number": {
+      "rush": false,
+      "rec": false,
+      "pass": false
+    },
+    "matchup_strength": {
+      "rush": 0.0,
+      "rec": 0.0,
+      "pass": 0.0
+    }
+  },
+  "markets": {
+    "Anytime TD": [
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 39,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 33,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 30,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 26,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DK Metcalf",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 21,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jakobi Meyers",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 20,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brian Thomas Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 19,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brenton Strange",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 17,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Pat Freiermuth",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 16,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Max Hurleman",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 2,
+        "proj": 15,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Germie Bernard",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 14,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Cameron",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 14,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Hunter",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 14,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ameer Abdullah",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 13,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Roman Wilson",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 10,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Darnell Washington",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 10,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Nate Boerkircher",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 10,
+        "proj": 7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Homer",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 4,
+        "window": "Monday Night"
+      }
+    ],
+    "Rushing yards": [
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 65.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 44.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 42.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 30.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ameer Abdullah",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 16.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 15.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Mason Rudolph",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 6.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Homer",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 6.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Quinn Ewers",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 5.4,
+        "window": "Monday Night"
+      }
+    ],
+    "Carries": [
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 14.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 10.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 10.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 7.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ameer Abdullah",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 3.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Homer",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 1.5,
+        "window": "Monday Night"
+      }
+    ],
+    "Receiving yards": [
+      {
+        "player": "Jakobi Meyers",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 52.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DK Metcalf",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 48.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Germie Bernard",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 39.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brenton Strange",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 37.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Max Hurleman",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 2,
+        "proj": 36.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brian Thomas Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 29.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Cameron",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 29.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Pat Freiermuth",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 28.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Roman Wilson",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 27.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 26.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Darnell Washington",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 25.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Hunter",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 21.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 20.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Nate Boerkircher",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 10,
+        "proj": 15.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 13.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ameer Abdullah",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 9.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 4.5,
+        "window": "Monday Night"
+      }
+    ],
+    "Receptions": [
+      {
+        "player": "Jakobi Meyers",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 4.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DK Metcalf",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 3.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Germie Bernard",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 3.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brenton Strange",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 3.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Max Hurleman",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 2,
+        "proj": 3.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 2.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Pat Freiermuth",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 2.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 2.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Cameron",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 2.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Darnell Washington",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 2.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brian Thomas Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 2.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Roman Wilson",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 2.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Hunter",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 1.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 1.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Nate Boerkircher",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 10,
+        "proj": 1.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ameer Abdullah",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 1.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 0.4,
+        "window": "Monday Night"
+      }
+    ],
+    "Targets": [
+      {
+        "player": "DK Metcalf",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 7.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jakobi Meyers",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 6.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Germie Bernard",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 5.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brenton Strange",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 4.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Max Hurleman",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 2,
+        "proj": 4.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brian Thomas Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 4.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Pat Freiermuth",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 3.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Cameron",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 3.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 3.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Roman Wilson",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 3.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Darnell Washington",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 3.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 3.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Hunter",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 2.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Nate Boerkircher",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 10,
+        "proj": 1.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 1.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ameer Abdullah",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 1.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 0.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Homer",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 0.0,
+        "window": "Monday Night"
+      }
+    ],
+    "Passing yards": [
+      {
+        "player": "Mason Rudolph",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 236.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 234.7,
+        "window": "Monday Night"
+      }
+    ],
+    "Pass attempts": [
+      {
+        "player": "Mason Rudolph",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 31.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 30.8,
+        "window": "Monday Night"
+      }
+    ],
+    "Rush + rec yards": [
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 91.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 62.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 58.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jakobi Meyers",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 53.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DK Metcalf",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 49.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Germie Bernard",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 40.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brenton Strange",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 37.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Max Hurleman",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 2,
+        "proj": 36.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 35.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brian Thomas Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 29.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Pat Freiermuth",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 29.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Cameron",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 29.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Roman Wilson",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 27.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ameer Abdullah",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 26.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Darnell Washington",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 25.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Hunter",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 23.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Nate Boerkircher",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 10,
+        "proj": 15.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Homer",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 6.2,
+        "window": "Monday Night"
+      }
+    ],
+    "Completions": [
+      {
+        "player": "Mason Rudolph",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 20.32,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 19.45,
+        "window": "Monday Night"
+      }
+    ],
+    "Passing TDs": [
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 1.55,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Mason Rudolph",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 1.46,
+        "window": "Monday Night"
+      }
+    ],
+    "Interceptions": [
+      {
+        "player": "Mason Rudolph",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "QB",
+        "gp": 5,
+        "proj": 0.73,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Trevor Lawrence",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "QB",
+        "gp": 12,
+        "proj": 0.73,
+        "window": "Monday Night"
+      }
+    ],
+    "2+ TDs": [
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 8.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 6.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaylen Warren",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 5.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 3.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DK Metcalf",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 2.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jakobi Meyers",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 2.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brian Thomas Jr.",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 1.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Brenton Strange",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 1.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Pat Freiermuth",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 1.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Max Hurleman",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 2,
+        "proj": 1.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Cameron",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 1.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Germie Bernard",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 1.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Hunter",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 1.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Ameer Abdullah",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 0.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Roman Wilson",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 0.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Darnell Washington",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 0.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Nate Boerkircher",
+        "team": "JAX",
+        "opp": "PIT",
+        "pos": "TE",
+        "gp": 10,
+        "proj": 0.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Homer",
+        "team": "PIT",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 4,
+        "proj": 0.1,
+        "window": "Monday Night"
+      }
+    ]
+  }
+}
