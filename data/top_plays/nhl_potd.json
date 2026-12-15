@@ -1409,6 +1409,7 @@
    "why": "2.67 shots and 1.04 points a game over 112 games (this season + last, pulled toward the forward average) \u00b7 ice time 21.7 min over his last 5 vs 20.5 on his rate \u2192 shots x1.03 \u00b7 STL matchup sets tonight's shot volume x1.05 and scoring x0.99 (in the number) \u00b7 STL allows the 11th-most of 32 shots to centres (9.8 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 2.88 expected shots, 1.08 expected points \u00b7 PP1 by minutes (3.6 PP min a game over his last 5; context, not in the number)"
   },
   {
+   "actual": 2.0,
    "at_least": 1,
    "date": "2026-12-14",
    "fair": -385,
@@ -1423,11 +1424,32 @@
    "p_cal": 0.7939,
    "player": "Macklin Celebrini",
    "player_id": "5206628",
-   "result": null,
+   "result": "hit",
    "start": "2026-12-14T22:00:00-05:00",
    "stat": "pts",
    "team": "San Jose Sharks",
    "why": "3.53 shots and 1.33 points a game over 116 games (this season + last, pulled toward the forward average) \u00b7 ice time 20.7 min over his last 5 vs 21.6 on his rate \u2192 shots x0.98 \u00b7 VAN matchup sets tonight's shot volume x1.11 and scoring x1.32 (in the number) \u00b7 VAN allows the 8th-most of 32 shots to centres (10.0 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.86 expected shots, 1.70 expected points \u00b7 PP1 by minutes (2.8 PP min a game over his last 5; context, not in the number)"
+  },
+  {
+   "at_least": 1,
+   "date": "2026-12-15",
+   "fair": -215,
+   "game": "New York Rangers @ New Jersey Devils",
+   "game_id": "401892934",
+   "label": "Pts O0.5",
+   "logged_at": "2026-12-15T07:27:37+00:00",
+   "market": "pt1",
+   "matchup": null,
+   "matchup_tier": null,
+   "p": 0.6969,
+   "p_cal": 0.6821,
+   "player": "Jack Hughes",
+   "player_id": "4565222",
+   "result": null,
+   "start": "2026-12-15T19:00:00-05:00",
+   "stat": "pts",
+   "team": "New Jersey Devils",
+   "why": "3.66 shots and 1.25 points a game over 94 games (this season + last, pulled toward the forward average) \u00b7 ice time 19.9 min over his last 5 vs 21.1 on his rate \u2192 shots x0.97 \u00b7 NYR matchup sets tonight's shot volume x1.05 and scoring x0.99 (in the number) \u00b7 NYR allows the 14th-fewest of 32 shots to centres (9.4 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.75 expected shots, 1.19 expected points \u00b7 PP1 by minutes (2.9 PP min a game over his last 5; context, not in the number)"
   }
  ]
 }
