@@ -1453,6 +1453,7 @@
    "why": "3.66 shots and 1.25 points a game over 94 games (this season + last, pulled toward the forward average) \u00b7 ice time 19.9 min over his last 5 vs 21.1 on his rate \u2192 shots x0.97 \u00b7 NYR matchup sets tonight's shot volume x1.05 and scoring x0.99 (in the number) \u00b7 NYR allows the 14th-fewest of 32 shots to centres (9.4 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.75 expected shots, 1.19 expected points \u00b7 PP1 by minutes (2.9 PP min a game over his last 5; context, not in the number)"
   },
   {
+   "actual": 0.0,
    "at_least": 1,
    "date": "2026-12-16",
    "fair": -253,
@@ -1467,11 +1468,32 @@
    "p_cal": 0.7169,
    "player": "Jack Eichel",
    "player_id": "3648002",
-   "result": null,
+   "result": "miss",
    "start": "2026-12-16T22:00:00-05:00",
    "stat": "pts",
    "team": "Vegas Golden Knights",
    "why": "3.27 shots and 1.17 points a game over 108 games (this season + last, pulled toward the forward average) \u00b7 ice time 22.2 min over his last 5 vs 21.2 on his rate \u2192 shots x1.02 \u00b7 SJ matchup sets tonight's shot volume x1.12 and scoring x1.18 (in the number) \u00b7 SJ allows the 11th-most of 32 shots to centres (9.8 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.75 expected shots, 1.43 expected points \u00b7 PP1 by minutes (5.3 PP min a game over his last 5; context, not in the number)"
+  },
+  {
+   "at_least": 1,
+   "date": "2026-12-17",
+   "fair": -247,
+   "game": "Dallas Stars @ Edmonton Oilers",
+   "game_id": "401892952",
+   "label": "Pts O0.5",
+   "logged_at": "2026-12-17T15:00:29+00:00",
+   "market": "pt1",
+   "matchup": null,
+   "matchup_tier": null,
+   "p": 0.7804,
+   "p_cal": 0.7116,
+   "player": "Connor McDavid",
+   "player_id": "3895074",
+   "result": null,
+   "start": "2026-12-17T20:00:00-05:00",
+   "stat": "pts",
+   "team": "Edmonton Oilers",
+   "why": "3.39 shots and 1.71 points a game over 118 games (this season + last, pulled toward the forward average) \u00b7 ice time 23.6 min over his last 5 vs 23.2 on his rate \u2192 shots x1.01 \u00b7 DAL matchup sets tonight's shot volume x0.91 and scoring x0.88 (in the number) \u00b7 DAL allows the 16th-most of 32 shots to centres (9.7 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.11 expected shots, 1.52 expected points \u00b7 PP1 by minutes (2.5 PP min a game over his last 5; context, not in the number)"
   }
  ]
 }
