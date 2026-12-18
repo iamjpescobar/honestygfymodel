@@ -1,5 +1,5 @@
 {
-  "generated_at_et": "2026-12-17 11:19",
+  "generated_at_et": "2026-12-17 20:19",
   "week": 15,
   "league": {
     "team_games": 414,
@@ -1090,15 +1090,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Christian McCaffrey",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 65,
-        "window": "Thursday Night"
-      },
-      {
         "player": "James Cook III",
         "team": "BUF",
         "opp": "CHI",
@@ -1261,15 +1252,6 @@
         "window": "Monday Night"
       },
       {
-        "player": "Omarion Hampton",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 43,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Cam Skattebo",
         "team": "NYG",
         "opp": "CLE",
@@ -1396,15 +1378,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "George Kittle",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "TE",
-        "gp": 13,
-        "proj": 35,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Braelon Allen",
         "team": "NYJ",
         "opp": "ARI",
@@ -1432,13 +1405,40 @@
         "window": "Sunday Early"
       },
       {
+        "player": "Travis Etienne Jr.",
+        "team": "NO",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 8,
+        "proj": 33,
+        "window": "Sunday Early"
+      },
+      {
         "player": "Jawhar Jordan",
         "team": "HOU",
         "opp": "JAX",
         "pos": "RB",
         "gp": 2,
-        "proj": 34,
+        "proj": 33,
         "window": "Sunday Early"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 33,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emanuel Wilson",
+        "team": "SEA",
+        "opp": "PHI",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 32,
+        "window": "Saturday"
       }
     ],
     "Rushing yards": [
@@ -1524,15 +1524,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Christian McCaffrey",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 68.1,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Javonte Williams",
         "team": "DAL",
         "opp": "LAR",
@@ -1567,15 +1558,6 @@
         "gp": 13,
         "proj": 60.0,
         "window": "Sunday Late"
-      },
-      {
-        "player": "Omarion Hampton",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 59.7,
-        "window": "Thursday Night"
       },
       {
         "player": "Quinshon Judkins",
@@ -1801,6 +1783,24 @@
         "gp": 10,
         "proj": 40.1,
         "window": "Sunday Early"
+      },
+      {
+        "player": "Audric Estime",
+        "team": "NO",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 37.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Jawhar Jordan",
+        "team": "HOU",
+        "opp": "JAX",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 36.2,
+        "window": "Sunday Early"
       }
     ],
     "Carries": [
@@ -1913,15 +1913,6 @@
         "window": "Monday Night"
       },
       {
-        "player": "Christian McCaffrey",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 15.4,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Ashton Jeanty",
         "team": "LV",
         "opp": "DEN",
@@ -1929,15 +1920,6 @@
         "gp": 13,
         "proj": 14.8,
         "window": "Sunday Late"
-      },
-      {
-        "player": "Omarion Hampton",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 14.7,
-        "window": "Thursday Night"
       },
       {
         "player": "Breece Hall",
@@ -2163,6 +2145,24 @@
         "gp": 10,
         "proj": 9.8,
         "window": "Sunday Early"
+      },
+      {
+        "player": "Audric Estime",
+        "team": "NO",
+        "opp": "TB",
+        "pos": "RB",
+        "gp": 6,
+        "proj": 9.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Kendre Miller",
+        "team": "DAL",
+        "opp": "LAR",
+        "pos": "RB",
+        "gp": 7,
+        "proj": 8.9,
+        "window": "Sunday Late"
       }
     ],
     "Receiving yards": [
@@ -2374,15 +2374,6 @@
         "window": "Saturday"
       },
       {
-        "player": "Mike Evans",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "WR",
-        "gp": 10,
-        "proj": 56.5,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Rashee Rice",
         "team": "KC",
         "opp": "NE",
@@ -2437,15 +2428,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "George Kittle",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "TE",
-        "gp": 13,
-        "proj": 51.7,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Jalen Coker",
         "team": "CAR",
         "opp": "CIN",
@@ -2482,15 +2464,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Deebo Samuel Sr.",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "WR",
-        "gp": 9,
-        "proj": 50.1,
-        "window": "Thursday Night"
-      },
-      {
         "player": "DK Metcalf",
         "team": "PIT",
         "opp": "BAL",
@@ -2525,6 +2498,33 @@
         "gp": 5,
         "proj": 47.7,
         "window": "Sunday Late"
+      },
+      {
+        "player": "Luther Burden III",
+        "team": "CHI",
+        "opp": "BUF",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 47.2,
+        "window": "Saturday"
+      },
+      {
+        "player": "Jaylen Waddle",
+        "team": "DEN",
+        "opp": "LV",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 46.2,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Sam LaPorta",
+        "team": "DET",
+        "opp": "MIN",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 44.7,
+        "window": "Sunday Night"
       }
     ],
     "Receptions": [
@@ -2727,15 +2727,6 @@
         "window": "Monday Night"
       },
       {
-        "player": "Christian McCaffrey",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 4.7,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Tee Higgins",
         "team": "CIN",
         "opp": "CAR",
@@ -2743,15 +2734,6 @@
         "gp": 10,
         "proj": 4.7,
         "window": "Sunday Early"
-      },
-      {
-        "player": "George Kittle",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "TE",
-        "gp": 13,
-        "proj": 4.6,
-        "window": "Thursday Night"
       },
       {
         "player": "Matthew Golden",
@@ -2779,15 +2761,6 @@
         "gp": 12,
         "proj": 4.6,
         "window": "Sunday Night"
-      },
-      {
-        "player": "Deebo Samuel Sr.",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "WR",
-        "gp": 9,
-        "proj": 4.5,
-        "window": "Thursday Night"
       },
       {
         "player": "Jakobi Meyers",
@@ -2862,15 +2835,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Keenan Allen",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "WR",
-        "gp": 13,
-        "proj": 4.2,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Jalen Coker",
         "team": "CAR",
         "opp": "CIN",
@@ -2887,6 +2851,42 @@
         "gp": 13,
         "proj": 4.2,
         "window": "Sunday Late"
+      },
+      {
+        "player": "Sam LaPorta",
+        "team": "DET",
+        "opp": "MIN",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 4.2,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "T.J. Hockenson",
+        "team": "MIN",
+        "opp": "DET",
+        "pos": "TE",
+        "gp": 12,
+        "proj": 4.2,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Luther Burden III",
+        "team": "CHI",
+        "opp": "BUF",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 4.1,
+        "window": "Saturday"
+      },
+      {
+        "player": "Parker Washington",
+        "team": "JAX",
+        "opp": "HOU",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 4.1,
+        "window": "Sunday Early"
       }
     ],
     "Targets": [
@@ -3161,15 +3161,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Mike Evans",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "WR",
-        "gp": 10,
-        "proj": 6.5,
-        "window": "Thursday Night"
-      },
-      {
         "player": "KC Concepcion",
         "team": "CLE",
         "opp": "NYG",
@@ -3186,15 +3177,6 @@
         "gp": 13,
         "proj": 6.4,
         "window": "Saturday"
-      },
-      {
-        "player": "George Kittle",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "TE",
-        "gp": 13,
-        "proj": 6.3,
-        "window": "Thursday Night"
       },
       {
         "player": "Caleb Douglas",
@@ -3233,15 +3215,6 @@
         "window": "Sunday Late"
       },
       {
-        "player": "Keenan Allen",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "WR",
-        "gp": 13,
-        "proj": 6.1,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Jordyn Tyson",
         "team": "NO",
         "opp": "TB",
@@ -3249,6 +3222,33 @@
         "gp": 6,
         "proj": 6.1,
         "window": "Sunday Early"
+      },
+      {
+        "player": "Tre Tucker",
+        "team": "LV",
+        "opp": "DEN",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 6.0,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Jameson Williams",
+        "team": "DET",
+        "opp": "MIN",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 6.0,
+        "window": "Sunday Night"
+      },
+      {
+        "player": "Khalil Shakir",
+        "team": "BUF",
+        "opp": "CHI",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 5.9,
+        "window": "Saturday"
       }
     ],
     "Passing yards": [
@@ -3359,15 +3359,6 @@
         "gp": 5,
         "proj": 236.8,
         "window": "Sunday Late"
-      },
-      {
-        "player": "Brock Purdy",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 235.2,
-        "window": "Thursday Night"
       },
       {
         "player": "Josh Johnson",
@@ -3521,15 +3512,6 @@
         "gp": 12,
         "proj": 194.3,
         "window": "Sunday Early"
-      },
-      {
-        "player": "Justin Herbert",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 193.7,
-        "window": "Thursday Night"
       },
       {
         "player": "Kyle McCord",
@@ -3759,15 +3741,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Brock Purdy",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 29.0,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Geno Smith",
         "team": "NYJ",
         "opp": "ARI",
@@ -3813,15 +3786,6 @@
         "window": "Monday Night"
       },
       {
-        "player": "Justin Herbert",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 27.2,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Sam Darnold",
         "team": "SEA",
         "opp": "PHI",
@@ -3849,15 +3813,6 @@
         "gp": 13,
         "proj": 116.8,
         "window": "Sunday Early"
-      },
-      {
-        "player": "Christian McCaffrey",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 114.1,
-        "window": "Thursday Night"
       },
       {
         "player": "Bucky Irving",
@@ -4103,15 +4058,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Omarion Hampton",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 73.7,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Aaron Jones Sr.",
         "team": "MIN",
         "opp": "DET",
@@ -4191,6 +4137,24 @@
         "gp": 9,
         "proj": 67.9,
         "window": "Sunday Late"
+      },
+      {
+        "player": "George Pickens",
+        "team": "DAL",
+        "opp": "LAR",
+        "pos": "WR",
+        "gp": 12,
+        "proj": 67.8,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Matthew Golden",
+        "team": "GB",
+        "opp": "MIA",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 67.4,
+        "window": "Sunday Early"
       }
     ],
     "Completions": [
@@ -4339,15 +4303,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Brock Purdy",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 19.57,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Trevor Lawrence",
         "team": "JAX",
         "opp": "HOU",
@@ -4456,15 +4411,6 @@
         "window": "Monday Night"
       },
       {
-        "player": "Justin Herbert",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 17.39,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Sam Darnold",
         "team": "SEA",
         "opp": "PHI",
@@ -4528,15 +4474,6 @@
         "gp": 13,
         "proj": 1.68,
         "window": "Sunday Late"
-      },
-      {
-        "player": "Brock Purdy",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 1.66,
-        "window": "Thursday Night"
       },
       {
         "player": "Bryce Young",
@@ -4755,15 +4692,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Justin Herbert",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 1.19,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Kyle McCord",
         "team": "MIA",
         "opp": "GB",
@@ -4809,15 +4737,6 @@
         "gp": 13,
         "proj": 0.79,
         "window": "Sunday Late"
-      },
-      {
-        "player": "Justin Herbert",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 0.77,
-        "window": "Thursday Night"
       },
       {
         "player": "Jordan Love",
@@ -5009,15 +4928,6 @@
         "window": "Sunday Late"
       },
       {
-        "player": "Brock Purdy",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "QB",
-        "gp": 12,
-        "proj": 0.62,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Kyle McCord",
         "team": "MIA",
         "opp": "GB",
@@ -5074,21 +4984,12 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Christian McCaffrey",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 28.3,
-        "window": "Thursday Night"
-      },
-      {
         "player": "James Cook III",
         "team": "BUF",
         "opp": "CHI",
         "pos": "RB",
         "gp": 13,
-        "proj": 26.5,
+        "proj": 26.2,
         "window": "Saturday"
       },
       {
@@ -5245,15 +5146,6 @@
         "window": "Monday Night"
       },
       {
-        "player": "Omarion Hampton",
-        "team": "LAC",
-        "opp": "SF",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 11.0,
-        "window": "Thursday Night"
-      },
-      {
         "player": "Cam Skattebo",
         "team": "NYG",
         "opp": "CLE",
@@ -5398,13 +5290,13 @@
         "window": "Sunday Late"
       },
       {
-        "player": "George Kittle",
-        "team": "SF",
-        "opp": "LAC",
-        "pos": "TE",
-        "gp": 13,
-        "proj": 7.0,
-        "window": "Thursday Night"
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "BAL",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 6.5,
+        "window": "Sunday Early"
       },
       {
         "player": "Jawhar Jordan",
@@ -5412,16 +5304,34 @@
         "opp": "JAX",
         "pos": "RB",
         "gp": 2,
-        "proj": 6.6,
+        "proj": 6.3,
         "window": "Sunday Early"
       },
       {
-        "player": "Rico Dowdle",
-        "team": "PIT",
-        "opp": "BAL",
+        "player": "Travis Etienne Jr.",
+        "team": "NO",
+        "opp": "TB",
         "pos": "RB",
+        "gp": 8,
+        "proj": 6.1,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 6.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emeka Egbuka",
+        "team": "TB",
+        "opp": "NO",
+        "pos": "WR",
         "gp": 10,
-        "proj": 6.5,
+        "proj": 5.9,
         "window": "Sunday Early"
       }
     ]
