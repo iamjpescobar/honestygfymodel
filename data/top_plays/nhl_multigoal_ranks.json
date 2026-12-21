@@ -44383,6 +44383,683 @@
     "NYR"
    ]
   },
+  "scorers": [
+   {
+    "chance2": 0.0454,
+    "g": 2.0,
+    "name": "Drake Batherson",
+    "pid": "4271734",
+    "rank": 14
+   },
+   {
+    "chance2": 0.0307,
+    "g": 2.0,
+    "name": "Timo Meier",
+    "pid": "3899978",
+    "rank": 38
+   },
+   {
+    "chance2": 0.0294,
+    "g": 2.0,
+    "name": "Alexis Lafreniere",
+    "pid": "4697382",
+    "rank": 42
+   },
+   {
+    "chance2": 0.0278,
+    "g": 2.0,
+    "name": "Josh Doan",
+    "pid": "4874870",
+    "rank": 50
+   },
+   {
+    "chance2": 0.0258,
+    "g": 2.0,
+    "name": "Zach Benson",
+    "pid": "5149186",
+    "rank": 60
+   },
+   {
+    "chance2": 0.0227,
+    "g": 2.0,
+    "name": "Matthew Schaefer",
+    "pid": "5291933",
+    "rank": 75
+   },
+   {
+    "chance2": 0.0197,
+    "g": 2.0,
+    "name": "Jamie Benn",
+    "pid": "3998",
+    "rank": 93
+   },
+   {
+    "chance2": null,
+    "g": 2.0,
+    "name": "Noah Cates",
+    "pid": "4419682",
+    "rank": null
+   },
+   {
+    "chance2": null,
+    "g": 2.0,
+    "name": "Nathan MacKinnon",
+    "pid": "3041969",
+    "rank": null
+   }
+  ]
+ },
+ "2026-12-21": {
+  "games": [
+   "401892978",
+   "401892979",
+   "401892980",
+   "401892981",
+   "401892982"
+  ],
+  "n": 180,
+  "ranks": {
+   "2555315": [
+    47,
+    0.021,
+    "Charlie Coyle",
+    "CBJ"
+   ],
+   "2563036": [
+    34,
+    0.0235,
+    "Vincent Trocheck",
+    "UTA"
+   ],
+   "2563057": [
+    41,
+    0.0228,
+    "William Karlsson",
+    "VGK"
+   ],
+   "2970615": [
+    18,
+    0.029,
+    "Tom Wilson",
+    "WSH"
+   ],
+   "2976844": [
+    55,
+    0.0204,
+    "Tomas Hertl",
+    "VGK"
+   ],
+   "2976849": [
+    65,
+    0.0186,
+    "Mark Jankowski",
+    "CAR"
+   ],
+   "2989376": [
+    89,
+    0.0115,
+    "Jordan Martinook",
+    "CAR"
+   ],
+   "2993474": [
+    100,
+    0.0085,
+    "Colton Sissons",
+    "TOR"
+   ],
+   "3024916": [
+    88,
+    0.0117,
+    "Teddy Blueger",
+    "TOR"
+   ],
+   "3025662": [
+    91,
+    0.0107,
+    "Shayne Gostisbehere",
+    "CAR"
+   ],
+   "3041970": [
+    58,
+    0.0198,
+    "Aleksander Barkov",
+    "FLA"
+   ],
+   "3041992": [
+    93,
+    0.0098,
+    "Seth Jones",
+    "FLA"
+   ],
+   "3042003": [
+    75,
+    0.0172,
+    "Valeri Nichushkin",
+    "CBJ"
+   ],
+   "3042081": [
+    60,
+    0.0193,
+    "Pavel Buchnevich",
+    "STL"
+   ],
+   "3042088": [
+    16,
+    0.0301,
+    "Carter Verhaeghe",
+    "FLA"
+   ],
+   "3042111": [
+    95,
+    0.0092,
+    "Nick Paul",
+    "TOR"
+   ],
+   "3101": [
+    33,
+    0.0236,
+    "Alex Ovechkin",
+    "WSH"
+   ],
+   "3114722": [
+    5,
+    0.0412,
+    "Sam Reinhart",
+    "FLA"
+   ],
+   "3114732": [
+    14,
+    0.0306,
+    "Sam Bennett",
+    "FLA"
+   ],
+   "3114736": [
+    10,
+    0.033,
+    "William Nylander",
+    "TOR"
+   ],
+   "3114741": [
+    43,
+    0.0218,
+    "Nikolaj Ehlers",
+    "CAR"
+   ],
+   "3114766": [
+    3,
+    0.0467,
+    "Alex Tuch",
+    "WSH"
+   ],
+   "3114770": [
+    4,
+    0.0448,
+    "Nick Schmaltz",
+    "UTA"
+   ],
+   "3114985": [
+    63,
+    0.019,
+    "Ivan Barbashev",
+    "VGK"
+   ],
+   "3115035": [
+    73,
+    0.0173,
+    "Christian Dvorak",
+    "PHI"
+   ],
+   "3149843": [
+    72,
+    0.0173,
+    "Darren Raddysh",
+    "TOR"
+   ],
+   "3151096": [
+    62,
+    0.0193,
+    "Victor Olofsson",
+    "VGK"
+   ],
+   "3541": [
+    59,
+    0.0195,
+    "Jordan Staal",
+    "CAR"
+   ],
+   "3648002": [
+    20,
+    0.0278,
+    "Jack Eichel",
+    "VGK"
+   ],
+   "3852": [
+    13,
+    0.0307,
+    "Brad Marchand",
+    "FLA"
+   ],
+   "3899933": [
+    61,
+    0.0193,
+    "Dylan Strome",
+    "WSH"
+   ],
+   "3899937": [
+    52,
+    0.0205,
+    "Mitch Marner",
+    "VGK"
+   ],
+   "3899951": [
+    27,
+    0.0255,
+    "Lawson Crouse",
+    "UTA"
+   ],
+   "3899972": [
+    66,
+    0.0186,
+    "Zach Werenski",
+    "CBJ"
+   ],
+   "3899979": [
+    50,
+    0.0208,
+    "Brock Boeser",
+    "VAN"
+   ],
+   "3900169": [
+    31,
+    0.0242,
+    "Travis Konecny",
+    "PHI"
+   ],
+   "3904098": [
+    26,
+    0.0256,
+    "Jack Roslovic",
+    "TOR"
+   ],
+   "3904173": [
+    12,
+    0.0316,
+    "Sebastian Aho",
+    "CAR"
+   ],
+   "4024123": [
+    6,
+    0.0393,
+    "Auston Matthews",
+    "TOR"
+   ],
+   "4024833": [
+    44,
+    0.0216,
+    "Pierre-Luc Dubois",
+    "WSH"
+   ],
+   "4024854": [
+    32,
+    0.0239,
+    "Matthew Tkachuk",
+    "FLA"
+   ],
+   "4024857": [
+    17,
+    0.0292,
+    "Clayton Keller",
+    "UTA"
+   ],
+   "4024868": [
+    90,
+    0.0112,
+    "Mikhail Sergachev",
+    "UTA"
+   ],
+   "4062251": [
+    49,
+    0.0209,
+    "Jordan Kyrou",
+    "WSH"
+   ],
+   "4233566": [
+    76,
+    0.0171,
+    "Elias Pettersson",
+    "VAN"
+   ],
+   "4233611": [
+    97,
+    0.0086,
+    "Juuso Valimaki",
+    "CAR"
+   ],
+   "4233637": [
+    42,
+    0.0223,
+    "Robert Thomas",
+    "STL"
+   ],
+   "4233648": [
+    45,
+    0.0214,
+    "Kailer Yamamoto",
+    "UTA"
+   ],
+   "4233877": [
+    86,
+    0.0124,
+    "Eetu Luostarinen",
+    "FLA"
+   ],
+   "4271732": [
+    81,
+    0.0154,
+    "Pius Suter",
+    "STL"
+   ],
+   "4319858": [
+    7,
+    0.036,
+    "Brady Tkachuk",
+    "FLA"
+   ],
+   "4352683": [
+    11,
+    0.0323,
+    "Andrei Svechnikov",
+    "CAR"
+   ],
+   "4352699": [
+    80,
+    0.0154,
+    "Barrett Hayton",
+    "UTA"
+   ],
+   "4378660": [
+    85,
+    0.0142,
+    "Jonatan Berggren",
+    "STL"
+   ],
+   "4419682": [
+    69,
+    0.0181,
+    "Noah Cates",
+    "PHI"
+   ],
+   "4565230": [
+    51,
+    0.0208,
+    "Trevor Zegras",
+    "PHI"
+   ],
+   "4565246": [
+    87,
+    0.0121,
+    "Connor McMichael",
+    "STL"
+   ],
+   "4587713": [
+    70,
+    0.0174,
+    "Linus Karlsson",
+    "VAN"
+   ],
+   "4587943": [
+    37,
+    0.0231,
+    "Aliaksei Protas",
+    "WSH"
+   ],
+   "4587996": [
+    22,
+    0.0266,
+    "Kirill Marchenko",
+    "TOR"
+   ],
+   "4697391": [
+    54,
+    0.0205,
+    "Marco Rossi",
+    "VAN"
+   ],
+   "4697395": [
+    40,
+    0.023,
+    "Anton Lundell",
+    "FLA"
+   ],
+   "4697396": [
+    28,
+    0.0254,
+    "Seth Jarvis",
+    "CAR"
+   ],
+   "4697397": [
+    19,
+    0.0279,
+    "Dylan Holloway",
+    "STL"
+   ],
+   "4697406": [
+    21,
+    0.0277,
+    "Tyson Foerster",
+    "PHI"
+   ],
+   "4697409": [
+    53,
+    0.0205,
+    "Jake Neighbours",
+    "STL"
+   ],
+   "4697783": [
+    77,
+    0.0164,
+    "Justin Sourdif",
+    "WSH"
+   ],
+   "4712146": [
+    68,
+    0.0183,
+    "Drew O'Connor",
+    "VAN"
+   ],
+   "4781553": [
+    82,
+    0.0153,
+    "Kent Johnson",
+    "CBJ"
+   ],
+   "4874718": [
+    46,
+    0.0213,
+    "Mason McTavish",
+    "STL"
+   ],
+   "4874723": [
+    2,
+    0.052,
+    "Dylan Guenther",
+    "UTA"
+   ],
+   "4874899": [
+    36,
+    0.0232,
+    "Logan Stankoven",
+    "CAR"
+   ],
+   "4874919": [
+    30,
+    0.0248,
+    "Matthew Knies",
+    "CBJ"
+   ],
+   "4894702": [
+    98,
+    0.0086,
+    "Cole Reinhardt",
+    "VAN"
+   ],
+   "4997013": [
+    92,
+    0.0103,
+    "Jack Devine",
+    "FLA"
+   ],
+   "5080143": [
+    1,
+    0.0584,
+    "Logan Cooley",
+    "UTA"
+   ],
+   "5080156": [
+    94,
+    0.0098,
+    "Denton Mateychuk",
+    "CBJ"
+   ],
+   "5080159": [
+    56,
+    0.0202,
+    "Jonathan Lekkerimaki",
+    "VAN"
+   ],
+   "5080163": [
+    74,
+    0.0172,
+    "Liam Ohgren",
+    "VAN"
+   ],
+   "5080171": [
+    8,
+    0.0341,
+    "Jimmy Snuggerud",
+    "STL"
+   ],
+   "5080211": [
+    79,
+    0.0158,
+    "Luca Del Bel Belluz",
+    "CBJ"
+   ],
+   "5103536": [
+    99,
+    0.0085,
+    "Arshdeep Bains",
+    "VAN"
+   ],
+   "5103645": [
+    29,
+    0.0249,
+    "Jackson Blake",
+    "CAR"
+   ],
+   "5136617": [
+    35,
+    0.0232,
+    "Adam Fantilli",
+    "CBJ"
+   ],
+   "5149158": [
+    84,
+    0.0146,
+    "Dmitri Simashev",
+    "UTA"
+   ],
+   "5149170": [
+    24,
+    0.0262,
+    "Matvei Michkov",
+    "PHI"
+   ],
+   "5149172": [
+    15,
+    0.0305,
+    "Ryan Leonard",
+    "WSH"
+   ],
+   "5149211": [
+    71,
+    0.0174,
+    "Easton Cowan",
+    "TOR"
+   ],
+   "5160": [
+    23,
+    0.0265,
+    "John Tavares",
+    "TOR"
+   ],
+   "5173105": [
+    78,
+    0.0161,
+    "Denver Barkey",
+    "PHI"
+   ],
+   "5188356": [
+    64,
+    0.0188,
+    "Alex Bump",
+    "PHI"
+   ],
+   "5188510": [
+    96,
+    0.0086,
+    "Aleksanteri Kaskimaki",
+    "STL"
+   ],
+   "5216887": [
+    38,
+    0.0231,
+    "Trevor Connelly",
+    "VGK"
+   ],
+   "5216918": [
+    25,
+    0.0259,
+    "Cole Hutson",
+    "WSH"
+   ],
+   "5229146": [
+    57,
+    0.0202,
+    "Ilya Protas",
+    "WSH"
+   ],
+   "5291941": [
+    83,
+    0.0153,
+    "Porter Martone",
+    "PHI"
+   ],
+   "5342529": [
+    39,
+    0.0231,
+    "Gavin McKenna",
+    "TOR"
+   ],
+   "5428": [
+    67,
+    0.0183,
+    "Taylor Hall",
+    "CAR"
+   ],
+   "5545": [
+    9,
+    0.0341,
+    "Mark Stone",
+    "VGK"
+   ],
+   "5793": [
+    48,
+    0.0209,
+    "Anders Lee",
+    "UTA"
+   ]
+  },
   "scorers": null
  }
 }

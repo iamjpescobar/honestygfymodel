@@ -1,0 +1,2271 @@
+{
+  "generated_at_et": "2026-12-21 12:32",
+  "week": 15,
+  "league": {
+    "team_games": 444,
+    "td_per_point": 0.1073,
+    "points_pg": 23.1,
+    "td_pg": 2.48,
+    "ypc": 4.18,
+    "yards_per_target": 7.54,
+    "catch_rate": 0.669,
+    "carries_pg": 27.1,
+    "targets_pg": 31.1,
+    "td_per_opportunity": 0.04255,
+    "prior_strength": 221.7,
+    "prior_a": 9.4341,
+    "prior_b": 212.2767,
+    "players_fitted": 580,
+    "touches_fitted": 25851,
+    "qb_priors": {
+      "cmp": [
+        0.63831,
+        434.43
+      ],
+      "td": [
+        0.04644,
+        861.33
+      ],
+      "int": [
+        0.02301,
+        1498.82
+      ],
+      "ypa": [
+        7.194,
+        294.4
+      ]
+    },
+    "rate_priors": {
+      "ypc": [
+        4.183,
+        100.6
+      ],
+      "ypt": [
+        7.533,
+        68.0
+      ]
+    },
+    "prop_spreads": {
+      "Rushing yards": {
+        "kind": "yards",
+        "cv": 0.9703,
+        "players": 239,
+        "games": 1675
+      },
+      "Carries": {
+        "kind": "count",
+        "size": 14.238,
+        "players": 248,
+        "games": 1701
+      },
+      "Receiving yards": {
+        "kind": "yards",
+        "cv": 0.8563,
+        "players": 424,
+        "games": 3474
+      },
+      "Receptions": {
+        "kind": "count",
+        "size": null,
+        "players": 424,
+        "games": 3474
+      },
+      "Targets": {
+        "kind": "count",
+        "size": 84.066,
+        "players": 429,
+        "games": 3486
+      },
+      "Passing yards": {
+        "kind": "yards",
+        "cv": 0.4297,
+        "players": 67,
+        "games": 500
+      },
+      "Pass attempts": {
+        "kind": "count",
+        "size": 16.654,
+        "players": 67,
+        "games": 500
+      },
+      "Rush + rec yards": {
+        "kind": "yards",
+        "cv": 0.832,
+        "players": 501,
+        "games": 4198
+      },
+      "Completions": {
+        "kind": "count",
+        "size": 19.437,
+        "players": 67,
+        "games": 500
+      },
+      "Passing TDs": {
+        "kind": "count",
+        "size": null,
+        "players": 58,
+        "games": 480
+      },
+      "Interceptions": {
+        "kind": "count",
+        "size": null,
+        "players": 57,
+        "games": 474
+      }
+    },
+    "prior_weights": {
+      "share": 0.5201,
+      "catch": 0.759,
+      "ypc": 0.0048,
+      "ypt": 0.0094,
+      "td": 1.0,
+      "qb_rate": 0.4297,
+      "ypa": 0.0
+    },
+    "prior_weight_report": {
+      "share": {
+        "weight": 0.5201,
+        "n_players": 888,
+        "loglik_gain": 15793.37
+      },
+      "catch": {
+        "weight": 0.759,
+        "n_players": 365,
+        "loglik_gain": 75.63
+      },
+      "ypc": {
+        "weight": 0.0048,
+        "n_players": 224,
+        "loglik_gain": 58.41
+      },
+      "ypt": {
+        "weight": 0.0094,
+        "n_players": 365,
+        "loglik_gain": 442.03
+      },
+      "td": {
+        "weight": 1.0,
+        "n_players": 437,
+        "loglik_gain": 20.01
+      },
+      "qb_rate": {
+        "weight": 0.4297,
+        "n_players": 183,
+        "loglik_gain": 2.91
+      },
+      "ypa": {
+        "weight": 0.0,
+        "n_players": 61,
+        "loglik_gain": 0.0
+      }
+    },
+    "prop_validation": {
+      "n": 40726,
+      "pass_yds": {
+        "n": 805,
+        "model_brier": 0.2398,
+        "baseline_brier": 0.2876,
+        "verdict": {
+          "n": 805,
+          "diff": 0.04783,
+          "se": 0.00835,
+          "z": 5.73,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 2,
+            "predicted": 0.087,
+            "actual": 0.0
+          },
+          {
+            "band": "10-19%",
+            "n": 9,
+            "predicted": 0.166,
+            "actual": 0.111
+          },
+          {
+            "band": "20-29%",
+            "n": 30,
+            "predicted": 0.265,
+            "actual": 0.533
+          },
+          {
+            "band": "30-39%",
+            "n": 115,
+            "predicted": 0.364,
+            "actual": 0.452
+          },
+          {
+            "band": "40-49%",
+            "n": 344,
+            "predicted": 0.456,
+            "actual": 0.471
+          },
+          {
+            "band": "50-59%",
+            "n": 167,
+            "predicted": 0.539,
+            "actual": 0.557
+          },
+          {
+            "band": "60-69%",
+            "n": 74,
+            "predicted": 0.645,
+            "actual": 0.649
+          },
+          {
+            "band": "70-79%",
+            "n": 26,
+            "predicted": 0.756,
+            "actual": 0.769
+          },
+          {
+            "band": "80-89%",
+            "n": 25,
+            "predicted": 0.851,
+            "actual": 0.84
+          },
+          {
+            "band": "90-99%",
+            "n": 13,
+            "predicted": 0.936,
+            "actual": 0.923
+          }
+        ]
+      },
+      "pass_cmp": {
+        "n": 805,
+        "model_brier": 0.2379,
+        "baseline_brier": 0.2764,
+        "verdict": {
+          "n": 805,
+          "diff": 0.03854,
+          "se": 0.00801,
+          "z": 4.81,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "10-19%",
+            "n": 14,
+            "predicted": 0.163,
+            "actual": 0.286
+          },
+          {
+            "band": "20-29%",
+            "n": 35,
+            "predicted": 0.263,
+            "actual": 0.343
+          },
+          {
+            "band": "30-39%",
+            "n": 234,
+            "predicted": 0.361,
+            "actual": 0.423
+          },
+          {
+            "band": "40-49%",
+            "n": 324,
+            "predicted": 0.439,
+            "actual": 0.448
+          },
+          {
+            "band": "50-59%",
+            "n": 76,
+            "predicted": 0.54,
+            "actual": 0.553
+          },
+          {
+            "band": "60-69%",
+            "n": 48,
+            "predicted": 0.65,
+            "actual": 0.667
+          },
+          {
+            "band": "70-79%",
+            "n": 24,
+            "predicted": 0.742,
+            "actual": 0.667
+          },
+          {
+            "band": "80-89%",
+            "n": 22,
+            "predicted": 0.855,
+            "actual": 0.818
+          },
+          {
+            "band": "90-99%",
+            "n": 28,
+            "predicted": 0.96,
+            "actual": 0.857
+          }
+        ]
+      },
+      "pass_att": {
+        "n": 805,
+        "model_brier": 0.2478,
+        "baseline_brier": 0.2846,
+        "verdict": {
+          "n": 805,
+          "diff": 0.03677,
+          "se": 0.00794,
+          "z": 4.63,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 1,
+            "predicted": 0.077,
+            "actual": 0.0
+          },
+          {
+            "band": "10-19%",
+            "n": 11,
+            "predicted": 0.161,
+            "actual": 0.273
+          },
+          {
+            "band": "20-29%",
+            "n": 25,
+            "predicted": 0.258,
+            "actual": 0.52
+          },
+          {
+            "band": "30-39%",
+            "n": 197,
+            "predicted": 0.371,
+            "actual": 0.477
+          },
+          {
+            "band": "40-49%",
+            "n": 418,
+            "predicted": 0.438,
+            "actual": 0.45
+          },
+          {
+            "band": "50-59%",
+            "n": 50,
+            "predicted": 0.541,
+            "actual": 0.54
+          },
+          {
+            "band": "60-69%",
+            "n": 40,
+            "predicted": 0.638,
+            "actual": 0.6
+          },
+          {
+            "band": "70-79%",
+            "n": 17,
+            "predicted": 0.757,
+            "actual": 0.824
+          },
+          {
+            "band": "80-89%",
+            "n": 17,
+            "predicted": 0.849,
+            "actual": 0.647
+          },
+          {
+            "band": "90-99%",
+            "n": 29,
+            "predicted": 0.958,
+            "actual": 0.828
+          }
+        ]
+      },
+      "pass_td": {
+        "n": 805,
+        "model_brier": 0.2267,
+        "baseline_brier": 0.2784,
+        "verdict": {
+          "n": 805,
+          "diff": 0.05165,
+          "se": 0.00868,
+          "z": 5.95,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 18,
+            "predicted": 0.051,
+            "actual": 0.056
+          },
+          {
+            "band": "10-19%",
+            "n": 59,
+            "predicted": 0.164,
+            "actual": 0.203
+          },
+          {
+            "band": "20-29%",
+            "n": 114,
+            "predicted": 0.246,
+            "actual": 0.289
+          },
+          {
+            "band": "30-39%",
+            "n": 153,
+            "predicted": 0.366,
+            "actual": 0.458
+          },
+          {
+            "band": "40-49%",
+            "n": 262,
+            "predicted": 0.443,
+            "actual": 0.439
+          },
+          {
+            "band": "50-59%",
+            "n": 61,
+            "predicted": 0.529,
+            "actual": 0.623
+          },
+          {
+            "band": "60-69%",
+            "n": 27,
+            "predicted": 0.669,
+            "actual": 0.704
+          },
+          {
+            "band": "70-79%",
+            "n": 102,
+            "predicted": 0.75,
+            "actual": 0.686
+          },
+          {
+            "band": "80-89%",
+            "n": 9,
+            "predicted": 0.819,
+            "actual": 0.889
+          }
+        ]
+      },
+      "pass_int": {
+        "n": 805,
+        "model_brier": 0.2309,
+        "baseline_brier": 0.2772,
+        "verdict": {
+          "n": 805,
+          "diff": 0.04636,
+          "se": 0.00721,
+          "z": 6.43,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 15,
+            "predicted": 0.047,
+            "actual": 0.2
+          },
+          {
+            "band": "10-19%",
+            "n": 121,
+            "predicted": 0.161,
+            "actual": 0.174
+          },
+          {
+            "band": "20-29%",
+            "n": 40,
+            "predicted": 0.233,
+            "actual": 0.125
+          },
+          {
+            "band": "30-39%",
+            "n": 75,
+            "predicted": 0.364,
+            "actual": 0.533
+          },
+          {
+            "band": "40-49%",
+            "n": 397,
+            "predicted": 0.457,
+            "actual": 0.491
+          },
+          {
+            "band": "50-59%",
+            "n": 157,
+            "predicted": 0.526,
+            "actual": 0.497
+          }
+        ]
+      },
+      "rush_yds": {
+        "n": 2436,
+        "model_brier": 0.2465,
+        "baseline_brier": 0.2878,
+        "verdict": {
+          "n": 2436,
+          "diff": 0.04129,
+          "se": 0.00586,
+          "z": 7.05,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 37,
+            "predicted": 0.038,
+            "actual": 0.27
+          },
+          {
+            "band": "10-19%",
+            "n": 52,
+            "predicted": 0.154,
+            "actual": 0.288
+          },
+          {
+            "band": "20-29%",
+            "n": 85,
+            "predicted": 0.254,
+            "actual": 0.259
+          },
+          {
+            "band": "30-39%",
+            "n": 233,
+            "predicted": 0.357,
+            "actual": 0.386
+          },
+          {
+            "band": "40-49%",
+            "n": 727,
+            "predicted": 0.456,
+            "actual": 0.395
+          },
+          {
+            "band": "50-59%",
+            "n": 788,
+            "predicted": 0.542,
+            "actual": 0.476
+          },
+          {
+            "band": "60-69%",
+            "n": 303,
+            "predicted": 0.642,
+            "actual": 0.492
+          },
+          {
+            "band": "70-79%",
+            "n": 115,
+            "predicted": 0.745,
+            "actual": 0.678
+          },
+          {
+            "band": "80-89%",
+            "n": 34,
+            "predicted": 0.817,
+            "actual": 0.794
+          },
+          {
+            "band": "90-99%",
+            "n": 62,
+            "predicted": 1.0,
+            "actual": 0.694
+          }
+        ]
+      },
+      "carries": {
+        "n": 1612,
+        "model_brier": 0.2599,
+        "baseline_brier": 0.2861,
+        "verdict": {
+          "n": 1612,
+          "diff": 0.02627,
+          "se": 0.00581,
+          "z": 4.52,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 43,
+            "predicted": 0.055,
+            "actual": 0.395
+          },
+          {
+            "band": "10-19%",
+            "n": 84,
+            "predicted": 0.154,
+            "actual": 0.429
+          },
+          {
+            "band": "20-29%",
+            "n": 144,
+            "predicted": 0.258,
+            "actual": 0.375
+          },
+          {
+            "band": "30-39%",
+            "n": 275,
+            "predicted": 0.359,
+            "actual": 0.469
+          },
+          {
+            "band": "40-49%",
+            "n": 819,
+            "predicted": 0.452,
+            "actual": 0.452
+          },
+          {
+            "band": "50-59%",
+            "n": 138,
+            "predicted": 0.537,
+            "actual": 0.543
+          },
+          {
+            "band": "60-69%",
+            "n": 62,
+            "predicted": 0.648,
+            "actual": 0.419
+          },
+          {
+            "band": "70-79%",
+            "n": 27,
+            "predicted": 0.732,
+            "actual": 0.481
+          },
+          {
+            "band": "80-89%",
+            "n": 12,
+            "predicted": 0.856,
+            "actual": 0.917
+          },
+          {
+            "band": "90-99%",
+            "n": 8,
+            "predicted": 0.968,
+            "actual": 0.5
+          }
+        ]
+      },
+      "rec_yds": {
+        "n": 6790,
+        "model_brier": 0.2378,
+        "baseline_brier": 0.2898,
+        "verdict": {
+          "n": 6790,
+          "diff": 0.05205,
+          "se": 0.00352,
+          "z": 14.78,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 193,
+            "predicted": 0.038,
+            "actual": 0.192
+          },
+          {
+            "band": "10-19%",
+            "n": 177,
+            "predicted": 0.151,
+            "actual": 0.288
+          },
+          {
+            "band": "20-29%",
+            "n": 300,
+            "predicted": 0.254,
+            "actual": 0.29
+          },
+          {
+            "band": "30-39%",
+            "n": 753,
+            "predicted": 0.355,
+            "actual": 0.353
+          },
+          {
+            "band": "40-49%",
+            "n": 1897,
+            "predicted": 0.457,
+            "actual": 0.373
+          },
+          {
+            "band": "50-59%",
+            "n": 1751,
+            "predicted": 0.546,
+            "actual": 0.471
+          },
+          {
+            "band": "60-69%",
+            "n": 921,
+            "predicted": 0.644,
+            "actual": 0.546
+          },
+          {
+            "band": "70-79%",
+            "n": 474,
+            "predicted": 0.747,
+            "actual": 0.631
+          },
+          {
+            "band": "80-89%",
+            "n": 286,
+            "predicted": 0.846,
+            "actual": 0.797
+          },
+          {
+            "band": "90-99%",
+            "n": 38,
+            "predicted": 1.0,
+            "actual": 0.974
+          }
+        ]
+      },
+      "targets": {
+        "n": 6790,
+        "model_brier": 0.2418,
+        "baseline_brier": 0.2817,
+        "verdict": {
+          "n": 6790,
+          "diff": 0.03987,
+          "se": 0.00252,
+          "z": 15.81,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 184,
+            "predicted": 0.056,
+            "actual": 0.228
+          },
+          {
+            "band": "10-19%",
+            "n": 381,
+            "predicted": 0.159,
+            "actual": 0.315
+          },
+          {
+            "band": "20-29%",
+            "n": 750,
+            "predicted": 0.256,
+            "actual": 0.36
+          },
+          {
+            "band": "30-39%",
+            "n": 1656,
+            "predicted": 0.354,
+            "actual": 0.393
+          },
+          {
+            "band": "40-49%",
+            "n": 2259,
+            "predicted": 0.443,
+            "actual": 0.42
+          },
+          {
+            "band": "50-59%",
+            "n": 1157,
+            "predicted": 0.531,
+            "actual": 0.52
+          },
+          {
+            "band": "60-69%",
+            "n": 233,
+            "predicted": 0.645,
+            "actual": 0.584
+          },
+          {
+            "band": "70-79%",
+            "n": 103,
+            "predicted": 0.745,
+            "actual": 0.67
+          },
+          {
+            "band": "80-89%",
+            "n": 53,
+            "predicted": 0.852,
+            "actual": 0.811
+          },
+          {
+            "band": "90-99%",
+            "n": 14,
+            "predicted": 0.925,
+            "actual": 0.714
+          }
+        ]
+      },
+      "scrim_yds": {
+        "n": 7467,
+        "model_brier": 0.2404,
+        "baseline_brier": 0.2912,
+        "verdict": {
+          "n": 7467,
+          "diff": 0.05082,
+          "se": 0.00335,
+          "z": 15.16,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 134,
+            "predicted": 0.043,
+            "actual": 0.194
+          },
+          {
+            "band": "10-19%",
+            "n": 144,
+            "predicted": 0.151,
+            "actual": 0.278
+          },
+          {
+            "band": "20-29%",
+            "n": 299,
+            "predicted": 0.256,
+            "actual": 0.314
+          },
+          {
+            "band": "30-39%",
+            "n": 767,
+            "predicted": 0.358,
+            "actual": 0.359
+          },
+          {
+            "band": "40-49%",
+            "n": 2051,
+            "predicted": 0.457,
+            "actual": 0.387
+          },
+          {
+            "band": "50-59%",
+            "n": 2285,
+            "predicted": 0.546,
+            "actual": 0.476
+          },
+          {
+            "band": "60-69%",
+            "n": 966,
+            "predicted": 0.645,
+            "actual": 0.532
+          },
+          {
+            "band": "70-79%",
+            "n": 466,
+            "predicted": 0.745,
+            "actual": 0.655
+          },
+          {
+            "band": "80-89%",
+            "n": 304,
+            "predicted": 0.847,
+            "actual": 0.809
+          },
+          {
+            "band": "90-99%",
+            "n": 51,
+            "predicted": 1.0,
+            "actual": 0.784
+          }
+        ]
+      },
+      "rec": {
+        "n": 6714,
+        "model_brier": 0.2382,
+        "baseline_brier": 0.2646,
+        "verdict": {
+          "n": 6714,
+          "diff": 0.02637,
+          "se": 0.00243,
+          "z": 10.84,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 192,
+            "predicted": 0.06,
+            "actual": 0.182
+          },
+          {
+            "band": "10-19%",
+            "n": 351,
+            "predicted": 0.163,
+            "actual": 0.268
+          },
+          {
+            "band": "20-29%",
+            "n": 915,
+            "predicted": 0.254,
+            "actual": 0.35
+          },
+          {
+            "band": "30-39%",
+            "n": 1676,
+            "predicted": 0.353,
+            "actual": 0.391
+          },
+          {
+            "band": "40-49%",
+            "n": 1994,
+            "predicted": 0.445,
+            "actual": 0.439
+          },
+          {
+            "band": "50-59%",
+            "n": 1256,
+            "predicted": 0.535,
+            "actual": 0.533
+          },
+          {
+            "band": "60-69%",
+            "n": 202,
+            "predicted": 0.645,
+            "actual": 0.579
+          },
+          {
+            "band": "70-79%",
+            "n": 80,
+            "predicted": 0.744,
+            "actual": 0.688
+          },
+          {
+            "band": "80-89%",
+            "n": 34,
+            "predicted": 0.852,
+            "actual": 0.794
+          },
+          {
+            "band": "90-99%",
+            "n": 14,
+            "predicted": 0.938,
+            "actual": 0.929
+          }
+        ]
+      },
+      "td": {
+        "n": 4892,
+        "model_brier": 0.1611,
+        "baseline_brier": 0.192,
+        "verdict": {
+          "n": 4892,
+          "diff": 0.03093,
+          "se": 0.00272,
+          "z": 11.39,
+          "verdict": "beats"
+        },
+        "calibration": [
+          {
+            "band": "0-9%",
+            "n": 1677,
+            "predicted": 0.064,
+            "actual": 0.114
+          },
+          {
+            "band": "10-19%",
+            "n": 1766,
+            "predicted": 0.145,
+            "actual": 0.199
+          },
+          {
+            "band": "20-29%",
+            "n": 787,
+            "predicted": 0.244,
+            "actual": 0.327
+          },
+          {
+            "band": "30-39%",
+            "n": 394,
+            "predicted": 0.343,
+            "actual": 0.36
+          },
+          {
+            "band": "40-49%",
+            "n": 156,
+            "predicted": 0.45,
+            "actual": 0.494
+          },
+          {
+            "band": "50-59%",
+            "n": 84,
+            "predicted": 0.537,
+            "actual": 0.583
+          },
+          {
+            "band": "60-69%",
+            "n": 24,
+            "predicted": 0.65,
+            "actual": 0.792
+          },
+          {
+            "band": "70-79%",
+            "n": 4,
+            "predicted": 0.719,
+            "actual": 0.75
+          }
+        ]
+      },
+      "matchup": {
+        "rush": {
+          "strength": 0.0,
+          "fitted": 0.25,
+          "n_train": 603,
+          "n": 1833,
+          "verdict": {
+            "n": 1833,
+            "diff": 0.00162,
+            "se": 0.00102,
+            "z": 1.59,
+            "verdict": "thin"
+          },
+          "in_number": false
+        },
+        "rec": {
+          "strength": 0.0,
+          "fitted": 0.0,
+          "n_train": 3317,
+          "n": 0,
+          "verdict": {
+            "verdict": null
+          },
+          "in_number": false
+        },
+        "pass": {
+          "strength": 0.0,
+          "fitted": 0.0,
+          "n_train": 209,
+          "n": 0,
+          "verdict": {
+            "verdict": null
+          },
+          "in_number": false
+        }
+      },
+      "matchup_in_number": {
+        "rush": false,
+        "rec": false,
+        "pass": false
+      },
+      "matchup_strength": {
+        "rush": 0.0,
+        "rec": 0.0,
+        "pass": 0.0
+      },
+      "weeks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "seasons": {
+        "prior_rows": 21570,
+        "current_rows": 19156
+      }
+    },
+    "matchup_in_number": {
+      "rush": false,
+      "rec": false,
+      "pass": false
+    },
+    "matchup_strength": {
+      "rush": 0.0,
+      "rec": 0.0,
+      "pass": 0.0
+    }
+  },
+  "markets": {
+    "Anytime TD": [
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 43,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 32,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 30,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rashee Rice",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 27,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Kelce",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 23,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Downs",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 14,
+        "proj": 17,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Romeo Doubs",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 15,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Henry",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 14,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Xavier Worthy",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 14,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaydn Ott",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 13,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Mack Hollins",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 12,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Corey Kiner",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 11,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DeMario Douglas",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 11,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Eli Raridon",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cyrus Allen",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Behren Morton",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Efton Chism III",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Noah Gray",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 8,
+        "window": "Monday Night"
+      }
+    ],
+    "Rushing yards": [
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 73.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 45.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 29.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Corey Kiner",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 26.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Justin Fields",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 3,
+        "proj": 19.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 13,
+        "proj": 14.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaydn Ott",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 14.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 12.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Behren Morton",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 10.1,
+        "window": "Monday Night"
+      }
+    ],
+    "Carries": [
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 15.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 10.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 6.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Corey Kiner",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 6.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaydn Ott",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 3.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Behren Morton",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 2.5,
+        "window": "Monday Night"
+      }
+    ],
+    "Receiving yards": [
+      {
+        "player": "Rashee Rice",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 54.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Kelce",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 54.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Downs",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 14,
+        "proj": 41.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Romeo Doubs",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 39.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Mack Hollins",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 38.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Henry",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 37.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Xavier Worthy",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 33.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DeMario Douglas",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 33.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Eli Raridon",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 26.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 24.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 23.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 23.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Noah Gray",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 20.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Efton Chism III",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 19.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cyrus Allen",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 18.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Corey Kiner",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 2.3,
+        "window": "Monday Night"
+      }
+    ],
+    "Receptions": [
+      {
+        "player": "Rashee Rice",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 4.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Kelce",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 4.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Downs",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 14,
+        "proj": 3.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Mack Hollins",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 3.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Henry",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 3.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Romeo Doubs",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 2.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Xavier Worthy",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 2.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 2.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 2.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DeMario Douglas",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 2.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 2.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Eli Raridon",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 2.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Efton Chism III",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 2.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Noah Gray",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 1.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cyrus Allen",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 1.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Corey Kiner",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 0.2,
+        "window": "Monday Night"
+      }
+    ],
+    "Targets": [
+      {
+        "player": "Rashee Rice",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 6.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Kelce",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 6.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Downs",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 14,
+        "proj": 5.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Mack Hollins",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 5.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Xavier Worthy",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 5.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Romeo Doubs",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 4.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Henry",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 4.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DeMario Douglas",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 4.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 3.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 3.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Eli Raridon",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 3.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Efton Chism III",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 2.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 2.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Noah Gray",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 2.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cyrus Allen",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 2.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Corey Kiner",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 0.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Behren Morton",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 0.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaydn Ott",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 0.0,
+        "window": "Monday Night"
+      }
+    ],
+    "Passing yards": [
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 13,
+        "proj": 241.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 198.8,
+        "window": "Monday Night"
+      }
+    ],
+    "Pass attempts": [
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 13,
+        "proj": 32.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 28.2,
+        "window": "Monday Night"
+      }
+    ],
+    "Rush + rec yards": [
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 97.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 68.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rashee Rice",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 55.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Kelce",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 54.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 52.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Downs",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 14,
+        "proj": 42.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Romeo Doubs",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 39.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Mack Hollins",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 38.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Henry",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 37.5,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Xavier Worthy",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 35.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DeMario Douglas",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 34.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Corey Kiner",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 29.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Eli Raridon",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 26.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Noah Gray",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 20.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Efton Chism III",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 19.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cyrus Allen",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 18.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaydn Ott",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 14.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Behren Morton",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 10.1,
+        "window": "Monday Night"
+      }
+    ],
+    "Completions": [
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 13,
+        "proj": 20.56,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 17.8,
+        "window": "Monday Night"
+      }
+    ],
+    "Passing TDs": [
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 13,
+        "proj": 1.55,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 1.3,
+        "window": "Monday Night"
+      }
+    ],
+    "Interceptions": [
+      {
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "QB",
+        "gp": 13,
+        "proj": 0.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Tommy DeVito",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 6,
+        "proj": 0.68,
+        "window": "Monday Night"
+      }
+    ],
+    "2+ TDs": [
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 10,
+        "proj": 10.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rhamondre Stevenson",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 5.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 4.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Rashee Rice",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 4.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Travis Kelce",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 2.9,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Josh Downs",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 14,
+        "proj": 1.6,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Romeo Doubs",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 8,
+        "proj": 1.2,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Hunter Henry",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 1.1,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Xavier Worthy",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 1.0,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Jaydn Ott",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "RB",
+        "gp": 2,
+        "proj": 0.8,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Corey Kiner",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 0.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Mack Hollins",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 9,
+        "proj": 0.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "DeMario Douglas",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 13,
+        "proj": 0.7,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Eli Raridon",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "TE",
+        "gp": 11,
+        "proj": 0.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Cyrus Allen",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "WR",
+        "gp": 11,
+        "proj": 0.4,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Behren Morton",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "QB",
+        "gp": 1,
+        "proj": 0.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Efton Chism III",
+        "team": "NE",
+        "opp": "KC",
+        "pos": "WR",
+        "gp": 10,
+        "proj": 0.3,
+        "window": "Monday Night"
+      },
+      {
+        "player": "Noah Gray",
+        "team": "KC",
+        "opp": "NE",
+        "pos": "TE",
+        "gp": 13,
+        "proj": 0.3,
+        "window": "Monday Night"
+      }
+    ]
+  }
+}
