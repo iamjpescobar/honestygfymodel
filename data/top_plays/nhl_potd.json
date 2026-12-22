@@ -1563,6 +1563,7 @@
    "why": "3.38 shots and 1.72 points a game over 120 games (this season + last, pulled toward the forward average) \u00b7 ice time 24.0 min over his last 5 vs 23.2 on his rate \u2192 shots x1.02 \u00b7 ANA matchup sets tonight's shot volume x0.97 and scoring x1.16 (in the number) \u00b7 ANA allows the 3rd-fewest of 32 shots to centres (8.4 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.33 expected shots, 2.04 expected points \u00b7 PP1 by minutes (3.1 PP min a game over his last 5; context, not in the number)"
   },
   {
+   "actual": 0.0,
    "at_least": 1,
    "date": "2026-12-21",
    "fair": -220,
@@ -1577,11 +1578,32 @@
    "p_cal": 0.6877,
    "player": "Clayton Keller",
    "player_id": "4024857",
-   "result": null,
+   "result": "miss",
    "start": "2026-12-21T21:00:00-05:00",
    "stat": "pts",
    "team": "Utah Mammoth",
    "why": "2.58 shots and 1.03 points a game over 119 games (this season + last, pulled toward the forward average) \u00b7 ice time 18.1 min over his last 5 vs 19.1 on his rate \u2192 shots x0.98 \u00b7 VAN matchup sets tonight's shot volume x1.05 and scoring x1.25 (in the number) \u00b7 VAN allows the 2nd-most of 32 shots to wingers (12.4 a game vs 10.2; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 2.65 expected shots, 1.24 expected points \u00b7 PP1 by minutes (5.0 PP min a game over his last 5; context, not in the number)"
+  },
+  {
+   "at_least": 1,
+   "date": "2026-12-22",
+   "fair": -254,
+   "game": "St. Louis Blues @ Tampa Bay Lightning",
+   "game_id": "401892983",
+   "label": "Pts O0.5",
+   "logged_at": "2026-12-22T15:38:37+00:00",
+   "market": "pt1",
+   "matchup": null,
+   "matchup_tier": null,
+   "p": 0.7831,
+   "p_cal": 0.7178,
+   "player": "Nikita Kucherov",
+   "player_id": "2563060",
+   "result": null,
+   "start": "2026-12-22T19:00:00-05:00",
+   "stat": "pts",
+   "team": "Tampa Bay Lightning",
+   "why": "3.02 shots and 1.51 points a game over 105 games (this season + last, pulled toward the forward average) \u00b7 ice time 19.9 min over his last 5 vs 20.5 on his rate \u2192 shots x0.99 \u00b7 STL matchup sets tonight's shot volume x1.11 and scoring x1.04 (in the number) \u00b7 STL allows the 14th-fewest of 32 shots to wingers (10.1 a game vs 10.2; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.31 expected shots, 1.53 expected points \u00b7 PP1 by minutes (4.0 PP min a game over his last 5; context, not in the number)"
   }
  ]
 }
