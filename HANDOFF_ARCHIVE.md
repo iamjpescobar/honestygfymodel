@@ -10,6 +10,28 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Matchup-letter lead TESTED and DEAD: letters add nothing to DraftKings' price walk-forward and betting them loses 5.6-8.9%. NBA Props gets a "DK line" column. 2026-12-11 (3)
+
+Walk-forward (each night: per-letter shift = sum(hit - DK fair) / (n +
+300) from the nights before; DK's chance + shift, scored on that night):
+- NBA n 17,948: Brier DK 0.24826, DK + letter 0.24838 -> fails z -0.75.
+  Betting the letter's side (shift 2+ pts) at DK's own price: 9,349 bets
+  roi -5.6% (z -5.81), both halves negative. The 12-11 "A overs -2.7"
+  read was NBA unders beating DK fair at EVERY letter (A -2.2 ... D -1.3,
+  F +0.1), not the letter.
+- NHL n 12,497: 0.23287 vs 0.23295 -> fails z -0.59; 2,790 bets roi -8.9%.
+Letters stay context only, every sport. Don't revisit without new data.
+
+**NBA Props:** a "DK line" column (nba_view.dk_line: the two-sided main
+line from r["line_pull"], else "—") beside Proj and his usual line.
+
+Tests: test_line_pull (+1). Control red: dk_line falling back to his line.
+
+---
+
+---
+
+
 ## PICK UP HERE — recal.zip AND accuracy.zip were both pushed (12-11): the Bet Finder's "Our model" recalibration now skips rows whose projection was pulled toward DK's line, so the two never correct the same thing twice. 2026-12-11 (2)
 
 recal (engines/record_calibration, commit 6b3054c2) was meant to be

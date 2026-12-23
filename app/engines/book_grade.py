@@ -85,7 +85,12 @@ def rows_nba(payload):
             for r in g.get(f"{side}_props") or []:
                 out.append((str(g.get("event_id")),
                             {"_pid": r.get("pid"), "_grade": r.get("grade") or {},
-                             "_pmfs": nm.player_pmfs(r.get("mu"), model.get("sizes"))},
+                             "_pmfs": nm.player_pmfs(r.get("mu"), model.get("sizes")),
+                             # 12-23: what the page SHOWS is pulled toward
+                             # DraftKings' line first (line_pull) — capture()
+                             # rebuilds that chance from these
+                             "_mu": dict(r.get("mu") or {}), "_sizes": model.get("sizes"),
+                             "_pull": model.get("line_pull")},
                             (), cal, "nba"))
     return out
 
@@ -124,6 +129,24 @@ def rows_nfl(payload):
 ROWS = {"nhl": rows_nhl, "nba": rows_nba, "nfl": rows_nfl}
 
 
+def _shown_row(row, bd, lg):
+    """12-23: the row as the PAGE shows it — NBA projections pulled toward
+    DraftKings' two-sided main line (engines/line_pull, the same
+    apply_rows the page runs) — so the record grades the number Izzy sees,
+    not only the raw one. None when nothing would be pulled (the shown
+    chance is then the delivered one)."""
+    if lg != "nba" or not row.get("_pull") or not row.get("_mu"):
+        return None
+    from engines import line_pull as lp
+    from engines import nba_model as nm
+    tmp = [{"pid": row["_pid"], "mu": dict(row["_mu"])}]
+    moved = lp.apply_rows(tmp, lambda pid, st: bp.lookup(bd, "nba", pid, st), row["_pull"],
+                          nm.COMBOS)
+    if not moved:
+        return None
+    return dict(row, _pmfs=nm.player_pmfs(tmp[0]["mu"], row.get("_sizes")))
+
+
 def capture(league, payload, bd):
     """{event_id: [[pid, stat, line, raw over, delivered over, matchup
     letter], ...]} for every line the book has (its main line + up to
@@ -139,6 +162,7 @@ def capture(league, payload, bd):
         pid = row.get("_pid")
         if pid is None:
             continue
+        shown_row = _shown_row(row, bd, lg)
         for stat in row["_pmfs"]:
             letter = (row.get("_grade") or {}).get(stat) or mg.from_card(
                 (row.get("_dvp") or {}).get(stat))
@@ -162,8 +186,12 @@ def capture(league, payload, bd):
                 ch, raw, _b = bf.chance_at(row, stat, ln, "Over", markets, cal)
                 if ch is None:
                     continue
+                shown = ch
+                if shown_row is not None:
+                    sh, _r, _b = bf.chance_at(shown_row, stat, ln, "Over", markets, cal)
+                    shown = sh if sh is not None else ch
                 out.setdefault(eid, []).append([str(pid), stat, float(ln), round(raw, 4),
-                                                round(ch, 4), letter, mu])
+                                                round(ch, 4), letter, mu, round(shown, 4)])
     return out
 
 
@@ -234,7 +262,8 @@ def devig(over, under):
 
 
 def grade_event(entry, actual):
-    """[[pid, stat, line, ours, book, y, over price, under price]] for one
+    """[[pid, stat, line, ours, book, y, over price, under price, letter, mu,
+    actual, shown]] for one
     finished event's captured rows that the book priced on both sides."""
     if not entry or not entry.get("ours"):
         return []
@@ -244,6 +273,7 @@ def grade_event(entry, actual):
         pid, stat, line, _raw, ours = x[:5]
         letter = x[5] if len(x) > 5 else None
         mu = x[6] if len(x) > 6 else None
+        shown = x[7] if len(x) > 7 else None     # 12-23: the chance the page showed
         a = (actual.get(str(pid)) or {}).get(stat)
         if a is None:
             continue
@@ -265,7 +295,7 @@ def grade_event(entry, actual):
         if book is None:
             continue
         out.append([str(pid), key, line, ours, round(book, 4), 1 if a > line else 0, o, u,
-                    letter, mu, a])
+                    letter, mu, a, shown])
     return out
 
 

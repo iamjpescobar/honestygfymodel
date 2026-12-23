@@ -154,6 +154,32 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Relying on the numbers: the chance the page SHOWS (NBA, after the line pull) is now captured + graded, a correction is fitted on it nightly (recal_shown, used by the Bet Finder for pulled projections once it beats on unseen nights), and a "How reliable are these chances?" panel sits on NBA Props and NHL Model. 2026-12-23 (2)
+
+- MEASURED on the graded record (main lines, 10-24 -> 12-22): NHL chances HONEST (said 24 / 35
+  / 45 / 55 / 63% -> hit 26 / 38 / 46 / 53 / 63%, n 21,848). NBA pre-pull chances
+  OVERCONFIDENT (said 25 / 36 / 63% -> hit 43 / 46 / 54%, n 33,787); DK's fair chance
+  calibrated. Projection miss ~= DK's line miss everywhere (NBA pts +-5.1 vs 5.0; NHL sog
+  +-1.2 vs 1.2). Rest / back-to-backs TESTED on 2025 (walk, 18,882 player-games): B2B
+  actual/projected 1.03, 2+ days 0.98 — ~1 point on 25, NOT worth adding (selection: stars sit,
+  teammates soak minutes, which the out-bump already carries).
+- THE GAP: graded rows held the PRE-pull chance; the NBA pages show the pulled one (12-11), so
+  what Izzy sees was never graded. book_grade.capture now adds the shown chance (8th field;
+  _shown_row = the page's own line_pull.apply_rows on the nightly board); grade_event appends
+  it LAST -> graded rows index 13 (readers all use len >= 13: safe). NHL / NFL: shown = delivered.
+- record_calibration.fit(col=SHOWN) -> scorecard "recal_shown"; weights(..., shown=True);
+  Bet Finder _rc_side(pulled=...) uses it for pulled rows (never the raw fit — no double
+  correction), only when its walk-forward test beats (z >= 2, 300+ lines).
+- app/engines/reliability.py: summary (bands, DK beside, Brier, typical miss, verdict honest /
+  overconfident / underconfident / mixed), html, load. Basis switches to the SHOWN chance at
+  MIN_SHOWN = 2,000 main lines (~4 NBA nights), saying which it uses. book_props_grade writes
+  data/props/reliability.json nightly; today's ships with the batch.
+- tests/test_reliability.py (controls: _shown_row never pulling -> red; basis never switching
+  -> red). test_book_grade / test_matchup_grade shape checks updated (8 captured fields; graded
+  row [.., letter, mu, actual, shown]).
+
+---
+
 ## PICK UP HERE — Public splits are GRADED now: the daytime job attaches ESPN finals to the archive and scores four fixed systems at DraftKings' own pre-game odds (data/splits/grade.json), shown on Home with an honest verdict ("too few" until 300 bets). 2026-12-23
 
 - CHECKED FIRST (12-13 -> 12-23 unattended): every job ran (51 slate-picks, 33 NFL logs, 33
@@ -492,25 +518,6 @@ projection); in Cards the table (prices typed there) sits in an expander.
 
 Tests: test_nba_cards. Controls red: an empty window read as 0%; unders
 counted like overs.
-
----
-
-## PICK UP HERE — Matchup-letter lead TESTED and DEAD: letters add nothing to DraftKings' price walk-forward and betting them loses 5.6-8.9%. NBA Props gets a "DK line" column. 2026-12-11 (3)
-
-Walk-forward (each night: per-letter shift = sum(hit - DK fair) / (n +
-300) from the nights before; DK's chance + shift, scored on that night):
-- NBA n 17,948: Brier DK 0.24826, DK + letter 0.24838 -> fails z -0.75.
-  Betting the letter's side (shift 2+ pts) at DK's own price: 9,349 bets
-  roi -5.6% (z -5.81), both halves negative. The 12-11 "A overs -2.7"
-  read was NBA unders beating DK fair at EVERY letter (A -2.2 ... D -1.3,
-  F +0.1), not the letter.
-- NHL n 12,497: 0.23287 vs 0.23295 -> fails z -0.59; 2,790 bets roi -8.9%.
-Letters stay context only, every sport. Don't revisit without new data.
-
-**NBA Props:** a "DK line" column (nba_view.dk_line: the two-sided main
-line from r["line_pull"], else "—") beside Proj and his usual line.
-
-Tests: test_line_pull (+1). Control red: dk_line falling back to his line.
 
 ---
 

@@ -363,15 +363,19 @@ def _anchor_b(sport, stat, main):
         return None
 
 
-def _rc_side(ch, side, sport, stat):
+def _rc_side(ch, side, sport, stat, pulled=False):
     """Our chance for this side recalibrated on the DraftKings record
     (12-11, engines/record_calibration — fitted on OVER chances at the
-    book's main line), or None when no tested fit is in use."""
+    book's main line), or None when no tested fit is in use. pulled=True
+    (12-23): the projection was already pulled toward DK's line, so the
+    fit made on the PULLED chance the page shows ("recal_shown") is used —
+    never the raw one, which would correct the same thing twice."""
     try:
         from engines import book_grade as _bg
         from engines import record_calibration as _rc
         from engines import slate_guard as _sg
-        w = _rc.weights(_bg.load_scorecard([_sg._PUBLISHED, _sg._REPO]), sport.lower(), stat)
+        w = _rc.weights(_bg.load_scorecard([_sg._PUBLISHED, _sg._REPO]), sport.lower(), stat,
+                        shown=pulled)
     except Exception:  # noqa: BLE001
         return None
     if not w or ch is None:
@@ -704,8 +708,9 @@ else:
                         # 12-11 later: not when the projection was already pulled
                         # toward DK's line (engines/line_pull) — the fit was made on
                         # unpulled chances, so it would correct the same thing twice
-                        _ours = (_rc_side(_ch_model, side, sport, stat)
-                                 if _main and not r.get("_pulled") else None)
+                        _ours = (_rc_side(_ch_model, side, sport, stat,
+                                          pulled=bool(r.get("_pulled")))
+                                 if _main else None)
                         row.update(ours=_ours if _ours is not None else ch, chance=_fair,
                                    worth=mm.fair_american(_fair), basis="dk_fair",
                                    ours_recal=_ours is not None)

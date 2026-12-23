@@ -142,8 +142,20 @@ def _nhl_board():
         return None
 
 
+def _reliability_panel(league):
+    """12-23 (engines/reliability): how the site's chances have come out on
+    the graded record — built nightly into data/props/reliability.json."""
+    from engines import reliability as _rl
+    from engines import slate_guard as _sgd
+    _rel = ((_rl.load([_sgd._PUBLISHED, _sgd._REPO]) or {}).get("leagues") or {}).get(league)
+    if _rel:
+        with st.expander("How reliable are these chances?", expanded=False):
+            st.markdown(_rl.css(COLOR) + _rl.html(_rel, league), unsafe_allow_html=True)
+
+
 _live = [g for g in (games or []) if g.get("game_type") != "preseason"]
 if _live:
+    _reliability_panel("nhl")
     with card("nhl_cards"):
         st.markdown(f'<div class="pf-card-title" style="color:{_ACCENT};">Skater cards</div>',
                     unsafe_allow_html=True)

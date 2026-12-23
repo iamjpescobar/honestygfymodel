@@ -75,7 +75,7 @@ def main():
     from engines import espn_feed as ef
     today = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
     from engines import matchup_grade as mg
-    card, grades, bias, anchor, recal = {}, {}, {}, {}, {}
+    card, grades, bias, anchor, recal, recal_shown, reliab = {}, {}, {}, {}, {}, {}, {}
     for lg in LEAGUES:
         try:
             new, done, waiting = grade_league(lg, ef.fetch_summary, today)
@@ -106,8 +106,19 @@ def main():
             recal[lg] = rc.fit(rows, rc.SINCE.get(lg))
             if recal[lg]:
                 print(rc.line(lg, recal[lg]))
+            # 12-23: the same, for the chance the page SHOWED (after the pull)
+            recal_shown[lg] = rc.fit(rows, None, col=rc.SHOWN)
+            if recal_shown[lg]:
+                print(rc.line(lg + " (as shown)", recal_shown[lg]))
         except Exception as exc:  # noqa: BLE001
             print(f"::warning::recalibration {lg} failed: {type(exc).__name__}: {exc}")
+        # 12-23: "How reliable are these chances?" — the pages' panel
+        try:
+            from engines import reliability as rl
+            reliab[lg] = rl.summary(rows)
+            print(rl.line(lg, reliab[lg]))
+        except Exception as exc:  # noqa: BLE001
+            print(f"::warning::reliability {lg} failed: {type(exc).__name__}: {exc}")
         if bias[lg]:
             print(f"  [verify] OFFERED PROJECTION vs BOX {lg}: " + "; ".join(
                 f"{s} ours {x['ours']} vs actual {x['actual']} (x{x['ratio']}, DK line "
@@ -124,8 +135,11 @@ def main():
     PROPS.mkdir(parents=True, exist_ok=True)
     (PROPS / "scorecard.json").write_text(json.dumps({"as_of": today, "leagues": card, "grades": grades,
                                                       "bias": bias, "anchor": anchor,
-                                                      "recal": recal},
+                                                      "recal": recal,
+                                                      "recal_shown": recal_shown},
                                                      indent=1, default=str))
+    (PROPS / "reliability.json").write_text(json.dumps({"as_of": today, "leagues": reliab},
+                                                         indent=1))
     return 0
 
 

@@ -150,7 +150,7 @@ check("the Bet Finder shows a 'Def vs pos' column for the side picked (an Under 
 check("NBA Props and Trends show the letter", 'nv.grade(r, stat, side)' in
       src["app/views/NBA_Props.py"] and 'nv.grade(r, st_)' in src["app/views/NBA_Trends.py"])
 check("the capture saves the letter beside the chance; the grader reports per letter",
-      "round(ch, 4), letter, mu])" in src["app/engines/book_grade.py"]
+      "round(ch, 4), letter, mu, round(shown, 4)])" in src["app/engines/book_grade.py"]
       and "mg.by_grade(" in src["book_props_grade.py"] and "MATCHUP GRADE" in
       src["book_props_grade.py"] and "Matchup grade " in src["app/views/Site_vs_Book.py"])
 check("the boards colour by letter", 'GRADE_STYLE = {' in src["app/engines/model_view.py"])

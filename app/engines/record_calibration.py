@@ -71,17 +71,25 @@ def _fit(rows):
     return float(w[0]), float(w[1])
 
 
-def fit(graded, since=None):
+# 12-23: graded rows carry the chance the page SHOWED (after the line pull)
+# at index 13 — fit(col=SHOWN) learns the correction for that number
+SHOWN = 13
+
+
+def fit(graded, since=None, col=5):
     """{stat: {"a", "b", "n", "n_test", "test": {"diff", "z", "verdict"},
     "used"}} from graded rows [date, eid, pid, stat, line, ours, book, y,
-    ...] — two-sided MAIN lines only (no "*"), from `since` on."""
+    ..., shown] — two-sided MAIN lines only (no "*"), from `since` on.
+    col: 5 = the delivered chance (raw projection), SHOWN = what the page
+    showed after the line pull."""
     by = {}
     for r in graded or []:
-        if len(r) < 8 or r[5] is None or r[7] is None or str(r[3]).endswith("*"):
+        if (len(r) <= col or r[col] is None or len(r) < 8 or r[7] is None
+                or str(r[3]).endswith("*")):
             continue
         if since and str(r[0]) < since:
             continue
-        by.setdefault(r[3], []).append((str(r[0]), float(r[5]), int(r[7])))
+        by.setdefault(r[3], []).append((str(r[0]), float(r[col]), int(r[7])))
     out = {}
     for st, rows in sorted(by.items()):
         rows.sort()
@@ -110,9 +118,11 @@ def fit(graded, since=None):
     return out
 
 
-def weights(card, league, stat):
-    """The used weights for one league / stat from the scorecard, or None."""
-    x = (((card or {}).get("recal") or {}).get(league) or {}).get(stat) or {}
+def weights(card, league, stat, shown=False):
+    """The used weights for one league / stat from the scorecard, or None.
+    shown=True: the correction for the PULLED chance ("recal_shown")."""
+    x = (((card or {}).get("recal_shown" if shown else "recal") or {}).get(league)
+         or {}).get(stat) or {}
     return {"a": x["a"], "b": x["b"]} if x.get("used") else None
 
 

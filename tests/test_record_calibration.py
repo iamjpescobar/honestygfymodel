@@ -79,10 +79,11 @@ check("the nightly fits it and ships it in the scorecard",
       "recal[lg] = rc.fit(rows, rc.SINCE.get(lg))" in grd and '"recal": recal' in grd)
 check("the pulled flag travels with each Bet Finder row",
       '"_pulled": bool(r.get("line_pull"))' in bfv)
-check("the Bet Finder's Our model uses it at DraftKings' main line, on the pre-anchor chance, "
-      "and never on a projection already pulled toward DK's line",
-      "_ch_model = ch" in bfv and "if _main and not r.get(\"_pulled\") else None" in bfv
-      and "over = ch if side == \"Over\" else 1.0 - ch" in bfv)
+check("the Bet Finder's Our model uses it at DraftKings' main line, on the pre-anchor chance; "
+      "a projection already pulled toward DK's line gets the fit made on the PULLED chance "
+      "(12-23, recal_shown) — never the raw one",
+      "_ch_model = ch" in bfv and "pulled=bool(r.get(\"_pulled\"))" in bfv
+      and "shown=pulled" in bfv and "over = ch if side == \"Over\" else 1.0 - ch" in bfv)
 src = (ROOT / "app" / "engines" / "record_calibration.py").read_text()
 check("the measurement is written beside the code", "z 9.7" in src and "b = 0.04" in src)
 

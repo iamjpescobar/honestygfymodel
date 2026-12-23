@@ -90,6 +90,19 @@ if view == "Cards":
                f"how often he went {side.lower()} it: vs tonight's opponent, last 5 / 10 / 20 and "
                f"all season (regular games). Switch to Table to type your book's prices.")
 
+def _reliability_panel(league):
+    """12-23 (engines/reliability): how the site's chances have come out on
+    the graded record — built nightly into data/props/reliability.json."""
+    from engines import reliability as _rl
+    from engines import slate_guard as _sgd
+    _rel = ((_rl.load([_sgd._PUBLISHED, _sgd._REPO]) or {}).get("leagues") or {}).get(league)
+    if _rel:
+        with st.expander("How reliable are these chances?", expanded=False):
+            st.markdown(_rl.css(COLOR) + _rl.html(_rel, league), unsafe_allow_html=True)
+
+
+_reliability_panel("nba")
+
 with (card("nbap_board") if view == "Table" else
       st.expander("Full table — type your book's prices here", expanded=False)):
     st.markdown(f'<div class="pf-card-title" style="color:{COLOR["gold"]};">{slab} — '

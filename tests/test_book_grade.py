@@ -160,12 +160,13 @@ check("a market clearly BEHIND DraftKings on 100+ lines is capped (status 'behin
       and bg.market_status(_card(90, -3.5, "fails"), "nba", "pts")["status"] == "grading"
       and bg.market_status(_card(350, 2.5, "beats"), "nba", "pts")["status"] == "beats")
 check("the capture keeps the projection we offered (the pmf's mean) beside the chance",
-      all(len(r) == 7 for r in ours["e1"])
+      all(len(r) == 8 for r in ours["e1"])     # 12-23: + the chance the page showed
       and abs(next(r[6] for r in ours["e1"] if r[0] == "11") - 26.0) < 0.05)
 Gm = bg.grade_event(entry, {"11": {"pts": 31}, "12": {"pts": 9}})
-check("a graded row ends [letter, our projection, what he did]",
-      next(r for r in Gm if r[0] == "11")[-2:][1] == 31
-      and abs(next(r for r in Gm if r[0] == "11")[-2] - 26.0) < 0.05)
+check("a graded row ends [letter, our projection, what he did, the shown chance]",
+      next(r for r in Gm if r[0] == "11")[10] == 31
+      and abs(next(r for r in Gm if r[0] == "11")[9] - 26.0) < 0.05
+      and len(next(r for r in Gm if r[0] == "11")) == 12)
 _g11 = next(r for r in Gm if r[0] == "11")
 _rung = list(_g11)
 _rung[2] = 29.5                                   # a ladder rung of the same player-game
