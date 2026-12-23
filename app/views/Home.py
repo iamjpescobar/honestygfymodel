@@ -569,6 +569,7 @@ def _render_slate():
                "game page; the market's chance shows beside it once a moneyline is posted. "
                "Not picks — these game models have not beaten the market on the graded record, "
                "so the bets worth looking at are on the props pages.")
+    _grade_line = _splits_grade_line()
     if _asof:
         _t = max(_asof)[11:16]
         try:
@@ -581,7 +582,41 @@ def _render_slate():
                    "are on the other side from the crowd. Context, not a pick: the betting public "
                    "at the most recreational US book has not won long-run — the site archives "
                    "these to grade it before it ever counts as a signal.")
+        if _grade_line:
+            st.caption(_grade_line)
     return n
+
+
+def _splits_grade_line():
+    """One line from data/splits/grade.json (splits_grade.py): how the fixed
+    'follow the money' / 'fade the public' systems have done at DraftKings'
+    own pre-game prices, with the honest verdict ('too few' until 300 bets).
+    Off disk (rule 5); None when nothing is graded yet."""
+    import json
+    from engines import slate_guard as _sg
+    for root in (_sg._PUBLISHED, _sg._REPO):
+        try:
+            g = json.loads((root / "splits" / "grade.json").read_text())
+            break
+        except Exception:  # noqa: BLE001
+            g = None
+    rep = ((g or {}).get("report") or {}).get("all") or {}
+    if not rep:
+        return None
+    word = {"too few": "too few to tell yet", "edge": "an edge so far",
+            "no edge": "no edge", "loses": "losing"}
+    bits = []
+    for s, short in (("money_dog", "Money on the underdog"), ("fade_public", "Fade the public"),
+                     ("every_dog", "Every underdog (baseline)")):
+        v = rep.get(s)
+        if v:
+            bits.append(f"{short}: {v['w']}-{v['l']}, {v['units']:+.1f} units on {v['n']} bets "
+                        f"({word.get(v['verdict'], v['verdict'])})")
+    if not bits:
+        return None
+    return ("**Graded so far** (DraftKings' own pre-game prices, NBA + NHL + NFL) — "
+            + " · ".join(bits) + f". Needs {g.get('min_n', 300)}+ bets before any of it means "
+            "anything; luck alone swings these by ±25% early on.")
 
 
 def _render_best_games(quiet_if_empty=False):

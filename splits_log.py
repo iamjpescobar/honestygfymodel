@@ -65,10 +65,20 @@ def fetch_league(league, get):
 
 
 def merge_archive(old, games, stamp, today):
+    from engines import splits_grade as sgr
     arc = dict(old or {})
     for g in games:
         if g.get("eid"):
-            arc[g["eid"]] = dict(g, fetched_at_et=stamp, date_et=today)
+            new = dict(g, fetched_at_et=stamp, date_et=today)
+            prev = arc.get(g["eid"]) or {}
+            # 12-23: never let a snapshot taken at / after the start replace a
+            # pre-game one (in-game odds would bias the grading), and never
+            # drop a result splits_grade.py already attached
+            if prev and sgr.pre_game(prev) and not sgr.pre_game(new):
+                continue
+            if prev.get("result"):
+                new["result"] = prev["result"]
+            arc[g["eid"]] = new
     cutoff = (datetime.fromisoformat(today) - timedelta(days=KEEP_DAYS)).date().isoformat()
     return {k: v for k, v in arc.items() if (v.get("date_et") or "") >= cutoff}
 

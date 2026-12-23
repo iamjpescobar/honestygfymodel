@@ -117,6 +117,11 @@ jobs:
       # rides this job because this job already commits and deploys 5 times
       # a day — Home stays network-free. Always exits 0; a failed read keeps
       # the previous file.
+      # 12-23: grade the archive first (last night's finals from ESPN) —
+      # data/splits/grade.json, shown on Home; always exits 0
+      - name: Grade public betting splits
+        run: python splits_grade.py || echo "::warning::splits grade failed - continuing"
+
       - name: Log public betting splits
         run: python splits_log.py || echo "::warning::splits failed - continuing"
 

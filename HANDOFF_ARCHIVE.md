@@ -10,6 +10,25 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — recal.zip AND accuracy.zip were both pushed (12-11): the Bet Finder's "Our model" recalibration now skips rows whose projection was pulled toward DK's line, so the two never correct the same thing twice. 2026-12-11 (2)
+
+recal (engines/record_calibration, commit 6b3054c2) was meant to be
+dropped once line_pull existed, but it was installed first. Its fit is
+made on UNPULLED captured chances; applied to a chance from a pulled
+projection it would pull toward the book a second time. Now: Bet Finder
+rows carry "_pulled" (bool(r["line_pull"])), and _rc_side is used only
+when the row was NOT pulled — i.e. as a fallback when line_pull is not
+used for that stat or DK had no two-sided line. The nightly keeps fitting
+and printing both ("RECALIBRATED CHANCES", "PULL TO DRAFTKINGS LINE").
+
+Tests: test_record_calibration (+2). Control red: recal applied on a pulled
+projection.
+
+---
+
+---
+
+
 ## PICK UP HERE — NBA projections pulled toward DraftKings' line (fixes stars under-projected: x1.083 at 25+ point lines) on every NBA page, and an alt-line helper on NBA Props for the "3-4 under the projection" way Izzy bets. Six-week audit inside. 2026-12-11
 
 Izzy (12-11): "check for improvements ... accuracy and legitimacy"; "a
