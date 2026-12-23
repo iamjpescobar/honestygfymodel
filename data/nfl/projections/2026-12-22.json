@@ -1,5 +1,5 @@
 {
-  "generated_at_et": "2026-12-22 12:31",
+  "generated_at_et": "2026-12-22 21:04",
   "week": 16,
   "league": {
     "team_games": 446,
@@ -1159,15 +1159,6 @@
         "opp": "CHI",
         "pos": "RB",
         "gp": 6,
-        "proj": 53,
-        "window": "Friday"
-      },
-      {
-        "player": "D'Andre Swift",
-        "team": "CHI",
-        "opp": "GB",
-        "pos": "RB",
-        "gp": 13,
         "proj": 52,
         "window": "Friday"
       },
@@ -1179,6 +1170,15 @@
         "gp": 14,
         "proj": 52,
         "window": "Sunday Late"
+      },
+      {
+        "player": "D'Andre Swift",
+        "team": "CHI",
+        "opp": "GB",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 51,
+        "window": "Friday"
       },
       {
         "player": "Chuba Hubbard",
@@ -1289,15 +1289,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Kenneth Walker III",
-        "team": "KC",
-        "opp": "SF",
-        "pos": "RB",
-        "gp": 11,
-        "proj": 43,
-        "window": "Sunday Late"
-      },
-      {
         "player": "Bhayshul Tuten",
         "team": "JAX",
         "opp": "DAL",
@@ -1316,13 +1307,13 @@
         "window": "Sunday Late"
       },
       {
-        "player": "Aaron Jones Sr.",
-        "team": "MIN",
-        "opp": "WSH",
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "SF",
         "pos": "RB",
-        "gp": 14,
-        "proj": 39,
-        "window": "Saturday"
+        "gp": 11,
+        "proj": 42,
+        "window": "Sunday Late"
       },
       {
         "player": "Cam Skattebo",
@@ -1330,8 +1321,17 @@
         "opp": "DET",
         "pos": "RB",
         "gp": 11,
-        "proj": 39,
+        "proj": 40,
         "window": "Monday Night"
+      },
+      {
+        "player": "Aaron Jones Sr.",
+        "team": "MIN",
+        "opp": "WSH",
+        "pos": "RB",
+        "gp": 14,
+        "proj": 39,
+        "window": "Saturday"
       },
       {
         "player": "Amon-Ra St. Brown",
@@ -1375,7 +1375,7 @@
         "opp": "GB",
         "pos": "RB",
         "gp": 9,
-        "proj": 37,
+        "proj": 36,
         "window": "Friday"
       },
       {
@@ -1415,15 +1415,6 @@
         "window": "Sunday Night"
       },
       {
-        "player": "Christian Watson",
-        "team": "GB",
-        "opp": "CHI",
-        "pos": "WR",
-        "gp": 14,
-        "proj": 34,
-        "window": "Friday"
-      },
-      {
         "player": "Trey McBride",
         "team": "ARI",
         "opp": "NO",
@@ -1440,6 +1431,15 @@
         "gp": 9,
         "proj": 34,
         "window": "Sunday Early"
+      },
+      {
+        "player": "Christian Watson",
+        "team": "GB",
+        "opp": "CHI",
+        "pos": "WR",
+        "gp": 14,
+        "proj": 33,
+        "window": "Friday"
       }
     ],
     "Rushing yards": [
@@ -5026,7 +5026,7 @@
         "opp": "NYG",
         "pos": "RB",
         "gp": 13,
-        "proj": 29.3,
+        "proj": 29.6,
         "window": "Monday Night"
       },
       {
@@ -5053,7 +5053,7 @@
         "opp": "KC",
         "pos": "RB",
         "gp": 14,
-        "proj": 21.7,
+        "proj": 21.2,
         "window": "Sunday Late"
       },
       {
@@ -5098,16 +5098,7 @@
         "opp": "CHI",
         "pos": "RB",
         "gp": 6,
-        "proj": 17.3,
-        "window": "Friday"
-      },
-      {
-        "player": "D'Andre Swift",
-        "team": "CHI",
-        "opp": "GB",
-        "pos": "RB",
-        "gp": 13,
-        "proj": 16.5,
+        "proj": 16.7,
         "window": "Friday"
       },
       {
@@ -5118,6 +5109,15 @@
         "gp": 14,
         "proj": 16.5,
         "window": "Sunday Late"
+      },
+      {
+        "player": "D'Andre Swift",
+        "team": "CHI",
+        "opp": "GB",
+        "pos": "RB",
+        "gp": 13,
+        "proj": 16.0,
+        "window": "Friday"
       },
       {
         "player": "Chuba Hubbard",
@@ -5237,15 +5237,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Kenneth Walker III",
-        "team": "KC",
-        "opp": "SF",
-        "pos": "RB",
-        "gp": 11,
-        "proj": 10.9,
-        "window": "Sunday Late"
-      },
-      {
         "player": "Brock Bowers",
         "team": "LV",
         "opp": "TEN",
@@ -5253,6 +5244,24 @@
         "gp": 10,
         "proj": 10.6,
         "window": "Sunday Late"
+      },
+      {
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "opp": "SF",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 10.5,
+        "window": "Sunday Late"
+      },
+      {
+        "player": "Cam Skattebo",
+        "team": "NYG",
+        "opp": "DET",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 9.2,
+        "window": "Monday Night"
       },
       {
         "player": "Aaron Jones Sr.",
@@ -5264,21 +5273,12 @@
         "window": "Saturday"
       },
       {
-        "player": "Cam Skattebo",
-        "team": "NYG",
-        "opp": "DET",
-        "pos": "RB",
-        "gp": 11,
-        "proj": 8.7,
-        "window": "Monday Night"
-      },
-      {
         "player": "Amon-Ra St. Brown",
         "team": "DET",
         "opp": "NYG",
         "pos": "WR",
         "gp": 14,
-        "proj": 8.7,
+        "proj": 8.8,
         "window": "Monday Night"
       },
       {
@@ -5309,15 +5309,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Kyle Monangai",
-        "team": "CHI",
-        "opp": "GB",
-        "pos": "RB",
-        "gp": 9,
-        "proj": 7.8,
-        "window": "Friday"
-      },
-      {
         "player": "Carnell Tate",
         "team": "TEN",
         "opp": "LV",
@@ -5325,6 +5316,15 @@
         "gp": 12,
         "proj": 7.6,
         "window": "Sunday Late"
+      },
+      {
+        "player": "Kyle Monangai",
+        "team": "CHI",
+        "opp": "GB",
+        "pos": "RB",
+        "gp": 9,
+        "proj": 7.5,
+        "window": "Friday"
       },
       {
         "player": "J.K. Dobbins",
@@ -5363,21 +5363,21 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Christian Watson",
-        "team": "GB",
-        "opp": "CHI",
-        "pos": "WR",
-        "gp": 14,
-        "proj": 6.5,
-        "window": "Friday"
-      },
-      {
         "player": "Breece Hall",
         "team": "NYJ",
         "opp": "NE",
         "pos": "RB",
         "gp": 9,
         "proj": 6.4,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "CAR",
+        "pos": "RB",
+        "gp": 11,
+        "proj": 6.3,
         "window": "Sunday Early"
       }
     ]
