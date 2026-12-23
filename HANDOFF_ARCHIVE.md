@@ -10,6 +10,35 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — NBA Props opens on PLAYER CARDS (face + team logo, Proj / DK line / his usual line, colored hit-rate chips H2H-L5-L10-L20-Season, chance + worth-it pill); the table is one tap away. First piece of the site-wide visual pass. 2026-12-11 (4)
+
+Izzy (12-11, comparing with the HOF app): the site reads like a
+spreadsheet — no faces, wide tables, long text first. Plan agreed, in
+order: (1) NBA Props cards [DONE], (2) a compact page top on every page
+(Sync + one-line injury note + "How to read" as a small info toggle, long
+captions inside it), (3) the same cards on NHL / NFL props and Bet Finder
+results, (4) a slate home screen (tonight's games as cards, top plays).
+
+**engines/nba_cards (pure):** card_line = DK's two-sided main line when
+the projection was pulled to it (r["line_pull"]), else his usual line;
+hit_rate side-aware, a window with no games -> None ("—", never 0%);
+chips over REGULAR games (H2H vs tonight's opponent via nv.h2h_values);
+tones 60%+ good / 40-60 mid / under 40 bad (site blue scale, bad = outline
++ faint text so it reads apart from mid); html() escapes every string;
+headshot https://a.espncdn.com/i/headshots/nba/players/full/{pid}.png and
+logo .../teamlogos/nba/500/{abbr}.png, hidden on error (blocked in the
+sandbox — look checked with blanks there; confirm on the live site).
+**NBA Props:** "View" Cards | Table (Cards default, first 30 players by
+projection); in Cards the table (prices typed there) sits in an expander.
+
+Tests: test_nba_cards. Controls red: an empty window read as 0%; unders
+counted like overs.
+
+---
+
+---
+
+
 ## PICK UP HERE — Matchup-letter lead TESTED and DEAD: letters add nothing to DraftKings' price walk-forward and betting them loses 5.6-8.9%. NBA Props gets a "DK line" column. 2026-12-11 (3)
 
 Walk-forward (each night: per-letter shift = sum(hit - DK fair) / (n +

@@ -167,6 +167,18 @@ if "lc_view" not in st.session_state:
             # pills read lc_sub_<SPORT>. A page that no longer exists
             # falls back to the sport's first page in both.
             st.session_state["lc_nav_radio" if _qs == "MLB" else f"lc_sub_{_qs}"] = _qpage
+    # 12-23: and the research boxes (game, stat, side, market, the parlay
+    # legs ...) — a reload after switching apps used to bring the right page
+    # back with every box reset. Same ET day only (engines/url_state).
+    try:
+        from engines import url_state as _us
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo as _ZI
+        if st.query_params.get("d") == _dt.now(_ZI("America/New_York")).date().isoformat():
+            for _k, _v in _us.decode(st.query_params.get("w")).items():
+                st.session_state[_k] = _v
+    except Exception:  # noqa: BLE001 — a bad address never costs the page
+        pass
 st.session_state.setdefault("lc_view", "home")
 
 
@@ -176,7 +188,18 @@ def _remember_place(sport=None, page=None):
     slate yet), and a write at the end of this file would then never run.
     Only changes what differs, and touches no other query parameter."""
     want = {k: v for k, v in (("sport", sport), ("page", page)) if v}
-    for _k in ("sport", "page"):
+    # 12-23: the research boxes too (engines/url_state), stamped with today
+    try:
+        from engines import url_state as _us
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo as _ZI
+        _w = _us.encode(_us.pick(st.session_state))
+        if _w:
+            want["w"] = _w
+            want["d"] = _dt.now(_ZI("America/New_York")).date().isoformat()
+    except Exception:  # noqa: BLE001
+        pass
+    for _k in ("sport", "page", "w", "d"):
         if want.get(_k) != st.query_params.get(_k):
             if _k in want:
                 st.query_params[_k] = want[_k]

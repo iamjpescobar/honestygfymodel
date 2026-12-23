@@ -154,6 +154,28 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — The research boxes survive a page reload: game / stat / side / market / kickoff / the parlay legs ride in the URL (?w=<json>&d=<ET date>) and a new session restores them the same day. 2026-12-23 (3)
+
+- Izzy, 12-23: after switching apps the page came back (12-12's ?sport=&page=) "but it's like
+  resetting". Cause: iPadOS / Safari RELOADS a backgrounded tab to save memory; a reload is
+  always a new session (the one-hour disconnectedSessionTTL only covers a dropped connection),
+  and only the page was in the URL.
+- app/engines/url_state.py (pure): pick (PERSIST prefixes — nbap_ nbs_ nhlc_ nhs_ ge_
+  nfl_proj_ nfl_pc_player nfs_ td_ bf_sport / game / grp / stat / side / line; scalars and
+  lists of scalars only — never the slip, the view, a data editor), encode (compact JSON, longest
+  dropped first to MAX_CHARS 1500), decode (malformed -> {}).
+- app.py: the first run of a session restores ?w= when ?d= is TODAY (ET) — yesterday's game
+  index would point at another game; _remember_place writes ?w= + ?d= before each page draws
+  (beside sport / page; Home keeps them).
+- MEASURED on Streamlit 1.59 first: a restored value no longer among a widget's options falls
+  back to its default (no error); the "default value + Session State" notice is a server LOG
+  line only. Browser check: NFL Projections, Passing yards + Sunday Night, reload -> both kept.
+- tests/test_url_state.py on the real app.py (controls: same-day check removed -> red; PERSIST
+  matching everything -> red).
+- New widget on a research page? Give it a key with that page's prefix and it is remembered.
+
+---
+
 ## PICK UP HERE — Relying on the numbers: the chance the page SHOWS (NBA, after the line pull) is now captured + graded, a correction is fitted on it nightly (recal_shown, used by the Bet Finder for pulled projections once it beats on unseen nights), and a "How reliable are these chances?" panel sits on NBA Props and NHL Model. 2026-12-23 (2)
 
 - MEASURED on the graded record (main lines, 10-24 -> 12-22): NHL chances HONEST (said 24 / 35
@@ -492,32 +514,6 @@ players, highest projection first (ruled-out players left out)".
 Tests: test_nba_cards (+8), test_line_pull (+1). Controls red: the pill
 keeping our model's chance at DK's line; a 1-game chip colored; any text
 read as a grade letter.
-
----
-
-## PICK UP HERE — NBA Props opens on PLAYER CARDS (face + team logo, Proj / DK line / his usual line, colored hit-rate chips H2H-L5-L10-L20-Season, chance + worth-it pill); the table is one tap away. First piece of the site-wide visual pass. 2026-12-11 (4)
-
-Izzy (12-11, comparing with the HOF app): the site reads like a
-spreadsheet — no faces, wide tables, long text first. Plan agreed, in
-order: (1) NBA Props cards [DONE], (2) a compact page top on every page
-(Sync + one-line injury note + "How to read" as a small info toggle, long
-captions inside it), (3) the same cards on NHL / NFL props and Bet Finder
-results, (4) a slate home screen (tonight's games as cards, top plays).
-
-**engines/nba_cards (pure):** card_line = DK's two-sided main line when
-the projection was pulled to it (r["line_pull"]), else his usual line;
-hit_rate side-aware, a window with no games -> None ("—", never 0%);
-chips over REGULAR games (H2H vs tonight's opponent via nv.h2h_values);
-tones 60%+ good / 40-60 mid / under 40 bad (site blue scale, bad = outline
-+ faint text so it reads apart from mid); html() escapes every string;
-headshot https://a.espncdn.com/i/headshots/nba/players/full/{pid}.png and
-logo .../teamlogos/nba/500/{abbr}.png, hidden on error (blocked in the
-sandbox — look checked with blanks there; confirm on the live site).
-**NBA Props:** "View" Cards | Table (Cards default, first 30 players by
-projection); in Cards the table (prices typed there) sits in an expander.
-
-Tests: test_nba_cards. Controls red: an empty window read as 0%; unders
-counted like overs.
 
 ---
 
