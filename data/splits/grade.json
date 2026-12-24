@@ -1,5 +1,5 @@
 {
- "graded_at_et": "2026-12-23T22:01",
+ "graded_at_et": "2026-12-24T15:12",
  "min_n": 300,
  "labels": {
   "money_dog": "Money beats bets by 10+ on the underdog (moneyline)",
@@ -10,13 +10,13 @@
  "report": {
   "nba": {
    "every_dog": {
-    "n": 85,
-    "w": 30,
-    "l": 55,
+    "n": 96,
+    "w": 34,
+    "l": 62,
     "p": 0,
-    "units": -2.84,
-    "roi": -0.0334,
-    "se": 0.1537,
+    "units": -3.68,
+    "roi": -0.0384,
+    "se": 0.1427,
     "verdict": "too few"
    },
    "money_dog": {
@@ -30,35 +30,35 @@
     "verdict": "too few"
    },
    "fade_public": {
-    "n": 55,
-    "w": 17,
-    "l": 38,
+    "n": 63,
+    "w": 20,
+    "l": 43,
     "p": 0,
-    "units": -1.46,
-    "roi": -0.0265,
-    "se": 0.2104,
+    "units": -1.35,
+    "roi": -0.0214,
+    "se": 0.193,
     "verdict": "too few"
    },
    "money_lead": {
-    "n": 124,
-    "w": 56,
-    "l": 68,
+    "n": 141,
+    "w": 60,
+    "l": 81,
     "p": 0,
-    "units": -16.71,
-    "roi": -0.1348,
-    "se": 0.086,
+    "units": -26.13,
+    "roi": -0.1853,
+    "se": 0.08,
     "verdict": "too few"
    }
   },
   "all": {
    "every_dog": {
-    "n": 196,
-    "w": 81,
-    "l": 114,
+    "n": 207,
+    "w": 85,
+    "l": 121,
     "p": 1,
-    "units": 13.3,
-    "roi": 0.0679,
-    "se": 0.0965,
+    "units": 12.46,
+    "roi": 0.0602,
+    "se": 0.0935,
     "verdict": "too few"
    },
    "money_dog": {
@@ -72,24 +72,24 @@
     "verdict": "too few"
    },
    "fade_public": {
-    "n": 128,
-    "w": 53,
-    "l": 75,
+    "n": 136,
+    "w": 56,
+    "l": 80,
     "p": 0,
-    "units": 14.9,
-    "roi": 0.1164,
-    "se": 0.1245,
+    "units": 15.01,
+    "roi": 0.1104,
+    "se": 0.1204,
     "verdict": "too few"
    },
    "money_lead": {
-    "n": 290,
-    "w": 135,
-    "l": 155,
+    "n": 307,
+    "w": 139,
+    "l": 168,
     "p": 0,
-    "units": -20.47,
-    "roi": -0.0706,
-    "se": 0.06,
-    "verdict": "too few"
+    "units": -29.89,
+    "roi": -0.0974,
+    "se": 0.0581,
+    "verdict": "no edge"
    }
   },
   "nhl": {
