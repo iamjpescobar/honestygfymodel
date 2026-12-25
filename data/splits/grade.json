@@ -1,5 +1,5 @@
 {
- "graded_at_et": "2026-12-25T15:46",
+ "graded_at_et": "2026-12-25T16:54",
  "min_n": 300,
  "labels": {
   "money_dog": "Money beats bets by 10+ on the underdog (moneyline)",
@@ -52,13 +52,13 @@
   },
   "all": {
    "every_dog": {
-    "n": 208,
+    "n": 209,
     "w": 85,
-    "l": 122,
+    "l": 123,
     "p": 1,
-    "units": 11.46,
-    "roi": 0.0551,
-    "se": 0.0932,
+    "units": 10.46,
+    "roi": 0.05,
+    "se": 0.0929,
     "verdict": "too few"
    },
    "money_dog": {
@@ -72,13 +72,13 @@
     "verdict": "too few"
    },
    "fade_public": {
-    "n": 136,
+    "n": 137,
     "w": 56,
-    "l": 80,
+    "l": 81,
     "p": 0,
-    "units": 15.01,
-    "roi": 0.1104,
-    "se": 0.1204,
+    "units": 14.01,
+    "roi": 0.1023,
+    "se": 0.1198,
     "verdict": "too few"
    },
    "money_lead": {
@@ -136,13 +136,13 @@
   },
   "nfl": {
    "every_dog": {
-    "n": 31,
+    "n": 32,
     "w": 11,
-    "l": 19,
+    "l": 20,
     "p": 1,
-    "units": 1.55,
-    "roi": 0.05,
-    "se": 0.2701,
+    "units": 0.55,
+    "roi": 0.0172,
+    "se": 0.2635,
     "verdict": "too few"
    },
    "money_lead": {
@@ -156,13 +156,13 @@
     "verdict": "too few"
    },
    "fade_public": {
-    "n": 17,
+    "n": 18,
     "w": 5,
-    "l": 12,
+    "l": 13,
     "p": 0,
-    "units": -3.13,
-    "roi": -0.1841,
-    "se": 0.3231,
+    "units": -4.13,
+    "roi": -0.2294,
+    "se": 0.308,
     "verdict": "too few"
    },
    "money_dog": {
