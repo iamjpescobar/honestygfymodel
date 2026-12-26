@@ -1,5 +1,5 @@
 {
- "graded_at_et": "2026-12-25T16:54",
+ "graded_at_et": "2026-12-25T20:04",
  "min_n": 300,
  "labels": {
   "money_dog": "Money beats bets by 10+ on the underdog (moneyline)",
@@ -10,23 +10,33 @@
  "report": {
   "nba": {
    "every_dog": {
-    "n": 96,
-    "w": 34,
+    "n": 97,
+    "w": 35,
     "l": 62,
     "p": 0,
-    "units": -3.68,
-    "roi": -0.0384,
-    "se": 0.1427,
+    "units": -2.59,
+    "roi": -0.0267,
+    "se": 0.1417,
     "verdict": "too few"
    },
    "money_dog": {
-    "n": 31,
-    "w": 6,
+    "n": 32,
+    "w": 7,
     "l": 25,
     "p": 0,
-    "units": -10.85,
-    "roi": -0.35,
-    "se": 0.2624,
+    "units": -9.76,
+    "roi": -0.305,
+    "se": 0.258,
+    "verdict": "too few"
+   },
+   "money_lead": {
+    "n": 143,
+    "w": 62,
+    "l": 81,
+    "p": 0,
+    "units": -24.26,
+    "roi": -0.1697,
+    "se": 0.0797,
     "verdict": "too few"
    },
    "fade_public": {
@@ -38,38 +48,38 @@
     "roi": -0.0214,
     "se": 0.193,
     "verdict": "too few"
-   },
-   "money_lead": {
-    "n": 141,
-    "w": 60,
-    "l": 81,
-    "p": 0,
-    "units": -26.13,
-    "roi": -0.1853,
-    "se": 0.08,
-    "verdict": "too few"
    }
   },
   "all": {
    "every_dog": {
-    "n": 209,
-    "w": 85,
-    "l": 123,
+    "n": 211,
+    "w": 86,
+    "l": 124,
     "p": 1,
-    "units": 10.46,
+    "units": 10.55,
     "roi": 0.05,
-    "se": 0.0929,
+    "se": 0.0923,
     "verdict": "too few"
    },
    "money_dog": {
-    "n": 68,
-    "w": 21,
+    "n": 69,
+    "w": 22,
     "l": 46,
     "p": 1,
-    "units": -4.81,
-    "roi": -0.0707,
-    "se": 0.1799,
+    "units": -3.72,
+    "roi": -0.0539,
+    "se": 0.1781,
     "verdict": "too few"
+   },
+   "money_lead": {
+    "n": 311,
+    "w": 141,
+    "l": 170,
+    "p": 0,
+    "units": -30.02,
+    "roi": -0.0965,
+    "se": 0.0576,
+    "verdict": "no edge"
    },
    "fade_public": {
     "n": 137,
@@ -80,16 +90,6 @@
     "roi": 0.1023,
     "se": 0.1198,
     "verdict": "too few"
-   },
-   "money_lead": {
-    "n": 308,
-    "w": 139,
-    "l": 169,
-    "p": 0,
-    "units": -30.89,
-    "roi": -0.1003,
-    "se": 0.0579,
-    "verdict": "no edge"
    }
   },
   "nhl": {
@@ -136,23 +136,23 @@
   },
   "nfl": {
    "every_dog": {
-    "n": 32,
+    "n": 33,
     "w": 11,
-    "l": 20,
+    "l": 21,
     "p": 1,
-    "units": 0.55,
-    "roi": 0.0172,
-    "se": 0.2635,
+    "units": -0.45,
+    "roi": -0.0136,
+    "se": 0.2573,
     "verdict": "too few"
    },
    "money_lead": {
-    "n": 33,
+    "n": 34,
     "w": 19,
-    "l": 14,
+    "l": 15,
     "p": 0,
-    "units": 3.01,
-    "roi": 0.0911,
-    "se": 0.1657,
+    "units": 2.01,
+    "roi": 0.059,
+    "se": 0.1639,
     "verdict": "too few"
    },
    "fade_public": {
