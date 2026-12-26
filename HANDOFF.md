@@ -154,6 +154,24 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — NBA cards: the "TEAM vs OPP · ~min" line is back (the pill's model note had overwritten it and showed as raw "<i>model 44%</i>"), and the cards filter by a hit-rate chip (window L5 / L10 / L20 / Season / H2H, at least 50-100%). 2026-12-26
+
+- Izzy, 12-26 screenshot: no minutes on the cards and "<i>model x%</i>" under each bet. Cause:
+  nba_cards.html() reused the name `sub` for the pill's small-print note (since 57e766e5, the
+  DK fair pill), so every card with a chance lost its sub line — NHL cards too (they share
+  html()). Now `model_note`.
+- nba_cards.passes_hit_filter(chips, window, at_least): the SAME chip the card shows (tonight's
+  card line, side picked); fewer than MIN_CHIP_GAMES or no games is NOT a pass. NBA Props
+  (Cards view): "Hit rate window" (Any default) + "At least" (60% default), keys nbap_hr_win /
+  nbap_hr_min, so the URL keeps them (url_state's nbap_ prefix).
+- MEASURED before shipping (graded NBA main lines, 10+ earlier graded games): L5 4-5 & L10 8-10
+  went over 52.4% vs DK's 52.4%; the 3.5-under cushion hit 72.6% hot vs 72.4% in between, 77.0%
+  cold. The filter narrows the list; it is not an edge — say so if asked.
+- tests/test_nba_cards.py (controls: model note back in `sub` -> red; too-few-games passing ->
+  red). AppTest of the real page with fake rows: 12 -> 2 (L10 60%+) -> 0 (80%+).
+
+---
+
 ## PICK UP HERE — The research boxes survive a page reload: game / stat / side / market / kickoff / the parlay legs ride in the URL (?w=<json>&d=<ET date>) and a new session restores them the same day. 2026-12-23 (3)
 
 - Izzy, 12-23: after switching apps the page came back (12-12's ?sport=&page=) "but it's like
@@ -484,36 +502,6 @@ home screen.
 
 Tests: test_compact_top. Controls red: the injury banner back; the staking
 panel opening itself.
-
----
-
-## PICK UP HERE — NBA cards: at DraftKings' line the pill now shows DK's no-vig chance ("DK fair", our model's in small print); hit-rate chips on fewer than 3 games are neutral. From Izzy's first live screenshot. 2026-12-11 (5)
-
-Live cards (12-11 7:47 AM) worked — photos, logos, the pull (Tatum proj
-25.3 vs DK 25.5) — but every over read 43-44%, worth it ~+130: with the
-projection pulled to DK's line, nv.chance's over sits a few points under
-50% for everyone, while overs at DK main lines hit ~48.5%. The book's
-chance has beaten ours there (scorecard), so the card's pill at DK's line
-= nba_cards.dk_fair (both DK prices, kept now in r["line_pull"][stat]
-"over"/"under" by line_pull.apply_rows), labelled "DK fair", with "model
-x%" under it; at his usual line (no DK line) it stays our model's. A
-1-game H2H lit 100% bright: tone(p, games) is "na" under MIN_CHIP_GAMES 3.
-
-Nightly 12-11 (logs_131824364426): PULL USED for pts 0.911 z 5.87, reb
-0.831 z 4.28, ast 0.622 z 2.89, tpm 0.381 z 2.14; recal NBA used (only
-as the fallback on unpulled rows); run clean, deploy hook ok. Housekeeping
-noted: actions/cache@v4 on Node 20 (deprecation warning) — bump later.
-
-ALSO (same batch, Izzy 7:55 AM): the card shows the matchup — the
-Def-vs-pos letter for the side picked (nv.grade), its size / rank text and
-Overall D (nv.overall) in a strip above the chips; the Cards view filters
-by grade (multiselect A-F on nba_cards.grade_letter) and count (Top 30 /
-Top 60 / Everyone), on top of the page's Game box; caption says "N of M
-players, highest projection first (ruled-out players left out)".
-
-Tests: test_nba_cards (+8), test_line_pull (+1). Controls red: the pill
-keeping our model's chance at DK's line; a 1-game chip colored; any text
-read as a grade letter.
 
 ---
 

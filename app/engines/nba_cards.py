@@ -62,6 +62,23 @@ def chips(trend_vals, h2h_vals, line, side="Over"):
     return out
 
 
+HIT_WINDOWS = ("L5", "L10", "L20", "Season", "H2H")
+HIT_MINS = (0.5, 0.6, 0.7, 0.8, 1.0)
+
+
+def passes_hit_filter(chip_list, window, at_least):
+    """12-26: the cards' hit-rate filter. True when the chip for `window`
+    has at least MIN_CHIP_GAMES games and a rate >= at_least. No window
+    (or "Any") keeps everyone; a missing chip or too few games is not a
+    pass (missing is not zero, and it isn't a hit either)."""
+    if not window or window == "Any":
+        return True
+    for lab, r, k in chip_list or []:
+        if lab == window:
+            return r is not None and k >= MIN_CHIP_GAMES and r >= at_least - 1e-9
+    return False
+
+
 def window_games(trend_vals, h2h_vals):
     """{window: [(game label, value), ...] newest first} — the games behind
     each chip (12-12: tap a chip to see them). Same games chips() counts."""
@@ -202,10 +219,12 @@ def html(c, stat_label):
         pill = '<div class="lc-c-pill lc-na"><b>—</b><span>no chance</span></div>'
     else:
         basis = ("DK fair" if c.get("basis") == "dk" else "our model")
-        sub = (f'<i>model {100 * c["model"]:.0f}%</i>' if c.get("basis") == "dk"
-               and c.get("model") is not None else "")
+        # 12-26: its own name — it used to reuse `sub` and overwrite the
+        # "TEAM vs OPP · ~min" line, which then showed as escaped "<i>model x%</i>"
+        model_note = (f'<i>model {100 * c["model"]:.0f}%</i>' if c.get("basis") == "dk"
+                      and c.get("model") is not None else "")
         pill = (f'<div class="lc-c-pill lc-{tone(ch)}"><em>{basis}</em><b>{100 * ch:.0f}%</b>'
-                f'<span>worth it at {e(c["fair"] or "—")}</span>{sub}</div>')
+                f'<span>worth it at {e(c["fair"] or "—")}</span>{model_note}</div>')
     # 12-12: a chip with games behind it opens (a native <details>, no page
     # reload) into those games — date / opponent, his number against the
     # line, cleared or not

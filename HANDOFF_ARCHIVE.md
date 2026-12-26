@@ -10,6 +10,37 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — NBA cards: at DraftKings' line the pill now shows DK's no-vig chance ("DK fair", our model's in small print); hit-rate chips on fewer than 3 games are neutral. From Izzy's first live screenshot. 2026-12-11 (5)
+
+Live cards (12-11 7:47 AM) worked — photos, logos, the pull (Tatum proj
+25.3 vs DK 25.5) — but every over read 43-44%, worth it ~+130: with the
+projection pulled to DK's line, nv.chance's over sits a few points under
+50% for everyone, while overs at DK main lines hit ~48.5%. The book's
+chance has beaten ours there (scorecard), so the card's pill at DK's line
+= nba_cards.dk_fair (both DK prices, kept now in r["line_pull"][stat]
+"over"/"under" by line_pull.apply_rows), labelled "DK fair", with "model
+x%" under it; at his usual line (no DK line) it stays our model's. A
+1-game H2H lit 100% bright: tone(p, games) is "na" under MIN_CHIP_GAMES 3.
+
+Nightly 12-11 (logs_131824364426): PULL USED for pts 0.911 z 5.87, reb
+0.831 z 4.28, ast 0.622 z 2.89, tpm 0.381 z 2.14; recal NBA used (only
+as the fallback on unpulled rows); run clean, deploy hook ok. Housekeeping
+noted: actions/cache@v4 on Node 20 (deprecation warning) — bump later.
+
+ALSO (same batch, Izzy 7:55 AM): the card shows the matchup — the
+Def-vs-pos letter for the side picked (nv.grade), its size / rank text and
+Overall D (nv.overall) in a strip above the chips; the Cards view filters
+by grade (multiselect A-F on nba_cards.grade_letter) and count (Top 30 /
+Top 60 / Everyone), on top of the page's Game box; caption says "N of M
+players, highest projection first (ruled-out players left out)".
+
+Tests: test_nba_cards (+8), test_line_pull (+1). Controls red: the pill
+keeping our model's chance at DK's line; a 1-game chip colored; any text
+read as a grade letter.
+
+---
+
+
 ## PICK UP HERE — NBA Props opens on PLAYER CARDS (face + team logo, Proj / DK line / his usual line, colored hit-rate chips H2H-L5-L10-L20-Season, chance + worth-it pill); the table is one tap away. First piece of the site-wide visual pass. 2026-12-11 (4)
 
 Izzy (12-11, comparing with the HOF app): the site reads like a

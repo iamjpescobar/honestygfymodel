@@ -66,6 +66,21 @@ if view == "Cards":
     _crows.sort(key=lambda r: -((r.get("mu") or {}).get(stat) or 0))
     if _gsel:
         _crows = [r for r in _crows if _cards.grade_letter(nv.grade(r, stat, side)) in _gsel]
+    # 12-26: filter by a hit-rate chip (how often he cleared tonight's
+    # card line in that window, the same number the chip shows)
+    h1, h2, _h3 = st.columns([1, 1, 2])
+    _hwin = h1.selectbox("Hit rate window", ("Any",) + _cards.HIT_WINDOWS, key="nbap_hr_win")
+    _hmin = h2.selectbox("At least", _cards.HIT_MINS, index=1, key="nbap_hr_min",
+                         format_func=lambda x: f"{100 * x:.0f}%", disabled=_hwin == "Any")
+    if _hwin != "Any":
+        def _hit_ok(r):
+            _ln0 = _cards.card_line(r, stat, nv.his_line(r, stat))[0]
+            if _ln0 is None:
+                return False
+            return _cards.passes_hit_filter(
+                _cards.chips(nv.trend_values(r, stat), nv.h2h_values(r, stat), _ln0, side),
+                _hwin, _hmin)
+        _crows = [r for r in _crows if _hit_ok(r)]
     _cap = {"Top 30": 30, "Top 60": 60}.get(_howmany)
     _shown_rows = _crows[:_cap] if _cap else _crows
     if not _shown_rows:

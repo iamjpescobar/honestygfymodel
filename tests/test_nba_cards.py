@@ -17,6 +17,10 @@ Negative controls, confirmed red by exit code when written (rule 4):
     shown, but neutral" fails
   - (12-11 grades) any text read as a letter -> "the grade filter reads
     the letter, and '—' is no grade" fails
+  - (12-26) the pill's model note written into `sub` again -> "the card
+    keeps its team / ~minutes line next to the DK fair pill" fails
+  - (12-26) too few games passing the hit-rate filter -> "hit-rate filter:
+    rate and games both count; too few games is not a pass" fails
 """
 import sys
 from pathlib import Path
@@ -93,6 +97,26 @@ check("the cards filter by game (the Game box), by grade for the side picked, an
       'gsel == "All games" or r["game"] == gsel' in page
       and "_cards.grade_letter(nv.grade(r, stat, side)) in _gsel" in page
       and '"Top 30", "Top 60", "Everyone"' in page)
+
+# 12-26 (Izzy's screenshot): the "TEAM vs OPP · ~min" line was replaced by
+# a raw "<i>model 44%</i>" whenever the pill showed a chance
+mrow = dict(pr, team="POR", opp="WAS", min=34.2)
+hm = c.html(c.card_data(mrow, "pts", "Over", 21.5, 0.44, "+127", tv, [], ""), "Points")
+hu = c.html(c.card_data(dict(row, team="POR", opp="WAS", min=34.2), "pts", "Over", 21.5,
+                        0.55, "-122", tv, [], ""), "Points")
+check("the card keeps its team / ~minutes line next to the DK fair pill",
+      "POR vs WAS · ~34 min" in hm and "&lt;i&gt;" not in hm and "<i>model 44%</i>" in hm
+      and "POR vs WAS · ~34 min" in hu and "&lt;i&gt;" not in hu)
+chl = [("H2H", None, 0), ("L5", 0.8, 5), ("L10", 0.6, 10), ("L20", 1.0, 2), ("Season", 0.6, 30)]
+check("hit-rate filter: rate and games both count; too few games is not a pass",
+      c.passes_hit_filter(chl, "L5", 0.8) and not c.passes_hit_filter(chl, "L10", 0.7)
+      and c.passes_hit_filter(chl, "Season", 0.6) and not c.passes_hit_filter(chl, "L20", 0.5)
+      and not c.passes_hit_filter(chl, "H2H", 0.5) and c.passes_hit_filter(chl, "Any", 1.0)
+      and not c.passes_hit_filter([], "L5", 0.5))
+page = (ROOT / "app" / "views" / "NBA_Props.py").read_text()
+check("NBA Props filters the cards by a hit-rate chip at the card line",
+      'key="nbap_hr_win"' in page and "_cards.passes_hit_filter(" in page
+      and "_cards.chips(nv.trend_values(r, stat), nv.h2h_values(r, stat), _ln0, side)" in page)
 
 print(f"\n{len(fails)} failed" if fails else "\nall passed")
 sys.exit(1 if fails else 0)
