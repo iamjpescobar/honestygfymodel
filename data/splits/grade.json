@@ -1,5 +1,5 @@
 {
- "graded_at_et": "2026-12-27T14:57",
+ "graded_at_et": "2026-12-27T16:21",
  "min_n": 300,
  "labels": {
   "money_dog": "Money beats bets by 10+ on the underdog (moneyline)",
@@ -52,43 +52,43 @@
   },
   "all": {
    "every_dog": {
-    "n": 233,
+    "n": 238,
     "w": 93,
-    "l": 139,
+    "l": 144,
     "p": 1,
-    "units": 6.86,
-    "roi": 0.0294,
-    "se": 0.0873,
+    "units": 1.86,
+    "roi": 0.0078,
+    "se": 0.086,
     "verdict": "too few"
    },
    "money_dog": {
-    "n": 77,
+    "n": 78,
     "w": 24,
-    "l": 52,
+    "l": 53,
     "p": 1,
-    "units": -5.71,
-    "roi": -0.0742,
-    "se": 0.167,
+    "units": -6.71,
+    "roi": -0.086,
+    "se": 0.1653,
     "verdict": "too few"
    },
    "money_lead": {
-    "n": 339,
-    "w": 151,
-    "l": 188,
+    "n": 344,
+    "w": 154,
+    "l": 190,
     "p": 0,
-    "units": -36.24,
-    "roi": -0.1069,
-    "se": 0.0556,
+    "units": -35.38,
+    "roi": -0.1028,
+    "se": 0.0552,
     "verdict": "no edge"
    },
    "fade_public": {
-    "n": 150,
-    "w": 60,
-    "l": 90,
+    "n": 154,
+    "w": 61,
+    "l": 93,
     "p": 0,
-    "units": 12.57,
-    "roi": 0.0838,
-    "se": 0.1143,
+    "units": 10.29,
+    "roi": 0.0668,
+    "se": 0.112,
     "verdict": "too few"
    }
   },
@@ -136,43 +136,43 @@
   },
   "nfl": {
    "every_dog": {
-    "n": 36,
+    "n": 41,
     "w": 12,
-    "l": 23,
+    "l": 28,
     "p": 1,
-    "units": 0.11,
-    "roi": 0.0031,
-    "se": 0.2495,
+    "units": -4.89,
+    "roi": -0.1193,
+    "se": 0.2248,
     "verdict": "too few"
    },
    "money_dog": {
-    "n": 16,
+    "n": 17,
     "w": 4,
-    "l": 11,
+    "l": 12,
     "p": 1,
-    "units": -0.08,
-    "roi": -0.005,
-    "se": 0.4391,
-    "verdict": "too few"
-   },
-   "money_lead": {
-    "n": 34,
-    "w": 19,
-    "l": 15,
-    "p": 0,
-    "units": 2.01,
-    "roi": 0.059,
-    "se": 0.1639,
+    "units": -1.08,
+    "roi": -0.0635,
+    "se": 0.4166,
     "verdict": "too few"
    },
    "fade_public": {
-    "n": 20,
-    "w": 6,
-    "l": 14,
+    "n": 24,
+    "w": 7,
+    "l": 17,
     "p": 0,
-    "units": -2.57,
-    "roi": -0.1285,
-    "se": 0.3128,
+    "units": -4.85,
+    "roi": -0.2021,
+    "se": 0.2694,
+    "verdict": "too few"
+   },
+   "money_lead": {
+    "n": 39,
+    "w": 22,
+    "l": 17,
+    "p": 0,
+    "units": 2.86,
+    "roi": 0.0734,
+    "se": 0.1532,
     "verdict": "too few"
    }
   }
