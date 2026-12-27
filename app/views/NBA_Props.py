@@ -244,43 +244,44 @@ if stat in _al.DEFAULT_UNDER:
         if hit is not None and n_rec:
             st.caption(f"On the graded record, a line {under:g} under our projection cleared "
                        f"**{100 * hit:.0f}%** of the time for {slab.lower()} ({n_rec:,} games) "
-                       f"— fair price {mm.fmt_american(mm.fair_american(hit)) if 0 < hit < 1 else '—'}. "
-                       "Only take it when your book pays better than the row's fair price.")
+                       f"— a fair price of "
+                       f"{mm.fmt_american(mm.fair_american(hit)) if 0 < hit < 1 else '—'}. "
+                       "DraftKings usually charges that or more (its cut), so these legs steady "
+                       "a ticket; they are not an edge.")
         alt = []
         for r in rows[:25]:
             ln = _al.alt_line((r.get("mu") or {}).get(stat), under)
             if ln is None:
                 continue
-            ch = nv.chance(r, stat, ln, model, "Over")[0]
             alt.append({"Player": r["name"], "Proj": round(r["mu"][stat], 1),
-                        "Alt line": f"Over {ln:g}",
-                        "Chance": None if ch is None else round(100 * ch),
-                        "Worth it at": (mm.fmt_american(mm.fair_american(ch))
-                                        if ch and 0 < ch < 1 else "—"),
-                        "Your price": None, "_ch": ch})
+                        "Alt line": f"Over {ln:g}", "Your price": None})
         if alt:
-            adf = pd.DataFrame([{k: v for k, v in x.items() if k != "_ch"} for x in alt])
+            adf = pd.DataFrame(alt)
             aed = st.data_editor(adf, key=f"nbap_alt_ed_{gsel}_{stat}_{under}", hide_index=True,
-                                 width="stretch",
-                                 disabled=["Player", "Proj", "Alt line", "Chance", "Worth it at"],
+                                 width="stretch", disabled=["Player", "Proj", "Alt line"],
                                  column_config={
-                                     "Chance": st.column_config.NumberColumn(format="%d%%"),
                                      "Your price": st.column_config.NumberColumn(
-                                         help="Your book's price for this alt line, e.g. -220.",
+                                         help="DraftKings' price for this alt line, e.g. -280.",
                                          step=5, format="%d")})
+            # 12-26: no "Worth it" — taking the prices that beat the
+            # record's fair price LOST on unseen nights (engines/nba_alt_lines.read)
             calls = []
             for i, x in enumerate(alt):
-                v, e = _al.verdict(x["_ch"], aed.at[i, "Your price"]
-                                   if not pd.isna(aed.at[i, "Your price"]) else None)
-                if v:
-                    calls.append(f"<b>{x['Player']}</b> {x['Alt line']} at "
-                                 f"{mm.fmt_american(aed.at[i, 'Your price'])}: "
-                                 f"<b style='color:{COLOR['stat_high'] if e > 0 else COLOR['error']};'>"
-                                 f"{v}</b> ({e:+.1f} pts)")
+                _p = aed.at[i, "Your price"]
+                v, _gap = _al.read(hit, None if pd.isna(_p) else _p)
+                if v == "cheap":
+                    calls.append(f"<b>{x['Player']}</b> {x['Alt line']} at {mm.fmt_american(_p)}: "
+                                 f"<b style='color:{COLOR['gold']};'>Cheaper than usual — check "
+                                 f"the news first</b> (minutes, rest, injuries). Cheap alt prices "
+                                 f"have hit LESS than usual: the book often knows something.")
+                elif v == "usual":
+                    calls.append(f"<b>{x['Player']}</b> {x['Alt line']} at {mm.fmt_american(_p)}: "
+                                 f"DraftKings' usual price — no edge, its cut is in it.")
             if calls:
                 st.markdown("<br>".join(calls), unsafe_allow_html=True)
-            st.caption("Chance = the model's own at that line, on his projection (pulled toward "
-                       "DraftKings' line where one is posted). Rebounds, assists and threes "
+            st.caption("Measured Dec 13–25 on DraftKings' own alt prices: every stat lost a little "
+                       "at DK's price (threes, assists and PRA the least; rebounds 1.5 under the "
+                       "most, -11%). Fewer legs = less of DK's cut. Rebounds, assists and threes "
                        "start 1-1.5 under: 3-4 under clears 90%+ and books price it at -1,000 "
                        "or shorter, which adds almost nothing to a parlay.")
 

@@ -17,6 +17,10 @@ Negative controls, confirmed red by exit code when written (rule 4):
     the s from the nights before it" fails
   - the alt line rounded the wrong way -> "3.5 under a 24.2 projection is
     Over 20.5" fails
+  - (12-26) a cheap price read as a good one / any price called "worth
+    it" -> "a cheaper-than-usual alt price is a WARNING, never worth it"
+    fails; the page keeping _al.verdict -> "NBA Props shows the alt-line
+    helper ..." fails
 """
 import random
 import sys
@@ -91,6 +95,12 @@ check("never below 0.5", al.alt_line(1.2, 3.5) == 0.5)
 check("a 71% leg at -300 is too expensive, at -200 worth it",
       al.verdict(0.71, -300)[0] == "Too expensive" and al.verdict(0.71, -200)[0] == "Worth it")
 check("no price: no verdict", al.verdict(0.7, None) == (None, None))
+# 12-26: prices that beat the record's fair price LOST on unseen nights
+check("a cheaper-than-usual alt price is a WARNING, never worth it",
+      al.read(0.71, -200)[0] == "cheap" and al.read(0.71, -300)[0] == "usual"
+      and al.read(0.71, -240)[0] == "usual" and al.read(0.71, -230)[0] == "usual" and al.read(0.71, -220)[0] == "cheap"
+      and al.read(0.71, None) == (None, None) and al.read(None, -200) == (None, None)
+      and {al.read(0.71, x)[0] for x in (-150, -400, 120)} <= {"cheap", "usual"})
 g = [["2026-11-01", "e", str(i), "pts", 20.5, .5, .5, 1, -110, -110, "C", 20.0, a]
      for i, a in enumerate([18, 15, 25, 30])]
 check("the record counts clears of the alt line", al.record(g, "pts", 3.5, None) == (0.75, 4))
@@ -106,7 +116,8 @@ check("the nightly fits it; every NBA page's loader applies it before the late-n
       'model["line_pull"] = lp.fit(' in src
       and view.index("pull_rows(games, model)") < view.index("_nc.late_out_bump("))
 check("NBA Props shows the alt-line helper and the DK line column",
-      "_al.alt_line(" in page and "_al.verdict(" in page and '"DK line": nv.dk_line(r, stat)' in page)
+      "_al.alt_line(" in page and "_al.read(hit," in page and "_al.verdict(" not in page
+      and "Cheaper than usual" in page and '"DK line": nv.dk_line(r, stat)' in page)
 
 print(f"\n{len(fails)} failed" if fails else "\nall passed")
 sys.exit(1 if fails else 0)

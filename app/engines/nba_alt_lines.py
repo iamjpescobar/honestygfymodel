@@ -1,8 +1,9 @@
 """
 NBA alt-line helper (12-11; engines/alt_lines is the game-line module) —
 the "go 3-4 under the projection" way Izzy researches, priced: for each player, the alternate line that far under his
-projection, the chance he clears it, what that is worth, and whether your
-book's price beats it. Shown on NBA Props.
+projection, how often such lines have cleared, and what your book's price
+says (12-26: a cheaper-than-usual price is a warning — see read()). Shown
+on NBA Props.
 
 Measured 12-11 on the graded record (DraftKings main lines from 10-27, our
 UNPULLED projection, once per player-game): a line 3.5 under our projection
@@ -47,6 +48,30 @@ def verdict(chance, price):
         return None, None
     edge = chance - be
     return ("Worth it" if edge > 0 else "Too expensive"), round(100 * edge, 1)
+
+
+# 12-26: what a typed price SAYS — never "worth it". Measured on
+# DraftKings' saved alt ladders (data/props/nba, 12-13..12-25, one price
+# per player-game-stat at the default cushion and one rung further, 6,769
+# legs): at DK's own price every stat lost (threes -1.0%, assists -2.0%,
+# points -4.7%, R+A -4.4%, P+A -9.2%, rebounds 1.5 under -11.1%; PRA
+# +1.3% on 194). And taking only the prices that BEAT the record's fair
+# price, walk-forward (the record from earlier nights only): 2,102 legs
+# hit 63.7% against 75.0% expected, -5.2%; at 6+ points cheaper, 1,004
+# hit 55.8%, -7.4%. A cheap alt price is the book pricing news the
+# projection hasn't seen (minutes, a rest night, an injury), not a gift.
+CHEAP_BY = 0.02      # this much under the record's hit rate = "cheaper than usual"
+
+
+def read(record_hit, price):
+    """("cheap" | "usual" | None, points the price sits under the record's
+    hit rate). "cheap" is a WARNING (check the news), "usual" is DK's
+    normal price with its cut in it — there is no "worth it"."""
+    be = implied(price)
+    if record_hit is None or be is None:
+        return None, None
+    gap = round(100 * (record_hit - be), 1)
+    return ("cheap" if record_hit - be > CHEAP_BY else "usual"), gap
 
 
 def record(graded, stat, under, since="2026-10-27"):

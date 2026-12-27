@@ -10,6 +10,31 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Compact page top on every page (visual pass #2): bankroll & staking is a small button (it opened itself on every betting page while the bankroll was 0), "How to read" is an ⓘ button, Sync is a quiet link, the late-scratch banner is one line that opens to the names, the header leaves less space; NBA Props puts View / Grade / Show on one line. 2026-12-11 (6)
+
+All in the SHARED pieces, so every page that calls them changes:
+- model_view.staking_controls: st.popover labelled with the settings
+  ("Bankroll & staking · $500 · 1/4 Kelly · max 2%", or "· not set (value
+  only, no stakes)"), width="content"; was an expander with
+  expanded=not bankroll.
+- kc_theme.how_to_read: st.popover("ⓘ How to read this page").
+- live_sync.sync_latest_button: type="tertiary".
+- live_injuries.render_note: when someone was ruled out, an HTML <details>
+  ("⚠ N ruled out since this morning — removed from every board", the
+  names inside, escaped); otherwise the same quiet caption.
+- page_header CSS: subtitle margin 1.6rem -> 0.6rem, rule 14px/1.6rem ->
+  8px/0.9rem.
+Checked in a real browser (streamlit run + playwright, sample data): the
+first NBA cards show on the first screen at iPad width. Visual list left:
+#3 the same cards on NHL / NFL props and Bet Finder results, #4 a slate
+home screen.
+
+Tests: test_compact_top. Controls red: the injury banner back; the staking
+panel opening itself.
+
+---
+
+
 ## PICK UP HERE — NBA cards: at DraftKings' line the pill now shows DK's no-vig chance ("DK fair", our model's in small print); hit-rate chips on fewer than 3 games are neutral. From Izzy's first live screenshot. 2026-12-11 (5)
 
 Live cards (12-11 7:47 AM) worked — photos, logos, the pull (Tatum proj
