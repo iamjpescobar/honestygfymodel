@@ -25,12 +25,30 @@ from engines.nfl_prop_odds import p_over
 from engines import model_math as _mm
 from engines import model_view as _mv
 from engines import value as _vl
+from engines import nfl_grade as _ng
 
 _ACCENT = SPORT_ACCENTS.get("NFL") or COLOR["stat_high"]
 
 page_header("NFL Projections", "Every market, every player, with the "
             "arithmetic behind each number", eyebrow="SLATE DAY", align="left")
 sync_latest_button(key="sync_nfl_proj", include_data_package=True)
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def _cushions():
+    """data/nfl/cushions.json's markets (nfl_props_grade.py), the newest
+    of the published data and the repo's; {} when neither has it."""
+    import json as _json
+    from engines import slate_guard as _sg
+    best = {}
+    for root in (_sg._PUBLISHED, _sg._REPO):
+        try:
+            js = _json.loads((root / "nfl" / "cushions.json").read_text())
+        except Exception:  # noqa: BLE001
+            continue
+        if str(js.get("as_of") or "") > str(best.get("as_of") or ""):
+            best = js
+    return best.get("markets") or {}
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -105,12 +123,11 @@ else:
              "or three games and can move a lot; the count is on every row for "
              "that reason."),
             ("Measured against outcomes",
-             "The anytime numbers were rebuilt after a walk-forward test over "
-             "weeks 1–3 showed the first version was about twice as "
-             "confident as reality at the top end. The yardage projections "
-             "test within noise of simply using a player's season average "
-             "— worth reading for the matchup context they show, not "
-             "because they are known to be sharper."),
+             "Every projection is graded against the box score every night "
+             "(12-27). The yardage and catch projections miss by about what a "
+             "season average does, so the edge is in the cushion, not the "
+             "number: Safe alt lines shows how far under to go for 75 / 80 / "
+             "85%, from that record."),
             ("What this is not",
              "Not compared against a sportsbook's posted prop — those are "
              "not in the public feed. Use it to find where the volume and the "
@@ -169,6 +186,46 @@ else:
                        "(last 3, last 5, the season, vs tonight's opponent) from his game log; "
                        "carries / attempts / completions are not in the log and show —. No "
                        "sportsbook price for NFL props in the free feed — check your book's.")
+
+            # ---- SAFE ALT LINES (12-27, engines/nfl_grade) -------------
+            # How far under the projection a line has to sit to clear 75 /
+            # 80 / 85% — measured on every graded NFL projection this
+            # season (nfl_props_grade.py, nightly), not chosen by eye.
+            if market in _ng.MEASURED_12_27:
+                with card("nfl_safe_alts"):
+                    st.markdown(f'<div class="pf-card-title" style="color:{_ACCENT};">'
+                                f'Safe alt lines — {market}</div>', unsafe_allow_html=True)
+                    _tgt = st.segmented_control(
+                        "How safe", [0.75, 0.80, 0.85], default=0.80, key="nfl_safe_tgt",
+                        format_func=lambda t: f"{100 * t:.0f}%", width="content") or 0.80
+                    _cush, _n, _src = _ng.need(_cushions(), market, _tgt)
+                    if _cush is None:
+                        st.caption("Not measured yet for this market.")
+                    else:
+                        _fair = _ng.fair_american(_tgt)
+                        st.markdown(
+                            f"Lines **{_cush:g} under** his projection cleared "
+                            f"**{100 * _tgt:.0f}%** of the time "
+                            f"({_n:,} graded games{' this season' if _src == 'record' else ', measured 12-27'}). "
+                            f"At that rate a leg breaks even at **{_mm.fmt_american(_fair)}** — "
+                            f"take it on FanDuel only at that price **or better** "
+                            f"(e.g. {_mm.fmt_american(_fair + 60)} is better, "
+                            f"{_mm.fmt_american(_fair - 100)} loses over time).")
+                        _alts = []
+                        for r in rows[:30]:
+                            ln = _ng.alt_line(r.get("Proj"), _cush)
+                            if ln is None:
+                                continue
+                            _alts.append({"Player": r["Player"], "Team": r["Team"], "Opp": r["Opp"],
+                                          "Proj": round(float(r["Proj"]), 1),
+                                          "Safe line": f"Over {ln:g}",
+                                          "Worth it at": _mm.fmt_american(_fair)})
+                        if _alts:
+                            st.dataframe(pd.DataFrame(_alts), hide_index=True, width="stretch",
+                                         height=36 * (min(len(_alts), 14) + 1) + 4)
+                        st.caption("A QB's yards and his receivers' yards rise and fall "
+                                   "together — two legs from one passing game can miss together. "
+                                   "One leg per passing game is safer.")
             cols = ["Player", "Pos", "Team", "Opp", "Status", "GP", "Proj"] + _EXTRA[market]
             df = pd.DataFrame([{c: r.get(c) for c in cols} for r in rows])
             df = df.dropna(axis=1, how="all")

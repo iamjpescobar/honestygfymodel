@@ -10,6 +10,30 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — NFL Projections gets PLAYER CARDS (visual pass #3, NFL): the shared card layout for football in place of the plain top-5 boxes — projection on the pill (no book price in the free feed), season average, matchup multiplier + implied points, hit-rate chips at the half-point nearest his projection. 2026-12-11 (8)
+
+- engines/nfl_cards.py (pure): line_near (74.2 -> 74.5), chips L3/L5/Season/H2H from
+  the player's game log (H2H matched on the log's FULL team name — nfl_projection rows now
+  carry "_opp_name"), card(). Markets the log does not carry (carries, attempts,
+  completions, QB rate markets) show "—" chips, never a guess. Anytime TD: chance + fair
+  price on the pill, chips = games he scored.
+- engines/nba_cards.html: optional c["pill_text"/"pill_label"/"pill_sub"] (projection pill),
+  c["bet_text"], c["strip"] (a sport's own matchup line). NBA/NHL cards unchanged.
+- NFL_Projections: "Cards to show" Top 12 / Top 24 / Everyone, sorted as the board; the
+  table and "check a prop at your price" are below as before.
+- tests/test_nfl_cards.py (controls: H2H on abbreviation only -> red; chip guessed for a
+  market not in the log -> red). test_nfl_projection's name-key check now guards the new path.
+- HOTFIX in this batch: NBA Props and NHL Model crashed on Render with "SyntaxError: f-string:
+  unterminated string" in nba_cards.py — a quote nested inside an f-string is Python 3.12+
+  only and Render runs 3.11 (the sandbox runs 3.13, so every test passed). The card's sub line
+  is now built outside the f-string. NEW tests/test_py311_syntax.py compiles every .py with
+  python3.11 when present, else a token check for that construct (control: the 12-11 line in a
+  temp file -> red on both paths). Write f-strings 3.11-safe.
+- Next on the visual plan: Bet Finder results as cards, then the slate home screen.
+
+---
+
+
 ## PICK UP HERE — NHL Model gets SKATER CARDS (visual pass #3, NHL): the NBA card layout for hockey — one market at a time, DK's fair chance when DK posts that exact line, chips from his own games, the matchup letter; filters for game / market / grade / count. 2026-12-11 (7)
 
 engines/nhl_cards (pure) builds card dicts for engines/nba_cards.html,

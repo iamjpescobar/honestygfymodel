@@ -211,6 +211,11 @@ jobs:
       # league fetch: one league down must not cost the others.
       - name: Fetch NFL week (real ESPN data)
         run: python nfl_precompute.py || echo "NFL fetch failed - continuing without it"
+      # 12-27: grade every logged NFL projection against this season's game
+      # logs (nfl_props_grade.py) -> data/nfl/graded_props.json + cushions.json,
+      # what NFL Projections' "Safe alt lines" reads. Always exits 0.
+      - name: Grade NFL projections
+        run: python nfl_props_grade.py || echo "::warning::NFL projection grading failed - continuing"
 
       # NHL looks ahead to the next date with games, so through the
       # preseason gap it still publishes a real (exhibition) slate.
@@ -237,15 +242,21 @@ jobs:
       # scorecard written to data/props/scorecard.json (committed below).
       - name: Grade the site against DraftKings
         run: python book_props_grade.py || echo "::warning::site vs DraftKings grading failed - continuing without it"
+      # 12-27: can the nightly read FanDuel's prop prices? (fd_probe.py) Izzy
+      # bets FanDuel only. A summary to data/fd_probe/, committed below with the
+      # prop lines; reads nothing back into the site. Always exits 0.
+      - name: Probe FanDuel's prop prices
+        run: python fd_probe.py || echo "::warning::FanDuel probe failed - continuing"
       - name: Commit the book's prop lines
         run: |
-          if [ -z "$(git status --porcelain -- data/props)" ]; then
+          if [ -z "$(git status --porcelain -- data/props data/fd_probe)" ]; then
             echo "No new prop lines to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/props
+          if [ -d data/fd_probe ]; then git add data/fd_probe; fi
           git commit -m "chore: book prop lines snapshot [skip ci]"
           # retry: a push that lands while another run (or a manual push) moved
           # main is turned away ("cannot lock ref") - pull again and retry
@@ -303,12 +314,14 @@ jobs:
         run: |
           # --porcelain, not git diff: a brand-new dated file is
           # untracked, and git diff reports untracked as no change.
-          if [ -z "$(git status --porcelain -- data/nfl/projections data/nfl/prior_season.json data/nfl/prior_players.json data/nfl/prior_dvp.json data/nfl/prior_logs.json data/model_picks/nhl.json data/model_picks/nfl.json data/top_plays/nhl.json data/top_plays/nhl_potd.json data/top_plays/nhl_multigoal.json data/top_plays/nhl_multigoal_ranks.json data/nhl/career_prior.json data/nfl/career_prior.json data/nba/career_prior.json data/nba/settings.json)" ]; then
+          if [ -z "$(git status --porcelain -- data/nfl/projections data/nfl/graded_props.json data/nfl/cushions.json data/nfl/prior_season.json data/nfl/prior_players.json data/nfl/prior_dvp.json data/nfl/prior_logs.json data/model_picks/nhl.json data/model_picks/nfl.json data/top_plays/nhl.json data/top_plays/nhl_potd.json data/top_plays/nhl_multigoal.json data/top_plays/nhl_multigoal_ranks.json data/nhl/career_prior.json data/nfl/career_prior.json data/nba/career_prior.json data/nba/settings.json)" ]; then
             echo "No new NFL projections to commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/nfl/projections
+            # 12-27: the graded NFL projections and their cushions
+            if [ -f data/nfl/graded_props.json ]; then git add data/nfl/graded_props.json data/nfl/cushions.json; fi
             # The 2025 finals the game model fits on — written once, the
             # first night it is missing (nfl_prior_season.py).
             if [ -f data/nfl/prior_season.json ]; then git add data/nfl/prior_season.json; fi

@@ -261,7 +261,7 @@ if stat in _al.DEFAULT_UNDER:
                                  width="stretch", disabled=["Player", "Proj", "Alt line"],
                                  column_config={
                                      "Your price": st.column_config.NumberColumn(
-                                         help="DraftKings' price for this alt line, e.g. -280.",
+                                         help="Your book's price for this alt line (FanDuel or DraftKings), e.g. -280.",
                                          step=5, format="%d")})
             # 12-26: no "Worth it" — taking the prices that beat the
             # record's fair price LOST on unseen nights (engines/nba_alt_lines.read)
