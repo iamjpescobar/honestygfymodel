@@ -46342,6 +46342,678 @@
     "VGK"
    ]
   },
+  "scorers": [
+   {
+    "chance2": 0.043,
+    "g": 2.0,
+    "name": "Tage Thompson",
+    "pid": "4024988",
+    "rank": 5
+   },
+   {
+    "chance2": 0.036,
+    "g": 3.0,
+    "name": "Alex Tuch",
+    "pid": "3114766",
+    "rank": 13
+   },
+   {
+    "chance2": 0.032,
+    "g": 2.0,
+    "name": "Adrian Kempe",
+    "pid": "3114802",
+    "rank": 20
+   },
+   {
+    "chance2": 0.0258,
+    "g": 2.0,
+    "name": "Pavel Zacha",
+    "pid": "3899949",
+    "rank": 46
+   },
+   {
+    "chance2": 0.0247,
+    "g": 2.0,
+    "name": "Josh Doan",
+    "pid": "4874870",
+    "rank": 57
+   },
+   {
+    "chance2": 0.0216,
+    "g": 2.0,
+    "name": "Kevin Fiala",
+    "pid": "3114743",
+    "rank": 87
+   },
+   {
+    "chance2": null,
+    "g": 2.0,
+    "name": "Kent Johnson",
+    "pid": "4781553",
+    "rank": null
+   },
+   {
+    "chance2": null,
+    "g": 2.0,
+    "name": "Rasmus Sandin",
+    "pid": "4352803",
+    "rank": null
+   }
+  ]
+ },
+ "2026-12-27": {
+  "games": [
+   "401893005",
+   "401893006",
+   "401893007",
+   "401893008",
+   "401893009",
+   "401893010",
+   "401893011"
+  ],
+  "n": 252,
+  "ranks": {
+   "2555315": [
+    47,
+    0.0237,
+    "Charlie Coyle",
+    "CBJ"
+   ],
+   "2562609": [
+    39,
+    0.0263,
+    "Gabriel Landeskog",
+    "COL"
+   ],
+   "2562624": [
+    65,
+    0.0203,
+    "Ryan Nugent-Hopkins",
+    "EDM"
+   ],
+   "2562637": [
+    12,
+    0.0356,
+    "Mika Zibanejad",
+    "NYR"
+   ],
+   "2590852": [
+    56,
+    0.0218,
+    "J.T. Miller",
+    "NYR"
+   ],
+   "2593131": [
+    98,
+    0.0148,
+    "Jean-Gabriel Pageau",
+    "NYI"
+   ],
+   "3041969": [
+    2,
+    0.0679,
+    "Nathan MacKinnon",
+    "COL"
+   ],
+   "3042003": [
+    82,
+    0.0181,
+    "Valeri Nichushkin",
+    "CBJ"
+   ],
+   "3042037": [
+    27,
+    0.0285,
+    "Anthony Mantha",
+    "NJ"
+   ],
+   "3042050": [
+    8,
+    0.0434,
+    "Artturi Lehkonen",
+    "COL"
+   ],
+   "3042056": [
+    31,
+    0.0281,
+    "Tyler Bertuzzi",
+    "CHI"
+   ],
+   "3042081": [
+    61,
+    0.0205,
+    "Pavel Buchnevich",
+    "STL"
+   ],
+   "3067951": [
+    36,
+    0.0272,
+    "Connor Brown",
+    "NJ"
+   ],
+   "3069687": [
+    94,
+    0.0156,
+    "Josh Anderson",
+    "MTL"
+   ],
+   "3096237": [
+    99,
+    0.0147,
+    "Noel Acciari",
+    "PHI"
+   ],
+   "3114727": [
+    1,
+    0.0688,
+    "Leon Draisaitl",
+    "EDM"
+   ],
+   "3114755": [
+    29,
+    0.0282,
+    "Dylan Larkin",
+    "MTL"
+   ],
+   "3114775": [
+    80,
+    0.0184,
+    "Kasperi Kapanen",
+    "EDM"
+   ],
+   "3114778": [
+    22,
+    0.0294,
+    "David Pastrnak",
+    "BOS"
+   ],
+   "3115035": [
+    71,
+    0.0194,
+    "Christian Dvorak",
+    "PHI"
+   ],
+   "3149829": [
+    68,
+    0.0199,
+    "Michael Amadio",
+    "OTT"
+   ],
+   "3735": [
+    87,
+    0.0178,
+    "Patrick Kane",
+    "CHI"
+   ],
+   "3895074": [
+    3,
+    0.0612,
+    "Connor McDavid",
+    "EDM"
+   ],
+   "3899946": [
+    81,
+    0.0184,
+    "Mathew Barzal",
+    "NYI"
+   ],
+   "3899949": [
+    23,
+    0.0293,
+    "Pavel Zacha",
+    "BOS"
+   ],
+   "3899972": [
+    67,
+    0.02,
+    "Zach Werenski",
+    "CBJ"
+   ],
+   "3899978": [
+    24,
+    0.0292,
+    "Timo Meier",
+    "NJ"
+   ],
+   "3900169": [
+    28,
+    0.0283,
+    "Travis Konecny",
+    "PHI"
+   ],
+   "3904183": [
+    49,
+    0.0232,
+    "Roope Hintz",
+    "DAL"
+   ],
+   "3998": [
+    50,
+    0.0231,
+    "Jamie Benn",
+    "DAL"
+   ],
+   "4063605": [
+    92,
+    0.0162,
+    "Justin Brazeau",
+    "EDM"
+   ],
+   "4233555": [
+    15,
+    0.0331,
+    "Nico Hischier",
+    "NJ"
+   ],
+   "4233563": [
+    55,
+    0.0225,
+    "Cale Makar",
+    "COL"
+   ],
+   "4233575": [
+    73,
+    0.0192,
+    "Casey Mittelstadt",
+    "BOS"
+   ],
+   "4233586": [
+    6,
+    0.0446,
+    "Martin Necas",
+    "COL"
+   ],
+   "4233594": [
+    32,
+    0.0277,
+    "Nick Suzuki",
+    "MTL"
+   ],
+   "4233637": [
+    35,
+    0.0275,
+    "Robert Thomas",
+    "STL"
+   ],
+   "4268466": [
+    14,
+    0.0342,
+    "Morgan Geekie",
+    "BOS"
+   ],
+   "4268771": [
+    91,
+    0.0165,
+    "Jesper Bratt",
+    "NJ"
+   ],
+   "4271732": [
+    90,
+    0.0173,
+    "Pius Suter",
+    "STL"
+   ],
+   "4271734": [
+    16,
+    0.0321,
+    "Drake Batherson",
+    "OTT"
+   ],
+   "4352722": [
+    58,
+    0.0211,
+    "Evan Bouchard",
+    "EDM"
+   ],
+   "4392309": [
+    48,
+    0.0235,
+    "Parker Kelly",
+    "COL"
+   ],
+   "4419682": [
+    75,
+    0.019,
+    "Noah Cates",
+    "PHI"
+   ],
+   "4565222": [
+    10,
+    0.0409,
+    "Jack Hughes",
+    "NJ"
+   ],
+   "4565228": [
+    42,
+    0.0245,
+    "Dylan Cozens",
+    "OTT"
+   ],
+   "4565230": [
+    53,
+    0.0226,
+    "Trevor Zegras",
+    "PHI"
+   ],
+   "4565231": [
+    37,
+    0.0266,
+    "Vasily Podkolzin",
+    "EDM"
+   ],
+   "4565236": [
+    7,
+    0.0439,
+    "Cole Caufield",
+    "MTL"
+   ],
+   "4565237": [
+    66,
+    0.0201,
+    "Alex Newhook",
+    "MTL"
+   ],
+   "4565244": [
+    43,
+    0.0245,
+    "Simon Holmstrom",
+    "NYI"
+   ],
+   "4565255": [
+    33,
+    0.0275,
+    "Shane Pinto",
+    "OTT"
+   ],
+   "4587588": [
+    18,
+    0.0307,
+    "Pavel Dorofeyev",
+    "NYR"
+   ],
+   "4588750": [
+    86,
+    0.0178,
+    "Tye Kartye",
+    "NYR"
+   ],
+   "4697382": [
+    20,
+    0.0303,
+    "Alexis Lafreniere",
+    "NYR"
+   ],
+   "4697384": [
+    13,
+    0.0353,
+    "Tim Stutzle",
+    "OTT"
+   ],
+   "4697397": [
+    21,
+    0.0298,
+    "Dylan Holloway",
+    "STL"
+   ],
+   "4697406": [
+    19,
+    0.0307,
+    "Tyson Foerster",
+    "PHI"
+   ],
+   "4697409": [
+    59,
+    0.0209,
+    "Jake Neighbours",
+    "STL"
+   ],
+   "4697438": [
+    40,
+    0.0257,
+    "JJ Peterka",
+    "BOS"
+   ],
+   "4697446": [
+    100,
+    0.0146,
+    "Luke Evangelista",
+    "NJ"
+   ],
+   "4697447": [
+    70,
+    0.0196,
+    "Emil Heineman",
+    "NYI"
+   ],
+   "4697468": [
+    54,
+    0.0225,
+    "Will Cuylle",
+    "NYR"
+   ],
+   "4755684": [
+    97,
+    0.015,
+    "Judd Caulfield",
+    "ANA"
+   ],
+   "4781553": [
+    83,
+    0.0181,
+    "Kent Johnson",
+    "CBJ"
+   ],
+   "4874718": [
+    76,
+    0.0189,
+    "Mason McTavish",
+    "STL"
+   ],
+   "4874740": [
+    5,
+    0.0472,
+    "Wyatt Johnston",
+    "DAL"
+   ],
+   "4874919": [
+    30,
+    0.0282,
+    "Matthew Knies",
+    "CBJ"
+   ],
+   "4915349": [
+    62,
+    0.0203,
+    "Juraj Slafkovsky",
+    "MTL"
+   ],
+   "4915855": [
+    46,
+    0.0238,
+    "Arseny Gritsyuk",
+    "NJ"
+   ],
+   "5080145": [
+    4,
+    0.0589,
+    "Cutter Gauthier",
+    "ANA"
+   ],
+   "5080157": [
+    41,
+    0.0246,
+    "Frank Nazar",
+    "CHI"
+   ],
+   "5080171": [
+    11,
+    0.036,
+    "Jimmy Snuggerud",
+    "STL"
+   ],
+   "5080207": [
+    72,
+    0.0192,
+    "Fraser Minten",
+    "BOS"
+   ],
+   "5080211": [
+    84,
+    0.0178,
+    "Luca Del Bel Belluz",
+    "CBJ"
+   ],
+   "5080221": [
+    63,
+    0.0203,
+    "Matthew Poitras",
+    "BOS"
+   ],
+   "5136616": [
+    78,
+    0.0187,
+    "T.J. Hughes",
+    "COL"
+   ],
+   "5136617": [
+    38,
+    0.0266,
+    "Adam Fantilli",
+    "CBJ"
+   ],
+   "5149153": [
+    25,
+    0.0291,
+    "Leo Carlsson",
+    "ANA"
+   ],
+   "5149170": [
+    26,
+    0.0287,
+    "Matvei Michkov",
+    "PHI"
+   ],
+   "5149204": [
+    51,
+    0.0229,
+    "Gabe Perreault",
+    "NYR"
+   ],
+   "5149210": [
+    95,
+    0.0154,
+    "Calum Ritchie",
+    "NYI"
+   ],
+   "5149231": [
+    17,
+    0.0314,
+    "Roman Kantserov",
+    "CHI"
+   ],
+   "5173105": [
+    89,
+    0.0175,
+    "Denver Barkey",
+    "PHI"
+   ],
+   "5188344": [
+    44,
+    0.0242,
+    "Quinn Finley",
+    "NYI"
+   ],
+   "5209793": [
+    88,
+    0.0176,
+    "Arttu Hyry",
+    "DAL"
+   ],
+   "5216858": [
+    34,
+    0.0275,
+    "Beckett Sennecke",
+    "ANA"
+   ],
+   "5216860": [
+    79,
+    0.0186,
+    "Ivan Demidov",
+    "MTL"
+   ],
+   "5219": [
+    85,
+    0.0178,
+    "Brayden Schenn",
+    "NYI"
+   ],
+   "5275337": [
+    60,
+    0.0208,
+    "James Hagens",
+    "BOS"
+   ],
+   "5291933": [
+    52,
+    0.0226,
+    "Matthew Schaefer",
+    "NYI"
+   ],
+   "5291935": [
+    74,
+    0.019,
+    "Anton Frondell",
+    "CHI"
+   ],
+   "5291941": [
+    96,
+    0.0151,
+    "Porter Martone",
+    "PHI"
+   ],
+   "5291952": [
+    77,
+    0.0188,
+    "Victor Eklund",
+    "NYI"
+   ],
+   "5349": [
+    69,
+    0.0198,
+    "Nazem Kadri",
+    "COL"
+   ],
+   "5798": [
+    9,
+    0.0425,
+    "Brock Nelson",
+    "COL"
+   ],
+   "5831": [
+    57,
+    0.0213,
+    "Mikael Granlund",
+    "ANA"
+   ],
+   "5833": [
+    93,
+    0.0158,
+    "Chris Kreider",
+    "MTL"
+   ],
+   "5835": [
+    64,
+    0.0203,
+    "Jaden Schwartz",
+    "COL"
+   ],
+   "5837": [
+    45,
+    0.0241,
+    "Vladimir Tarasenko",
+    "NYR"
+   ]
+  },
   "scorers": null
  }
 }
