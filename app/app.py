@@ -398,6 +398,9 @@ SPORT_SUBPAGES = {
         ("Next Man Up", "views/NBA_Next_Man_Up.py"),
         ("Simulator", "views/NBA_Sim.py"),
         ("First Basket", "views/NBA_First_Basket.py"),
+        # 12-27: Izzy's 14-leg heavy ticket + a 5-leg one, logged and graded
+        # (engines/parlay_day, parlay_day_log.py)
+        ("Parlay of the Day", "views/Parlay_Of_The_Day.py"),
         ("Bet Finder", "views/Bet_Finder.py"),
         ("Bet Log", "views/Bet_Log.py"),
         ("Site vs DraftKings", "views/Site_vs_Book.py"),
@@ -420,6 +423,7 @@ SPORT_SUBPAGES = {
         ("Goalies to Target", "views/NHL_Goalies_To_Target.py"),
         # MLB's Player of the Day structure on the tested 1+ point line (10-09).
         ("Player of the Day", "views/NHL_Player_Of_The_Day.py"),
+        ("Parlay of the Day", "views/Parlay_Of_The_Day.py"),
         ("Bet Finder", "views/Bet_Finder.py"),
         ("Bet Log", "views/Bet_Log.py"),
         ("Site vs DraftKings", "views/Site_vs_Book.py"),

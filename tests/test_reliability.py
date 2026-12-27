@@ -122,8 +122,12 @@ for v in ("NBA_Props", "NHL_Model"):
     check(f"{v} shows the panel from the nightly file",
           '_reliability_panel("' in src and "How reliable are these chances?" in src)
 rf = json.loads((ROOT / "data" / "props" / "reliability.json").read_text())
-check("today's file ships with the batch (NBA overconfident, NHL honest on the record)",
-      rf["leagues"]["nba"]["verdict"] == "overconfident" and rf["leagues"]["nhl"]["verdict"] == "honest")
+# 12-27: the nightly rewrites this file — NBA went "honest" the night it switched to
+# the chance the page showed (2,016 rows) — so check its shape, not one night's verdict
+check("the nightly file has a verdict and a basis for both leagues",
+      all(rf["leagues"][lg].get("verdict") in ("honest", "overconfident", "underconfident",
+                                               "too few")
+          and rf["leagues"][lg].get("basis") in ("shown", "pre_pull") for lg in ("nba", "nhl")))
 
 if fails:
     print(f"\n{len(fails)} failed")

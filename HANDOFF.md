@@ -154,6 +154,34 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Parlay of the Day (NBA + NHL pages): Izzy's 14-leg ticket of DK overs priced -500..-800 plus a 5-leg one from the same ranking, picked by MEASURED stat cost (not our projection), logged by the pick job until the first game and graded next night. 2026-12-27
+
+- MEASURED (data/props/<lg>/ ladders 12-13..12-26 x graded actuals, overs -450..-800, one per
+  player-game-stat-line): NBA 3,149 legs hit 81.3% vs DK 85.4% (-4.8%/leg), NHL sog 537 83.1% vs
+  85.5% (-2.9%). Projection quartiles (mu-line)/sqrt(mu) do NOT sort them (NBA 80.5/81.9/81.8/
+  81.1%). Stat does, both halves: R+A -1.9|+0.1%, ast -3.1|+1.8%, reb -2.6|-3.6%, pts combos
+  -3..-9%. Heavier is cheaper (-450..-550 -5.7%, -651..-800 -3.6%).
+- Walk-forward replay (stat costs from earlier nights only, Dec 16-26): NBA 14-leg 3-7 +5.73u,
+  legs 110/124 = 88.7% vs DK 87.2%; 5-leg 6-4 +1.07u; a no-ranking control did about the same
+  (14-leg 3-7 -0.64u). No edge shown — 10 tickets says nothing. NHL 14-leg 1-6, 5-leg 3-4.
+- engines/parlay_day: LEG_COST (measured; unmeasured stats never used), candidates (rung
+  nearest -500 inside -800..-500, Active/Probable only, needs our mu so it gets graded, skips
+  started games), pick (cost, then heavier; 1 per player, MAX_PER_GAME 3), ticket (dk vs est =
+  prod((1+cost) x implied)), grade (DNP = void), record.
+- parlay_day_log.py in slate-picks.yml after splits_log (commits data/parlay): grades days whose
+  events are all in data/props/graded (or after GIVE_UP_DAYS 3), logs today from
+  app/data/<lg>/games.json + data/props/<lg>/, rebuilt each run until the first start_et, then
+  frozen. views/Parlay_Of_The_Day.py reads data/parlay/log.json only.
+- NOT in it (said on the page): alt spreads / NHL +2.5 puck line (no saved DK prices), NFL props
+  (DK saved since 12-26, not graded), NHL points (too few heavy legs). Re-measure LEG_COST in a
+  few weeks with the same script approach (one price per player-game-stat-line).
+- Also: tests/test_reliability.py no longer pins one night's verdict (NBA went "honest" on the
+  shown basis 12-26 and the test went red on main) — checks verdict + basis are valid words.
+- tests/test_parlay_day.py (controls: no one-per-player -> red; window to -450 -> red; no freeze ->
+  red; grading before the games are graded -> red). Reliability: verdict "bogus" -> red.
+
+---
+
 ## PICK UP HERE — Alt-line helper no longer says "Worth it": a price CHEAPER than the record's fair price is now a warning ("check the news first"), because on DraftKings' own saved alt prices those legs lost on unseen nights. 2026-12-26 (2)
 
 - MEASURED on data/props/nba (DK's full ladders, 12-13..12-25) + graded actuals, one price per
@@ -474,30 +502,6 @@ shuffled last season earns nothing.
   python3.11 when present, else a token check for that construct (control: the 12-11 line in a
   temp file -> red on both paths). Write f-strings 3.11-safe.
 - Next on the visual plan: Bet Finder results as cards, then the slate home screen.
-
----
-
-## PICK UP HERE — NHL Model gets SKATER CARDS (visual pass #3, NHL): the NBA card layout for hockey — one market at a time, DK's fair chance when DK posts that exact line, chips from his own games, the matchup letter; filters for game / market / grade / count. 2026-12-11 (7)
-
-engines/nhl_cards (pure) builds card dicts for engines/nba_cards.html,
-which now takes any league (ESPN headshot / logo URLs by league, optional
-"nums" and "sub" per card; chips grid auto-fits 4 or 5 windows).
-- MARKETS: shots O1.5 / O2.5 / O3.5, points O0.5, goals O0.5 (keys of
-  row["probs"]). Chance = DK's no-vig chance only when DK's main line IS
-  the card's line with both prices (dk_pair) — every NHL prop market has
-  trailed DK — else our model's ("OUR MODEL").
-- Chips: H2H = his log games vs tonight's opponent (log "opp" is the team
-  display name; matched on name / abbr / id), L5 / L10 from the last-10 log
-  (this season), Season = sog2_rate / sog3_rate / pt1_rate from the
-  nightly's skater summaries, "—" for markets without one.
-- Card numbers: Expected (exp_sog / exp_pts / mu), Line, PP min; flags =
-  position · PP unit; letter = defense_matchup.badge + rank, Overall D.
-NHL_Model: a "Skater cards" card above the game cards (Game, Market,
-Matchup grade, Show 24 / 48 / everyone), sorted by chance. Visual list
-left: NFL props cards, Bet Finder results as cards, slate home screen.
-
-Tests: test_nhl_cards. Controls red: DK fair used off DK's line; a season
-chip guessed.
 
 ---
 

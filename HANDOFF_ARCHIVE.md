@@ -10,6 +10,31 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — NHL Model gets SKATER CARDS (visual pass #3, NHL): the NBA card layout for hockey — one market at a time, DK's fair chance when DK posts that exact line, chips from his own games, the matchup letter; filters for game / market / grade / count. 2026-12-11 (7)
+
+engines/nhl_cards (pure) builds card dicts for engines/nba_cards.html,
+which now takes any league (ESPN headshot / logo URLs by league, optional
+"nums" and "sub" per card; chips grid auto-fits 4 or 5 windows).
+- MARKETS: shots O1.5 / O2.5 / O3.5, points O0.5, goals O0.5 (keys of
+  row["probs"]). Chance = DK's no-vig chance only when DK's main line IS
+  the card's line with both prices (dk_pair) — every NHL prop market has
+  trailed DK — else our model's ("OUR MODEL").
+- Chips: H2H = his log games vs tonight's opponent (log "opp" is the team
+  display name; matched on name / abbr / id), L5 / L10 from the last-10 log
+  (this season), Season = sog2_rate / sog3_rate / pt1_rate from the
+  nightly's skater summaries, "—" for markets without one.
+- Card numbers: Expected (exp_sog / exp_pts / mu), Line, PP min; flags =
+  position · PP unit; letter = defense_matchup.badge + rank, Overall D.
+NHL_Model: a "Skater cards" card above the game cards (Game, Market,
+Matchup grade, Show 24 / 48 / everyone), sorted by chance. Visual list
+left: NFL props cards, Bet Finder results as cards, slate home screen.
+
+Tests: test_nhl_cards. Controls red: DK fair used off DK's line; a season
+chip guessed.
+
+---
+
+
 ## PICK UP HERE — Compact page top on every page (visual pass #2): bankroll & staking is a small button (it opened itself on every betting page while the bankroll was 0), "How to read" is an ⓘ button, Sync is a quiet link, the late-scratch banner is one line that opens to the names, the header leaves less space; NBA Props puts View / Grade / Show on one line. 2026-12-11 (6)
 
 All in the SHARED pieces, so every page that calls them changes:
