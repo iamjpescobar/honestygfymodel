@@ -1,12 +1,12 @@
 {
- "at": "2026-12-27 10:25",
+ "at": "2026-12-27 12:11",
  "leagues": {
   "nba": {
    "tries": [
     {
      "status": 200,
-     "bytes": 2301801,
-     "secs": 0.1,
+     "bytes": 2345857,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -457,7 +457,7 @@
     "player-rebounds": {
      "status": 200,
      "bytes": 1180,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -475,7 +475,7 @@
     "player-combos": {
      "status": 200,
      "bytes": 1180,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -484,7 +484,7 @@
     "shots": {
      "status": 200,
      "bytes": 1192,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -502,7 +502,7 @@
     "passing-props": {
      "status": 200,
      "bytes": 1192,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -511,7 +511,7 @@
     "rushing-props": {
      "status": 200,
      "bytes": 1192,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -520,7 +520,7 @@
     "receiving-props": {
      "status": 200,
      "bytes": 1192,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -541,7 +541,7 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 1263019,
+     "bytes": 1263436,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
@@ -987,7 +987,7 @@
     "player-assists": {
      "status": 200,
      "bytes": 1920,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -996,7 +996,7 @@
     "player-combos": {
      "status": 200,
      "bytes": 1920,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -1014,7 +1014,7 @@
     "points": {
      "status": 200,
      "bytes": 1920,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -1032,7 +1032,7 @@
     "rushing-props": {
      "status": 200,
      "bytes": 1920,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -1041,7 +1041,7 @@
     "receiving-props": {
      "status": 200,
      "bytes": 1920,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -1062,8 +1062,8 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 1078977,
-     "secs": 0.1,
+     "bytes": 1065155,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -1133,7 +1133,7 @@
     }
    ],
    "league_page_markets": {
-    "n_markets": 156,
+    "n_markets": 155,
     "names": [
      [
       "Moneyline",
@@ -1331,7 +1331,7 @@
        {
         "runnerName": "Arizona Cardinals Over 4.5 Wins",
         "handicap": 0,
-        "american": -200,
+        "american": -195,
         "keys": [
          "handicap",
          "previousWinRunnerOdds",
@@ -1346,7 +1346,7 @@
        {
         "runnerName": "Arizona Cardinals Under 4.5 Wins",
         "handicap": 0,
-        "american": 170,
+        "american": 165,
         "keys": [
          "handicap",
          "previousWinRunnerOdds",
@@ -1361,7 +1361,7 @@
        {
         "runnerName": "Arizona Cardinals Over 5.5 Wins",
         "handicap": 0,
-        "american": 350,
+        "american": 360,
         "keys": [
          "handicap",
          "previousWinRunnerOdds",
@@ -1376,7 +1376,7 @@
        {
         "runnerName": "Arizona Cardinals Under 5.5 Wins",
         "handicap": 0,
-        "american": -450,
+        "american": -460,
         "keys": [
          "handicap",
          "previousWinRunnerOdds",
@@ -1488,237 +1488,7 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 67696,
-     "secs": 0.1,
-     "type": "application/json; charset=utf-8",
-     "n_markets": 1,
-     "names": [
-      [
-       "Highest Scoring Team - Sunday Only",
-       1
-      ]
-     ],
-     "samples": [
-      {
-       "marketName": "Highest Scoring Team - Sunday Only",
-       "marketType": "HIGHEST_SCORING_TEAM",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Jacksonville Jaguars",
-         "handicap": 0,
-         "american": 410,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Las Vegas Raiders",
-         "handicap": 0,
-         "american": 600,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "New Orleans Saints",
-         "handicap": 0,
-         "american": 700,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Dallas Cowboys",
-         "handicap": 0,
-         "american": 850,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "player-rebounds": {
-     "status": 200,
-     "bytes": 67696,
-     "secs": 0.1,
-     "type": "application/json; charset=utf-8",
-     "n_markets": 1,
-     "names": [
-      [
-       "Highest Scoring Team - Sunday Only",
-       1
-      ]
-     ],
-     "samples": [
-      {
-       "marketName": "Highest Scoring Team - Sunday Only",
-       "marketType": "HIGHEST_SCORING_TEAM",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Jacksonville Jaguars",
-         "handicap": 0,
-         "american": 410,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Las Vegas Raiders",
-         "handicap": 0,
-         "american": 600,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "New Orleans Saints",
-         "handicap": 0,
-         "american": 700,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Dallas Cowboys",
-         "handicap": 0,
-         "american": 850,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "player-assists": {
-     "status": 200,
-     "bytes": 67696,
+     "bytes": 67700,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 1,
@@ -1762,7 +1532,7 @@
         {
          "runnerName": "Jacksonville Jaguars",
          "handicap": 0,
-         "american": 410,
+         "american": 390,
          "keys": [
           "handicap",
           "logo",
@@ -1796,7 +1566,237 @@
         {
          "runnerName": "New Orleans Saints",
          "handicap": 0,
-         "american": 700,
+         "american": 650,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Dallas Cowboys",
+         "handicap": 0,
+         "american": 850,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "player-rebounds": {
+     "status": 200,
+     "bytes": 67700,
+     "secs": 0.3,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 1,
+     "names": [
+      [
+       "Highest Scoring Team - Sunday Only",
+       1
+      ]
+     ],
+     "samples": [
+      {
+       "marketName": "Highest Scoring Team - Sunday Only",
+       "marketType": "HIGHEST_SCORING_TEAM",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Jacksonville Jaguars",
+         "handicap": 0,
+         "american": 390,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Las Vegas Raiders",
+         "handicap": 0,
+         "american": 600,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "New Orleans Saints",
+         "handicap": 0,
+         "american": 650,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Dallas Cowboys",
+         "handicap": 0,
+         "american": 850,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "player-assists": {
+     "status": 200,
+     "bytes": 67700,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 1,
+     "names": [
+      [
+       "Highest Scoring Team - Sunday Only",
+       1
+      ]
+     ],
+     "samples": [
+      {
+       "marketName": "Highest Scoring Team - Sunday Only",
+       "marketType": "HIGHEST_SCORING_TEAM",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Jacksonville Jaguars",
+         "handicap": 0,
+         "american": 390,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Las Vegas Raiders",
+         "handicap": 0,
+         "american": 600,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "New Orleans Saints",
+         "handicap": 0,
+         "american": 650,
          "keys": [
           "handicap",
           "logo",
@@ -1833,7 +1833,7 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 67696,
+     "bytes": 67700,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 1,
@@ -1877,7 +1877,7 @@
         {
          "runnerName": "Jacksonville Jaguars",
          "handicap": 0,
-         "american": 410,
+         "american": 390,
          "keys": [
           "handicap",
           "logo",
@@ -1911,7 +1911,7 @@
         {
          "runnerName": "New Orleans Saints",
          "handicap": 0,
-         "american": 700,
+         "american": 650,
          "keys": [
           "handicap",
           "logo",
@@ -1948,7 +1948,7 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 67696,
+     "bytes": 67700,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 1,
@@ -1992,7 +1992,7 @@
         {
          "runnerName": "Jacksonville Jaguars",
          "handicap": 0,
-         "american": 410,
+         "american": 390,
          "keys": [
           "handicap",
           "logo",
@@ -2026,7 +2026,7 @@
         {
          "runnerName": "New Orleans Saints",
          "handicap": 0,
-         "american": 700,
+         "american": 650,
          "keys": [
           "handicap",
           "logo",
@@ -2063,7 +2063,7 @@
     },
     "points": {
      "status": 200,
-     "bytes": 67696,
+     "bytes": 67700,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 1,
@@ -2107,7 +2107,7 @@
         {
          "runnerName": "Jacksonville Jaguars",
          "handicap": 0,
-         "american": 410,
+         "american": 390,
          "keys": [
           "handicap",
           "logo",
@@ -2141,7 +2141,7 @@
         {
          "runnerName": "New Orleans Saints",
          "handicap": 0,
-         "american": 700,
+         "american": 650,
          "keys": [
           "handicap",
           "logo",
@@ -2179,7 +2179,7 @@
     "passing-props": {
      "status": 200,
      "bytes": 56109,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -2188,7 +2188,7 @@
     "rushing-props": {
      "status": 200,
      "bytes": 56109,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -2197,7 +2197,7 @@
     "receiving-props": {
      "status": 200,
      "bytes": 56109,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -2205,8 +2205,8 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 67696,
-     "secs": 0.1,
+     "bytes": 67700,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 1,
      "names": [
@@ -2249,7 +2249,7 @@
         {
          "runnerName": "Jacksonville Jaguars",
          "handicap": 0,
-         "american": 410,
+         "american": 390,
          "keys": [
           "handicap",
           "logo",
@@ -2283,7 +2283,7 @@
         {
          "runnerName": "New Orleans Saints",
          "handicap": 0,
-         "american": 700,
+         "american": 650,
          "keys": [
           "handicap",
           "logo",
