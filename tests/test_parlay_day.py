@@ -12,8 +12,8 @@ Plain script — exits non-zero on failure. No network.
 Negative controls, confirmed red by exit code when written (rule 4):
   - one-per-player check removed -> "one leg per player, the cheapest
     stat of his" fails
-  - the window opened to -450 -> "only -500 to -800, the rung nearest
-    -500" fails
+  - (12-28) the window opened past -500 -> "every rung -200 to -500 is a
+    candidate; nothing heavier than -500" fails
   - the freeze removed -> "frozen once the first game starts" fails
   - grading without waiting for the games to be graded -> "a day waits
     for its games to be graded" fails
@@ -53,15 +53,17 @@ def lad(name, rungs, total=None):
 
 bd = {
     # p1: assists ladder 2.5 at -480 (too light), 1.5 at -560, 0.5 at -900 (too heavy)
+    # p1: assists 3.5 at -300 (light), 2.5 at -480 (heavy), 1.5 at -560 and
+    # 0.5 at -900 (heavier than Izzy's -500: out)
     "p1": dict(**lad("assists milestones", {3.5: -300, 2.5: -480, 1.5: -560, 0.5: -900}),
-               **lad("rebounds + assists milestones", {4.5: -600})),
-    "p2": lad("rebounds milestones", {3.5: -700, 2.5: -790}),
-    "p3": lad("points milestones", {9.5: -650}),
-    "p4": lad("assists milestones", {1.5: -520}),        # hurt
-    "p5": lad("assists milestones", {1.5: -510}),        # no projection for ast
-    "p6": lad("steals milestones", {0.5: -600}),        # unmeasured stat
-    "p7": lad("assists milestones", {1.5: -610}),        # other game
-    "p8": lad("assists milestones", {1.5: -620}),        # started game
+               **lad("rebounds + assists milestones", {4.5: -470})),
+    "p2": lad("rebounds milestones", {3.5: -450, 2.5: -520}),
+    "p3": lad("points milestones", {9.5: -400}),
+    "p4": lad("assists milestones", {1.5: -420}),        # hurt
+    "p5": lad("assists milestones", {1.5: -410}),        # no projection for ast
+    "p6": lad("steals milestones", {0.5: -400}),        # unmeasured stat
+    "p7": lad("assists milestones", {1.5: -490}),        # other game
+    "p8": lad("assists milestones", {1.5: -470}),        # started game
 }
 mu = {"ast": 4.0, "ra": 9.0, "reb": 6.0, "pts": 14.0, "stl": 1.2}
 games = [
@@ -80,19 +82,19 @@ games = [
 
 c = pdy.candidates("nba", games, bd)
 by = {(x["pid"], x["stat"]): x for x in c}
-check("every rung -200 to -800 is a candidate; past -800 is not",
-      sorted(x["line"] for x in c if (x["pid"], x["stat"]) == ("p1", "ast")) == [1.5, 2.5, 3.5]
+check("every rung -200 to -500 is a candidate; nothing heavier than -500",
+      sorted(x["line"] for x in c if (x["pid"], x["stat"]) == ("p1", "ast")) == [2.5, 3.5]
+      and min(x["price"] for x in c) >= -500
       and all(pdy.PRICE_SHORT <= x["price"] <= pdy.PRICE_LONG for x in c))
 check("light legs carry the light cost, heavy legs the heavy one",
       next(x for x in c if x["pid"] == "p1" and x["line"] == 3.5)["cost"] == pdy.LIGHT_COST["nba"]["ast"]
-      and next(x for x in c if x["pid"] == "p1" and x["line"] == 2.5)["cost"] == pdy.LEG_COST["nba"]["ast"]
-      and next(x for x in c if x["pid"] == "p1" and x["line"] == 1.5)["cost"] == pdy.LEG_COST["nba"]["ast"])
+      and next(x for x in c if x["pid"] == "p1" and x["line"] == 2.5)["cost"] == pdy.LEG_COST["nba"]["ast"])
 check("hurt players, no projection, unmeasured stats and started games are left out",
       not any(x["pid"] in ("p4", "p5", "p6", "p8") for x in c))
 legs = pdy.pick(c, 14)
-check("the 5-leg comparison keeps -500..-800, the rung nearest -500",
+check("the 5-leg comparison takes the heaviest allowed rung (nearest -500)",
       [(x["pid"], x["line"], x["price"]) for x in legs if x["pid"] in ("p1", "p2")]
-      == [("p1", 1.5, -560), ("p2", 3.5, -700)])
+      == [("p1", 2.5, -480), ("p2", 3.5, -450)])
 check("one leg per player, the cheapest stat of his",
       len({x["pid"] for x in legs}) == len(legs) and
       [(x["pid"], x["stat"]) for x in legs if x["pid"] == "p1"] == [("p1", "ast")])
@@ -119,7 +121,7 @@ t20 = pdy.pick_target(light)
 check("+2000: legs are added only until the ticket pays +2000",
       len(t20) == 8 and pdy.ticket(t20)["american"] >= 2000
       and pdy.ticket(t20[:7])["american"] < 2000)
-heavy = [cand(i, "ast", -700, -0.004) for i in range(30)]
+heavy = [cand(i, "ast", -500, -0.004) for i in range(30)]     # 16 at -500 = +1749
 t16 = pdy.pick_target(heavy)
 check("never more than 16 legs, even when 16 can't reach +2000",
       len(t16) == 16 and pdy.ticket(t16)["american"] < 2000)
@@ -166,7 +168,7 @@ del act[("e2", "p7", "ast")]
 res, units, out = pdy.grade(legs, lambda e, p, s: act.get((e, p, s)))
 check("a player who didn't play is void; the rest pay",
       res == "won" and [x["result"] for x in out].count("void") == 1
-      and abs(units - (pdy._dec(-560) * pdy._dec(-700) * pdy._dec(-650) - 1)) < 0.01)
+      and abs(units - (pdy._dec(-480) * pdy._dec(-450) * pdy._dec(-400) - 1)) < 0.01)
 
 # ---- the log: frozen at the first game, graded once the games are ----
 ET = ZoneInfo("America/New_York")
@@ -174,7 +176,7 @@ log = {}
 payload = {"games": games[:2]}     # the 1 PM game is left out here
 pl.log_today(log, "nba", "2026-12-27", "2026-12-27T10:35-05:00", payload, bd)
 first = log["2026-12-27"]["nba"]
-bd2 = dict(bd, p2=lad("rebounds milestones", {3.5: -520}))
+bd2 = dict(bd, p2=lad("rebounds milestones", {3.5: -420}))
 pl.log_today(log, "nba", "2026-12-27", "2026-12-27T17:05-05:00", payload, bd2)
 rebuilt = log["2026-12-27"]["nba"]["at"] == "2026-12-27T17:05-05:00"
 msg = pl.log_today(log, "nba", "2026-12-27", "2026-12-27T19:05-05:00", payload, bd)

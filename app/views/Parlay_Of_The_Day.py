@@ -39,10 +39,12 @@ def _log():
 how_to_read([
     ("The +2000 ticket", "At least +2000, never more than 16 legs: legs are added by how much "
                          "price each buys for the least measured cost, until the ticket pays "
-                         "+2000. On DK's prices that is usually about 8 legs near -200 (2+ "
-                         "threes, 1+ shots) — the legs that have cost the least."),
-    ("The 5-leg ticket", "The comparison: the 5 cheapest legs priced -500 to -800 (your "
-                         "original style). The record shows which does better."),
+                         "+2000. No leg is heavier than -500 (your rule); lighter than -200 "
+                         "isn't measured, so it's left out. On DK's prices that is usually "
+                         "about 8 legs near -200 (2+ threes, 1+ shots) — the legs that have "
+                         "cost the least."),
+    ("The 5-leg ticket", "The comparison: the 5 cheapest legs, each at the heaviest rung "
+                         "allowed (nearest -500). The record shows which does better."),
     ("NFL", "Your markets (passing, rushing, receptions, receiving, RB rush + rec), each at "
             "the 80% safe line, one leg per team. DraftKings' saved NFL ladders have no "
             "prices yet, so those legs say Check FanDuel and are priced at what they're "

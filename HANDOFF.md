@@ -154,16 +154,18 @@ shuffled last season earns nothing.
 
 ---
 
-## PICK UP HERE — Parlay of the Day: a +2000 ticket (16 legs max, Izzy 12-28) replaces the 14-leg; NFL added (his markets at the 80% safe line, one leg per team, "check FanDuel" — DK's saved NFL ladders have no prices); page under NFL too. 2026-12-28 (2)
+## PICK UP HERE — Parlay of the Day: a +2000 ticket (16 legs max, no leg heavier than -500 — Izzy 12-28) replaces the 14-leg; NFL added (his markets at the 80% safe line, one leg per team, "check FanDuel" — DK's saved NFL ladders have no prices); page under NFL too. 2026-12-28 (2)
 
-- MEASURED: 16 legs at -500 = +1749, at -700 = +747, so +2000 needs lighter legs. DK overs
+- Izzy's rule is "-500 is the WORST odds a leg can have" (the 12-27 tickets ran -630..-800: a
+  misread). PRICE_SHORT -500, PRICE_LONG -200 (lighter is unmeasured). DK overs
   -200..-449 (same snapshots, one per player-game-stat-line): NBA 5,754 legs 70.5% vs 74.4%
   (-5.2%; tpm +0.6% kept at 0, pa -1.7, ast -2.4, pts -4.9, pr -5.2, pra -7.1, ra -7.4, reb
   -9.6); NHL sog -1.3%, pts -7.8% (saves 62 legs: out) -> parlay_day.LIGHT_COST.
 - pick_target: legs by log(price) / -log(1+cost) (cost floored at MIN_COST 1%) until +2000,
   never past MAX_LEGS 16. On DK boards ~8 legs near -200 (2+ threes, 1+ shots). Replay 12-15..
-  12-27 (in-sample): NBA 0-12, legs 68/99; NHL 0-10, legs 53/81 — ~1-in-25 tickets; build sets
-  only the long-run cost. "5" keeps -500..-800 nearest -500 (FIVE_LONG); "14" stays in the log.
+  12-27 (in-sample, old window): NBA 0-12, legs 68/99; NHL 0-10, legs 53/81 — ~1-in-25 tickets;
+  the build sets only the long-run cost. "5" = 5 cheapest at each player-stat's heaviest allowed
+  rung; "14" stays in the log. ticket() floors each leg's cost at MIN_COST like the ranking.
 - NFL: nfl_candidates (projection_rows -> pid by name+team; DK rung <= the 80% safe line with
   cost min(0, p x dec - 1) from graded_props, or, with no priced rung, the safe line at -400
   priced=False). Every DK NFL ladder saved so far has no_price=True -> all NFL legs unpriced
@@ -171,8 +173,8 @@ shuffled last season earns nothing.
   parlay_day_log grades NFL off tonight's NFL slate logs by leg["week"] (_nfl_graded).
 - Page: NBA/NHL/NFL control (NFL today = ET date: slate_guard has no NFL vocabulary),
   SIZE_NAMES, unpriced legs say "check FanDuel (worth -400)", "price says" label.
-- tests/test_parlay_day.py (controls: no 16 cap; cost out of the ranking; no NFL team cap; an
-  unpriced NFL leg marked priced — each red).
+- tests/test_parlay_day.py (controls: window past -500; no 16 cap; cost out of the ranking; no
+  NFL team cap; an unpriced NFL leg marked priced — each red).
 
 ---
 

@@ -25,8 +25,10 @@ At ~-4% a leg a 14-leg ticket returns about 0.96^14 = 56c on the dollar
 over time; the picker can only make that less bad. The record decides.
 
 12-28 (Izzy: "at least +2000, 16 legs max", and NFL in it):
-  - 16 legs at -500 pay +1749 and DK's usual -700 legs +747, so the +2000
-    ticket opens the window to -200..-800. Light DK legs (-200..-449,
+  - no leg heavier than -500 (Izzy: "the worst odds on the parlay should
+    be -500"), lighter down to -200 (beyond that is unmeasured). The
+    12-27 tickets ran -630..-800 — the first version misread that rule.
+    Light DK legs (-200..-449,
     measured the same way) cost about the same: NBA -5.2% overall,
     threes +0.6% (kept at 0), P+A -1.7%, assists -2.4%; NHL shots -1.3%.
   - pick_target adds legs by price bought per unit of cost until +2000,
@@ -35,8 +37,8 @@ over time; the picker can only make that less bad. The record decides.
     0-12, legs 68/99; NHL 0-10, legs 53/81 — a +2000 ticket wins ~1 in
     25, so that says little; the build only sets the long-run cost
     (~8% for that ticket vs ~45% for 16 legs at -700).
-  - the 5-leg comparison keeps -500..-800; the 12-27 "14" ticket stays in
-    the log and the record as it was.
+  - the 5-leg comparison: the 5 cheapest legs at the heaviest allowed
+    rung; the 12-27 "14" ticket stays in the log and the record as it was.
   - NFL: Izzy's markets at the 80% safe line (engines/nfl_grade), one leg
     per team. DK's saved NFL ladders carry NO prices in this feed, so a
     leg without a DK rung is the safe line at -400, priced=False ("check
@@ -70,12 +72,11 @@ STAT_LABEL = {"ast": "Assists", "ra": "Reb + Ast", "reb": "Rebounds", "pts": "Po
               "pra": "Pts + Reb + Ast", "sog": "Shots on goal",
               "pass_yds": "Passing yards", "rush_yds": "Rushing yards", "rec": "Receptions",
               "rec_yds": "Receiving yards", "scrim_yds": "Rush + rec yards"}
-# 12-28, Izzy: "at least +2000, 16 legs max". 16 legs at -500 pay only
-# +1749 and DK's usual -700 legs +747, so the window opens to -200; the
-# 5-leg comparison keeps his original -500..-800.
-PRICE_SHORT, PRICE_LONG = -800, -200
+# 12-28, Izzy: "at least +2000, 16 legs max" and "-500 was the lowest —
+# the worst odds on the parlay should be -500": no leg heavier than -500.
+# Lighter than -200 is unmeasured, so the window is -500..-200.
+PRICE_SHORT, PRICE_LONG = -500, -200
 HEAVY_FROM = -450
-FIVE_LONG = -500
 TARGET_AMERICAN = 2000
 MAX_LEGS = 16
 SIZES = ("2000", "5")
@@ -235,15 +236,14 @@ def _take(c, out, players, per_game, per_team):
 
 
 def pick(cands, n):
-    """The n cheapest legs (the 5-leg comparison): Izzy's original -500..-800
-    only, one rung per player-stat (nearest -500), by measured cost, then
-    the heavier price; one leg per player, MAX_PER_GAME a game."""
+    """The n cheapest legs (the 5-leg comparison): one rung per player-stat
+    — the heaviest allowed (nearest -500, the cheapest a leg, measured) —
+    by measured cost, then the heavier price; one leg per player,
+    MAX_PER_GAME a game."""
     best = {}
     for c in cands:
-        if c["price"] > FIVE_LONG:
-            continue
         k = (c["pid"], c["stat"])
-        if k not in best or c["price"] > best[k]["price"]:
+        if k not in best or c["price"] < best[k]["price"]:
             best[k] = c
     out, players, per_game, per_team = [], set(), {}, {}
     for c in sorted(best.values(), key=lambda c: (-c["cost"], c["price"], c["name"], c["stat"])):
@@ -286,7 +286,9 @@ def ticket(legs):
         imp = bp.implied(x["price"])
         dec *= _dec(x["price"])
         dk *= imp
-        est *= min(1.0, (1 + x["cost"]) * imp)
+        # the same floor the picker ranks with: no leg counts as cheaper
+        # than -1% (threes measured +0.6% on one month — not an edge)
+        est *= min(1.0, (1 + min(x["cost"], -MIN_COST)) * imp)
     return {"n": len(legs), "dec": round(dec, 3), "american": _american(dec),
             "dk": round(dk, 4), "est": round(est, 4), "ret": round(est * dec, 3)}
 
