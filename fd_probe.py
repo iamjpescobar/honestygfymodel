@@ -76,6 +76,26 @@ def summarize_markets(js, sample=4):
     return {"n_markets": len(mk), "names": names.most_common(40), "samples": samples}
 
 
+def summarize_ladders(js, sample=6):
+    """Player-ladder markets ("20+ Points", "4+ Assists") on a page: their
+    full field names and every runner (player name, price) for a few —
+    what a parser needs to map FanDuel's lines onto ours."""
+    mk = ((js or {}).get("attachments") or {}).get("markets") or {}
+    lad = [m for m in mk.values() if "+" in str(m.get("marketName") or "")]
+    out = {"n": len(lad), "samples": []}
+    for m in lad[:sample]:
+        out["samples"].append({k: m.get(k) for k in ("marketId", "marketName", "marketType", "eventId",
+                                                      "marketStatus", "inPlay", "bettingType")}
+                              | {"runners": [{"runnerName": r.get("runnerName"),
+                                              "selectionId": r.get("selectionId"),
+                                              "handicap": r.get("handicap"),
+                                              "american": _odds(r),
+                                              "result": r.get("result"),
+                                              "runnerStatus": r.get("runnerStatus")}
+                                             for r in (m.get("runners") or [])[:30]]})
+    return out
+
+
 def probe(get=_get):
     out = {"at": datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M"),
            "leagues": {}}
@@ -94,7 +114,15 @@ def probe(get=_get):
             res["events"] = [{"eventId": k, "name": v.get("name"), "openDate": v.get("openDate")}
                              for k, v in list(evs.items())[:12]]
             res["league_page_markets"] = summarize_markets(js, sample=2)
-            eid = next(iter(evs))
+            # 12-28: the first run opened "NBA Futures" (no player tabs) while the
+            # league page itself carried 255 markets with player ladders ("10+
+            # Points", "4+ Assists") — sample those, and open a real game.
+            res["league_page_ladders"] = summarize_ladders(js)
+            games = [k for k, v in evs.items() if " @ " in str(v.get("name") or "")]
+            if not games:
+                break
+            eid = games[0]
+            res["event_opened"] = {"eventId": eid, "name": evs[eid].get("name")}
             res["event_tabs"] = {}
             for tab in TABS:
                 url = f"{host}/api/event-page?_ak={AK}&eventId={eid}" + (f"&tab={tab}" if tab else "")

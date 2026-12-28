@@ -154,6 +154,23 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — FanDuel answers GitHub's runners (200, events listed, nba/nhl/nfl); the probe now skips Futures/Specials and samples the league page's player ladders. Parlay log fine — a late nightly, not a bug. 2026-12-28
+
+- First probe (12-28 12:21): sbapi.ny league pages 200 with events; every event tab 0 markets
+  because events[0] was "NBA Futures". The NBA league page itself had 255 markets incl. player
+  ladders ("10+ Points", "2+ Threes", "4+ Assists", "6+ Rebounds") x 4 games. fd_probe now opens
+  the first event whose name has " @ " and writes league_page_ladders (6 markets, every runner:
+  runnerName, selectionId, handicap, american). NEXT: read data/fd_probe/latest.json, map
+  runnerName -> our pid (by name + team), build engines/fd_props in book_props' board shape.
+- Parlay: 12-27 tickets weren't graded at the 11:51 run and no 12-28 ticket was built — the
+  "6 AM" nightly ran 12:21 PM ET (GitHub cron delay), so the pick job still had 12-27's slate
+  and partial grades. Waiting is the designed behaviour; replayed locally both leagues grade.
+  12-27: NBA 14 and 5 lost, NHL 14 and 5 lost.
+- parlay_day_log's [verify] record line now counts its own league only (was all leagues).
+- tests/test_nfl_grade.py (control: first event opened again -> red).
+
+---
+
 ## PICK UP HERE — NFL projections graded nightly + "Safe alt lines" on NFL Projections (cushions for 75/80/85% from the record, worth-it price beside them); FanDuel probe rides the nightly (Izzy bets FanDuel only). 2026-12-27 (2)
 
 - MEASURED (data/nfl/projections, last projection before each game, vs this season's game logs
@@ -476,34 +493,6 @@ shuffled last season earns nothing.
 - engines/nfl_cards.chip_games: "Wk N Team", L3 / L5 / Season / H2H; markets not in the log
   open nothing.
 - tests/test_chip_games.py (controls: panel oldest-first -> red; ">=" on the line -> red).
-
----
-
-## PICK UP HERE — Visual plan finished: Bet Finder verdict cards, a "Tonight's slate" hero on Home (NBA / NHL / NFL), plus three fixes from Izzy's live screenshots (NHL season chip read 7500%, "O2.5" read as "02.5", NFL "Active" tagged yellow) and actions/cache v5. 2026-12-12
-
-- FIX engines/nhl_cards: the nightly ships season rates in PERCENT (nhl_precompute._rate,
-  75.0 = 75%); the chip divided by nothing -> "7500%". Now /100. The test fixture had used
-  0.55 (a share), which is how it slipped — fixture now 55.0, plus a check that the precompute
-  really ships percent. Market labels "Shots on goal over 2.5" (an O in the mono font read 0).
-- FIX engines/nba_cards: QUIET_STATUS (active / healthy / available / probable) is not a flag.
-- engines/verdict_cards.py (pure): every typed price on Bet Finder as a card — the call (SKIP
-  for no value), your price / worth it at / edge, and a bar of our chance against what your
-  price needs, tinted in the call's colour only when our chance clears it (a CHECK never wears a
-  bet colour). Footer: Def vs pos, book, our model, stake, DK-fair / anchored basis; the guard
-  note. Players AND game lines; "Full numbers table" expander keeps every column. Adds no number.
-- engines/slate_home.py (pure) + Home._render_slate (first on Home): every NBA / NHL game
-  tonight and the NFL week as tiles — logos, time (LIVE + clock in progress), split win-chance
-  bar, projected score + total, market's chance when a moneyline is posted. NO pick / lean /
-  edge colour: these game models have not beaten the market (no false STRONG). Disk only
-  (slate_guard / nfl_week; rule 5). Jump links to NBA Props / NHL Model / NFL Projections. The
-  MLB best-games card stays quiet when MLB has no slate and the slate hero drew games.
-- Tests: test_verdict_cards (controls: bar always "ahead"; SKIP shown as a dash),
-  test_slate_home (controls: finals kept; missing chance shown as 50%), test_nhl_cards /
-  test_nfl_cards additions (controls: no /100; empty QUIET_STATUS). test_best_games: the hero
-  may be the slate or MLB's (both forward-looking), still above last night (control: last night
-  moved first -> red). test_live_injuries exempts Home (team numbers only; no network on Home).
-- .github/workflows/nightly-data.yml: actions/cache@v4 -> v5 (Node 24; same inputs).
-- The visual plan (cards on NBA / NHL / NFL / Bet Finder, compact tops, slate home) is DONE.
 
 ---
 

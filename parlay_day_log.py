@@ -107,7 +107,8 @@ def main(now_dt=None):
                 payload = None
             bd, as_of = bp.load_board(lg, [ROOT / "data"], today)
             msg = log_today(log, lg, today, now, payload, bd)
-            r14, r5 = pdy.record(log, "14"), pdy.record(log, "5")
+            mine = {d: {lg: v[lg]} for d, v in log.items() if lg in (v or {})}
+            r14, r5 = pdy.record(mine, "14"), pdy.record(mine, "5")
             print(f"  [verify] PARLAY {lg}: graded {g} day(s); today {msg} (DK prices as of "
                   f"{as_of}); record 14-leg {r14['won']}-{r14['lost']} {r14['units']:+.2f}u, "
                   f"5-leg {r5['won']}-{r5['lost']} {r5['units']:+.2f}u")

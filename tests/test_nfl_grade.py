@@ -18,6 +18,7 @@ Negative controls, confirmed red by exit code when written (rule 4):
     falls back to the 12-27 measurement" fails
   - a failed FanDuel request raising -> "the probe survives every failure"
     fails
+  - (12-28) the first event opened again -> "futures are skipped: ..." fails
 """
 import json
 import sys
@@ -109,8 +110,11 @@ calls = []
 def good_get(url):
     calls.append(url)
     if "content-managed-page" in url:
-        return {"status": 200}, json.dumps({"attachments": {"events": {"123": {"name": "A @ B"}},
-                                                             "markets": {}}}).encode()
+        return {"status": 200}, json.dumps({"attachments": {
+            "events": {"9": {"name": "NBA Futures"}, "123": {"name": "A @ B"}},
+            "markets": {"m9": {"marketName": "20+ Points", "eventId": 123, "runners": [
+                {"runnerName": "Player A", "winRunnerOdds": {"americanDisplayOdds":
+                                                             {"americanOdds": -150}}}]}}}}).encode()
     return {"status": 200}, json.dumps({"attachments": {"markets": {"m1": {
         "marketName": "Player A - Points", "marketType": "PLAYER_A_TOTAL_POINTS",
         "runners": [{"runnerName": "Over", "handicap": 20.5,
@@ -124,6 +128,12 @@ tab = s_good["leagues"]["nba"]["event_tabs"]["player-points"]
 check("the probe survives every failure",
       all(r["tries"][0]["status"] == 403 for r in s_bad["leagues"].values())
       and len(fp.verdict(s_bad)) == 3)
+check("futures are skipped: the probe opens a real game and samples the player ladders",
+      s_good["leagues"]["nba"]["event_opened"]["eventId"] == "123"
+      and all("eventId=9&" not in u for u in calls)
+      and s_good["leagues"]["nba"]["league_page_ladders"]["samples"][0]["runners"][0]
+      == {"runnerName": "Player A", "selectionId": None, "handicap": None, "american": -150,
+          "result": None, "runnerStatus": None})
 check("a readable feed is summarized: market names and sample prices, not whole pages",
       tab["n_markets"] == 1 and tab["samples"][0]["runners"][0]["american"] == -115
       and len(json.dumps(s_good)) < 60000)
