@@ -154,6 +154,28 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Parlay of the Day: a +2000 ticket (16 legs max, Izzy 12-28) replaces the 14-leg; NFL added (his markets at the 80% safe line, one leg per team, "check FanDuel" — DK's saved NFL ladders have no prices); page under NFL too. 2026-12-28 (2)
+
+- MEASURED: 16 legs at -500 = +1749, at -700 = +747, so +2000 needs lighter legs. DK overs
+  -200..-449 (same snapshots, one per player-game-stat-line): NBA 5,754 legs 70.5% vs 74.4%
+  (-5.2%; tpm +0.6% kept at 0, pa -1.7, ast -2.4, pts -4.9, pr -5.2, pra -7.1, ra -7.4, reb
+  -9.6); NHL sog -1.3%, pts -7.8% (saves 62 legs: out) -> parlay_day.LIGHT_COST.
+- pick_target: legs by log(price) / -log(1+cost) (cost floored at MIN_COST 1%) until +2000,
+  never past MAX_LEGS 16. On DK boards ~8 legs near -200 (2+ threes, 1+ shots). Replay 12-15..
+  12-27 (in-sample): NBA 0-12, legs 68/99; NHL 0-10, legs 53/81 — ~1-in-25 tickets; build sets
+  only the long-run cost. "5" keeps -500..-800 nearest -500 (FIVE_LONG); "14" stays in the log.
+- NFL: nfl_candidates (projection_rows -> pid by name+team; DK rung <= the 80% safe line with
+  cost min(0, p x dec - 1) from graded_props, or, with no priced rung, the safe line at -400
+  priced=False). Every DK NFL ladder saved so far has no_price=True -> all NFL legs unpriced
+  until FanDuel. Order: biggest projection per market, markets in turn; NFL_PER_TEAM 1.
+  parlay_day_log grades NFL off tonight's NFL slate logs by leg["week"] (_nfl_graded).
+- Page: NBA/NHL/NFL control (NFL today = ET date: slate_guard has no NFL vocabulary),
+  SIZE_NAMES, unpriced legs say "check FanDuel (worth -400)", "price says" label.
+- tests/test_parlay_day.py (controls: no 16 cap; cost out of the ranking; no NFL team cap; an
+  unpriced NFL leg marked priced — each red).
+
+---
+
 ## PICK UP HERE — FanDuel answers GitHub's runners (200, events listed, nba/nhl/nfl); the probe now skips Futures/Specials and samples the league page's player ladders. Parlay log fine — a late nightly, not a bug. 2026-12-28
 
 - First probe (12-28 12:21): sbapi.ny league pages 200 with events; every event tab 0 markets
@@ -475,24 +497,6 @@ shuffled last season earns nothing.
   same page, not Home.
 - Not remembered past the hour: the stat / side / game boxes (they reset to defaults on a new
   session). If that bites, the same URL mechanism can carry them.
-
----
-
-## PICK UP HERE — Tap a chip to see its games: on every NBA / NHL / NFL card the H2H / L5 / L10 / L20 / Season chips open into the games behind them (date or week, opponent, his number as a bar against the line, ✓ / ✗). NHL nightly now keeps each skater's WHOLE season log. 2026-12-12 (2)
-
-- engines/nba_cards: window_games (the same games chips() counts, newest first), games_html
-  (panel; "cleared" is strictly past the line, as in hit_rate), card_data["chip_games"]; html()
-  draws a chip with games as a native <details>/<summary> (no page reload, no JS). An opened chip
-  moves below the row at full width (CSS order:99 — the row stays intact; Safari-safe, no
-  display:contents). A chip with no games stays a plain chip.
-- engines/nhl_cards.chip_games: H2H / L5 / L10 from the log; Season only when the log holds the
-  whole season (older 10-game logs: the season chip stays the rate, not tappable).
-- nhl_precompute: skater "log" = the whole regular season (was the last 10) — so the NHL H2H
-  chip now counts every game vs tonight's opponent, not just ones in his last 10. NHL Shots'
-  "Last 10 games" table takes log[-10:]. Takes effect after the next nightly.
-- engines/nfl_cards.chip_games: "Wk N Team", L3 / L5 / Season / H2H; markets not in the log
-  open nothing.
-- tests/test_chip_games.py (controls: panel oldest-first -> red; ">=" on the line -> red).
 
 ---
 

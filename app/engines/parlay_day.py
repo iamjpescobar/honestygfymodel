@@ -24,25 +24,72 @@ per player-game-stat-line, against the box score):
 At ~-4% a leg a 14-leg ticket returns about 0.96^14 = 56c on the dollar
 over time; the picker can only make that less bad. The record decides.
 
+12-28 (Izzy: "at least +2000, 16 legs max", and NFL in it):
+  - 16 legs at -500 pay +1749 and DK's usual -700 legs +747, so the +2000
+    ticket opens the window to -200..-800. Light DK legs (-200..-449,
+    measured the same way) cost about the same: NBA -5.2% overall,
+    threes +0.6% (kept at 0), P+A -1.7%, assists -2.4%; NHL shots -1.3%.
+  - pick_target adds legs by price bought per unit of cost until +2000,
+    never past 16. On DK's boards that comes out at ~8 legs near -200
+    (2+ threes / 1+ shots). Replayed 12-15..12-27 (in-sample costs): NBA
+    0-12, legs 68/99; NHL 0-10, legs 53/81 — a +2000 ticket wins ~1 in
+    25, so that says little; the build only sets the long-run cost
+    (~8% for that ticket vs ~45% for 16 legs at -700).
+  - the 5-leg comparison keeps -500..-800; the 12-27 "14" ticket stays in
+    the log and the record as it was.
+  - NFL: Izzy's markets at the 80% safe line (engines/nfl_grade), one leg
+    per team. DK's saved NFL ladders carry NO prices in this feed, so a
+    leg without a DK rung is the safe line at -400, priced=False ("check
+    FanDuel"). Not ranked by an edge: starters first, markets in turn.
+
 Not here yet, said on the page: alt spreads and the NHL +2.5 puck line
-(no saved DK prices), NFL props (DK saved since 12-26, nothing graded).
+(no saved prices), FanDuel prices (fd_probe), NHL saves (62 legs).
 """
+import math
+
 from engines import book_props as bp
 
 # Measured cost per leg (ROI at DK's price, -450..-800, 12-13..12-26).
 # A stat not listed is never picked: unmeasured is not cheap.
-LEG_COST = {
+LEG_COST = {          # DK overs priced -450..-800 ("heavy")
     "nba": {"ast": -0.004, "ra": -0.008, "reb": -0.031, "pts": -0.053,
             "pr": -0.061, "pa": -0.062, "tpm": -0.063, "pra": -0.078},
     "nhl": {"sog": -0.029},
 }
+# 12-28: DK overs priced -200..-449 ("light"), same snapshots, one per
+# player-game-stat-line: NBA 5,754 legs hit 70.5% vs 74.4% (-5.2%); NHL
+# 799, 71.3% vs 73.2% (-2.6%). Threes measured +0.6% — kept at 0, never
+# an edge (no false STRONG). NHL saves (62 legs) too few: left out.
+LIGHT_COST = {
+    "nba": {"tpm": 0.0, "pa": -0.017, "ast": -0.024, "pts": -0.049, "pr": -0.052,
+            "pra": -0.071, "ra": -0.074, "reb": -0.096},
+    "nhl": {"sog": -0.013, "pts": -0.078},
+}
 STAT_LABEL = {"ast": "Assists", "ra": "Reb + Ast", "reb": "Rebounds", "pts": "Points",
               "pr": "Pts + Reb", "pa": "Pts + Ast", "tpm": "3-Pointers",
-              "pra": "Pts + Reb + Ast", "sog": "Shots on goal"}
-PRICE_SHORT, PRICE_LONG = -800, -500     # Izzy: "a low of -500"
-SIZES = (14, 5)
+              "pra": "Pts + Reb + Ast", "sog": "Shots on goal",
+              "pass_yds": "Passing yards", "rush_yds": "Rushing yards", "rec": "Receptions",
+              "rec_yds": "Receiving yards", "scrim_yds": "Rush + rec yards"}
+# 12-28, Izzy: "at least +2000, 16 legs max". 16 legs at -500 pay only
+# +1749 and DK's usual -700 legs +747, so the window opens to -200; the
+# 5-leg comparison keeps his original -500..-800.
+PRICE_SHORT, PRICE_LONG = -800, -200
+HEAVY_FROM = -450
+FIVE_LONG = -500
+TARGET_AMERICAN = 2000
+MAX_LEGS = 16
+SIZES = ("2000", "5")
 MAX_PER_GAME = 3                          # legs from one game move together
+MIN_COST = 0.01                           # a leg is never treated as cheaper than -1%
 _OK_STATUS = {"", "active", "probable"}
+# NFL (12-28): Izzy's markets; the line must sit at or under the 80% safe
+# line (engines/nfl_grade). DK's NFL ladders only started being saved the
+# week of 12-28, so an NFL leg's cost is OUR graded record's chance at that
+# line against DK's price — not yet measured against outcomes at DK.
+NFL_STATS = {"pass_yds": "Passing yards", "rush_yds": "Rushing yards", "rec": "Receptions",
+             "rec_yds": "Receiving yards", "scrim_yds": "Rush + rec yards"}
+NFL_SAFE = 0.80
+NFL_PER_TEAM = 1                          # "one leg per passing game"
 
 
 def _dec(a):
@@ -55,13 +102,27 @@ def _american(dec):
     return round((dec - 1) * 100) if dec >= 2 else round(-100 / (dec - 1))
 
 
+def leg_cost(league, stat, price):
+    """Measured cost of a DK over at this price, or None (unmeasured)."""
+    band = LEG_COST if price <= HEAVY_FROM else LIGHT_COST
+    return (band.get(league) or {}).get(stat)
+
+
+def _rungs(bk):
+    rungs = dict(bk.get("ladder") or {})
+    if bk.get("line") is not None and bk.get("over") is not None:
+        rungs[float(bk["line"])] = bk["over"]
+    return [(float(ln), int(pr)) for ln, pr in rungs.items()
+            if pr is not None and PRICE_SHORT <= pr <= PRICE_LONG]
+
+
 def candidates(league, games, bd):
-    """Every leg the ticket may use: a player on tonight's slate, not
-    hurt, with our projection for the stat (so the leg is graded), and a
-    DK over priced PRICE_SHORT..PRICE_LONG. One rung per player-stat:
-    the one nearest -500 (Izzy's price), heavier only when that's all
-    DK posts. Started or finished games are skipped."""
-    costs = LEG_COST.get(league) or {}
+    """Every leg the tickets may use (NBA / NHL): a player on tonight's
+    slate, not hurt, with our projection for the stat (so the leg is
+    graded), and EVERY DK over rung priced PRICE_SHORT..PRICE_LONG whose
+    stat x price band has a measured cost. Started or finished games are
+    skipped."""
+    stats = set(LEG_COST.get(league) or {}) | set(LIGHT_COST.get(league) or {})
     out = []
     for g in games or []:
         if (g.get("status") or "").lower() in ("in progress", "final"):
@@ -73,43 +134,144 @@ def candidates(league, games, bd):
                 if str(p.get("status") or "").strip().lower() not in _OK_STATUS:
                     continue
                 pid, mu = str(p.get("pid") or ""), p.get("mu") or {}
-                for st, cost in costs.items():
+                for st in stats:
                     if mu.get(st) is None:
                         continue
                     bk = bp.lookup(bd, league, pid, st)
                     if not bk:
                         continue
-                    rungs = dict(bk.get("ladder") or {})
-                    if bk.get("line") is not None and bk.get("over") is not None:
-                        rungs[float(bk["line"])] = bk["over"]
-                    ok = [(float(ln), pr) for ln, pr in rungs.items()
-                          if pr is not None and PRICE_SHORT <= pr <= PRICE_LONG]
-                    if not ok:
-                        continue
-                    ln, pr = max(ok, key=lambda x: x[1])      # nearest -500
-                    out.append({"league": league, "eid": eid, "game": game,
-                                "start": g.get("start_et") or "",
-                                "pid": pid, "name": p.get("name") or pid,
-                                "team": p.get("abbr") or g.get(f"{side}_abbr") or "",
-                                "stat": st, "line": ln, "price": int(pr), "cost": cost})
+                    for ln, pr in _rungs(bk):
+                        cost = leg_cost(league, st, pr)
+                        if cost is None:
+                            continue
+                        out.append({"league": league, "eid": eid, "game": game,
+                                    "start": g.get("start_et") or "",
+                                    "pid": pid, "name": p.get("name") or pid,
+                                    "team": p.get("abbr") or g.get(f"{side}_abbr") or "",
+                                    "stat": st, "line": ln, "price": pr, "cost": cost})
     return out
 
 
-def pick(cands, n, max_per_game=MAX_PER_GAME):
-    """The n cheapest legs: by measured stat cost, then the heavier price
-    (cheaper a leg, measured), one leg per player, at most max_per_game
-    from one game. When the cheap stats run out it goes on to costlier
-    MEASURED ones; an unmeasured stat is never used, and the ticket is
-    shorter than n when the slate runs out."""
-    out, players, per_game = [], set(), {}
-    for c in sorted(cands, key=lambda c: (-c["cost"], c["price"], c["name"], c["stat"])):
+def nfl_candidates(games, league, bd, graded_rows, cushions=None):
+    """NFL legs: each player's DK over rungs (-200..-800) at or under his
+    80% safe line. Cost = our graded record's chance at that line x DK's
+    price - 1, never above 0. One entry per rung."""
+    from engines import nfl_grade as ng
+    from engines.nfl_projection import projection_rows
+    pid_of, eid_of, game_of, week_of = {}, {}, {}, {}
+    for g in games or []:
+        if (g.get("status") or "").lower() in ("in progress", "final"):
+            continue
+        eid = str(g.get("event_id") or "")
+        for side in ("away", "home"):
+            ab = g.get(f"{side}_abbr") or ""
+            eid_of[ab] = eid
+            game_of[ab] = f'{g.get("away_abbr") or ""} @ {g.get("home_abbr") or ""}'
+            week_of[ab] = g.get("week") or (league or {}).get("_week")
+            for p in g.get(f"{side}_players") or []:
+                pid_of[(p.get("name"), ab)] = str(p.get("pid") or "")
+    spread = {}
+    for r in graded_rows or []:
+        spread.setdefault(r[0], []).append(r[4] - r[5])
+    for v in spread.values():
+        v.sort()
+    out = []
+    for st, mk in NFL_STATS.items():
+        d = spread.get(mk) or []
+        cush = ng.need(cushions or {}, mk, NFL_SAFE)[0]
+        if len(d) < ng.MIN_N or cush is None:
+            continue
+        for r in projection_rows(games, league, mk):
+            if r.get("_final") or r.get("Proj") is None:
+                continue
+            if str(r.get("Status") or "").strip().lower() not in _OK_STATUS:
+                continue
+            team, proj = r.get("Team"), float(r["Proj"])
+            pid = pid_of.get((r.get("Player"), team))
+            safe = ng.alt_line(proj, cush)
+            if not pid or team not in eid_of or safe is None:
+                continue
+            base = {"league": "nfl", "eid": eid_of[team], "game": game_of[team], "start": "",
+                    "pid": pid, "name": r.get("Player") or pid, "team": team,
+                    "week": week_of.get(team), "stat": st, "proj": round(proj, 1)}
+            bk = bp.lookup(bd, "nfl", pid, st)
+            rungs = [(ln, pr) for ln, pr in (_rungs(bk) if bk else []) if ln <= safe]
+            for ln, pr in rungs:
+                gap = proj - ln
+                p_hit = sum(1 for x in d if x < gap) / len(d)
+                out.append(dict(base, line=ln, price=pr, p=round(p_hit, 3), priced=True,
+                                cost=round(min(0.0, p_hit * _dec(pr) - 1), 4)))
+            if not rungs:
+                # 12-28: DK lists its NFL ladders with NO prices in this feed —
+                # the leg is the 80% safe line at what it's worth (-400),
+                # marked unpriced: Izzy checks FanDuel's price.
+                out.append(dict(base, line=safe, price=fair_80(), p=NFL_SAFE, priced=False,
+                                cost=-MIN_COST))
+    # Not ranked by an edge (none is measured for NFL): starters first —
+    # the biggest projection in each market, the markets taken in turn.
+    for st in NFL_STATS:
+        mine = sorted((c for c in out if c["stat"] == st), key=lambda c: -c["proj"])
+        for i, c in enumerate(mine):
+            c["order"] = i * len(NFL_STATS) + list(NFL_STATS).index(st)
+    return out
+
+
+def fair_80():
+    from engines import nfl_grade as ng
+    return ng.fair_american(NFL_SAFE)
+
+
+def _caps_ok(c, players, per_game, per_team):
+    if c["pid"] in players or per_game.get(c["eid"], 0) >= MAX_PER_GAME:
+        return False
+    return not (c["league"] == "nfl" and per_team.get(c["team"], 0) >= NFL_PER_TEAM)
+
+
+def _take(c, out, players, per_game, per_team):
+    out.append(c)
+    players.add(c["pid"])
+    per_game[c["eid"]] = per_game.get(c["eid"], 0) + 1
+    per_team[c["team"]] = per_team.get(c["team"], 0) + 1
+
+
+def pick(cands, n):
+    """The n cheapest legs (the 5-leg comparison): Izzy's original -500..-800
+    only, one rung per player-stat (nearest -500), by measured cost, then
+    the heavier price; one leg per player, MAX_PER_GAME a game."""
+    best = {}
+    for c in cands:
+        if c["price"] > FIVE_LONG:
+            continue
+        k = (c["pid"], c["stat"])
+        if k not in best or c["price"] > best[k]["price"]:
+            best[k] = c
+    out, players, per_game, per_team = [], set(), {}, {}
+    for c in sorted(best.values(), key=lambda c: (-c["cost"], c["price"], c["name"], c["stat"])):
         if len(out) >= n:
             break
-        if c["pid"] in players or per_game.get(c["eid"], 0) >= max_per_game:
-            continue
-        out.append(c)
-        players.add(c["pid"])
-        per_game[c["eid"]] = per_game.get(c["eid"], 0) + 1
+        if _caps_ok(c, players, per_game, per_team):
+            _take(c, out, players, per_game, per_team)
+    return out
+
+
+def pick_target(cands, target=TARGET_AMERICAN, max_legs=MAX_LEGS):
+    """The cheapest ticket that pays at least +target in max_legs or fewer.
+    Each leg is ranked by payout per unit of measured cost
+    (log price / -log(1 + cost), cost floored at MIN_COST), so it adds the
+    legs that buy the most price for the least long-run loss, until the
+    ticket reaches +target. If 16 legs can't get there, it returns what it
+    has and ticket() shows the price — never a 17th leg."""
+    goal = math.log(1 + target / 100)
+    def ratio(c):
+        return math.log(_dec(c["price"])) / -math.log(1 + min(c["cost"], -MIN_COST))
+    out, players, per_game, per_team, got = [], set(), {}, {}, 0.0
+    for c in sorted(cands, key=lambda c: (-ratio(c), c.get("order", 0), c["name"], c["stat"],
+                                          c["line"])):
+        if got >= goal - 1e-9 or len(out) >= max_legs:
+            break
+        if _caps_ok(c, players, per_game, per_team):
+            _take(c, out, players, per_game, per_team)
+            got += math.log(_dec(c["price"]))
     return out
 
 
@@ -129,10 +291,20 @@ def ticket(legs):
             "dk": round(dk, 4), "est": round(est, 4), "ret": round(est * dec, 3)}
 
 
-def build(league, games, bd):
-    """{"14": legs, "5": legs} — the same ranking, two sizes."""
-    c = candidates(league, games, bd)
-    return {str(n): pick(c, n) for n in SIZES}
+def build(league, games, bd, nfl=None):
+    """{"2000": the +2000 ticket, "5": the 5-leg comparison}. For NFL pass
+    nfl={"league": payload league, "graded": rows, "cushions": table}."""
+    if league == "nfl":
+        n = nfl or {}
+        c = nfl_candidates(games, n.get("league"), bd, n.get("graded"), n.get("cushions"))
+        five, players, per_game, per_team = [], set(), {}, {}
+        for x in sorted(c, key=lambda c: (c.get("order", 0), c["name"])):
+            if len(five) < 5 and _caps_ok(x, players, per_game, per_team):
+                _take(x, five, players, per_game, per_team)
+        return {"2000": pick_target(c), "5": five}
+    else:
+        c = candidates(league, games, bd)
+    return {"2000": pick_target(c), "5": pick(c, 5)}
 
 
 def grade(legs, actual):

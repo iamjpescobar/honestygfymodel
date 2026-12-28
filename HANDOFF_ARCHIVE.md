@@ -10,6 +10,25 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Tap a chip to see its games: on every NBA / NHL / NFL card the H2H / L5 / L10 / L20 / Season chips open into the games behind them (date or week, opponent, his number as a bar against the line, ✓ / ✗). NHL nightly now keeps each skater's WHOLE season log. 2026-12-12 (2)
+
+- engines/nba_cards: window_games (the same games chips() counts, newest first), games_html
+  (panel; "cleared" is strictly past the line, as in hit_rate), card_data["chip_games"]; html()
+  draws a chip with games as a native <details>/<summary> (no page reload, no JS). An opened chip
+  moves below the row at full width (CSS order:99 — the row stays intact; Safari-safe, no
+  display:contents). A chip with no games stays a plain chip.
+- engines/nhl_cards.chip_games: H2H / L5 / L10 from the log; Season only when the log holds the
+  whole season (older 10-game logs: the season chip stays the rate, not tappable).
+- nhl_precompute: skater "log" = the whole regular season (was the last 10) — so the NHL H2H
+  chip now counts every game vs tonight's opponent, not just ones in his last 10. NHL Shots'
+  "Last 10 games" table takes log[-10:]. Takes effect after the next nightly.
+- engines/nfl_cards.chip_games: "Wk N Team", L3 / L5 / Season / H2H; markets not in the log
+  open nothing.
+- tests/test_chip_games.py (controls: panel oldest-first -> red; ">=" on the line -> red).
+
+---
+
+
 ## PICK UP HERE — Visual plan finished: Bet Finder verdict cards, a "Tonight's slate" hero on Home (NBA / NHL / NFL), plus three fixes from Izzy's live screenshots (NHL season chip read 7500%, "O2.5" read as "02.5", NFL "Active" tagged yellow) and actions/cache v5. 2026-12-12
 
 - FIX engines/nhl_cards: the nightly ships season rates in PERCENT (nhl_precompute._rate,

@@ -381,6 +381,7 @@ SPORT_SUBPAGES = {
         # defense bleeds by position.
         ("TD Edge", "views/NFL_TD_Edge.py"),
         ("Defenses to Target", "views/NFL_Defenses_To_Target.py"),
+        ("Parlay of the Day", "views/Parlay_Of_The_Day.py"),
         ("Bet Finder", "views/Bet_Finder.py"),
         ("Bet Log", "views/Bet_Log.py"),
         ("Site vs DraftKings", "views/Site_vs_Book.py"),

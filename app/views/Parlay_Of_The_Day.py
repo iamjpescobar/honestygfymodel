@@ -17,7 +17,7 @@ from engines import model_math as mm
 from engines.live_sync import sync_latest_button
 
 page_header("Parlay of the Day", "Heavy legs, the cheapest stats first — and its real record",
-            eyebrow="NBA · NHL", align="left")
+            eyebrow="NBA · NHL · NFL", align="left")
 sync_latest_button(key="sync_parlay_of_the_day", include_data_package=True)
 
 
@@ -37,27 +37,39 @@ def _log():
 
 
 how_to_read([
-    ("The legs", "Every leg is an over DraftKings prices between -500 and -800, one per "
-                 "player, at most 3 from one game. Shown as DK shows them: 5+ means over 4.5."),
-    ("How they're picked", "By the stat that has cost the least at these prices on DK's own "
-                           "saved lines (assists and R+A first, anything with points last). Our "
-                           "projection gets no say: on these legs it didn't pick winners."),
-    ("DK says / Honest chance", "DK says is the chance the ticket's price implies. Honest "
-                                "chance takes off each leg's measured cost: it's lower on "
-                                "purpose."),
-    ("Back per $1", "What the ticket returns per $1 over time at the honest chance. Under $1 "
-                    "means it loses over time; the record below says whether that's right."),
+    ("The +2000 ticket", "At least +2000, never more than 16 legs: legs are added by how much "
+                         "price each buys for the least measured cost, until the ticket pays "
+                         "+2000. On DK's prices that is usually about 8 legs near -200 (2+ "
+                         "threes, 1+ shots) — the legs that have cost the least."),
+    ("The 5-leg ticket", "The comparison: the 5 cheapest legs priced -500 to -800 (your "
+                         "original style). The record shows which does better."),
+    ("NFL", "Your markets (passing, rushing, receptions, receiving, RB rush + rec), each at "
+            "the 80% safe line, one leg per team. DraftKings' saved NFL ladders have no "
+            "prices yet, so those legs say Check FanDuel and are priced at what they're "
+            "worth (-400): take a leg only at -400 or better."),
+    ("Price says / Honest chance", "Price says is the chance the ticket's price implies; "
+                                   "honest chance is after each leg's measured cost. A +2000 "
+                                   "ticket wins about 1 night in 25 however it's built — the build only "
+                                   "decides how much it costs you over time."),
     ("When it's picked", "Rebuilt at each run of the day's pick job until the first game "
                          "starts, then frozen — that frozen ticket is what gets graded."),
 ])
 
 _q = str(st.query_params.get("sport") or "").upper()
-lg = st.segmented_control("League", ["NBA", "NHL"], default="NHL" if _q == "NHL" else "NBA",
+lg = st.segmented_control("League", ["NBA", "NHL", "NFL"],
+                          default=_q if _q in ("NHL", "NFL") else "NBA",
                           key="pod_league", width="content") or "NBA"
 lgk = lg.lower()
 log = _log()
-today = sg.today_for(lgk)
+# NFL has no slate_guard vocabulary; its ticket day is the ET date (the
+# pick job logs on ET too)
+today = (sg.today_for(lgk) if lgk != "nfl" else
+         __import__("datetime").datetime.now(__import__("zoneinfo").ZoneInfo(
+             "America/New_York")).strftime("%Y-%m-%d"))
 entry = (log.get(today) or {}).get(lgk)
+
+
+SIZE_NAMES = {"2000": "+2000 ticket", "5": "5-leg ticket", "14": "14-leg ticket (12-27 only)"}
 
 
 def _legs_df(legs, graded=None):
@@ -67,8 +79,10 @@ def _legs_df(legs, graded=None):
         g = res.get((x["pid"], x["stat"])) or {}
         row = {"Player": x["name"], "Team": x["team"], "Game": x["game"],
                "Bet": f'{int(float(x["line"]) + 0.5)}+ {pdy.STAT_LABEL.get(x["stat"], x["stat"])}',
-               "DK price": mm.fmt_american(x["price"]),
-               "Stat's cost": f'{100 * x["cost"]:+.1f}%'}
+               "DK price": (mm.fmt_american(x["price"]) if x.get("priced", True)
+                            else f'check FanDuel (worth {mm.fmt_american(x["price"])})'),
+               "Stat's cost": (f'{100 * x["cost"]:+.1f}%' if x.get("priced", True)
+                               else "not measured")}
         if graded is not None:
             row["Result"] = {"hit": f'✓ {g.get("actual"):g}' if g.get("actual") is not None else "✓",
                              "miss": f'✗ {g.get("actual"):g}' if g.get("actual") is not None else "✗",
@@ -81,7 +95,11 @@ def _ticket_line(legs):
     t = pdy.ticket(legs)
     if not t["n"]:
         return ""
-    return (f'<b>{t["n"]} legs at {mm.fmt_american(t["american"])}</b> · DK says '
+    unpriced = sum(1 for x in legs if not x.get("priced", True))
+    lead = (f'<b>{t["n"]} legs at {mm.fmt_american(t["american"])}</b>'
+            + (f' if FanDuel pays the worth-it price on {unpriced} unpriced leg'
+               f'{"s" if unpriced > 1 else ""}' if unpriced else ""))
+    return (f'{lead} · price says '
             f'{100 * t["dk"]:.1f}% · honest chance <b>{100 * t["est"]:.1f}%</b> · back per \\$1 '
             f'over time <b style="color:{COLOR["error"] if t["ret"] < 1 else COLOR["stat_high"]};">'
             f'\\${t["ret"]:.2f}</b>')
@@ -99,11 +117,14 @@ with card("pod_today"):
                    f'at the first game ({(entry.get("first_start") or "")[11:16]} ET). Check each '
                    'price in the DK app and the injury news before you bet: prices and '
                    'statuses move after this was built.')
-        for size in ("14", "5"):
+        for size in [k for k in SIZE_NAMES if k in (entry.get("tickets") or {})]:
             legs = (entry.get("tickets") or {}).get(size) or []
-            st.markdown(f"**{size}-leg ticket**" + (
-                f" — only {len(legs)} legs qualified tonight (-500 to -800, one per player, "
-                "3 per game)" if 0 < len(legs) < int(size) else ""))
+            short = ""
+            if size == "2000" and legs and (pdy.ticket(legs)["american"] or 0) < 2000:
+                short = " — the slate didn't have enough legs to reach +2000 in 16"
+            elif size != "2000" and 0 < len(legs) < int(size):
+                short = f" — only {len(legs)} legs qualified tonight"
+            st.markdown(f"**{SIZE_NAMES[size]}**" + short)
             if not legs:
                 st.caption("No legs qualified.")
                 continue
@@ -115,12 +136,13 @@ with card("pod_record"):
     st.markdown(f'<div class="pf-card-title" style="color:{COLOR["gold"]};">The record · '
                 f'{lg}</div>', unsafe_allow_html=True)
     lg_log = {d: {lgk: v[lgk]} for d, v in log.items() if lgk in (v or {})}
-    for size in ("14", "5"):
+    for size in SIZE_NAMES:
         r = pdy.record(lg_log, size)
         if not r["n"]:
-            st.markdown(f"**{size}-leg:** no graded tickets yet.")
+            if size != "14":
+                st.markdown(f"**{SIZE_NAMES[size]}:** no graded tickets yet.")
             continue
-        st.markdown(f'**{size}-leg:** {r["won"]}-{r["lost"]} · {r["units"]:+.2f} units at 1 unit '
+        st.markdown(f'**{SIZE_NAMES[size]}:** {r["won"]}-{r["lost"]} · {r["units"]:+.2f} units at 1 unit '
                     f'a ticket · legs hit {r["leg_hits"]}/{r["legs"]} '
                     f'({100 * r["leg_hits"] / max(r["legs"], 1):.1f}%)')
     past = [(d, v[lgk]) for d, v in sorted(lg_log.items(), reverse=True)
@@ -129,19 +151,19 @@ with card("pod_record"):
         rows = []
         for d, e in past:
             row = {"Day": d}
-            for size in ("14", "5"):
+            for size in SIZE_NAMES:
                 g = (e.get("graded") or {}).get(size) or {}
+                if not g and size == "14":
+                    continue
                 live = [x for x in g.get("legs") or [] if x.get("result") in ("hit", "miss")]
-                row[f"{size}-leg"] = (f'{g.get("result", "—")} {g.get("units", 0):+.2f}u · '
+                row[SIZE_NAMES[size]] = (f'{g.get("result", "—")} {g.get("units", 0):+.2f}u · '
                                       f'{sum(x["result"] == "hit" for x in live)}/{len(live)}'
                                       if g else "—")
             rows.append(row)
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    st.caption("Before this page existed, a fair replay (each night ranked on earlier nights "
-               "only, Dec 16–26, NBA) had the legs hitting 88.7% where DK priced 87.2% — about "
-               "what the price says. Ten nights says nothing about a 14-leg ticket; give it "
-               "weeks. Not in it yet: alt spreads and the NHL +2.5 puck line (no saved DK "
-               "prices), NFL props (DK saved since 12-26, not graded yet), NHL points (too few "
-               "heavy-priced legs to measure).")
+    st.caption("A +2000 ticket wins about 1 night in 25, so weeks of losses are normal before "
+               "the record says anything; the 14-leg ticket ran 12-27 only (Izzy's first "
+               "version). Not in it yet: alt spreads and the NHL +2.5 puck line (no saved "
+               "prices), FanDuel prices (coming), NHL saves (too few priced legs to measure).")
 
 footer()

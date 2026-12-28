@@ -17,6 +17,12 @@ Negative controls, confirmed red by exit code when written (rule 4):
   - the freeze removed -> "frozen once the first game starts" fails
   - grading without waiting for the games to be graded -> "a day waits
     for its games to be graded" fails
+  - (12-28) no 16-leg cap -> "never more than 16 legs ..." fails
+  - (12-28) cost left out of the ranking -> "the cheaper stat goes first
+    at the same price" fails
+  - (12-28) no per-team cap in NFL -> "NFL: one leg per team ..." fails
+  - (12-28) unpriced NFL legs marked priced -> "NFL: no DK price -> ..."
+    fails
 """
 import sys
 from datetime import datetime
@@ -47,7 +53,7 @@ def lad(name, rungs, total=None):
 
 bd = {
     # p1: assists ladder 2.5 at -480 (too light), 1.5 at -560, 0.5 at -900 (too heavy)
-    "p1": dict(**lad("assists milestones", {2.5: -480, 1.5: -560, 0.5: -900}),
+    "p1": dict(**lad("assists milestones", {3.5: -300, 2.5: -480, 1.5: -560, 0.5: -900}),
                **lad("rebounds + assists milestones", {4.5: -600})),
     "p2": lad("rebounds milestones", {3.5: -700, 2.5: -790}),
     "p3": lad("points milestones", {9.5: -650}),
@@ -74,13 +80,19 @@ games = [
 
 c = pdy.candidates("nba", games, bd)
 by = {(x["pid"], x["stat"]): x for x in c}
-check("only -500 to -800, the rung nearest -500",
-      by[("p1", "ast")]["line"] == 1.5 and by[("p1", "ast")]["price"] == -560
-      and by[("p2", "reb")]["line"] == 3.5
+check("every rung -200 to -800 is a candidate; past -800 is not",
+      sorted(x["line"] for x in c if (x["pid"], x["stat"]) == ("p1", "ast")) == [1.5, 2.5, 3.5]
       and all(pdy.PRICE_SHORT <= x["price"] <= pdy.PRICE_LONG for x in c))
+check("light legs carry the light cost, heavy legs the heavy one",
+      next(x for x in c if x["pid"] == "p1" and x["line"] == 3.5)["cost"] == pdy.LIGHT_COST["nba"]["ast"]
+      and next(x for x in c if x["pid"] == "p1" and x["line"] == 2.5)["cost"] == pdy.LEG_COST["nba"]["ast"]
+      and next(x for x in c if x["pid"] == "p1" and x["line"] == 1.5)["cost"] == pdy.LEG_COST["nba"]["ast"])
 check("hurt players, no projection, unmeasured stats and started games are left out",
       not any(x["pid"] in ("p4", "p5", "p6", "p8") for x in c))
 legs = pdy.pick(c, 14)
+check("the 5-leg comparison keeps -500..-800, the rung nearest -500",
+      [(x["pid"], x["line"], x["price"]) for x in legs if x["pid"] in ("p1", "p2")]
+      == [("p1", 1.5, -560), ("p2", 3.5, -700)])
 check("one leg per player, the cheapest stat of his",
       len({x["pid"] for x in legs}) == len(legs) and
       [(x["pid"], x["stat"]) for x in legs if x["pid"] == "p1"] == [("p1", "ast")])
@@ -93,6 +105,56 @@ t = pdy.ticket(legs)
 check("the honest chance sits under DK's, and the price is the legs multiplied",
       t["est"] < t["dk"] and t["ret"] < 1 and (t["american"] < 0) == (t["dec"] < 2)
       and abs(t["dec"] - __import__("math").prod(pdy._dec(x["price"]) for x in legs)) < 0.01)
+
+
+# ---- the +2000 ticket ----
+def cand(i, stat, price, cost, league="nba", game=None, team=None):
+    return {"league": league, "eid": game or f"g{i}", "game": "", "start": "", "pid": f"x{i}",
+            "name": f"N{i:02d}", "team": team or f"T{i}", "stat": stat, "line": 1.5,
+            "price": price, "cost": cost}
+
+
+light = [cand(i, "tpm", -200, 0.0) for i in range(20)]
+t20 = pdy.pick_target(light)
+check("+2000: legs are added only until the ticket pays +2000",
+      len(t20) == 8 and pdy.ticket(t20)["american"] >= 2000
+      and pdy.ticket(t20[:7])["american"] < 2000)
+heavy = [cand(i, "ast", -700, -0.004) for i in range(30)]
+t16 = pdy.pick_target(heavy)
+check("never more than 16 legs, even when 16 can't reach +2000",
+      len(t16) == 16 and pdy.ticket(t16)["american"] < 2000)
+mixed = [cand(i, "reb", -200, -0.096) for i in range(10)] + \
+        [cand(i + 10, "tpm", -200, 0.0) for i in range(10)]
+check("the cheaper stat goes first at the same price",
+      [x["stat"] for x in pdy.pick_target(mixed)][:8] == ["tpm"] * 8)
+
+# ---- NFL: the 80% safe line, one leg per team, unpriced until FanDuel ----
+import engines.nfl_projection as _np  # noqa: E402
+nfl_games = [{"event_id": "n1", "away_abbr": "DAL", "home_abbr": "JAX", "kickoff_et":
+              "2026-12-27T20:20:00-05:00",
+              "away_players": [{"pid": "q1", "name": "QB A"}, {"pid": "w1", "name": "WR A"}],
+              "home_players": [{"pid": "r1", "name": "RB B"}]}]
+_rows = {"Passing yards": [{"Player": "QB A", "Team": "DAL", "Proj": 257.2, "Status": "Active"}],
+         "Receiving yards": [{"Player": "WR A", "Team": "DAL", "Proj": 87.0, "Status": "Active"}],
+         "Rushing yards": [{"Player": "RB B", "Team": "JAX", "Proj": 76.5, "Status": ""}]}
+_np.projection_rows = lambda games, league, mk: _rows.get(mk, [])
+graded = [[m, 5, f"p{i}", "X", 100.0, 100.0 - d, None]
+          for m in ("Passing yards", "Rushing yards", "Receiving yards", "Receptions",
+                    "Rush + rec yards") for i, d in enumerate(range(-100, 100))]
+nbd = {"r1": lad("rushing yards milestones", {39.5: -450, 44.5: -380, 59.5: -250})}
+nc = pdy.nfl_candidates(nfl_games, {"_week": 16}, nbd, graded, {})
+byn = {(x["pid"], x["line"]): x for x in nc}
+check("NFL: a priced DK rung at or under the 80% safe line counts; above it doesn't",
+      ("r1", 39.5) in byn and ("r1", 44.5) in byn and ("r1", 59.5) not in byn
+      and byn[("r1", 44.5)]["priced"] and byn[("r1", 44.5)]["cost"] <= 0)
+qb = [x for x in nc if x["pid"] == "q1"]
+check("NFL: no DK price -> the safe line at -400, marked unpriced (check FanDuel)",
+      len(qb) == 1 and not qb[0]["priced"] and qb[0]["price"] == -400
+      and qb[0]["line"] == 188.5 and qb[0]["week"] == 16)
+tk = pdy.build("nfl", nfl_games, nbd, {"league": {"_week": 16}, "graded": graded, "cushions": {}})
+check("NFL: one leg per team (a QB and his receiver never ride together)",
+      sorted(x["team"] for x in tk["2000"]) == ["DAL", "JAX"]
+      and sorted(x["team"] for x in tk["5"]) == ["DAL", "JAX"])
 
 act = {("e1", "p1", "ast"): 3, ("e1", "p2", "reb"): 4, ("e1", "p3", "pts"): 9,
        ("e2", "p7", "ast"): 2}
@@ -125,20 +187,31 @@ check("a ticket is only built from today's games",
 n0 = pl.grade_days(log, "nba", "2026-12-28", lambda *a: None, {"e1"})
 n1 = pl.grade_days(log, "nba", "2026-12-28", lambda e, p, s: act.get((e, p, s)), {"e1", "e2"})
 check("a day waits for its games to be graded",
-      n0 == 0 and n1 == 1 and log["2026-12-27"]["nba"]["graded"]["14"]["result"] in ("won", "lost"))
+      n0 == 0 and n1 == 1 and log["2026-12-27"]["nba"]["graded"]["2000"]["result"] in ("won", "lost"))
+# NFL: graded off the game logs in tonight's slate, by the ticket's week
+npay = {"games": [{"away_players": [{"pid": "q1", "log": [{"week": 16, "pass_yds": 240}]}],
+                   "home_players": [{"pid": "r1", "log": [{"week": 15, "rush_yds": 90}]}]}]}
+na, nweeks = pl._nfl_graded(npay)
+na.weeks = nweeks
+nlog = {"2026-12-27": {"nfl": {"tickets": {"2000": [dict(qb[0])]}}},
+        "2026-12-26": {"nfl": {"tickets": {"2000": [dict(byn[("r1", 44.5)], eid="n2")]}}}}
+pl.grade_days(nlog, "nfl", "2026-12-28", na, None)
+check("NFL legs grade off the game log by week; a missing number waits",
+      nlog["2026-12-27"]["nfl"]["graded"]["2000"]["result"] == "won"
+      and "graded" not in nlog["2026-12-26"]["nfl"])
 log2 = {"2026-12-20": {"nba": {"tickets": {"5": legs}}}}
 check("after 3 days it grades with what it has (missing = void)",
       pl.grade_days(log2, "nba", "2026-12-23", lambda *a: None, set()) == 1
       and log2["2026-12-20"]["nba"]["graded"]["5"]["result"] == "void")
-r = pdy.record(log, "14")
-check("the record counts tickets, units and legs", r["n"] == 1 and r["legs"] >= 3)
+r = pdy.record(log, "5")
+check("the record counts tickets, units and legs", r["n"] == 1 and r["legs"] >= 2)
 
 # ---- wiring ----
 app = (ROOT / "app" / "app.py").read_text()
 wf = (ROOT / ".github" / "workflows" / "slate-picks.yml").read_text()
 page = (ROOT / "app" / "views" / "Parlay_Of_The_Day.py").read_text()
-check("the page is under NBA and NHL; the pick job runs the log and commits it",
-      app.count('("Parlay of the Day", "views/Parlay_Of_The_Day.py")') == 2
+check("the page is under NBA, NHL and NFL; the pick job runs the log and commits it",
+      app.count('("Parlay of the Day", "views/Parlay_Of_The_Day.py")') == 3
       and "python parlay_day_log.py" in wf and 'PATHS="$PATHS data/parlay"' in wf
       and wf.index("python parlay_day_log.py") < wf.index("git add $PATHS"))
 check("the page reads the log and fetches nothing",
