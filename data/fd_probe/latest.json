@@ -1,11 +1,11 @@
 {
- "at": "2026-12-27 12:11",
+ "at": "2026-12-27 21:19",
  "leagues": {
   "nba": {
    "tries": [
     {
      "status": 200,
-     "bytes": 2345857,
+     "bytes": 1581463,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
@@ -22,133 +22,108 @@
     {
      "eventId": "36468722",
      "name": "Portland Trail Blazers @ Detroit Pistons",
-     "openDate": "2026-12-28T00:10:00.000Z"
+     "openDate": "2026-12-28T00:12:00.000Z"
     },
     {
      "eventId": "36468723",
      "name": "Indiana Pacers @ Denver Nuggets",
-     "openDate": "2026-12-28T01:10:00.000Z"
-    },
-    {
-     "eventId": "36468724",
-     "name": "Brooklyn Nets @ New York Knicks",
-     "openDate": "2026-12-27T23:10:00.000Z"
-    },
-    {
-     "eventId": "36468725",
-     "name": "Washington Wizards @ Cleveland Cavaliers",
-     "openDate": "2026-12-27T23:10:00.000Z"
-    },
-    {
-     "eventId": "36468726",
-     "name": "Milwaukee Bucks @ Orlando Magic",
-     "openDate": "2026-12-27T23:10:00.000Z"
-    },
-    {
-     "eventId": "36468727",
-     "name": "Atlanta Hawks @ San Antonio Spurs",
-     "openDate": "2026-12-28T00:10:00.000Z"
+     "openDate": "2026-12-28T01:11:00.000Z"
     },
     {
      "eventId": "36468728",
      "name": "Minnesota Timberwolves @ Golden State Warriors",
-     "openDate": "2026-12-28T01:40:00.000Z"
-    },
-    {
-     "eventId": "36468729",
-     "name": "Utah Jazz @ Sacramento Kings",
-     "openDate": "2026-12-27T23:10:00.000Z"
+     "openDate": "2026-12-28T01:44:00.000Z"
     },
     {
      "eventId": "36468730",
      "name": "Memphis Grizzlies @ Los Angeles Lakers",
-     "openDate": "2026-12-28T02:10:00.000Z"
-    },
-    {
-     "eventId": "36468731",
-     "name": "Oklahoma City Thunder @ Houston Rockets",
-     "openDate": "2026-12-27T20:40:00.000Z"
+     "openDate": "2026-12-28T02:11:00.000Z"
     },
     {
      "eventId": "36468732",
      "name": "Philadelphia 76ers @ Los Angeles Clippers",
-     "openDate": "2026-12-28T02:10:00.000Z"
+     "openDate": "2026-12-28T02:11:00.000Z"
+    },
+    {
+     "eventId": "36472951",
+     "name": "New Orleans Pelicans @ Toronto Raptors",
+     "openDate": "2026-12-29T00:40:00.000Z"
     }
    ],
    "league_page_markets": {
-    "n_markets": 399,
+    "n_markets": 272,
     "names": [
      [
       "Moneyline",
-      12
-     ],
-     [
-      "Spread",
-      12
+      6
      ],
      [
       "Total Points",
-      12
+      6
      ],
      [
-      "10+ Points",
-      12
+      "Spread",
+      6
      ],
      [
       "15+ Points",
-      12
+      5
      ],
      [
       "20+ Points",
-      12
-     ],
-     [
-      "25+ Points",
-      12
-     ],
-     [
-      "30+ Points",
-      12
+      5
      ],
      [
       "2+ Threes",
-      12
+      5
      ],
      [
       "3+ Threes",
-      12
+      5
      ],
      [
       "4+ Threes",
-      12
+      5
      ],
      [
       "5+ Threes",
-      12
-     ],
-     [
-      "6+ Threes",
-      12
+      5
      ],
      [
       "4+ Assists",
-      12
+      5
      ],
      [
       "6+ Assists",
-      12
+      5
      ],
      [
       "4+ Rebounds",
-      12
+      5
      ],
      [
       "6+ Rebounds",
-      12
+      5
      ],
      [
       "8+ Rebounds",
-      12
+      5
+     ],
+     [
+      "10+ Points",
+      4
+     ],
+     [
+      "25+ Points",
+      4
+     ],
+     [
+      "30+ Points",
+      4
+     ],
+     [
+      "6+ Threes",
+      4
      ],
      [
       "26-27 NBA Eastern Conference Winner",
@@ -291,7 +266,7 @@
        {
         "runnerName": "Philadelphia 76ers",
         "handicap": 0,
-        "american": 420,
+        "american": 410,
         "keys": [
          "handicap",
          "logo",
@@ -375,7 +350,7 @@
        {
         "runnerName": "San Antonio Spurs",
         "handicap": 0,
-        "american": 120,
+        "american": 115,
         "keys": [
          "handicap",
          "logo",
@@ -392,7 +367,7 @@
        {
         "runnerName": "Houston Rockets",
         "handicap": 0,
-        "american": 490,
+        "american": 500,
         "keys": [
          "handicap",
          "logo",
@@ -448,7 +423,7 @@
     "player-points": {
      "status": 200,
      "bytes": 1180,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -484,7 +459,7 @@
     "shots": {
      "status": 200,
      "bytes": 1192,
-     "secs": 0.2,
+     "secs": 0.7,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -493,7 +468,7 @@
     "points": {
      "status": 200,
      "bytes": 1192,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -511,7 +486,7 @@
     "rushing-props": {
      "status": 200,
      "bytes": 1192,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -529,7 +504,7 @@
     "(none)": {
      "status": 200,
      "bytes": 1192,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -541,8 +516,8 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 1263436,
-     "secs": 0.1,
+     "bytes": 1309869,
+     "secs": 0.3,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -551,34 +526,14 @@
    "host": "https://sbapi.ny.sportsbook.fanduel.com",
    "events": [
     {
-     "eventId": "30910672",
-     "name": "NHL Daily Specials",
-     "openDate": "2025-09-16T14:51:11.000Z"
-    },
-    {
      "eventId": "34419401",
      "name": "NHL Futures",
      "openDate": "2026-06-13T21:03:24.000Z"
     },
     {
-     "eventId": "36467577",
-     "name": "Philadelphia Flyers @ Chicago Blackhawks",
-     "openDate": "2026-12-27T20:10:00.000Z"
-    },
-    {
      "eventId": "36467578",
      "name": "Ottawa Senators @ New York Islanders",
      "openDate": "2026-12-28T00:09:00.000Z"
-    },
-    {
-     "eventId": "36467579",
-     "name": "Edmonton Oilers @ Columbus Blue Jackets",
-     "openDate": "2026-12-27T23:10:00.000Z"
-    },
-    {
-     "eventId": "36467580",
-     "name": "New York Rangers @ St. Louis Blues",
-     "openDate": "2026-12-27T22:10:00.000Z"
     },
     {
      "eventId": "36467581",
@@ -591,32 +546,67 @@
      "openDate": "2026-12-28T00:08:00.000Z"
     },
     {
+     "eventId": "36467583",
+     "name": "Nashville Predators @ Florida Panthers",
+     "openDate": "2026-12-29T00:00:00.000Z"
+    },
+    {
+     "eventId": "36467584",
+     "name": "Vegas Golden Knights @ Minnesota Wild",
+     "openDate": "2026-12-28T19:00:00.000Z"
+    },
+    {
      "eventId": "36467585",
      "name": "Colorado Avalanche @ Anaheim Ducks",
      "openDate": "2026-12-28T01:10:00.000Z"
+    },
+    {
+     "eventId": "36467586",
+     "name": "Los Angeles Kings @ Vancouver Canucks",
+     "openDate": "2026-12-29T02:30:00.000Z"
+    },
+    {
+     "eventId": "36467587",
+     "name": "San Jose Sharks @ Winnipeg Jets",
+     "openDate": "2026-12-29T00:00:00.000Z"
+    },
+    {
+     "eventId": "36467588",
+     "name": "Edmonton Oilers @ Washington Capitals",
+     "openDate": "2026-12-29T00:00:00.000Z"
+    },
+    {
+     "eventId": "36467589",
+     "name": "Detroit Red Wings @ Buffalo Sabres",
+     "openDate": "2026-12-29T00:00:00.000Z"
+    },
+    {
+     "eventId": "36467590",
+     "name": "Tampa Bay Lightning @ Carolina Hurricanes",
+     "openDate": "2026-12-29T00:00:00.000Z"
     }
    ],
    "league_page_markets": {
-    "n_markets": 181,
+    "n_markets": 192,
     "names": [
      [
+      "Moneyline",
+      11
+     ],
+     [
       "Total Goals",
-      7
+      11
      ],
      [
       "Puck Line",
-      7
-     ],
-     [
-      "Moneyline",
-      7
-     ],
-     [
-      "First Goal Scorer",
-      7
+      11
      ],
      [
       "Anytime Goal Scorer",
+      9
+     ],
+     [
+      "First Goal Scorer",
       7
      ],
      [
@@ -795,7 +785,7 @@
        {
         "runnerName": "Carolina Hurricanes",
         "handicap": 0,
-        "american": 190,
+        "american": 185,
         "keys": [
          "handicap",
          "logo",
@@ -812,7 +802,7 @@
        {
         "runnerName": "New Jersey Devils",
         "handicap": 0,
-        "american": 490,
+        "american": 500,
         "keys": [
          "handicap",
          "logo",
@@ -913,7 +903,7 @@
        {
         "runnerName": "Vegas Golden Knights",
         "handicap": 0,
-        "american": 430,
+        "american": 420,
         "keys": [
          "handicap",
          "logo",
@@ -947,7 +937,7 @@
        {
         "runnerName": "Minnesota Wild",
         "handicap": 0,
-        "american": 470,
+        "american": 480,
         "keys": [
          "handicap",
          "logo",
@@ -968,8 +958,8 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 1920,
-     "secs": 0.2,
+     "bytes": 938,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -977,7 +967,7 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 1920,
+     "bytes": 938,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
@@ -986,8 +976,8 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 1920,
-     "secs": 0.2,
+     "bytes": 938,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -995,8 +985,8 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 1920,
-     "secs": 0.2,
+     "bytes": 938,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -1004,7 +994,7 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 1908,
+     "bytes": 926,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
@@ -1013,7 +1003,7 @@
     },
     "points": {
      "status": 200,
-     "bytes": 1920,
+     "bytes": 938,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
@@ -1022,7 +1012,7 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 1920,
+     "bytes": 938,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
@@ -1031,7 +1021,7 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 1920,
+     "bytes": 938,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
@@ -1040,8 +1030,8 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 1920,
-     "secs": 0.2,
+     "bytes": 938,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -1049,7 +1039,7 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 1920,
+     "bytes": 938,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
@@ -1062,8 +1052,8 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 1065155,
-     "secs": 0.2,
+     "bytes": 577266,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -1082,44 +1072,9 @@
      "openDate": "2026-03-06T18:48:05.000Z"
     },
     {
-     "eventId": "36441768",
-     "name": "Los Angeles Chargers @ Miami Dolphins",
-     "openDate": "2026-12-27T18:00:00.000Z"
-    },
-    {
-     "eventId": "36441769",
-     "name": "Tampa Bay Buccaneers @ Atlanta Falcons",
-     "openDate": "2026-12-27T18:00:00.000Z"
-    },
-    {
-     "eventId": "36441770",
-     "name": "Arizona Cardinals @ New Orleans Saints",
-     "openDate": "2026-12-27T18:00:00.000Z"
-    },
-    {
-     "eventId": "36441771",
-     "name": "Tennessee Titans @ Las Vegas Raiders",
-     "openDate": "2026-12-27T21:05:00.000Z"
-    },
-    {
-     "eventId": "36441772",
-     "name": "San Francisco 49ers @ Kansas City Chiefs",
-     "openDate": "2026-12-27T21:25:00.000Z"
-    },
-    {
-     "eventId": "36441773",
-     "name": "New England Patriots @ New York Jets",
-     "openDate": "2026-12-27T18:00:00.000Z"
-    },
-    {
      "eventId": "36441774",
      "name": "Jacksonville Jaguars @ Dallas Cowboys",
-     "openDate": "2026-12-28T01:20:00.000Z"
-    },
-    {
-     "eventId": "36441775",
-     "name": "Carolina Panthers @ Pittsburgh Steelers",
-     "openDate": "2026-12-27T18:00:00.000Z"
+     "openDate": "2026-12-28T01:22:00.000Z"
     },
     {
      "eventId": "36441776",
@@ -1127,29 +1082,64 @@
      "openDate": "2026-12-29T01:15:00.000Z"
     },
     {
-     "eventId": "36441777",
-     "name": "Cleveland Browns @ Baltimore Ravens",
-     "openDate": "2026-12-27T18:00:00.000Z"
+     "eventId": "36462844",
+     "name": "Seattle Seahawks @ Carolina Panthers",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    },
+    {
+     "eventId": "36462845",
+     "name": "New Orleans Saints @ Atlanta Falcons",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    },
+    {
+     "eventId": "36462846",
+     "name": "Baltimore Ravens @ Cincinnati Bengals",
+     "openDate": "2027-01-01T01:16:00.000Z"
+    },
+    {
+     "eventId": "36462848",
+     "name": "Kansas City Chiefs @ Los Angeles Chargers",
+     "openDate": "2027-01-03T01:01:00.000Z"
+    },
+    {
+     "eventId": "36462850",
+     "name": "Denver Broncos @ New England Patriots",
+     "openDate": "2027-01-04T01:21:00.000Z"
+    },
+    {
+     "eventId": "36462851",
+     "name": "Indianapolis Colts @ Cleveland Browns",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    },
+    {
+     "eventId": "36462852",
+     "name": "Buffalo Bills @ Miami Dolphins",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    },
+    {
+     "eventId": "36462853",
+     "name": "Minnesota Vikings @ New York Jets",
+     "openDate": "2027-01-03T18:01:00.000Z"
     }
    ],
    "league_page_markets": {
-    "n_markets": 155,
+    "n_markets": 100,
     "names": [
      [
+      "Spread",
+      16
+     ],
+     [
       "Moneyline",
-      26
+      16
      ],
      [
       "Total Points",
-      26
-     ],
-     [
-      "Spread",
-      26
+      16
      ],
      [
       "Any Time Touchdown Scorer",
-      10
+      2
      ],
      [
       "Arizona Cardinals - Regular Season Wins 2026-27",
@@ -1292,7 +1282,7 @@
       1
      ],
      [
-      "Lowest Scoring Game - Sunday Only",
+      "NFL Red Zone Specials - Touchdowns",
       1
      ]
     ],
@@ -1331,7 +1321,7 @@
        {
         "runnerName": "Arizona Cardinals Over 4.5 Wins",
         "handicap": 0,
-        "american": -195,
+        "american": 120,
         "keys": [
          "handicap",
          "previousWinRunnerOdds",
@@ -1346,37 +1336,7 @@
        {
         "runnerName": "Arizona Cardinals Under 4.5 Wins",
         "handicap": 0,
-        "american": 165,
-        "keys": [
-         "handicap",
-         "previousWinRunnerOdds",
-         "result",
-         "runnerName",
-         "runnerStatus",
-         "selectionId",
-         "sortPriority",
-         "winRunnerOdds"
-        ]
-       },
-       {
-        "runnerName": "Arizona Cardinals Over 5.5 Wins",
-        "handicap": 0,
-        "american": 360,
-        "keys": [
-         "handicap",
-         "previousWinRunnerOdds",
-         "result",
-         "runnerName",
-         "runnerStatus",
-         "selectionId",
-         "sortPriority",
-         "winRunnerOdds"
-        ]
-       },
-       {
-        "runnerName": "Arizona Cardinals Under 5.5 Wins",
-        "handicap": 0,
-        "american": -460,
+        "american": -140,
         "keys": [
          "handicap",
          "previousWinRunnerOdds",
@@ -1424,7 +1384,7 @@
        {
         "runnerName": "Atlanta Falcons Over 4.5 Wins",
         "handicap": 0,
-        "american": -550,
+        "american": -210,
         "keys": [
          "handicap",
          "previousWinRunnerOdds",
@@ -1439,37 +1399,7 @@
        {
         "runnerName": "Atlanta Falcons Under 4.5 Wins",
         "handicap": 0,
-        "american": 410,
-        "keys": [
-         "handicap",
-         "previousWinRunnerOdds",
-         "result",
-         "runnerName",
-         "runnerStatus",
-         "selectionId",
-         "sortPriority",
-         "winRunnerOdds"
-        ]
-       },
-       {
-        "runnerName": "Atlanta Falcons Over 5.5 Wins",
-        "handicap": 0,
-        "american": 125,
-        "keys": [
-         "handicap",
-         "previousWinRunnerOdds",
-         "result",
-         "runnerName",
-         "runnerStatus",
-         "selectionId",
-         "sortPriority",
-         "winRunnerOdds"
-        ]
-       },
-       {
-        "runnerName": "Atlanta Falcons Under 5.5 Wins",
-        "handicap": 0,
-        "american": -145,
+        "american": 175,
         "keys": [
          "handicap",
          "previousWinRunnerOdds",
@@ -1488,20 +1418,24 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 67700,
+     "bytes": 63190,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 1,
+     "n_markets": 2,
      "names": [
       [
-       "Highest Scoring Team - Sunday Only",
+       "NFL Red Zone Specials - Touchdowns",
+       1
+      ],
+      [
+       "NFL Red Zone Specials - Quarterbacks",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Highest Scoring Team - Sunday Only",
-       "marketType": "HIGHEST_SCORING_TEAM",
+       "marketName": "NFL Red Zone Specials - Touchdowns",
+       "marketType": "MATCH_SPECIALS_2",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -1530,13 +1464,11 @@
        ],
        "runners": [
         {
-         "runnerName": "Jacksonville Jaguars",
+         "runnerName": "Any 2 of D. Henry, O. Hampton, Travis Etienne, C. Hubbard to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 390,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1547,13 +1479,11 @@
          ]
         },
         {
-         "runnerName": "Las Vegas Raiders",
+         "runnerName": "Any 2 of T. McBride, H. Fannin Jr., L. McConkey to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 600,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1564,13 +1494,11 @@
          ]
         },
         {
-         "runnerName": "New Orleans Saints",
+         "runnerName": "Any 2 of S. Tucker, Z. Flowers, L. McConkey, T. Tremble to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 650,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1581,13 +1509,73 @@
          ]
         },
         {
-         "runnerName": "Dallas Cowboys",
+         "runnerName": "Any 2 of C. Olave, G. Wilson, T. McMillan to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 850,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "NFL Red Zone Specials - Quarterbacks",
+       "marketType": "MATCH_SPECIALS_1",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Cam Ward, Fernando Mendoza, & Brock Purdy to Combine for 7+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Cam Ward, Brock Purdy, & Patrick Mahomes to Combine for 8+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1603,20 +1591,24 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 67700,
-     "secs": 0.3,
+     "bytes": 63190,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 1,
+     "n_markets": 2,
      "names": [
       [
-       "Highest Scoring Team - Sunday Only",
+       "NFL Red Zone Specials - Touchdowns",
+       1
+      ],
+      [
+       "NFL Red Zone Specials - Quarterbacks",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Highest Scoring Team - Sunday Only",
-       "marketType": "HIGHEST_SCORING_TEAM",
+       "marketName": "NFL Red Zone Specials - Touchdowns",
+       "marketType": "MATCH_SPECIALS_2",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -1645,13 +1637,11 @@
        ],
        "runners": [
         {
-         "runnerName": "Jacksonville Jaguars",
+         "runnerName": "Any 2 of D. Henry, O. Hampton, Travis Etienne, C. Hubbard to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 390,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1662,13 +1652,11 @@
          ]
         },
         {
-         "runnerName": "Las Vegas Raiders",
+         "runnerName": "Any 2 of T. McBride, H. Fannin Jr., L. McConkey to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 600,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1679,13 +1667,11 @@
          ]
         },
         {
-         "runnerName": "New Orleans Saints",
+         "runnerName": "Any 2 of S. Tucker, Z. Flowers, L. McConkey, T. Tremble to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 650,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1696,13 +1682,73 @@
          ]
         },
         {
-         "runnerName": "Dallas Cowboys",
+         "runnerName": "Any 2 of C. Olave, G. Wilson, T. McMillan to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 850,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "NFL Red Zone Specials - Quarterbacks",
+       "marketType": "MATCH_SPECIALS_1",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Cam Ward, Fernando Mendoza, & Brock Purdy to Combine for 7+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Cam Ward, Brock Purdy, & Patrick Mahomes to Combine for 8+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1718,20 +1764,24 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 67700,
+     "bytes": 63190,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 1,
+     "n_markets": 2,
      "names": [
       [
-       "Highest Scoring Team - Sunday Only",
+       "NFL Red Zone Specials - Touchdowns",
+       1
+      ],
+      [
+       "NFL Red Zone Specials - Quarterbacks",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Highest Scoring Team - Sunday Only",
-       "marketType": "HIGHEST_SCORING_TEAM",
+       "marketName": "NFL Red Zone Specials - Touchdowns",
+       "marketType": "MATCH_SPECIALS_2",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -1760,13 +1810,11 @@
        ],
        "runners": [
         {
-         "runnerName": "Jacksonville Jaguars",
+         "runnerName": "Any 2 of D. Henry, O. Hampton, Travis Etienne, C. Hubbard to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 390,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1777,13 +1825,11 @@
          ]
         },
         {
-         "runnerName": "Las Vegas Raiders",
+         "runnerName": "Any 2 of T. McBride, H. Fannin Jr., L. McConkey to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 600,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1794,13 +1840,11 @@
          ]
         },
         {
-         "runnerName": "New Orleans Saints",
+         "runnerName": "Any 2 of S. Tucker, Z. Flowers, L. McConkey, T. Tremble to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 650,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1811,13 +1855,73 @@
          ]
         },
         {
-         "runnerName": "Dallas Cowboys",
+         "runnerName": "Any 2 of C. Olave, G. Wilson, T. McMillan to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 850,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "NFL Red Zone Specials - Quarterbacks",
+       "marketType": "MATCH_SPECIALS_1",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Cam Ward, Fernando Mendoza, & Brock Purdy to Combine for 7+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Cam Ward, Brock Purdy, & Patrick Mahomes to Combine for 8+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1833,20 +1937,24 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 67700,
-     "secs": 0.1,
+     "bytes": 63190,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 1,
+     "n_markets": 2,
      "names": [
       [
-       "Highest Scoring Team - Sunday Only",
+       "NFL Red Zone Specials - Touchdowns",
+       1
+      ],
+      [
+       "NFL Red Zone Specials - Quarterbacks",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Highest Scoring Team - Sunday Only",
-       "marketType": "HIGHEST_SCORING_TEAM",
+       "marketName": "NFL Red Zone Specials - Touchdowns",
+       "marketType": "MATCH_SPECIALS_2",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -1875,13 +1983,11 @@
        ],
        "runners": [
         {
-         "runnerName": "Jacksonville Jaguars",
+         "runnerName": "Any 2 of D. Henry, O. Hampton, Travis Etienne, C. Hubbard to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 390,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1892,13 +1998,11 @@
          ]
         },
         {
-         "runnerName": "Las Vegas Raiders",
+         "runnerName": "Any 2 of T. McBride, H. Fannin Jr., L. McConkey to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 600,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1909,13 +2013,11 @@
          ]
         },
         {
-         "runnerName": "New Orleans Saints",
+         "runnerName": "Any 2 of S. Tucker, Z. Flowers, L. McConkey, T. Tremble to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 650,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1926,13 +2028,73 @@
          ]
         },
         {
-         "runnerName": "Dallas Cowboys",
+         "runnerName": "Any 2 of C. Olave, G. Wilson, T. McMillan to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 850,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "NFL Red Zone Specials - Quarterbacks",
+       "marketType": "MATCH_SPECIALS_1",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Cam Ward, Fernando Mendoza, & Brock Purdy to Combine for 7+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Cam Ward, Brock Purdy, & Patrick Mahomes to Combine for 8+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -1948,20 +2110,24 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 67700,
-     "secs": 0.1,
+     "bytes": 63190,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 1,
+     "n_markets": 2,
      "names": [
       [
-       "Highest Scoring Team - Sunday Only",
+       "NFL Red Zone Specials - Touchdowns",
+       1
+      ],
+      [
+       "NFL Red Zone Specials - Quarterbacks",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Highest Scoring Team - Sunday Only",
-       "marketType": "HIGHEST_SCORING_TEAM",
+       "marketName": "NFL Red Zone Specials - Touchdowns",
+       "marketType": "MATCH_SPECIALS_2",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -1990,13 +2156,11 @@
        ],
        "runners": [
         {
-         "runnerName": "Jacksonville Jaguars",
+         "runnerName": "Any 2 of D. Henry, O. Hampton, Travis Etienne, C. Hubbard to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 390,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2007,13 +2171,11 @@
          ]
         },
         {
-         "runnerName": "Las Vegas Raiders",
+         "runnerName": "Any 2 of T. McBride, H. Fannin Jr., L. McConkey to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 600,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2024,13 +2186,11 @@
          ]
         },
         {
-         "runnerName": "New Orleans Saints",
+         "runnerName": "Any 2 of S. Tucker, Z. Flowers, L. McConkey, T. Tremble to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 650,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2041,13 +2201,73 @@
          ]
         },
         {
-         "runnerName": "Dallas Cowboys",
+         "runnerName": "Any 2 of C. Olave, G. Wilson, T. McMillan to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 850,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "NFL Red Zone Specials - Quarterbacks",
+       "marketType": "MATCH_SPECIALS_1",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Cam Ward, Fernando Mendoza, & Brock Purdy to Combine for 7+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Cam Ward, Brock Purdy, & Patrick Mahomes to Combine for 8+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2063,20 +2283,24 @@
     },
     "points": {
      "status": 200,
-     "bytes": 67700,
-     "secs": 0.1,
+     "bytes": 63190,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 1,
+     "n_markets": 2,
      "names": [
       [
-       "Highest Scoring Team - Sunday Only",
+       "NFL Red Zone Specials - Touchdowns",
+       1
+      ],
+      [
+       "NFL Red Zone Specials - Quarterbacks",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Highest Scoring Team - Sunday Only",
-       "marketType": "HIGHEST_SCORING_TEAM",
+       "marketName": "NFL Red Zone Specials - Touchdowns",
+       "marketType": "MATCH_SPECIALS_2",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2105,13 +2329,11 @@
        ],
        "runners": [
         {
-         "runnerName": "Jacksonville Jaguars",
+         "runnerName": "Any 2 of D. Henry, O. Hampton, Travis Etienne, C. Hubbard to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 390,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2122,13 +2344,11 @@
          ]
         },
         {
-         "runnerName": "Las Vegas Raiders",
+         "runnerName": "Any 2 of T. McBride, H. Fannin Jr., L. McConkey to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 600,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2139,13 +2359,11 @@
          ]
         },
         {
-         "runnerName": "New Orleans Saints",
+         "runnerName": "Any 2 of S. Tucker, Z. Flowers, L. McConkey, T. Tremble to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 650,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2156,13 +2374,73 @@
          ]
         },
         {
-         "runnerName": "Dallas Cowboys",
+         "runnerName": "Any 2 of C. Olave, G. Wilson, T. McMillan to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 850,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "NFL Red Zone Specials - Quarterbacks",
+       "marketType": "MATCH_SPECIALS_1",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Cam Ward, Fernando Mendoza, & Brock Purdy to Combine for 7+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Cam Ward, Brock Purdy, & Patrick Mahomes to Combine for 8+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2178,8 +2456,8 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 56109,
-     "secs": 0.2,
+     "bytes": 55811,
+     "secs": 0.3,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -2187,8 +2465,8 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 56109,
-     "secs": 0.2,
+     "bytes": 55811,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -2196,8 +2474,8 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 56109,
-     "secs": 0.2,
+     "bytes": 55811,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 0,
      "names": [],
@@ -2205,20 +2483,24 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 67700,
+     "bytes": 63190,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 1,
+     "n_markets": 2,
      "names": [
       [
-       "Highest Scoring Team - Sunday Only",
+       "NFL Red Zone Specials - Touchdowns",
+       1
+      ],
+      [
+       "NFL Red Zone Specials - Quarterbacks",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Highest Scoring Team - Sunday Only",
-       "marketType": "HIGHEST_SCORING_TEAM",
+       "marketName": "NFL Red Zone Specials - Touchdowns",
+       "marketType": "MATCH_SPECIALS_2",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2247,13 +2529,11 @@
        ],
        "runners": [
         {
-         "runnerName": "Jacksonville Jaguars",
+         "runnerName": "Any 2 of D. Henry, O. Hampton, Travis Etienne, C. Hubbard to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 390,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2264,13 +2544,11 @@
          ]
         },
         {
-         "runnerName": "Las Vegas Raiders",
+         "runnerName": "Any 2 of T. McBride, H. Fannin Jr., L. McConkey to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 600,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2281,13 +2559,11 @@
          ]
         },
         {
-         "runnerName": "New Orleans Saints",
+         "runnerName": "Any 2 of S. Tucker, Z. Flowers, L. McConkey, T. Tremble to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 650,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -2298,13 +2574,73 @@
          ]
         },
         {
-         "runnerName": "Dallas Cowboys",
+         "runnerName": "Any 2 of C. Olave, G. Wilson, T. McMillan to Each Individually Score 2+ TDs",
          "handicap": 0,
-         "american": 850,
+         "american": 50000,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "NFL Red Zone Specials - Quarterbacks",
+       "marketType": "MATCH_SPECIALS_1",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Cam Ward, Fernando Mendoza, & Brock Purdy to Combine for 7+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Cam Ward, Brock Purdy, & Patrick Mahomes to Combine for 8+ Passing TDs",
+         "handicap": 0,
+         "american": 10000,
+         "keys": [
+          "handicap",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
