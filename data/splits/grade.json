@@ -1,5 +1,5 @@
 {
- "graded_at_et": "2026-12-27T16:21",
+ "graded_at_et": "2026-12-27T19:56",
  "min_n": 300,
  "labels": {
   "money_dog": "Money beats bets by 10+ on the underdog (moneyline)",
@@ -10,13 +10,13 @@
  "report": {
   "nba": {
    "every_dog": {
-    "n": 106,
-    "w": 37,
+    "n": 107,
+    "w": 38,
     "l": 69,
     "p": 0,
-    "units": -6.34,
-    "roi": -0.0598,
-    "se": 0.1337,
+    "units": 2.06,
+    "roi": 0.0192,
+    "se": 0.1542,
     "verdict": "too few"
    },
    "money_dog": {
@@ -30,87 +30,87 @@
     "verdict": "too few"
    },
    "money_lead": {
-    "n": 154,
-    "w": 65,
-    "l": 89,
+    "n": 156,
+    "w": 66,
+    "l": 90,
     "p": 0,
-    "units": -29.59,
-    "roi": -0.1922,
-    "se": 0.0764,
+    "units": -29.72,
+    "roi": -0.1905,
+    "se": 0.0759,
     "verdict": "too few"
    },
    "fade_public": {
-    "n": 67,
-    "w": 21,
+    "n": 68,
+    "w": 22,
     "l": 46,
     "p": 0,
-    "units": -2.55,
-    "roi": -0.0381,
-    "se": 0.1852,
+    "units": 5.85,
+    "roi": 0.086,
+    "se": 0.2207,
     "verdict": "too few"
    }
   },
   "all": {
    "every_dog": {
-    "n": 238,
-    "w": 93,
-    "l": 144,
+    "n": 244,
+    "w": 97,
+    "l": 146,
     "p": 1,
-    "units": 1.86,
-    "roi": 0.0078,
-    "se": 0.086,
+    "units": 11.55,
+    "roi": 0.0473,
+    "se": 0.0912,
     "verdict": "too few"
    },
    "money_dog": {
-    "n": 78,
-    "w": 24,
+    "n": 79,
+    "w": 25,
     "l": 53,
     "p": 1,
-    "units": -6.71,
-    "roi": -0.086,
-    "se": 0.1653,
+    "units": -5.7,
+    "roi": -0.0722,
+    "se": 0.1638,
     "verdict": "too few"
    },
    "money_lead": {
-    "n": 344,
-    "w": 154,
-    "l": 190,
+    "n": 352,
+    "w": 156,
+    "l": 196,
     "p": 0,
-    "units": -35.38,
-    "roi": -0.1028,
-    "se": 0.0552,
-    "verdict": "no edge"
+    "units": -39.61,
+    "roi": -0.1125,
+    "se": 0.0544,
+    "verdict": "loses"
    },
    "fade_public": {
-    "n": 154,
-    "w": 61,
+    "n": 157,
+    "w": 64,
     "l": 93,
     "p": 0,
-    "units": 10.29,
-    "roi": 0.0668,
-    "se": 0.112,
+    "units": 20.46,
+    "roi": 0.1303,
+    "se": 0.1222,
     "verdict": "too few"
    }
   },
   "nhl": {
    "every_dog": {
-    "n": 91,
-    "w": 44,
+    "n": 93,
+    "w": 46,
     "l": 47,
     "p": 0,
-    "units": 13.09,
-    "roi": 0.1439,
-    "se": 0.1274,
+    "units": 15.37,
+    "roi": 0.1653,
+    "se": 0.1255,
     "verdict": "too few"
    },
    "money_lead": {
-    "n": 151,
+    "n": 155,
     "w": 67,
-    "l": 84,
+    "l": 88,
     "p": 0,
-    "units": -8.65,
-    "roi": -0.0573,
-    "se": 0.0901,
+    "units": -12.65,
+    "roi": -0.0816,
+    "se": 0.0886,
     "verdict": "too few"
    },
    "money_dog": {
@@ -124,55 +124,55 @@
     "verdict": "too few"
    },
    "fade_public": {
-    "n": 63,
-    "w": 33,
+    "n": 64,
+    "w": 34,
     "l": 30,
     "p": 0,
-    "units": 17.69,
-    "roi": 0.2808,
-    "se": 0.1589,
+    "units": 18.83,
+    "roi": 0.2942,
+    "se": 0.157,
     "verdict": "too few"
    }
   },
   "nfl": {
    "every_dog": {
-    "n": 41,
-    "w": 12,
-    "l": 28,
+    "n": 44,
+    "w": 13,
+    "l": 30,
     "p": 1,
-    "units": -4.89,
-    "roi": -0.1193,
-    "se": 0.2248,
+    "units": -5.88,
+    "roi": -0.1336,
+    "se": 0.2128,
     "verdict": "too few"
    },
    "money_dog": {
-    "n": 17,
-    "w": 4,
+    "n": 18,
+    "w": 5,
     "l": 12,
     "p": 1,
-    "units": -1.08,
-    "roi": -0.0635,
-    "se": 0.4166,
+    "units": -0.07,
+    "roi": -0.0039,
+    "se": 0.3973,
     "verdict": "too few"
    },
    "fade_public": {
-    "n": 24,
-    "w": 7,
+    "n": 25,
+    "w": 8,
     "l": 17,
     "p": 0,
-    "units": -4.85,
-    "roi": -0.2021,
-    "se": 0.2694,
+    "units": -4.22,
+    "roi": -0.1687,
+    "se": 0.2605,
     "verdict": "too few"
    },
    "money_lead": {
-    "n": 39,
-    "w": 22,
-    "l": 17,
+    "n": 41,
+    "w": 23,
+    "l": 18,
     "p": 0,
-    "units": 2.86,
-    "roi": 0.0734,
-    "se": 0.1532,
+    "units": 2.76,
+    "roi": 0.0674,
+    "se": 0.1494,
     "verdict": "too few"
    }
   }
