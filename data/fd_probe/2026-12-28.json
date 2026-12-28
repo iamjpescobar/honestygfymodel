@@ -1,0 +1,1487 @@
+{
+ "at": "2026-12-28 12:21",
+ "leagues": {
+  "nba": {
+   "tries": [
+    {
+     "status": 200,
+     "bytes": 1598837,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "host": "https://sbapi.ny.sportsbook.fanduel.com",
+     "what": "league page"
+    }
+   ],
+   "host": "https://sbapi.ny.sportsbook.fanduel.com",
+   "events": [
+    {
+     "eventId": "34409523",
+     "name": "NBA Futures",
+     "openDate": "2026-06-10T19:55:00.000Z"
+    },
+    {
+     "eventId": "36472951",
+     "name": "New Orleans Pelicans @ Toronto Raptors",
+     "openDate": "2026-12-29T00:40:00.000Z"
+    },
+    {
+     "eventId": "36472952",
+     "name": "Cleveland Cavaliers @ Boston Celtics",
+     "openDate": "2026-12-29T01:10:00.000Z"
+    },
+    {
+     "eventId": "36472953",
+     "name": "Golden State Warriors @ Phoenix Suns",
+     "openDate": "2026-12-29T02:10:00.000Z"
+    },
+    {
+     "eventId": "36472954",
+     "name": "Minnesota Timberwolves @ Denver Nuggets",
+     "openDate": "2026-12-29T03:40:00.000Z"
+    }
+   ],
+   "league_page_markets": {
+    "n_markets": 255,
+    "names": [
+     [
+      "Moneyline",
+      4
+     ],
+     [
+      "Total Points",
+      4
+     ],
+     [
+      "Spread",
+      4
+     ],
+     [
+      "10+ Points",
+      4
+     ],
+     [
+      "15+ Points",
+      4
+     ],
+     [
+      "20+ Points",
+      4
+     ],
+     [
+      "25+ Points",
+      4
+     ],
+     [
+      "30+ Points",
+      4
+     ],
+     [
+      "2+ Threes",
+      4
+     ],
+     [
+      "3+ Threes",
+      4
+     ],
+     [
+      "4+ Threes",
+      4
+     ],
+     [
+      "5+ Threes",
+      4
+     ],
+     [
+      "6+ Threes",
+      4
+     ],
+     [
+      "4+ Assists",
+      4
+     ],
+     [
+      "6+ Assists",
+      4
+     ],
+     [
+      "4+ Rebounds",
+      4
+     ],
+     [
+      "6+ Rebounds",
+      4
+     ],
+     [
+      "8+ Rebounds",
+      4
+     ],
+     [
+      "26-27 NBA Eastern Conference Winner",
+      1
+     ],
+     [
+      "26-27 NBA Western Conference Winner",
+      1
+     ],
+     [
+      "26-27 NBA Finals Winner",
+      1
+     ],
+     [
+      "26-27 NBA Atlantic Division Winner",
+      1
+     ],
+     [
+      "26-27 NBA Pacific Division Winner",
+      1
+     ],
+     [
+      "26-27 NBA Southeast Division Winner",
+      1
+     ],
+     [
+      "26-27 NBA Northwest Division Winner",
+      1
+     ],
+     [
+      "26-27 NBA Central Division Winner",
+      1
+     ],
+     [
+      "26-27 NBA Southwest Division Winner",
+      1
+     ],
+     [
+      "26-27 NBA 20+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 25+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 30+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 35+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 40+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 45+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 50+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 55+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 60+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 65+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA 70+ Regular Season Wins",
+      1
+     ],
+     [
+      "26-27 NBA Western Conference 5th Seed",
+      1
+     ],
+     [
+      "26-27 NBA Western Conference 4th Seed",
+      1
+     ]
+    ],
+    "samples": [
+     {
+      "marketName": "26-27 NBA Eastern Conference Winner",
+      "marketType": "NBA_CONFERENCE_WINNER",
+      "keys": [
+       "associatedMarkets",
+       "bettingType",
+       "bspMarket",
+       "canTurnInPlay",
+       "competitionId",
+       "eachwayAvailable",
+       "eventId",
+       "eventTypeId",
+       "inPlay",
+       "isBetProtectEligible",
+       "isSuperSubEnabled",
+       "legTypes",
+       "marketId",
+       "marketLevels",
+       "marketName",
+       "marketStatus",
+       "marketTime",
+       "marketType",
+       "numberOfActiveRunners",
+       "numberOfRunners",
+       "numberOfWinners",
+       "runners",
+       "sgmMarket",
+       "shouldDisplayStatsInRunner",
+       "sortPriority"
+      ],
+      "runners": [
+       {
+        "runnerName": "Boston Celtics",
+        "handicap": 0,
+        "american": 230,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Philadelphia 76ers",
+        "handicap": 0,
+        "american": 410,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "New York Knicks",
+        "handicap": 0,
+        "american": 500,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Detroit Pistons",
+        "handicap": 0,
+        "american": 600,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       }
+      ]
+     },
+     {
+      "marketName": "26-27 NBA Western Conference Winner",
+      "marketType": "NBA_CONFERENCE_WINNER",
+      "keys": [
+       "associatedMarkets",
+       "bettingType",
+       "bspMarket",
+       "canTurnInPlay",
+       "competitionId",
+       "eachwayAvailable",
+       "eventId",
+       "eventTypeId",
+       "inPlay",
+       "isBetProtectEligible",
+       "isSuperSubEnabled",
+       "legTypes",
+       "marketId",
+       "marketLevels",
+       "marketName",
+       "marketStatus",
+       "marketTime",
+       "marketType",
+       "numberOfActiveRunners",
+       "numberOfRunners",
+       "numberOfWinners",
+       "runners",
+       "sgmMarket",
+       "shouldDisplayStatsInRunner",
+       "sortPriority"
+      ],
+      "runners": [
+       {
+        "runnerName": "San Antonio Spurs",
+        "handicap": 0,
+        "american": 115,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Houston Rockets",
+        "handicap": 0,
+        "american": 500,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Minnesota Timberwolves",
+        "handicap": 0,
+        "american": 700,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Oklahoma City Thunder",
+        "handicap": 0,
+        "american": 850,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "event_tabs": {
+    "player-points": {
+     "status": 200,
+     "bytes": 1180,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "player-rebounds": {
+     "status": 200,
+     "bytes": 1180,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "player-assists": {
+     "status": 200,
+     "bytes": 1180,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "player-combos": {
+     "status": 200,
+     "bytes": 1180,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "shots": {
+     "status": 200,
+     "bytes": 1192,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "points": {
+     "status": 200,
+     "bytes": 1192,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "passing-props": {
+     "status": 200,
+     "bytes": 1192,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "rushing-props": {
+     "status": 200,
+     "bytes": 1192,
+     "secs": 0.2,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "receiving-props": {
+     "status": 200,
+     "bytes": 1192,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "(none)": {
+     "status": 200,
+     "bytes": 1192,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    }
+   }
+  },
+  "nhl": {
+   "tries": [
+    {
+     "status": 200,
+     "bytes": 1281572,
+     "secs": 0.0,
+     "type": "application/json; charset=utf-8",
+     "host": "https://sbapi.ny.sportsbook.fanduel.com",
+     "what": "league page"
+    }
+   ],
+   "host": "https://sbapi.ny.sportsbook.fanduel.com",
+   "events": [
+    {
+     "eventId": "30910672",
+     "name": "NHL Daily Specials",
+     "openDate": "2025-09-16T14:51:11.000Z"
+    },
+    {
+     "eventId": "34419401",
+     "name": "NHL Futures",
+     "openDate": "2026-06-13T21:03:24.000Z"
+    },
+    {
+     "eventId": "36467583",
+     "name": "Nashville Predators @ Florida Panthers",
+     "openDate": "2026-12-29T00:10:00.000Z"
+    },
+    {
+     "eventId": "36467584",
+     "name": "Vegas Golden Knights @ Minnesota Wild",
+     "openDate": "2026-12-28T19:10:00.000Z"
+    },
+    {
+     "eventId": "36467586",
+     "name": "Los Angeles Kings @ Vancouver Canucks",
+     "openDate": "2026-12-29T02:40:00.000Z"
+    },
+    {
+     "eventId": "36467587",
+     "name": "San Jose Sharks @ Winnipeg Jets",
+     "openDate": "2026-12-29T00:10:00.000Z"
+    },
+    {
+     "eventId": "36467588",
+     "name": "Edmonton Oilers @ Washington Capitals",
+     "openDate": "2026-12-29T00:09:00.000Z"
+    },
+    {
+     "eventId": "36467589",
+     "name": "Detroit Red Wings @ Buffalo Sabres",
+     "openDate": "2026-12-29T00:08:00.000Z"
+    },
+    {
+     "eventId": "36467590",
+     "name": "Tampa Bay Lightning @ Carolina Hurricanes",
+     "openDate": "2026-12-29T00:07:00.000Z"
+    }
+   ],
+   "league_page_markets": {
+    "n_markets": 181,
+    "names": [
+     [
+      "Moneyline",
+      7
+     ],
+     [
+      "Total Goals",
+      7
+     ],
+     [
+      "Puck Line",
+      7
+     ],
+     [
+      "First Goal Scorer",
+      7
+     ],
+     [
+      "Anytime Goal Scorer",
+      7
+     ],
+     [
+      "1+ Points",
+      7
+     ],
+     [
+      "2+ Points",
+      7
+     ],
+     [
+      "3+ Points",
+      7
+     ],
+     [
+      "2026-27 Eastern Conference - Winner",
+      1
+     ],
+     [
+      "2026-27 Western Conference - Winner",
+      1
+     ],
+     [
+      "Montreal Canadiens - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "2026-27 Stage of Elimination - First Round",
+      1
+     ],
+     [
+      "2026-27 Stage of Elimination - Stanley Cup Finals",
+      1
+     ],
+     [
+      "2026-27 Stage of Elimination - Conference Finals",
+      1
+     ],
+     [
+      "2026-27 Stage of Elimination - Conference Semifinals",
+      1
+     ],
+     [
+      "Buffalo Sabres - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Vancouver Canucks - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Chicago Blackhawks - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Washington Capitals - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Toronto Maple Leafs - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Utah Mammoth - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "2026-27 Stanley Cup - Winner",
+      1
+     ],
+     [
+      "Pittsburgh Penguins - X+ Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Ottawa Senators - X+ Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Tampa Bay Lightning - X+ Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Florida Panthers - X+ Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "2026-27 To Finish 4th in the Pacific Division",
+      1
+     ],
+     [
+      "2026-27 To Finish 6th in the Pacific Division",
+      1
+     ],
+     [
+      "2026-27 To Finish 6th in the Metropolitan Division",
+      1
+     ],
+     [
+      "2026-27 To Finish 4th in the Metropolitan Division",
+      1
+     ],
+     [
+      "Boston Bruins - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "2026-27 Stanley Cup - Matchup",
+      1
+     ],
+     [
+      "Anaheim Ducks - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Tampa Bay Lightning - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Vegas Golden Knights - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Dallas Stars - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "Nashville Predators - O/U Regular Season Points 2026-27",
+      1
+     ],
+     [
+      "2026-27 Western Conference - Exact Result",
+      1
+     ],
+     [
+      "2026-27 Stanley Cup - Exact Result",
+      1
+     ],
+     [
+      "2026-27 Central Division - Winner",
+      1
+     ]
+    ],
+    "samples": [
+     {
+      "marketName": "2026-27 Eastern Conference - Winner",
+      "marketType": "CONFERENCE_WINNER_SGP",
+      "keys": [
+       "associatedMarkets",
+       "bettingType",
+       "bspMarket",
+       "canTurnInPlay",
+       "competitionId",
+       "eachwayAvailable",
+       "eventId",
+       "eventTypeId",
+       "inPlay",
+       "isBetProtectEligible",
+       "isSuperSubEnabled",
+       "legTypes",
+       "marketId",
+       "marketLevels",
+       "marketName",
+       "marketStatus",
+       "marketTime",
+       "marketType",
+       "numberOfActiveRunners",
+       "numberOfRunners",
+       "numberOfWinners",
+       "runners",
+       "sgmMarket",
+       "shouldDisplayStatsInRunner",
+       "sortPriority"
+      ],
+      "runners": [
+       {
+        "runnerName": "Carolina Hurricanes",
+        "handicap": 0,
+        "american": 185,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "New Jersey Devils",
+        "handicap": 0,
+        "american": 500,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Florida Panthers",
+        "handicap": 0,
+        "american": 500,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Tampa Bay Lightning",
+        "handicap": 0,
+        "american": 700,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       }
+      ]
+     },
+     {
+      "marketName": "2026-27 Western Conference - Winner",
+      "marketType": "CONFERENCE_WINNER_SGP",
+      "keys": [
+       "associatedMarkets",
+       "bettingType",
+       "bspMarket",
+       "canTurnInPlay",
+       "competitionId",
+       "eachwayAvailable",
+       "eventId",
+       "eventTypeId",
+       "inPlay",
+       "isBetProtectEligible",
+       "isSuperSubEnabled",
+       "legTypes",
+       "marketId",
+       "marketLevels",
+       "marketName",
+       "marketStatus",
+       "marketTime",
+       "marketType",
+       "numberOfActiveRunners",
+       "numberOfRunners",
+       "numberOfWinners",
+       "runners",
+       "sgmMarket",
+       "shouldDisplayStatsInRunner",
+       "sortPriority"
+      ],
+      "runners": [
+       {
+        "runnerName": "Colorado Avalanche",
+        "handicap": 0,
+        "american": 340,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Vegas Golden Knights",
+        "handicap": 0,
+        "american": 430,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Edmonton Oilers",
+        "handicap": 0,
+        "american": 430,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Minnesota Wild",
+        "handicap": 0,
+        "american": 460,
+        "keys": [
+         "handicap",
+         "logo",
+         "nameAbbr",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "event_tabs": {
+    "player-points": {
+     "status": 200,
+     "bytes": 1920,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "player-rebounds": {
+     "status": 200,
+     "bytes": 1920,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "player-assists": {
+     "status": 200,
+     "bytes": 1920,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "player-combos": {
+     "status": 200,
+     "bytes": 1920,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "shots": {
+     "status": 200,
+     "bytes": 1908,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "points": {
+     "status": 200,
+     "bytes": 1920,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "passing-props": {
+     "status": 200,
+     "bytes": 1920,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "rushing-props": {
+     "status": 200,
+     "bytes": 1920,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "receiving-props": {
+     "status": 200,
+     "bytes": 1920,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "(none)": {
+     "status": 200,
+     "bytes": 1920,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    }
+   }
+  },
+  "nfl": {
+   "tries": [
+    {
+     "status": 200,
+     "bytes": 665188,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "host": "https://sbapi.ny.sportsbook.fanduel.com",
+     "what": "league page"
+    }
+   ],
+   "host": "https://sbapi.ny.sportsbook.fanduel.com",
+   "events": [
+    {
+     "eventId": "34100802",
+     "name": "NFL Futures",
+     "openDate": "2026-03-06T18:48:05.000Z"
+    },
+    {
+     "eventId": "36441776",
+     "name": "New York Giants @ Detroit Lions",
+     "openDate": "2026-12-29T01:15:00.000Z"
+    },
+    {
+     "eventId": "36462844",
+     "name": "Seattle Seahawks @ Carolina Panthers",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    },
+    {
+     "eventId": "36462845",
+     "name": "New Orleans Saints @ Atlanta Falcons",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    },
+    {
+     "eventId": "36462846",
+     "name": "Baltimore Ravens @ Cincinnati Bengals",
+     "openDate": "2027-01-01T01:16:00.000Z"
+    },
+    {
+     "eventId": "36462847",
+     "name": "New York Giants @ Dallas Cowboys",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    },
+    {
+     "eventId": "36462848",
+     "name": "Kansas City Chiefs @ Los Angeles Chargers",
+     "openDate": "2027-01-03T01:01:00.000Z"
+    },
+    {
+     "eventId": "36462849",
+     "name": "Washington Commanders @ Jacksonville Jaguars",
+     "openDate": "2027-01-02T21:31:00.000Z"
+    },
+    {
+     "eventId": "36462850",
+     "name": "Denver Broncos @ New England Patriots",
+     "openDate": "2027-01-04T01:21:00.000Z"
+    },
+    {
+     "eventId": "36462851",
+     "name": "Indianapolis Colts @ Cleveland Browns",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    },
+    {
+     "eventId": "36462852",
+     "name": "Buffalo Bills @ Miami Dolphins",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    },
+    {
+     "eventId": "36462853",
+     "name": "Minnesota Vikings @ New York Jets",
+     "openDate": "2027-01-03T18:01:00.000Z"
+    }
+   ],
+   "league_page_markets": {
+    "n_markets": 107,
+    "names": [
+     [
+      "Total Points",
+      17
+     ],
+     [
+      "Moneyline",
+      17
+     ],
+     [
+      "Spread",
+      17
+     ],
+     [
+      "Any Time Touchdown Scorer",
+      5
+     ],
+     [
+      "Arizona Cardinals - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Atlanta Falcons - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Baltimore Ravens - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Carolina Panthers - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Chicago Bears - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Cincinnati Bengals - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Cleveland Browns - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Dallas Cowboys - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Denver Broncos - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Detroit Lions - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Green Bay Packers - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Houston Texans - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Indianapolis Colts - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Jacksonville Jaguars - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Kansas City Chiefs - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Las Vegas Raiders - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Los Angeles Chargers - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Los Angeles Rams - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Miami Dolphins - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Minnesota Vikings - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "New England Patriots - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "New Orleans Saints - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "New York Giants - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "New York Jets - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Philadelphia Eagles - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Pittsburgh Steelers - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "San Francisco 49ers - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Seattle Seahawks - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Tampa Bay Buccaneers - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Tennessee Titans - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "Washington Commanders - Regular Season Wins 2026-27",
+      1
+     ],
+     [
+      "To Make the Playoffs AFC 2026-27",
+      1
+     ],
+     [
+      "To Make the Playoffs NFC 2026-27",
+      1
+     ],
+     [
+      "Super Bowl LXI Winner",
+      1
+     ],
+     [
+      "To Miss the Playoffs AFC 2026-27",
+      1
+     ],
+     [
+      "To Miss the Playoffs NFC 2026-27",
+      1
+     ]
+    ],
+    "samples": [
+     {
+      "marketName": "Arizona Cardinals - Regular Season Wins 2026-27",
+      "marketType": "REGULAR_SEASON_WINS_SGP",
+      "keys": [
+       "associatedMarkets",
+       "bettingType",
+       "bspMarket",
+       "canTurnInPlay",
+       "competitionId",
+       "eachwayAvailable",
+       "eventId",
+       "eventTypeId",
+       "inPlay",
+       "isBetProtectEligible",
+       "isSuperSubEnabled",
+       "legTypes",
+       "marketId",
+       "marketLevels",
+       "marketName",
+       "marketStatus",
+       "marketTime",
+       "marketType",
+       "numberOfActiveRunners",
+       "numberOfRunners",
+       "numberOfWinners",
+       "runners",
+       "sgmMarket",
+       "shouldDisplayStatsInRunner",
+       "sortPriority"
+      ],
+      "runners": [
+       {
+        "runnerName": "Arizona Cardinals Over 4.5 Wins",
+        "handicap": 0,
+        "american": 175,
+        "keys": [
+         "handicap",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Arizona Cardinals Under 4.5 Wins",
+        "handicap": 0,
+        "american": -210,
+        "keys": [
+         "handicap",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       }
+      ]
+     },
+     {
+      "marketName": "Atlanta Falcons - Regular Season Wins 2026-27",
+      "marketType": "REGULAR_SEASON_WINS_SGP",
+      "keys": [
+       "associatedMarkets",
+       "bettingType",
+       "bspMarket",
+       "canTurnInPlay",
+       "competitionId",
+       "eachwayAvailable",
+       "eventId",
+       "eventTypeId",
+       "inPlay",
+       "isBetProtectEligible",
+       "isSuperSubEnabled",
+       "legTypes",
+       "marketId",
+       "marketLevels",
+       "marketName",
+       "marketStatus",
+       "marketTime",
+       "marketType",
+       "numberOfActiveRunners",
+       "numberOfRunners",
+       "numberOfWinners",
+       "runners",
+       "sgmMarket",
+       "shouldDisplayStatsInRunner",
+       "sortPriority"
+      ],
+      "runners": [
+       {
+        "runnerName": "Atlanta Falcons Over 4.5 Wins",
+        "handicap": 0,
+        "american": -210,
+        "keys": [
+         "handicap",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       },
+       {
+        "runnerName": "Atlanta Falcons Under 4.5 Wins",
+        "handicap": 0,
+        "american": 175,
+        "keys": [
+         "handicap",
+         "previousWinRunnerOdds",
+         "result",
+         "runnerName",
+         "runnerStatus",
+         "selectionId",
+         "sortPriority",
+         "winRunnerOdds"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "event_tabs": {
+    "player-points": {
+     "status": 200,
+     "bytes": 938,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "player-rebounds": {
+     "status": 200,
+     "bytes": 938,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "player-assists": {
+     "status": 200,
+     "bytes": 938,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "player-combos": {
+     "status": 200,
+     "bytes": 938,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "shots": {
+     "status": 200,
+     "bytes": 938,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "points": {
+     "status": 200,
+     "bytes": 938,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "passing-props": {
+     "status": 200,
+     "bytes": 926,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "rushing-props": {
+     "status": 200,
+     "bytes": 926,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "receiving-props": {
+     "status": 200,
+     "bytes": 926,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    },
+    "(none)": {
+     "status": 200,
+     "bytes": 938,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 0,
+     "names": [],
+     "samples": []
+    }
+   }
+  }
+ }
+}
