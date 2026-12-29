@@ -217,6 +217,14 @@ with (card("nbap_board") if view == "Table" else
 # ---------------- alt-line helper (12-11) ----------------
 # Izzy goes 3-4 under the projection: price that way of betting
 from engines import nba_alt_lines as _al  # noqa: E402
+from engines import fd_props as _fdp  # noqa: E402
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def _fd_board_nba():
+    """Tonight's FanDuel board (data/props_fd/nba/<today>.json) or {}."""
+    from engines import slate_guard as _sg
+    return _fdp.load("nba", [_sg._PUBLISHED, _sg._REPO], _sg.today_for("nba"))[0]
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -248,17 +256,27 @@ if stat in _al.DEFAULT_UNDER:
                        f"{mm.fmt_american(mm.fair_american(hit)) if 0 < hit < 1 else '—'}. "
                        "DraftKings usually charges that or more (its cut), so these legs steady "
                        "a ticket; they are not an edge.")
+        # 12-29: FanDuel's price (data/props_fd, fd_props_snapshot.py) — the
+        # rung at or just under the alt line; "Your price" is filled in when
+        # FanDuel posts that exact line.
+        _fdb = _fd_board_nba()
         alt = []
         for r in rows[:25]:
             ln = _al.alt_line((r.get("mu") or {}).get(stat), under)
             if ln is None:
                 continue
+            _fbk = _fdp.lookup(_fdb, r["name"], stat)
+            _fr = _fdp.best_at_or_under(_fbk, ln)
+            _fx = _fdp.price_at(_fbk, ln)
             alt.append({"Player": r["name"], "Proj": round(r["mu"][stat], 1),
-                        "Alt line": f"Over {ln:g}", "Your price": None})
+                        "Alt line": f"Over {ln:g}",
+                        "FanDuel": _fdp.rung_label(*_fr) if _fr else "—",
+                        "Your price": _fx})
         if alt:
             adf = pd.DataFrame(alt)
             aed = st.data_editor(adf, key=f"nbap_alt_ed_{gsel}_{stat}_{under}", hide_index=True,
-                                 width="stretch", disabled=["Player", "Proj", "Alt line"],
+                                 width="stretch",
+                                 disabled=["Player", "Proj", "Alt line", "FanDuel"],
                                  column_config={
                                      "Your price": st.column_config.NumberColumn(
                                          help="Your book's price for this alt line (FanDuel or DraftKings), e.g. -280.",

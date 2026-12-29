@@ -26,12 +26,27 @@ from engines import model_math as _mm
 from engines import model_view as _mv
 from engines import value as _vl
 from engines import nfl_grade as _ng
+from engines import fd_props as _fdp
 
 _ACCENT = SPORT_ACCENTS.get("NFL") or COLOR["stat_high"]
 
 page_header("NFL Projections", "Every market, every player, with the "
             "arithmetic behind each number", eyebrow="SLATE DAY", align="left")
 sync_latest_button(key="sync_nfl_proj", include_data_package=True)
+
+
+_FD_STAT = {"Passing yards": "pass_yds", "Rushing yards": "rush_yds", "Receptions": "rec",
+            "Receiving yards": "rec_yds", "Rush + rec yards": "scrim_yds"}
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def _fd_board_nfl():
+    """FanDuel's NFL board for the next 7 days (data/props_fd/nfl) or {}."""
+    from datetime import datetime as _dt, timedelta as _td
+    from engines import slate_guard as _sg
+    d0 = _dt.now(EASTERN).date()
+    return _fdp.load_days("nfl", [_sg._PUBLISHED, _sg._REPO],
+                          [(d0 + _td(days=i)).isoformat() for i in range(7)])[0]
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -216,10 +231,17 @@ else:
                             ln = _ng.alt_line(r.get("Proj"), _cush)
                             if ln is None:
                                 continue
+                            # 12-29: FanDuel's rung at or under the safe line, and
+                            # whether its price is at least the worth-it price
+                            _fr = _fdp.best_at_or_under(
+                                _fdp.lookup(_fd_board_nfl(), r["Player"], _FD_STAT.get(market)), ln)
+                            _ok = ("" if not _fr else
+                                   " ✓" if _fr[1] >= _fair else " ✗ costs more than it's worth")
                             _alts.append({"Player": r["Player"], "Team": r["Team"], "Opp": r["Opp"],
                                           "Proj": round(float(r["Proj"]), 1),
                                           "Safe line": f"Over {ln:g}",
-                                          "Worth it at": _mm.fmt_american(_fair)})
+                                          "Worth it at": _mm.fmt_american(_fair),
+                                          "FanDuel": (_fdp.rung_label(*_fr) + _ok) if _fr else "—"})
                         if _alts:
                             st.dataframe(pd.DataFrame(_alts), hide_index=True, width="stretch",
                                          height=36 * (min(len(_alts), 14) + 1) + 4)

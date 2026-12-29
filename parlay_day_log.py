@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "app"))
 from engines import book_props as bp  # noqa: E402
 from engines import parlay_day as pdy  # noqa: E402
+from engines import fd_props as fdp  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 OUT = ROOT / "data" / "parlay" / "log.json"
@@ -111,7 +112,7 @@ def _start(g):
     return g.get("start_et") or g.get("kickoff_et") or ""
 
 
-def log_today(log, league, today, now, payload, bd, nfl=None):
+def log_today(log, league, today, now, payload, bd, nfl=None, fd_bd=None):
     games = [g for g in (payload or {}).get("games") or []
              if _start(g)[:10] == today]
     if not games:
@@ -123,7 +124,7 @@ def log_today(log, league, today, now, payload, bd, nfl=None):
     if league == "nfl":
         nfl = dict(nfl or {}, league=dict((payload or {}).get("league") or {},
                                           _week=(payload or {}).get("week")))
-    tickets = pdy.build(league, games, bd, nfl)
+    tickets = pdy.build(league, games, bd, nfl, fd_bd)
     log.setdefault(today, {})[league] = {"at": now, "first_start": first, "tickets": tickets}
     return " / ".join(f"{k} legs: {len(v)}" for k, v in tickets.items())
 
@@ -159,7 +160,9 @@ def main(now_dt=None):
                 actual, eids = _graded(lg)
                 g = grade_days(log, lg, today, actual, eids)
             bd, as_of = bp.load_board(lg, [ROOT / "data"], today)
-            msg = log_today(log, lg, today, now, payload, bd, nfl)
+            fd_bd, fd_as_of = fdp.load(lg, [ROOT / "data"], today)      # 12-29
+            msg = log_today(log, lg, today, now, payload, bd, nfl, fd_bd)
+            msg += f"; FanDuel {len(fd_bd)} players (as of {fd_as_of})"
             mine = {d: {lg: v[lg]} for d, v in log.items() if lg in (v or {})}
             r20, r5 = pdy.record(mine, "2000"), pdy.record(mine, "5")
             print(f"  [verify] PARLAY {lg}: graded {g} day(s); today {msg} (DK prices as of "

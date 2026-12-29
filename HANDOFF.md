@@ -154,6 +154,33 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — FanDuel prices: saved nightly (fd_props_snapshot.py -> data/props_fd/<lg>/<date>.json), used first by the Parlay of the Day, shown in NBA Props' alt helper and NFL's Safe alt lines. 2026-12-29
+
+- fd_probe (12-28 23:34): sbapi.ny event pages answer with every player market: NBA "Rudy Gobert -
+  Points" O/U 9.5 + ladders "20+ Points" (runners = players), combos; NFL "AJ Barner - Alt
+  Receiving Yds" runners "AJ Barner 10+ Yards" -440, "... - Total Receptions" O/U; NHL tab
+  "shots" held only game markets — snapshot tries shots-on-goal / player-shots / player-points /
+  points / goalscorer / player-props / shots; the [verify] line names the tabs that had players.
+- engines/fd_props: parse_market (O/U "over"/"under" at the handicap; rungs "lad" at N-0.5, kept
+  apart from the O/U because FD prices them differently at one line), SKIP_WORDS (quarters,
+  specials, season futures — the league page's "X+ Regular Season Points" read as points before),
+  board()/lookup() in book_props.lookup's shape, by norm_name (no ESPN id on FD), price_at,
+  best_at_or_under, load / load_days.
+- fd_props_snapshot.py in nightly-data after fd_probe: league page -> " @ " games not started ->
+  TABS per league, PAUSE 0.6 s, MAX_EVENTS 16; merge keeps latest rows + the first price per
+  line; KEEP_DAYS 45; committed with data/props. A blocked night keeps the files; always exit 0.
+- parlay_day: candidates / nfl_candidates take fd_bd and use FanDuel's ladder when FD has the
+  player-stat (book "FD"), else DK's; costs are the DK-measured ones for both. parlay_day_log
+  loads it (fdp.load). Page column "Price" = "FD -230" / "DK -230" / "check FanDuel".
+- NBA Props alt helper: "FanDuel" column (best rung at or under the alt line) and "Your price"
+  filled when FD posts the exact line. NFL Safe alt lines: "FanDuel" = the rung at or under the
+  safe line, ✓ when its price is at least the worth-it price.
+- NOT done: FanDuel on the NBA/NHL cards' pills; grading FD's prices (needs a week of files).
+- tests/test_fd_props.py (controls: 20+ read as 20; quarter/half skip removed; merge overwriting
+  the first price; the picker ignoring FD — each red). Also carries the 12-29 nightly hotfix.
+
+---
+
 ## PICK UP HERE — Parlay of the Day: a +2000 ticket (16 legs max, no leg heavier than -500 — Izzy 12-28) replaces the 14-leg; NFL added (his markets at the 80% safe line, one leg per team, "check FanDuel" — DK's saved NFL ladders have no prices); page under NFL too. 2026-12-28 (2)
 
 - Izzy's rule is "-500 is the WORST odds a leg can have" (the 12-27 tickets ran -630..-800: a
@@ -477,31 +504,6 @@ shuffled last season earns nothing.
   NO side colouring, and a nightly archive so "fade / follow the public" can be GRADED on our
   game results before it is ever shown as a signal (VSiN's long-run DK-splits study: the
   recreational majority does not win long-run, with exceptions — measure ours).
-
----
-
-## PICK UP HERE — No more getting sent Home mid-research: a dropped connection is held for an hour, and the URL remembers sport + page (?sport=NBA&page=Props) so even a brand-new session lands back where you were. 2026-12-12 (3)
-
-- THE BUG (Izzy, for weeks): researching on Props / Sim / Model, then changing the stat, sent
-  him to Home. Cause: Safari drops the websocket while the iPad sleeps or the tab is in the
-  background; Streamlit keeps a disconnected session only 120 s (server.disconnectedSessionTTL
-  default), so the next tap started a NEW session — and a new session lands on Home with every
-  widget reset. Not a page bug; it hit every page.
-- FIX 1 app/.streamlit/config.toml [server] disconnectedSessionTTL = 3600: back within an hour,
-  the same session reattaches (page, stat, typed prices intact). Streamlit 1.59 reads the
-  script-level app/.streamlit/config.toml (that is how the dark theme reaches Render); one
-  instance, no load balancer, so no stickiness needed. Memory: a held session is small.
-- FIX 2 app.py: _remember_place(sport, page) writes ?sport=&page= BEFORE each page draws (a page
-  may st.stop() part-way, so an end-of-file write would be skipped — the first version did
-  that and the test caught it). A session's FIRST run reads them back (MLB -> lc_nav_radio,
-  others -> lc_sub_<SPORT>); unknown sport -> Home; Home clears them. Only the first run reads,
-  so going Home mid-session is never undone. Touches no other query parameter.
-- tests/test_remember_place.py runs the REAL app.py in AppTest with the login stubbed
-  (controls: restore block removed; per-page writes removed; TTL line removed -> all red).
-  Also checked in a real browser: tap a page pill -> URL follows; reload (new session) ->
-  same page, not Home.
-- Not remembered past the hour: the stat / side / game boxes (they reset to defaults on a new
-  session). If that bites, the same URL mechanism can carry them.
 
 ---
 

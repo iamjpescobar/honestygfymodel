@@ -247,9 +247,14 @@ jobs:
       # prop lines; reads nothing back into the site. Always exits 0.
       - name: Probe FanDuel's prop prices
         run: python fd_probe.py || echo "::warning::FanDuel probe failed - continuing"
+      # 12-29: FanDuel's player-prop prices (fd_props_snapshot.py ->
+      # data/props_fd/<league>/<date>.json), committed below with DK's. Izzy
+      # bets FanDuel; the Parlay of the Day and the alt helpers read these.
+      - name: Save FanDuel's prop prices
+        run: python fd_props_snapshot.py || echo "::warning::FanDuel snapshot failed - continuing"
       - name: Commit the book's prop lines
         run: |
-          if [ -z "$(git status --porcelain -- data/props data/fd_probe)" ]; then
+          if [ -z "$(git status --porcelain -- data/props data/fd_probe data/props_fd)" ]; then
             echo "No new prop lines to commit."
             exit 0
           fi
@@ -257,6 +262,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/props
           if [ -d data/fd_probe ]; then git add data/fd_probe; fi
+          if [ -d data/props_fd ]; then git add data/props_fd; fi
           git commit -m "chore: book prop lines snapshot [skip ci]"
           # retry: a push that lands while another run (or a manual push) moved
           # main is turned away ("cannot lock ref") - pull again and retry

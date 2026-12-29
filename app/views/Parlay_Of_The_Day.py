@@ -53,6 +53,8 @@ how_to_read([
                                    "honest chance is after each leg's measured cost. A +2000 "
                                    "ticket wins about 1 night in 25 however it's built — the build only "
                                    "decides how much it costs you over time."),
+    ("Price", "FD = FanDuel's price (where you bet), used whenever FanDuel posts that line; "
+              "DK = DraftKings' when FanDuel doesn't. The costs were measured on DK's prices."),
     ("When it's picked", "Rebuilt at each run of the day's pick job until the first game "
                          "starts, then frozen — that frozen ticket is what gets graded."),
 ])
@@ -81,8 +83,9 @@ def _legs_df(legs, graded=None):
         g = res.get((x["pid"], x["stat"])) or {}
         row = {"Player": x["name"], "Team": x["team"], "Game": x["game"],
                "Bet": f'{int(float(x["line"]) + 0.5)}+ {pdy.STAT_LABEL.get(x["stat"], x["stat"])}',
-               "DK price": (mm.fmt_american(x["price"]) if x.get("priced", True)
-                            else f'check FanDuel (worth {mm.fmt_american(x["price"])})'),
+               "Price": (f'{x.get("book") or "DK"} {mm.fmt_american(x["price"])}'
+                         if x.get("priced", True)
+                         else f'check FanDuel (worth {mm.fmt_american(x["price"])})'),
                "Stat's cost": (f'{100 * x["cost"]:+.1f}%' if x.get("priced", True)
                                else "not measured")}
         if graded is not None:

@@ -50,6 +50,7 @@ Not here yet, said on the page: alt spreads and the NHL +2.5 puck line
 import math
 
 from engines import book_props as bp
+from engines import fd_props as fdp
 
 # Measured cost per leg (ROI at DK's price, -450..-800, 12-13..12-26).
 # A stat not listed is never picked: unmeasured is not cheap.
@@ -117,7 +118,7 @@ def _rungs(bk):
             if pr is not None and PRICE_SHORT <= pr <= PRICE_LONG]
 
 
-def candidates(league, games, bd):
+def candidates(league, games, bd, fd_bd=None):
     """Every leg the tickets may use (NBA / NHL): a player on tonight's
     slate, not hurt, with our projection for the stat (so the leg is
     graded), and EVERY DK over rung priced PRICE_SHORT..PRICE_LONG whose
@@ -138,7 +139,11 @@ def candidates(league, games, bd):
                 for st in stats:
                     if mu.get(st) is None:
                         continue
-                    bk = bp.lookup(bd, league, pid, st)
+                    # 12-29: FanDuel's ladder when it has this player-stat
+                    # (Izzy bets FanDuel), else DraftKings'. The costs were
+                    # measured on DK's prices and are applied to both.
+                    fbk = fdp.lookup(fd_bd, p.get("name"), st) if fd_bd else None
+                    book, bk = ("FD", fbk) if fbk else ("DK", bp.lookup(bd, league, pid, st))
                     if not bk:
                         continue
                     for ln, pr in _rungs(bk):
@@ -149,11 +154,12 @@ def candidates(league, games, bd):
                                     "start": g.get("start_et") or "",
                                     "pid": pid, "name": p.get("name") or pid,
                                     "team": p.get("abbr") or g.get(f"{side}_abbr") or "",
-                                    "stat": st, "line": ln, "price": pr, "cost": cost})
+                                    "stat": st, "line": ln, "price": pr, "cost": cost,
+                                    "book": book})
     return out
 
 
-def nfl_candidates(games, league, bd, graded_rows, cushions=None):
+def nfl_candidates(games, league, bd, graded_rows, cushions=None, fd_bd=None):
     """NFL legs: each player's DK over rungs (-200..-800) at or under his
     80% safe line. Cost = our graded record's chance at that line x DK's
     price - 1, never above 0. One entry per rung."""
@@ -195,19 +201,20 @@ def nfl_candidates(games, league, bd, graded_rows, cushions=None):
             base = {"league": "nfl", "eid": eid_of[team], "game": game_of[team], "start": "",
                     "pid": pid, "name": r.get("Player") or pid, "team": team,
                     "week": week_of.get(team), "stat": st, "proj": round(proj, 1)}
-            bk = bp.lookup(bd, "nfl", pid, st)
+            fbk = fdp.lookup(fd_bd, r.get("Player"), st) if fd_bd else None
+            book, bk = ("FD", fbk) if fbk else ("DK", bp.lookup(bd, "nfl", pid, st))
             rungs = [(ln, pr) for ln, pr in (_rungs(bk) if bk else []) if ln <= safe]
             for ln, pr in rungs:
                 gap = proj - ln
                 p_hit = sum(1 for x in d if x < gap) / len(d)
                 out.append(dict(base, line=ln, price=pr, p=round(p_hit, 3), priced=True,
-                                cost=round(min(0.0, p_hit * _dec(pr) - 1), 4)))
+                                book=book, cost=round(min(0.0, p_hit * _dec(pr) - 1), 4)))
             if not rungs:
                 # 12-28: DK lists its NFL ladders with NO prices in this feed —
                 # the leg is the 80% safe line at what it's worth (-400),
                 # marked unpriced: Izzy checks FanDuel's price.
                 out.append(dict(base, line=safe, price=fair_80(), p=NFL_SAFE, priced=False,
-                                cost=-MIN_COST))
+                                book=None, cost=-MIN_COST))
     # Not ranked by an edge (none is measured for NFL): starters first —
     # the biggest projection in each market, the markets taken in turn.
     for st in NFL_STATS:
@@ -293,19 +300,19 @@ def ticket(legs):
             "dk": round(dk, 4), "est": round(est, 4), "ret": round(est * dec, 3)}
 
 
-def build(league, games, bd, nfl=None):
+def build(league, games, bd, nfl=None, fd_bd=None):
     """{"2000": the +2000 ticket, "5": the 5-leg comparison}. For NFL pass
     nfl={"league": payload league, "graded": rows, "cushions": table}."""
     if league == "nfl":
         n = nfl or {}
-        c = nfl_candidates(games, n.get("league"), bd, n.get("graded"), n.get("cushions"))
+        c = nfl_candidates(games, n.get("league"), bd, n.get("graded"), n.get("cushions"), fd_bd)
         five, players, per_game, per_team = [], set(), {}, {}
         for x in sorted(c, key=lambda c: (c.get("order", 0), c["name"])):
             if len(five) < 5 and _caps_ok(x, players, per_game, per_team):
                 _take(x, five, players, per_game, per_team)
         return {"2000": pick_target(c), "5": five}
     else:
-        c = candidates(league, games, bd)
+        c = candidates(league, games, bd, fd_bd)
     return {"2000": pick_target(c), "5": pick(c, 5)}
 
 
