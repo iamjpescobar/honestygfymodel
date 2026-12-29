@@ -16,6 +16,7 @@ Negative controls, confirmed red by exit code when written (rule 4):
 import json
 import random
 import sys
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,9 +125,14 @@ for v in ("NBA_Props", "NHL_Model"):
 rf = json.loads((ROOT / "data" / "props" / "reliability.json").read_text())
 # 12-27: the nightly rewrites this file — NBA went "honest" the night it switched to
 # the chance the page showed (2,016 rows) — so check its shape, not one night's verdict
+# 12-29: every word rl.verdict() can return — the 12-27 list missed "mixed"
+# and the nightly went red the first night NBA came out mixed
+VERDICTS = ("honest", "overconfident", "underconfident", "mixed", "too few")
+check("VERDICTS is every word verdict() can return",
+      set(re.findall(r'return "([a-z ]+)"', (ROOT / "app" / "engines" / "reliability.py")
+                     .read_text())) <= set(VERDICTS))
 check("the nightly file has a verdict and a basis for both leagues",
-      all(rf["leagues"][lg].get("verdict") in ("honest", "overconfident", "underconfident",
-                                               "too few")
+      all(rf["leagues"][lg].get("verdict") in VERDICTS
           and rf["leagues"][lg].get("basis") in ("shown", "pre_pull") for lg in ("nba", "nhl")))
 
 if fails:

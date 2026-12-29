@@ -175,6 +175,9 @@ shuffled last season earns nothing.
   SIZE_NAMES, unpriced legs say "check FanDuel (worth -400)", "price says" label.
 - tests/test_parlay_day.py (controls: window past -500; no 16 cap; cost out of the ranking; no
   NFL team cap; an unpriced NFL leg marked priced — each red).
+- 12-29 hotfix: the nightly went red — tests/test_reliability.py's 12-27 verdict list missed
+  "mixed" (NBA's first mixed night). VERDICTS now has every word reliability.verdict() returns,
+  and a check reads them from the engine (control: drop "mixed" -> red).
 
 ---
 
