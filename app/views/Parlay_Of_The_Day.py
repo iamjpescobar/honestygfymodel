@@ -53,6 +53,12 @@ how_to_read([
                                    "honest chance is after each leg's measured cost. A +2000 "
                                    "ticket wins about 1 night in 25 however it's built — the build only "
                                    "decides how much it costs you over time."),
+    ("What it skips", "Tested on 7,402 graded legs (12-30): nothing we look at — the "
+                      "projection's cushion, matchups, his last 10 — picked winners against "
+                      "the book's price. Three things picked losers in both halves of "
+                      "December, so they're left out: NBA D-grade matchups, NBA players who "
+                      "cleared the line in 0-4 of their last 10, and NHL legs where our "
+                      "projection is at or under the book's own line."),
     ("Price", "FD = FanDuel's price (where you bet), used whenever FanDuel posts that line; "
               "DK = DraftKings' when FanDuel doesn't. The costs were measured on DK's prices."),
     ("When it's picked", "Rebuilt at each run of the day's pick job until the first game "
@@ -76,7 +82,23 @@ entry = (log.get(today) or {}).get(lgk)
 SIZE_NAMES = {"2000": "+2000 ticket", "5": "5-leg ticket", "14": "14-leg ticket (12-27 only)"}
 
 
-def _legs_df(legs, graded=None):
+def _now_out(legs, league):
+    """12-30: {pid} of legs whose player ESPN's live list now has OUT — the
+    ticket freezes at the first tip, so a later rule-out must be flagged
+    here (the same check every NBA page runs; read every 10 minutes)."""
+    try:
+        from engines import live_injuries as li
+        from engines import availability as av
+        f, ok, _ = li.feed(league)
+        if not ok:
+            return set()
+        return {x["pid"] for x in legs or []
+                if av.is_out(li._status({"pid": x["pid"], "name": x["name"]}, f))}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def _legs_df(legs, graded=None, out=()):
     res = {(x["pid"], x["stat"]): x for x in (graded or [])}
     rows = []
     for x in legs:
@@ -88,6 +110,8 @@ def _legs_df(legs, graded=None):
                          else f'check FanDuel (worth {mm.fmt_american(x["price"])})'),
                "Stat's cost": (f'{100 * x["cost"]:+.1f}%' if x.get("priced", True)
                                else "not measured")}
+        if x["pid"] in out:
+            row["Player"] = f'⚠ OUT — {x["name"]}'
         if graded is not None:
             row["Result"] = {"hit": f'✓ {g.get("actual"):g}' if g.get("actual") is not None else "✓",
                              "miss": f'✗ {g.get("actual"):g}' if g.get("actual") is not None else "✗",
@@ -118,10 +142,19 @@ with card("pod_today"):
                 "(10:35 AM, 11:35 AM, 1:05, 5:05 and 7:05 PM ET) once tonight's slate and "
                 "DraftKings' prices are in.")
     else:
-        st.caption(f'Built {entry["at"][11:16]} ET from DraftKings\' last saved prices · frozen '
-                   f'at the first game ({(entry.get("first_start") or "")[11:16]} ET). Check each '
-                   'price in the DK app and the injury news before you bet: prices and '
-                   'statuses move after this was built.')
+        _lo = entry.get("live_out")
+        if "live_out" not in entry:          # built before 12-30: no live check
+            _chk = "using the morning's injury statuses"
+        elif _lo is None:
+            _chk = "the live injury list could not be read — morning statuses"
+        elif _lo:
+            _chk = "after the live injury check — ruled out since the morning: " + ", ".join(_lo)
+        else:
+            _chk = "after the live injury check — no new rule-outs"
+        st.caption(f'Built {entry["at"][11:16]} ET from the last saved prices, {_chk} · '
+                   f'frozen at the first game ({(entry.get("first_start") or "")[11:16]} ET). '
+                   'A player ruled out after that is flagged below. Check each price in the app '
+                   'before you bet.')
         for size in [k for k in SIZE_NAMES if k in (entry.get("tickets") or {})]:
             legs = (entry.get("tickets") or {}).get(size) or []
             short = ""
@@ -134,7 +167,14 @@ with card("pod_today"):
                 st.caption("No legs qualified.")
                 continue
             st.markdown(_ticket_line(legs), unsafe_allow_html=True)
-            st.dataframe(_legs_df(legs, (entry.get("graded") or {}).get(size, {}).get("legs")),
+            _out = set() if entry.get("graded") else _now_out(legs, lgk)
+            if _out:
+                st.warning("Ruled out since this ticket was built: "
+                           + ", ".join(x["name"] for x in legs if x["pid"] in _out)
+                           + ". FanDuel and DraftKings void a leg whose player doesn't play — "
+                             "the ticket pays on the rest. Swap it or leave it, but don't count it.")
+            st.dataframe(_legs_df(legs, (entry.get("graded") or {}).get(size, {}).get("legs"),
+                                  _out),
                          hide_index=True, width="stretch", height=36 * (len(legs) + 1) + 4)
 
 with card("pod_record"):
@@ -169,6 +209,6 @@ with card("pod_record"):
     st.caption("A +2000 ticket wins about 1 night in 25, so weeks of losses are normal before "
                "the record says anything; the 14-leg ticket ran 12-27 only (Izzy's first "
                "version). Not in it yet: alt spreads and the NHL +2.5 puck line (no saved "
-               "prices), FanDuel prices (coming), NHL saves (too few priced legs to measure).")
+               "prices), NHL saves (too few priced legs to measure).")
 
 footer()

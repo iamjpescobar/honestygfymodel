@@ -84,6 +84,28 @@ SIZES = ("2000", "5")
 MAX_PER_GAME = 3                          # legs from one game move together
 MIN_COST = 0.01                           # a leg is never treated as cheaper than -1%
 _OK_STATUS = {"", "active", "probable"}
+# 12-30 (Izzy: "check if anything else works aside from just aiming for the
+# price"). MEASURED on 7,402 graded DK overs priced -200..-500 (12-13..12-26
+# snapshots x box scores), each split checked in both halves of the month.
+# NOTHING picked winners against the price (biggest projection cushion
+# -7.8%, smallest -5.8%; his full research check -6.9%) — the book prices
+# what we see. Three things picked LOSERS, steady in both halves, so they
+# are skipped:
+#   NBA matchup grade D: 1,204 legs, 66.6% vs 75.4%, -11.5% (-5.3 | -16.3)
+#       (A -2.0, B -6.0, C -2.0, F -5.4)
+#   NBA 0-4 of his last 10 at that line: 471 legs, -8.4% (-3.4 | -12.1)
+#   NHL our projection at or under the book's own line: 443 legs, -5.0%
+#       (-0.7 | -8.5), against -1.6% (-1.4 | -1.8) above it
+SKIP_GRADES = {"nba": ("D",)}
+COLD_SHARE, COLD_MIN_GAMES = 0.5, 5        # under 5 of 10 at the line = cold
+
+
+def _cold(p, st, line):
+    """True when he cleared this line in under half of his last 10 games
+    this season (5+ games needed; fewer is no evidence, not a skip)."""
+    vals = [t.get(st) for t in (p.get("trend") or []) if t.get("tag") != "LAST"]
+    vals = [v for v in vals if v is not None][-10:]
+    return len(vals) >= COLD_MIN_GAMES and sum(v > line for v in vals) / len(vals) < COLD_SHARE
 # NFL (12-28): Izzy's markets; the line must sit at or under the 80% safe
 # line (engines/nfl_grade). DK's NFL ladders only started being saved the
 # week of 12-28, so an NFL leg's cost is OUR graded record's chance at that
@@ -146,9 +168,17 @@ def candidates(league, games, bd, fd_bd=None):
                     book, bk = ("FD", fbk) if fbk else ("DK", bp.lookup(bd, league, pid, st))
                     if not bk:
                         continue
+                    grade = str((p.get("grade") or {}).get(st) or "")[:1]
+                    if grade and grade in SKIP_GRADES.get(league, ()):
+                        continue
+                    if league == "nhl" and bk.get("line") is not None \
+                            and float(mu[st]) <= float(bk["line"]):
+                        continue
                     for ln, pr in _rungs(bk):
                         cost = leg_cost(league, st, pr)
                         if cost is None:
+                            continue
+                        if league == "nba" and _cold(p, st, ln):
                             continue
                         out.append({"league": league, "eid": eid, "game": game,
                                     "start": g.get("start_et") or "",

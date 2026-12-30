@@ -54,13 +54,19 @@ _RUNG = re.compile(r"^(.*?)\s+(\d+)\+\s+(.+)$")      # "AJ Barner 10+ Yards"
 _OU = re.compile(r"^(.*?)\s+(Over|Under)(?:\s+[\d.]+)?$", re.I)
 
 
+# FanDuel names that differ from ESPN's beyond spelling (first seen 12-29:
+# FanDuel "Mitchell Marner", ESPN "Mitch Marner"). Normalized form -> ours.
+ALIASES = {"mitchell marner": "mitch marner"}
+
+
 def norm_name(name):
     """'Jaren Jackson Jr.' -> 'jaren jackson'; accents, dots and suffixes
-    dropped so FanDuel's spelling meets ESPN's."""
+    dropped so FanDuel's spelling meets ESPN's; ALIASES for the rest."""
     s = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode()
     s = re.sub(r"[.'’,]", "", s.lower())
     s = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", "", s)
-    return re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+", " ", s).strip()
+    return ALIASES.get(s, s)
 
 
 def _stat(league, text):

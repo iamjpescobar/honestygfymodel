@@ -23,6 +23,10 @@ Negative controls, confirmed red by exit code when written (rule 4):
   - (12-28) no per-team cap in NFL -> "NFL: one leg per team ..." fails
   - (12-28) unpriced NFL legs marked priced -> "NFL: no DK price -> ..."
     fails
+  - (12-30) the D skip, the cold skip and the NHL below-the-line skip
+    each removed -> its check fails
+  - (12-30) the live check skipped -> "a player ruled out since the
+    nightly never makes the ticket ..." fails
 """
 import sys
 from datetime import datetime
@@ -34,6 +38,8 @@ sys.path.insert(0, str(ROOT / "app"))
 sys.path.insert(0, str(ROOT))
 from engines import parlay_day as pdy  # noqa: E402
 import parlay_day_log as pl  # noqa: E402
+_real_live = pl._live
+pl._live = lambda league, games, payload: (games, [])     # no ESPN in tests
 
 fails = []
 
@@ -108,6 +114,33 @@ check("the honest chance sits under DK's, and the price is the legs multiplied",
       t["est"] < t["dk"] and t["ret"] < 1 and (t["american"] < 0) == (t["dec"] < 2)
       and abs(t["dec"] - __import__("math").prod(pdy._dec(x["price"]) for x in legs)) < 0.01)
 
+
+# ---- 12-30: the skip filters (measured: they pick losers, not winners) ----
+tr_cold = [{"date": f"2026-12-{d:02d}", "ast": 1.0} for d in range(1, 11)]       # 0 of 10 over 1.5
+tr_hot = [{"date": f"2026-12-{d:02d}", "ast": 4.0} for d in range(1, 11)]
+tr_last = [{"date": f"2026-03-{d:02d}", "ast": 1.0, "tag": "LAST"} for d in range(1, 11)]
+fg = [{"event_id": "f1", "away_abbr": "A", "home_abbr": "B", "away_props": [
+    {"pid": "d1", "name": "Dee", "mu": {"ast": 5.0}, "grade": {"ast": "D+"}, "trend": tr_hot},
+    {"pid": "c1", "name": "Cold", "mu": {"ast": 5.0}, "grade": {"ast": "B"}, "trend": tr_cold},
+    {"pid": "h1", "name": "Hot", "mu": {"ast": 5.0}, "grade": {"ast": "F"}, "trend": tr_hot},
+    {"pid": "n1", "name": "New", "mu": {"ast": 5.0}, "trend": tr_last + tr_cold[:3]}]}]
+fbd = {k: lad("assists milestones", {1.5: -300}) for k in ("d1", "c1", "h1", "n1")}
+kept = {x["pid"] for x in pdy.candidates("nba", fg, fbd)}
+check("NBA: a D matchup is skipped; F, B and no grade are not",
+      "d1" not in kept and "h1" in kept and "n1" in kept)
+check("NBA: 0-4 of his last 10 at the line is skipped; last season and under 5 games don't count",
+      "c1" not in kept and "n1" in kept)
+hg = [{"event_id": "h1", "away_abbr": "A", "home_abbr": "B", "away_props": [
+    {"pid": "s1", "name": "Above", "mu": {"sog": 3.2}},
+    {"pid": "s2", "name": "Below", "mu": {"sog": 2.4}},
+    {"pid": "s3", "name": "Same", "mu": {"sog": 2.5}}]}]
+def sog(main):
+    return {"total shots on goal": {"lines": {main: {"over": -120, "under": -110}}},
+            "shots on goal milestones": {"lines": {1.5: {"over": -300}}}}
+hbd = {"s1": sog(2.5), "s2": sog(2.5), "s3": sog(2.5)}
+hk = {x["pid"] for x in pdy.candidates("nhl", hg, hbd)}
+check("NHL: a leg is skipped when our projection is at or under the book's own line",
+      hk == {"s1"})
 
 # ---- the +2000 ticket ----
 def cand(i, stat, price, cost, league="nba", game=None, team=None):
@@ -208,6 +241,24 @@ check("after 3 days it grades with what it has (missing = void)",
 r = pdy.record(log, "5")
 check("the record counts tickets, units and legs", r["n"] == 1 and r["legs"] >= 2)
 
+# ---- 12-30: the live injury check runs before any leg is picked ----
+from engines import live_injuries as _li  # noqa: E402
+_li.feed = lambda league, now=None, _get=None: ({"by_id": {"p7": "Out"}, "by_name": {}}, True, 0)
+pl._live = _real_live
+lg_live = {}
+pl.log_today(lg_live, "nba", "2026-12-27", "2026-12-27T10:35-05:00", payload, bd)
+e_live = lg_live["2026-12-27"]["nba"]
+check("a player ruled out since the nightly never makes the ticket, and the log says who",
+      not any(x["pid"] == "p7" for t in e_live["tickets"].values() for x in t)
+      and e_live["live_out"] == ["Seven (Out)"])
+_li.feed = lambda league, now=None, _get=None: ({}, False, 0)
+lg_fail = {}
+pl.log_today(lg_fail, "nba", "2026-12-27", "2026-12-27T10:35-05:00", payload, bd)
+check("an unreadable live list keeps the morning slate and says so",
+      lg_fail["2026-12-27"]["nba"]["live_out"] is None
+      and any(x["pid"] == "p7" for x in lg_fail["2026-12-27"]["nba"]["tickets"]["5"]))
+pl._live = lambda league, games, payload: (games, [])
+
 # ---- wiring ----
 app = (ROOT / "app" / "app.py").read_text()
 wf = (ROOT / ".github" / "workflows" / "slate-picks.yml").read_text()
@@ -216,8 +267,10 @@ check("the page is under NBA, NHL and NFL; the pick job runs the log and commits
       app.count('("Parlay of the Day", "views/Parlay_Of_The_Day.py")') == 3
       and "python parlay_day_log.py" in wf and 'PATHS="$PATHS data/parlay"' in wf
       and wf.index("python parlay_day_log.py") < wf.index("git add $PATHS"))
-check("the page reads the log and fetches nothing",
-      '"parlay" / "log.json"' in page and "requests" not in page and "urllib" not in page)
+check("the page reads the log, and flags a leg ruled out after the ticket froze",
+      '"parlay" / "log.json"' in page and "requests" not in page and "urllib" not in page
+      and "_now_out(legs, lgk)" in page and "⚠ OUT" in page
+      and "Ruled out since this ticket was built" in page)
 
 print(f"\n{len(fails)} failed" if fails else "\nall passed")
 sys.exit(1 if fails else 0)

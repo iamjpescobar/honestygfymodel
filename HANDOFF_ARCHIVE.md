@@ -10,6 +10,29 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Public betting splits, step 1 of 2: a MANUAL probe of DraftKings Network's free splits page (bets % / handle % per side) so the reader for the Home slate tiles is written against the real markup. Nothing on the site changes. 2026-12-12 (4)
+
+- Izzy wants the public's bets % / money % on each side of the Home game tiles. Free source:
+  dknetwork.draftkings.com/draftkings-sportsbook-betting-splits/ — DraftKings' own Bets % and
+  Handle % for moneyline / spread / total; a text fetch showed the numbers are in the page
+  (URL params tb_eg league, tb_edate window, tb_emt market, tb_page). The dev sandbox cannot
+  reach the host, so the markup is unseen — hence the probe (rule 1).
+- splits_probe.py + .github/workflows/splits-probe.yml (workflow_dispatch only; commits
+  nothing; raw HTML kept 7 days as artifact 'splits-probe', upload-artifact@v6 = Node 24).
+  Prints: league ids from the page's own selector (fallbacks NFL 88808 / NBA 42648 /
+  NHL 42133), tb_edate / tb_emt values, per league the raw HTML around the first game and the
+  first NN% cell, classes on % cells, embedded JSON / API URLs, pagination.
+- tests/test_splits_probe.py: the helpers on a hand-made page (control: selector reader keeps
+  one link -> red). The probe itself needs the network.
+- STEP 2 (after the run log): the reader, a daytime splits job (thin at 3 AM — needs its own
+  schedule, noon to first game), two small bars per Home tile (bets / money, moneyline first),
+  NO side colouring, and a nightly archive so "fade / follow the public" can be GRADED on our
+  game results before it is ever shown as a signal (VSiN's long-run DK-splits study: the
+  recreational majority does not win long-run, with exceptions — measure ours).
+
+---
+
+
 ## PICK UP HERE — No more getting sent Home mid-research: a dropped connection is held for an hour, and the URL remembers sport + page (?sport=NBA&page=Props) so even a brand-new session lands back where you were. 2026-12-12 (3)
 
 - THE BUG (Izzy, for weeks): researching on Props / Sim / Model, then changing the stat, sent

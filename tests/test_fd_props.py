@@ -115,6 +115,7 @@ check("the board: the O/U is the main line, the 10+ rung stays its own price",
 check("a name matches across spellings (Jr., accents, dots)",
       fp.norm_name("Jaren Jackson Jr.") == fp.norm_name("Jaren Jackson")
       and fp.norm_name("Nikola Jokić") == "nikola jokic"
+      and fp.norm_name("Mitchell Marner") == fp.norm_name("Mitch Marner")
       and fp.lookup(bd, "Jaren Jackson", "ast")["ladder"] == {3.5: -300})
 b = fp.lookup(bd, "AJ Barner", "rec_yds")
 check("the FanDuel bet at or under a line, and the price at exactly a line",

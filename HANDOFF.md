@@ -154,6 +154,35 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Parlay of the Day skips three measured losers (NBA D matchups, NBA cold at the line, NHL projection at/under the book's line) and now runs the LIVE injury check before picking + flags later rule-outs; nothing else beat the price. FanDuel alias Mitch Marner. 2026-12-30
+
+- Izzy (12-30): "check if anything else works aside from just aiming for the price". MEASURED on
+  7,402 graded DK overs -200..-500 (12-13..12-26 snapshots x box scores, one per player-game-stat-
+  line), each split in both halves of the month. NBA all -5.2%. Nothing picked WINNERS: projection
+  cushion quartiles -5.8 / -2.2 / -5.0 / -7.8% (the biggest cushion worst — DK prices it), above vs
+  below DK's main line -5.7 vs -5.2, his full research check -6.9%. Losers, steady both halves:
+  grade D -11.5% (-5.3 | -16.3) on 1,204; 0-4 of last 10 at the line -8.4% (-3.4 | -12.1) on 471.
+  NHL all -3.1%: projection at/under DK's main line -5.0% (-0.7 | -8.5) vs above -1.6% (-1.4 |
+  -1.8). Kept after the skips: NBA 4,799 legs -3.5%, NHL 581 legs -1.6% (in-sample).
+- parlay_day.candidates: SKIP_GRADES {"nba": ("D",)} on the row's grade letter; _cold() from the
+  row's trend (this season only, tag != "LAST"; 5+ games or no skip); NHL skips when mu <= the
+  book's main line (the book used, FD or DK). Page "What it skips" note; the stale "FanDuel
+  (coming)" caption removed.
+- fd_props.ALIASES {"mitchell marner": "mitch marner"} in norm_name.
+- LIVE NEWS (Izzy 12-30: KD + VanVleet ruled out 4:19 PM, Curry out, AD-Draymond trade). The
+  pages already ran li.load_slate_live + late_out_bump; the pick job did not (it read the nightly's
+  statuses). parlay_day_log._live: li.feed + li.overlay (+ nba_context.late_out_bump for NBA)
+  before build; entry["live_out"] = names ruled out since the nightly (None = list unreadable,
+  key absent = built before 12-30). Page: _now_out() flags a leg ESPN now lists OUT ("⚠ OUT",
+  warning: books void it) because the ticket freezes at the first tip.
+- Checked, not changed: a TRADED player's minutes reach his old team through the nightly's
+  team-minutes scaling (rotation scaled to 240, e.g. GS 210 -> +2%); the trade is not an "out"
+  for the bump (nba_context: "traded: the gap is not out"). AD (trade pending) had no GS row.
+- tests: test_parlay_day (controls: each skip removed; the live check skipped; the page flag
+  removed — each red); test_fd_props (alias).
+
+---
+
 ## PICK UP HERE — FanDuel prices: saved nightly (fd_props_snapshot.py -> data/props_fd/<lg>/<date>.json), used first by the Parlay of the Day, shown in NBA Props' alt helper and NFL's Safe alt lines. 2026-12-29
 
 - fd_probe (12-28 23:34): sbapi.ny event pages answer with every player market: NBA "Rudy Gobert -
@@ -482,28 +511,6 @@ shuffled last season earns nothing.
   the file -> red.
 - NEXT (needs weeks of archive): grade "fade / follow the public" and "money vs bets gap" on our
   graded game results (moneyline first). Only a tested edge may ever colour these bars.
-
----
-
-## PICK UP HERE — Public betting splits, step 1 of 2: a MANUAL probe of DraftKings Network's free splits page (bets % / handle % per side) so the reader for the Home slate tiles is written against the real markup. Nothing on the site changes. 2026-12-12 (4)
-
-- Izzy wants the public's bets % / money % on each side of the Home game tiles. Free source:
-  dknetwork.draftkings.com/draftkings-sportsbook-betting-splits/ — DraftKings' own Bets % and
-  Handle % for moneyline / spread / total; a text fetch showed the numbers are in the page
-  (URL params tb_eg league, tb_edate window, tb_emt market, tb_page). The dev sandbox cannot
-  reach the host, so the markup is unseen — hence the probe (rule 1).
-- splits_probe.py + .github/workflows/splits-probe.yml (workflow_dispatch only; commits
-  nothing; raw HTML kept 7 days as artifact 'splits-probe', upload-artifact@v6 = Node 24).
-  Prints: league ids from the page's own selector (fallbacks NFL 88808 / NBA 42648 /
-  NHL 42133), tb_edate / tb_emt values, per league the raw HTML around the first game and the
-  first NN% cell, classes on % cells, embedded JSON / API URLs, pagination.
-- tests/test_splits_probe.py: the helpers on a hand-made page (control: selector reader keeps
-  one link -> red). The probe itself needs the network.
-- STEP 2 (after the run log): the reader, a daytime splits job (thin at 3 AM — needs its own
-  schedule, noon to first game), two small bars per Home tile (bets / money, moneyline first),
-  NO side colouring, and a nightly archive so "fade / follow the public" can be GRADED on our
-  game results before it is ever shown as a signal (VSiN's long-run DK-splits study: the
-  recreational majority does not win long-run, with exceptions — measure ours).
 
 ---
 

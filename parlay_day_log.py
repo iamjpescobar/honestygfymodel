@@ -112,7 +112,35 @@ def _start(g):
     return g.get("start_et") or g.get("kickoff_et") or ""
 
 
-def log_today(log, league, today, now, payload, bd, nfl=None, fd_bd=None):
+def _live(league, games, payload):
+    """12-30 (Izzy: "KD is ruled out ... anything the rule-out affects I
+    want taken into consideration on everything"). The same live injury
+    check every NBA page runs (engines/live_injuries, ESPN's list): players
+    ruled out since the nightly leave the slate, a changed status replaces
+    the morning one, and in the NBA their teammates get the tested
+    teammate-out bump (nba_context.late_out_bump) — before any leg is
+    picked. (games, [names ruled out since the nightly]); the morning
+    slate unchanged when the list can't be read."""
+    try:
+        from engines import live_injuries as li
+        f, ok, _ = li.feed(league)
+        if not ok:
+            return games, None
+        games, out = li.overlay(games, f, league)
+        if league == "nba":
+            from engines import nba_context as nc
+            ctx = ((payload or {}).get("model") or {}).get("context")
+            for g in games:
+                for side in ("away", "home"):
+                    outs = g.get(f"{side}_out_live_rows")
+                    if outs and g.get(f"{side}_props"):
+                        nc.late_out_bump(g[f"{side}_props"], outs, ctx)
+        return games, out
+    except Exception:  # noqa: BLE001
+        return games, None
+
+
+def log_today(log, league, today, now, payload, bd, nfl=None, fd_bd=None, live=None):
     games = [g for g in (payload or {}).get("games") or []
              if _start(g)[:10] == today]
     if not games:
@@ -121,12 +149,17 @@ def log_today(log, league, today, now, payload, bd, nfl=None, fd_bd=None):
     if e and e.get("first_start") and _t(now) >= _t(e["first_start"]):
         return "frozen (first game started)"
     first = min((_start(g) or "9999") for g in games)
+    live = _live if live is None else live          # False skips the check (tests)
+    games, ruled_out = live(league, games, payload) if live else (games, None)
     if league == "nfl":
         nfl = dict(nfl or {}, league=dict((payload or {}).get("league") or {},
                                           _week=(payload or {}).get("week")))
     tickets = pdy.build(league, games, bd, nfl, fd_bd)
-    log.setdefault(today, {})[league] = {"at": now, "first_start": first, "tickets": tickets}
-    return " / ".join(f"{k} legs: {len(v)}" for k, v in tickets.items())
+    log.setdefault(today, {})[league] = {"at": now, "first_start": first, "tickets": tickets,
+                                         "live_out": ruled_out}
+    return (" / ".join(f"{k} legs: {len(v)}" for k, v in tickets.items())
+            + ("; live check failed — morning statuses" if ruled_out is None and live
+               else f"; ruled out since the nightly: {len(ruled_out or [])}"))
 
 
 def _read(path, default):
