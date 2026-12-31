@@ -279,12 +279,15 @@ with card("nbs_players"):
         else:
             lean = "toss-up"
         sides.append((ch, un))
+        _gside = "Under" if lean.startswith("UNDER") else "Over"
         rows.append({"Player": f"{p['name']} ({p['team']})",
                      "Line": "—" if line is None else f"{line:.1f}",
                      "Typical": f"{np.median(arr):.0f}", "Most nights": _rng(arr),
                      "Over": "—" if ch is None else _pc(ch),
                      "Under": "—" if un is None else _pc(un),
-                     "Lean": lean})
+                     "Lean": lean,
+                     # 12-31: the matchup letter for the side he leans (Over on a toss-up)
+                     "Matchup": nv.grade(p["row"], stat, _gside)})
 
     def _paint(frame):
         o_ = pd.DataFrame("", index=frame.index, columns=frame.columns)
@@ -300,6 +303,8 @@ with card("nbs_players"):
                                     f"font-weight: 800;")
             else:
                 o_.at[k, "Lean"] = f"color: {COLOR['text_muted']};"
+            if str(frame.at[k, "Matchup"]).startswith("D"):
+                o_.at[k, "Matchup"] = f"color: {COLOR['warn']}; font-weight: 800;"
         return o_
     st.dataframe(mv.painted(pd.DataFrame(rows), _paint), hide_index=True, width="stretch",
                  key=f"nbs_pl_{stat}")
@@ -309,7 +314,9 @@ with card("nbs_players"):
                "Typical = what he gets in a normal game; most nights = 8 of 10 games land in "
                "that range. Over / Under = his chance to clear / miss the line. Lean = the "
                "side at 55% or more; 45-55% is a toss-up. A lean is not a bet until your "
-               "book's price is checked (Bet Finder / Props).")
+               "book's price is checked (Bet Finder / Props). Matchup = the A-F grade the Props "
+               "cards show, for the side he leans; a D (in orange) is the grade that lost on the "
+               "graded record (8.8 points under the price).")
 
 # ---------------- same-game parlay ----------------
 with card("nbs_sgp"):
@@ -333,6 +340,9 @@ with card("nbs_sgp"):
         ch, _raw, _sup = nv.chance(p["row"], st_, ln, model, sd)
         legs.append({"pid": p["pid"], "stat": st_, "line": ln, "side": sd})
         show.append((f"{p['name']} {sd} {ln:g} {slab}", ch))
+        _g = nv.grade(p["row"], st_, sd)                 # 12-31: the matchup letter per leg
+        a.caption(f"Matchup: **{_g}**" + ("  ⚠ a D — the grade that loses on the record"
+                                         if _g.startswith("D") else ""))
     with st.spinner(f"Playing this parlay {ns.SGP_SIMS:,} times…"):
         j = _legs_run(f"{g.get('event_id')}|{_json.dumps(legs, sort_keys=True)}",
                       pj["mu_home"], pj["mu_away"], sd_m, sd_t,

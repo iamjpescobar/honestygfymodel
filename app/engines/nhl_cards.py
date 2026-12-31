@@ -61,6 +61,19 @@ def is_cold(card):
     return False
 
 
+def matchup_text(row, stat, side="Over"):
+    """12-31: the A-F matchup letter for one skater's stat (what the
+    cards show), flipped for an Under — for the simulator. '—' if none."""
+    from engines import defense_matchup as dm
+    from engines import matchup_grade as mg
+    dv = (row.get("dvp") or {}).get(stat) or (row.get("dvp") or {}).get("sog") or {}
+    if not dv:
+        return "—"
+    if dv.get("grade") and dv.get("effect_pct") is not None:
+        return mg.with_size(dv["grade"], dv["effect_pct"], side)
+    return dm.badge(dv) if side == "Over" else "—"
+
+
 def market(label):
     return next(m for m in MARKETS if f"{m[1]} over {m[2]:g}" == label)
 

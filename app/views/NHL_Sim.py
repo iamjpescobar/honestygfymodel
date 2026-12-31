@@ -15,6 +15,7 @@ import pandas as pd
 import streamlit as st
 
 from styles.kc_theme import COLOR, card, footer, page_header
+from engines import nhl_cards as _hcm  # 12-31: matchup letters
 from engines import availability as av
 from engines import bet_finder as bf
 from engines import live_injuries as _li
@@ -347,7 +348,10 @@ with card("nhs_players"):
         sides.append((ch, un))
         rows.append({"Player": f"{p['name']} ({p['team']})", "Line": f"{line:g}",
                      "Average": f"{arr.mean():.2f}", "Over": "—" if ch is None else _pc(ch),
-                     "Under": "—" if un is None else _pc(un), "Lean": lean})
+                     "Under": "—" if un is None else _pc(un), "Lean": lean,
+                     # 12-31: the matchup letter the NHL cards show, for the side he leans
+                     "Matchup": _hcm.matchup_text(p["row"], stat,
+                                                  "Under" if lean.startswith("UNDER") else "Over")})
 
     def _paint(frame):
         o_ = pd.DataFrame("", index=frame.index, columns=frame.columns)
@@ -367,7 +371,9 @@ with card("nhs_players"):
     st.caption("Over / Under = his chance as the props boards deliver it (the model's number "
                "through what calls like it hit on last season's unseen games). Shots default to "
                "the half-line under his projection; goals, assists and points to 0.5. A lean is "
-               "not a bet until your book's price is checked (Bet Finder).")
+               "not a bet until your book's price is checked (Bet Finder). Matchup = the A-F "
+               "grade the NHL cards show, for the side he leans. NHL letters are a tiebreaker "
+               "only: on shots legs B and F ran weakest, on too few legs to rule them out.")
 
 # ---------------- same-game parlay ----------------
 SGP_STATS = tuple(hs.STATS) + tuple((s_, lab) for s_, lab, _l in npd.P1_STATS)
@@ -405,6 +411,7 @@ with card("nhs_sgp"):
             ch = skater_chance(p["row"], st_, ln, sd)[0]
             legs.append({"pid": key, "stat": st_, "line": ln, "side": sd})
             show.append((f"{p['name']} {sd} {ln:g} {slab}", ch))
+            a.caption(f"Matchup: **{_hcm.matchup_text(p['row'], st_, sd)}**")   # 12-31
         elif kind == "goalie":
             b.markdown("Saves")
             gk = goalie[key]

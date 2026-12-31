@@ -154,6 +154,24 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Matchup letters on the NBA and NHL simulators (every-player table + each same-game-parlay leg). 2026-12-31 (5)
+
+- Izzy (12-31): "is there a way to show matchup grades on the simulators?"
+- NBA_Sim: every-player table gets "Matchup" = nv.grade(row, stat, side he leans; Over on a
+  toss-up), a D painted warn; each parlay leg gets a caption "Matchup: X" for the side picked,
+  "⚠ a D — the grade that loses on the record" on a D. NHL_Sim: same column and leg caption via
+  nhl_cards.matchup_text(row, stat, side) (the cards' dvp letter, flipped for an Under through
+  matchup_grade.with_size; points fall back to the shots matchup like the cards; no dvp -> "—");
+  the caption says NHL letters are a tiebreaker only. The leg labels (`show`) are unchanged, so
+  the Bet Log / slip text is unchanged.
+- NFL_Sim unchanged: the NFL has no A-F letters anywhere (a matchup multiplier instead).
+- Rendered with AppTest on 12-31's published payload (copied into the git-ignored app/data and
+  put back): both pages, no exceptions, columns + captions present.
+- tests/test_sim_matchup.py (controls: matchup_text ignoring the side -> red; the NBA leg caption
+  removed -> red).
+
+---
+
 ## PICK UP HERE — NHL Model skips cold players (0-2 of last 5) by default; the NFL safe line is now a SHARE of the projection (stars no longer under-covered) and players with under 3 games are left out of the safe lines and the Parlay of the Day. 2026-12-31 (4)
 
 - Izzy (12-31): "set those settings up for me please and also do the same for nfl as well".
@@ -490,27 +508,5 @@ shuffled last season earns nothing.
   cold. The filter narrows the list; it is not an edge — say so if asked.
 - tests/test_nba_cards.py (controls: model note back in `sub` -> red; too-few-games passing ->
   red). AppTest of the real page with fake rows: 12 -> 2 (L10 60%+) -> 0 (80%+).
-
----
-
-## PICK UP HERE — The research boxes survive a page reload: game / stat / side / market / kickoff / the parlay legs ride in the URL (?w=<json>&d=<ET date>) and a new session restores them the same day. 2026-12-23 (3)
-
-- Izzy, 12-23: after switching apps the page came back (12-12's ?sport=&page=) "but it's like
-  resetting". Cause: iPadOS / Safari RELOADS a backgrounded tab to save memory; a reload is
-  always a new session (the one-hour disconnectedSessionTTL only covers a dropped connection),
-  and only the page was in the URL.
-- app/engines/url_state.py (pure): pick (PERSIST prefixes — nbap_ nbs_ nhlc_ nhs_ ge_
-  nfl_proj_ nfl_pc_player nfs_ td_ bf_sport / game / grp / stat / side / line; scalars and
-  lists of scalars only — never the slip, the view, a data editor), encode (compact JSON, longest
-  dropped first to MAX_CHARS 1500), decode (malformed -> {}).
-- app.py: the first run of a session restores ?w= when ?d= is TODAY (ET) — yesterday's game
-  index would point at another game; _remember_place writes ?w= + ?d= before each page draws
-  (beside sport / page; Home keeps them).
-- MEASURED on Streamlit 1.59 first: a restored value no longer among a widget's options falls
-  back to its default (no error); the "default value + Session State" notice is a server LOG
-  line only. Browser check: NFL Projections, Passing yards + Sunday Night, reload -> both kept.
-- tests/test_url_state.py on the real app.py (controls: same-day check removed -> red; PERSIST
-  matching everything -> red).
-- New widget on a research page? Give it a key with that page's prefix and it is remembered.
 
 ---
