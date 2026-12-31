@@ -27,6 +27,10 @@ Negative controls, confirmed red by exit code when written (rule 4):
     each removed -> its check fails
   - (12-30) the live check skipped -> "a player ruled out since the
     nightly never makes the ticket ..." fails
+  - (12-31) the started-games filter removed -> "an early slate: a build
+    after the first game uses only the games not started" fails
+  - (12-31) a nightly cron back on the hour -> "no nightly cron sits on
+    the top of the hour" fails
 """
 import sys
 from datetime import datetime
@@ -271,6 +275,35 @@ check("the page reads the log, and flags a leg ruled out after the ticket froze"
       '"parlay" / "log.json"' in page and "requests" not in page and "urllib" not in page
       and "_now_out(legs, lgk)" in page and "⚠ OUT" in page
       and "Ruled out since this ticket was built" in page)
+
+# ---- 12-31: early slates (a 1 PM tip, a 2 PM puck) ----
+# 12-28 the NHL ticket was built at 6:56 PM for a 2 PM first game. A build
+# after a game started must leave that game out, and freeze at the first
+# game that hasn't.
+full = {"games": games}            # e3 starts 1 PM, e1 7 PM, e2 8 PM
+lg_e = {}
+msg_e = pl.log_today(lg_e, "nba", "2026-12-27", "2026-12-27T15:10-05:00", full, bd, live=False)
+ent = lg_e.get("2026-12-27", {}).get("nba") or {}
+eids = {x.get("eid") for t in (ent.get("tickets") or {}).values() for x in t}
+check("an early slate: a build after the first game uses only the games not started",
+      ent.get("first_start") == "2026-12-27T19:00:00-05:00" and ent.get("skipped_started") == 1
+      and "e3" not in eids and "already started" in msg_e)
+lg_m = {}
+pl.log_today(lg_m, "nba", "2026-12-27", "2026-12-27T10:35-05:00", full, bd, live=False)
+ent_m = lg_m["2026-12-27"]["nba"]
+check("built before the first game: every game counts, frozen at the 1 PM tip",
+      ent_m["first_start"] == "2026-12-27T13:00:00-05:00" and ent_m["skipped_started"] == 0)
+check("every game already started: no ticket",
+      pl.log_today({}, "nba", "2026-12-27", "2026-12-27T21:00-05:00", full, bd, live=False)
+      .startswith("every game already started"))
+check("the page says when a ticket left out started games",
+      'entry.get("skipped_started")' in page and "uses only the games that hadn't" in page)
+import re as _re  # noqa: E402
+_nc = [(int(m), int(h)) for m, h in _re.findall(
+    r'cron:\s*"(\d+)\s+(\d+)', (ROOT / ".github" / "workflows" / "nightly-data.yml").read_text())]
+check("no nightly cron sits on the top of the hour", bool(_nc) and all(m != 0 for m, _ in _nc))
+check("a nightly run lands between midnight and 3 AM ET (the day's first look at its slate)",
+      any(5 <= h < 8 for _, h in _nc))
 
 print(f"\n{len(fails)} failed" if fails else "\nall passed")
 sys.exit(1 if fails else 0)

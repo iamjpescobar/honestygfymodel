@@ -138,9 +138,10 @@ with card("pod_today"):
     st.markdown(f'<div class="pf-card-title" style="color:{COLOR["gold"]};">Today · {lg}</div>',
                 unsafe_allow_html=True)
     if not entry:
-        st.info(f"No {lg} ticket logged for today yet. It's built by the pick job "
-                "(10:35 AM, 11:35 AM, 1:05, 5:05 and 7:05 PM ET) once tonight's slate and "
-                "DraftKings' prices are in.")
+        st.info(f"No {lg} ticket logged for today yet. The pick job builds it (five runs a day, "
+                "the first around 9:30 AM ET in winter, often later) once today's slate and the "
+                "books' prices are in. On an early slate (a 1 PM or 2 PM start) the ticket can "
+                "land after the first games: it then uses only the games that haven't started.")
     else:
         _lo = entry.get("live_out")
         if "live_out" not in entry:          # built before 12-30: no live check
@@ -155,6 +156,10 @@ with card("pod_today"):
                    f'frozen at the first game ({(entry.get("first_start") or "")[11:16]} ET). '
                    'A player ruled out after that is flagged below. Check each price in the app '
                    'before you bet.')
+        _sk = entry.get("skipped_started") or 0
+        if _sk:
+            st.warning(f"Built after {_sk} of today's game{'s' if _sk != 1 else ''} had already "
+                       "started (an early slate), so the ticket uses only the games that hadn't.")
         for size in [k for k in SIZE_NAMES if k in (entry.get("tickets") or {})]:
             legs = (entry.get("tickets") or {}).get(size) or []
             short = ""

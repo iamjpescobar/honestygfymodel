@@ -148,7 +148,18 @@ def log_today(log, league, today, now, payload, bd, nfl=None, fd_bd=None, live=N
     e = (log.get(today) or {}).get(league)
     if e and e.get("first_start") and _t(now) >= _t(e["first_start"]):
         return "frozen (first game started)"
-    first = min((_start(g) or "9999") for g in games)
+    # 12-31 (Izzy: "how do we handle the slates that start earlier than
+    # usual?"). The day's first build can land after the first game: on
+    # 12-28 the NHL ticket was built at 6:56 PM for a 2 PM first puck, so it
+    # held legs from games already being played (not bettable, and graded
+    # with the score partly known). A build only ever uses games that have
+    # NOT started; the ticket then freezes at the first of those.
+    n_all = len(games)
+    games = [g for g in games if _start(g) and _t(_start(g)) > _t(now)]
+    if not games:
+        return "every game already started — no ticket today"
+    started = n_all - len(games)
+    first = min(_start(g) for g in games)
     live = _live if live is None else live          # False skips the check (tests)
     games, ruled_out = live(league, games, payload) if live else (games, None)
     if league == "nfl":
@@ -156,10 +167,12 @@ def log_today(log, league, today, now, payload, bd, nfl=None, fd_bd=None, live=N
                                           _week=(payload or {}).get("week")))
     tickets = pdy.build(league, games, bd, nfl, fd_bd)
     log.setdefault(today, {})[league] = {"at": now, "first_start": first, "tickets": tickets,
-                                         "live_out": ruled_out}
+                                         "live_out": ruled_out, "skipped_started": started}
     return (" / ".join(f"{k} legs: {len(v)}" for k, v in tickets.items())
             + ("; live check failed — morning statuses" if ruled_out is None and live
-               else f"; ruled out since the nightly: {len(ruled_out or [])}"))
+               else f"; ruled out since the nightly: {len(ruled_out or [])}")
+            + (f"; left out {started} game{'s' if started != 1 else ''} already started"
+               if started else ""))
 
 
 def _read(path, default):

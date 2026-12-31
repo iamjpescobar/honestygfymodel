@@ -154,6 +154,32 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Early slates: the Parlay of the Day never uses a game that already started (a late build covers only the games still to come and says so on the page), and the nightly runs moved off the top of the hour + a new 1:23 AM ET run for the day's first look at its slate. 2026-12-31
+
+- Izzy (12-31, 3:31 AM): "how do we handle the slates that start earlier than usual?" (NYE: NBA
+  1 PM, NHL 2 PM). FOUND from data/parlay/log.json + commit times (no Actions access this
+  session): 12-28 the NHL ticket was BUILT 6:56 PM for a 2 PM first puck — log_today only froze an
+  EXISTING entry, so the day's first build after the first game held legs from games underway
+  (not bettable; graded with the score partly known). Builds land 3-6 PM ET most days (12-27
+  2:57, 12-29 5:40, 12-30 3:52 / 5:44 PM): the slate-picks crons run, but today's payload only
+  exists once the morning nightly lands, and its commits land 10 AM-1 PM ET (12-26..12-30) —
+  hours after the 08:00 / 10:00 UTC crons, both on the top of the hour.
+- parlay_day_log.log_today: builds only from games whose start is after now; first_start = the
+  first of those; entry["skipped_started"] = how many were left out; "every game already started
+  — no ticket today" when none are left. Page: st.warning when skipped_started; the "no ticket
+  yet" text no longer lists EDT times.
+- nightly-data.yml crons: 23 6 (1:23 AM ET, NEW — the first run whose ET date is the new day, so
+  an early slate has its board + DK/FD snapshots by morning even when later runs queue), 47 7,
+  17 10, 35 21 (was 0 8 / 0 10 / 0 22). Same concurrency group, so runs still queue behind each
+  other, never race. NFL week roll now happens on the 1:23 AM Tuesday run (MNF is final by then).
+- tests/test_parlay_day.py (controls: the started-games filter removed -> red; a nightly cron back
+  on :00 -> red).
+- NOT DONE (needs Actions access to measure): how late each nightly actually starts and how long
+  it runs. If the 1:23 AM run still lands after noon, the fix is a light "props + NBA/NHL slate
+  only" workflow before the early tips, not more nightly runs.
+
+---
+
 ## PICK UP HERE — The research pages open on the TESTED filter setup: NBA Props cards on the ALT line (projection minus the helper's cushion) with no D matchups + L20 80%+ + Show Everyone; NHL Model cards hide projections too close to the line; NHL Shots / Crease / NFL Projections / Long Shots / NBA Trends defaults set. 2026-12-30 (2)
 
 - Izzy (12-30): "add the filters I should be using" (guide doc), then "do that for every
@@ -481,45 +507,5 @@ shuffled last season earns nothing.
   projection -> red; shrink_rate returning raw -> red). test_nfl_projection's rushing
   mechanics checks start from the shrunk rate (fixture carries ypc_n); so does
   test_defense_matchup's "failed multiplier" check (its own control still red).
-
----
-
-## PICK UP HERE — NFL QB projections fixed: only the STARTER gets his team's pass attempts, and yards per attempt is shrunk toward the league (Flacco was projected for 839.5 passing yards). 2026-12-13
-
-- Izzy's screenshot: Flacco 839.5, Rudolph 284.9 (season avg 107.5), Sanders 282.1 (101.6).
-  TWO BUGS: (1) the nightly lists up to 2 QBs per side (SIDE_ROLE_CAP) and project_player
-  handed EVERY one the team's full attempts — today's log had two "starters" on most teams
-  (Flacco + Burrow, Keenum + Williams, Milton + McKee...). (2) yards per attempt was RAW while
-  cmp / td / int were shrunk; merge_prior fits separate last-season weights for qb_rate and
-  ypa, so Flacco got a starter's attempts from 2025 but a ypa from 1 throw (23 yds / 1 att):
-  36.5 x 23 = 839.5.
-- FIX app/engines/nfl_projection: mark_qb_starters (called from attach_td_shares, so every
-  caller — Projections, Sim, model_view, TD Edge, nfl_prop_check — gets it): starter = most
-  attempts (else passing yards) in the team's most recent game, skipping anyone ruled out;
-  a side's only QB starts; no log -> most attempts per game. The backup gets NO passing
-  projection (qb_backup flag; missing, not guessed). ypa shrunk normal-normal EB:
-  (ypa*n + mu*k)/(n + k), n = p["ypa_n"] (new) else this season's attempts (tot.pa_att) else
-  pass_att*pass_gp. why() says how much it was pulled.
-- MEASURED (rule 1), 2025's 96 passers: league 7.02 ypa, per-attempt sd 9.2, true QB-to-QB sd
-  0.63 -> prior worth k = 216 attempts. nfl_precompute.qb_ypa_prior fits it NIGHTLY into
-  league.qb_priors.ypa (None if the season cannot support a fit); YPA_PRIOR_2025 =
-  (7.019, 216.2) is that same function on 2025 — the fallback until a file carries the fit.
-- nfl_precompute also logs pass_att per game (starter by attempts, not yards) and ships
-  ypa_n (attempts ypa rests on, at ITS fitted weight).
-- tests/test_nfl_qb_starter.py (controls: backup check removed -> red; ypa raw -> red).
-  test_nfl_two_seasons' strength checks start from the shrunk rate now (its own control still red).
-- Takes effect on the next deploy for today's games (view-time); the nightly fit + logged
-  attempts from the next nightly.
-- ALSO IN THIS BATCH — kickoff-window filter on NFL Projections ("Kickoff": All / Early · 1 PM
-  / Late · 4 PM / Sunday Night / Monday Night ...; nfl_week.window_options + WINDOW_LABEL;
-  only windows with games left; a picked window gone final resets to All).
-  tests/test_nfl_window_filter.py (control: alphabetical order -> red). Checked in AppTest on
-  the real page: Flacco off the board, Burrow 267.5, "Sunday Night" leaves only that game.
-- AUDIT of the other markets on the 12-13 board: sane (Gibbs 100.7 rush, JSN 114.7 rec,
-  Chase 7.6 rec); every QB market had the two-starter bug (fixed above). OPEN, NOT SHIPPED:
-  ypc / ypt are not shrunk either. Measured on 2025: ypc league 4.36, per-carry sd 6.6, true
-  RB sd 0.40 -> k = 278 carries; ypt 7.37, sd 9.5, true sd 1.1 -> k = 74 targets. k = 278
-  would pull even a full-season back noticeably -> changes EVERY rushing / receiving number,
-  so it must pass a walk-forward test (nfl_prop_check) before it ships.
 
 ---

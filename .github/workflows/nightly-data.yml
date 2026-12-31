@@ -2,9 +2,18 @@ name: Nightly Statcast Data
 
 on:
   schedule:
-    - cron: "0 10 * * *"   # 10:00 UTC = 6:00 AM ET — MLB refresh after all games final
-    - cron: "0 8 * * *"    # 08:00 UTC = 5:00 PM JST/KST — pre-game international refresh (postponement calls)
-    - cron: "0 22 * * *"   # 22:00 UTC = 6:00 PM ET — pre-slate WNBA/NBA refresh so evening slates get same-day data
+    # 12-31 (Izzy: "how do we handle the slates that start earlier than
+    # usual?"). Off the top of the hour, the same fix slate-picks got (see
+    # tests/test_workflow_schedule.py): the commit times show these runs
+    # landing hours late — the morning one at 10 AM-1 PM ET on 12-26..12-30,
+    # i.e. sometimes after a 1 PM tip. Plus a 1 AM ET run: the first run
+    # that sees the new day's slate (precompute uses the ET date) so a
+    # holiday/weekend early slate has its board and prices before noon
+    # even when the later runs queue. EST times below; EDT is an hour later.
+    - cron: "23 6 * * *"   # 06:23 UTC = 1:23 AM ET — first look at today's NBA/NHL/NFL slate
+    - cron: "47 7 * * *"   # 07:47 UTC = 4:47 PM JST/KST — pre-game international refresh (postponement calls)
+    - cron: "17 10 * * *"  # 10:17 UTC = 5:17 AM ET — MLB refresh after all games final
+    - cron: "35 21 * * *"  # 21:35 UTC = 4:35 PM ET — pre-slate refresh so evening slates get same-day data
   workflow_dispatch: {}     # lets you run it manually from the Actions tab
 
 permissions:
@@ -206,7 +215,7 @@ jobs:
       - name: Fetch WNBA slate (real ESPN data)
         run: python wnba_precompute.py || echo "WNBA fetch failed - continuing without it"
 
-      # NFL is a WEEK file (Tuesday-Monday); the 10:00 UTC run on Tuesday
+      # NFL is a WEEK file (Tuesday-Monday); the first run on Tuesday (1:23 AM ET)
       # is the one that rolls it to the new week. Tolerant like every
       # league fetch: one league down must not cost the others.
       - name: Fetch NFL week (real ESPN data)
