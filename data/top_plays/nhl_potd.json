@@ -1695,6 +1695,7 @@
    "why": "2.98 shots and 1.49 points a game over 108 games (this season + last, pulled toward the forward average) \u00b7 ice time 22.2 min over his last 5 vs 20.5 on his rate \u2192 shots x1.04 \u00b7 NSH matchup sets tonight's shot volume x1.08 and scoring x1.04 (in the number) \u00b7 NSH allows the 12th-most of 32 shots to wingers (10.7 a game vs 10.2; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.35 expected shots, 1.64 expected points \u00b7 PP1 by minutes (5.3 PP min a game over his last 5; context, not in the number)"
   },
   {
+   "actual": 2.0,
    "at_least": 1,
    "date": "2026-12-30",
    "fair": -376,
@@ -1709,11 +1710,32 @@
    "p_cal": 0.7901,
    "player": "Connor McDavid",
    "player_id": "3895074",
-   "result": null,
+   "result": "hit",
    "start": "2026-12-30T19:30:00-05:00",
    "stat": "pts",
    "team": "Edmonton Oilers",
    "why": "3.38 shots and 1.73 points a game over 123 games (this season + last, pulled toward the forward average) \u00b7 ice time 24.4 min over his last 5 vs 23.3 on his rate \u2192 shots x1.02 \u00b7 BOS matchup sets tonight's shot volume x1.02 and scoring x0.96 (in the number) \u00b7 BOS allows the 16th-fewest of 32 shots to centres (9.4 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.53 expected shots, 1.72 expected points \u00b7 PP1 by minutes (3.9 PP min a game over his last 5; context, not in the number)"
+  },
+  {
+   "at_least": 1,
+   "date": "2026-12-31",
+   "fair": -230,
+   "game": "Colorado Avalanche @ Utah Mammoth",
+   "game_id": "401891812",
+   "label": "Pts O0.5",
+   "logged_at": "2026-12-31T09:42:30+00:00",
+   "market": "pt1",
+   "matchup": null,
+   "matchup_tier": null,
+   "p": 0.721,
+   "p_cal": 0.697,
+   "player": "Nathan MacKinnon",
+   "player_id": "3041969",
+   "result": null,
+   "start": "2026-12-31T18:00:00-05:00",
+   "stat": "pts",
+   "team": "Colorado Avalanche",
+   "why": "4.15 shots and 1.48 points a game over 103 games (this season + last, pulled toward the forward average) \u00b7 ice time 19.0 min over his last 5 vs 21.8 on his rate \u2192 shots x0.94 \u00b7 UTA matchup sets tonight's shot volume x0.91 and scoring x0.95 (in the number) \u00b7 UTA allows the 5th-fewest of 32 shots to centres (8.7 a game vs 9.5; context, not in the number \u2014 the position split did not beat the team-level matchup on unseen games) \u00b7 \u2192 3.53 expected shots, 1.28 expected points \u00b7 PP1 by minutes (3.3 PP min a game over his last 5; context, not in the number)"
   }
  ]
 }
