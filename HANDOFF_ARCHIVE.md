@@ -10,6 +10,35 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Public betting splits ON the Home slate tiles: DraftKings' bets % and money % on each moneyline side, refreshed 5x a day with the daytime pick job, archived per game for grading. Step 2 of 2. 2026-12-12 (5)
+
+- MEASURED (splits_probe run 2026-12-12): the splits are in the page HTML. Game block =
+  'class="tb-se-title flex'; title <h5> "AWAY Team @ HOME Team" (NHL text; NBA / NFL with a
+  logo <img> before each name — abbreviation in the file name) linking
+  sportsbook.draftkings.com/event/<id>; start "Sat 12/12 · 5:10 PM ET"; market sections
+  (div.py-2.5) labelled Moneyline / Spread | Puck Line / Total; two tb-slipline rows each:
+  selection, odds (unicode minus), handle %, bets %. Event groups: NBA 42648, NHL 42133 (both
+  tb_edate=today), NFL 88808 (n7days); 10 games per page, tb_page=N. Parsed 8 NBA / 10 NHL /
+  10 NFL (page 1) games, all with 3 markets; all 56 DK team names matched exactly one ESPN
+  team by nickname.
+- app/engines/splits.py (pure): parse, pages, nickname, match (both sides, in order; nickname
+  or abbreviation), moneyline_pair (sides BY NAME — DK lists the favourite first), load.
+- splits_log.py: runs in slate-picks.yml BEFORE its commit (that job already commits + deploys
+  10:35 / 11:35 / 1:05 / 5:05 / 7:05 ET -> no extra deploys, Home stays network-free, rule 5).
+  Writes data/splits/<league>.json (latest) + data/splits/archive/<league>.json (each game's
+  latest snapshot, with fetch + start time, 180 days). Drops a market whose sides do not sum to
+  ~100%; a failed / empty read keeps the previous file; always exits 0 (never costs the picks).
+- engines/slate_home + Home: two thin grey bars per tile (Bets, Money; away | home, same order
+  as the win bar), only from a snapshot taken TODAY (ET), only for a matched game — missing
+  shows nothing, never 0%. No pick colour. Caption says what it is and that it is context.
+- tests/test_splits.py on REAL markup (tests/fixtures/dk_splits_sample.html: one NHL text-title
+  game, one NBA logo-title game). Controls: sides by position -> red; empty read overwriting
+  the file -> red.
+- NEXT (needs weeks of archive): grade "fade / follow the public" and "money vs bets gap" on our
+  graded game results (moneyline first). Only a tested edge may ever colour these bars.
+
+---
+
 ## PICK UP HERE — Public betting splits, step 1 of 2: a MANUAL probe of DraftKings Network's free splits page (bets % / handle % per side) so the reader for the Home slate tiles is written against the real markup. Nothing on the site changes. 2026-12-12 (4)
 
 - Izzy wants the public's bets % / money % on each side of the Home game tiles. Free source:

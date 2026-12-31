@@ -76,7 +76,7 @@ else:
 
     only = st.toggle("Only teams playing on the current slate", value=bool(tonight),
                      key="nhl_crease_tonight", disabled=not tonight)
-    min_gs = st.slider("Minimum starts", 0, 20, 1, key="nhl_crease_min")
+    min_gs = st.slider("Minimum starts", 0, 20, 5, key="nhl_crease_min")
     rows = [r for r in crease_rows(goalies, tonight if (only and tonight) else None)
             if (r["Starts"] or 0) >= min_gs]
     if not rows:

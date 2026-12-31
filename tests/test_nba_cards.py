@@ -95,7 +95,7 @@ check("NBA Props opens on Cards with the table one tap away",
       and "_cards.html(_cards.card_data(" in page and "Full table — type your book's prices" in page)
 check("the cards filter by game (the Game box), by grade for the side picked, and by count",
       'gsel == "All games" or r["game"] == gsel' in page
-      and "_cards.grade_letter(nv.grade(r, stat, side)) in _gsel" in page
+      and "_cards.grade_keep(_cards.grade_letter(nv.grade(r, stat, side)), _gsel)" in page
       and '"Top 30", "Top 60", "Everyone"' in page)
 
 # 12-26 (Izzy's screenshot): the "TEAM vs OPP · ~min" line was replaced by

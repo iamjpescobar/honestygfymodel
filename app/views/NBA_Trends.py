@@ -41,8 +41,8 @@ if ruled_out:
     st.caption(f"Ruled out tonight, not listed: {', '.join(ruled_out)}.")
 c2, c3, c4 = st.columns([1, 1, 1])
 win = c2.selectbox("Window", ["L5", "L10", "L20", "Season", "H2H"], index=1, key="nbat_w")
-pre = c3.toggle("Show preseason", value=True, key="nbat_pre")
-show_min = c4.toggle("Minutes line", value=False, key="nbat_min")
+pre = c3.toggle("Show preseason", value=False, key="nbat_pre")   # 12-30: preseason minutes aren't real
+show_min = c4.toggle("Minutes line", value=True, key="nbat_min")  # 12-30: shaky minutes = shaky hit rate
 r = avail[pi]
 
 with card("nbat_head"):

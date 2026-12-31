@@ -154,6 +154,45 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — The research pages open on the TESTED filter setup: NBA Props cards on the ALT line (projection minus the helper's cushion) with no D matchups + L20 80%+ + Show Everyone; NHL Model cards hide projections too close to the line; NHL Shots / Crease / NFL Projections / Long Shots / NBA Trends defaults set. 2026-12-30 (2)
+
+- Izzy (12-30): "add the filters I should be using" (guide doc), then "do that for every
+  league". filters_probe.py (new, repo root) MEASURED on the DK legs priced -500..-200 saved
+  since mid-Nov (6,378 NBA, 1,024 NHL): no bucket beats the price; NBA no filter -3.9 points,
+  D -8.8, L10 <50% -6.0, projection under the line -7.9, 4+ over a still-cheap rung -7.0;
+  best = not D + projection over the line + L10 50%+ + L20 80%+ -> -1.5 (1,471 legs). Grades
+  are no ladder (A -1.5, C -1.6, B -4.4, F -4.2): only D is dropped. NHL by stat: shots 1-1.5
+  over the line -1.6 / 0.5-1 over -4.3; points 0.5+ over +1.2 (102) / under 0.5 over -10.5 (57,
+  small). Hit rates in the probe come from the nights the site saved (close to the chips).
+- CAUGHT BEFORE SHIPPING: the cards' hit chips counted DK's MAIN line, the probe the priced alt
+  rungs. At the main line L20 80%+ leaves ~1-2 players a stat a night and barely moves the gap
+  (-2.7 vs -4.9 on 36,931 graded main-line overs). So engines/nba_cards.card_line(alt_under=)
+  -> the half-point line that far under the projection, source "ALT" (tag "alt line"); NBA
+  Props "Card line: Alt line | DK line" (key nbap_card_line, default Alt, overs + stats in
+  nba_alt_lines.DEFAULT_UNDER only; cushion = the helper slider's nbap_alt_u_<stat>, else the
+  default). There ~3 in 10 players pass L20 80%. R+A at 1.5 under is the weak one (passers hit
+  65% vs 71-81% for the rest) — a bigger R+A cushion is worth measuring.
+- nba_cards.TESTED_GRADES ("A","B","C","F") / TESTED_HIT ("L20", 0.8) / grade_keep (the tested
+  set drops D only, so an ungraded player stays; a hand-picked set keeps just those letters).
+  NBA Props defaults: grades = tested, L20, 80%, Show Everyone; "Tested setup" caption; an empty
+  board suggests L10 70%.
+- nhl_cards.CLEAR {"sog": 1.0, "pts": 0.5} / clear_of_line (missing projection = not clear;
+  goals: no rule). NHL Model toggle "Projection clear of the line" (nhlc_clear, on; disabled
+  for goals) + a "N hidden" caption. Strict on purpose: on a full slate ~1 in 5 skaters clear
+  1.5 SOG by 1.
+- MY CALL, not measured (said so in the guide): NHL Shots Window Last 10 + Minimum GP 10;
+  Crease Minimum starts 5; NFL Projections Cards Everyone; Long Shots +300 to +599; NBA Trends
+  preseason off + minutes line on.
+- tests/test_tested_defaults.py (controls: grade_keep dropping ungraded -> red; clear_of_line
+  passing a missing projection -> red; grade box without its default -> red; card_line
+  ignoring the cushion -> red). test_nba_cards' grade-filter check reads grade_keep now.
+  Rendered with AppTest: NBA Props (alt tag, tested caption, DK switch, Under -> DK line) and
+  NHL Model (toggle hides / shows, disabled on goals), no exceptions.
+- NEXT: grade the alt-line card pill (our model's chance at the alt line) on the record; measure
+  the R+A cushion.
+
+---
+
 ## PICK UP HERE — Parlay of the Day skips three measured losers (NBA D matchups, NBA cold at the line, NHL projection at/under the book's line) and now runs the LIVE injury check before picking + flags later rule-outs; nothing else beat the price. FanDuel alias Mitch Marner. 2026-12-30
 
 - Izzy (12-30): "check if anything else works aside from just aiming for the price". MEASURED on
@@ -484,33 +523,3 @@ shuffled last season earns nothing.
   so it must pass a walk-forward test (nfl_prop_check) before it ships.
 
 ---
-
-## PICK UP HERE — Public betting splits ON the Home slate tiles: DraftKings' bets % and money % on each moneyline side, refreshed 5x a day with the daytime pick job, archived per game for grading. Step 2 of 2. 2026-12-12 (5)
-
-- MEASURED (splits_probe run 2026-12-12): the splits are in the page HTML. Game block =
-  'class="tb-se-title flex'; title <h5> "AWAY Team @ HOME Team" (NHL text; NBA / NFL with a
-  logo <img> before each name — abbreviation in the file name) linking
-  sportsbook.draftkings.com/event/<id>; start "Sat 12/12 · 5:10 PM ET"; market sections
-  (div.py-2.5) labelled Moneyline / Spread | Puck Line / Total; two tb-slipline rows each:
-  selection, odds (unicode minus), handle %, bets %. Event groups: NBA 42648, NHL 42133 (both
-  tb_edate=today), NFL 88808 (n7days); 10 games per page, tb_page=N. Parsed 8 NBA / 10 NHL /
-  10 NFL (page 1) games, all with 3 markets; all 56 DK team names matched exactly one ESPN
-  team by nickname.
-- app/engines/splits.py (pure): parse, pages, nickname, match (both sides, in order; nickname
-  or abbreviation), moneyline_pair (sides BY NAME — DK lists the favourite first), load.
-- splits_log.py: runs in slate-picks.yml BEFORE its commit (that job already commits + deploys
-  10:35 / 11:35 / 1:05 / 5:05 / 7:05 ET -> no extra deploys, Home stays network-free, rule 5).
-  Writes data/splits/<league>.json (latest) + data/splits/archive/<league>.json (each game's
-  latest snapshot, with fetch + start time, 180 days). Drops a market whose sides do not sum to
-  ~100%; a failed / empty read keeps the previous file; always exits 0 (never costs the picks).
-- engines/slate_home + Home: two thin grey bars per tile (Bets, Money; away | home, same order
-  as the win bar), only from a snapshot taken TODAY (ET), only for a matched game — missing
-  shows nothing, never 0%. No pick colour. Caption says what it is and that it is context.
-- tests/test_splits.py on REAL markup (tests/fixtures/dk_splits_sample.html: one NHL text-title
-  game, one NBA logo-title game). Controls: sides by position -> red; empty read overwriting
-  the file -> red.
-- NEXT (needs weeks of archive): grade "fade / follow the public" and "money vs bets gap" on our
-  graded game results (moneyline first). Only a tested edge may ever colour these bars.
-
----
-

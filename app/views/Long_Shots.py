@@ -154,7 +154,8 @@ if not rows:
             f"is not in yet).")
 else:
     c0, c1, c2 = st.columns(3)
-    psel = c0.selectbox("Price range (worth it at)", list(PRICE_BANDS), index=1,
+    psel = c0.selectbox("Price range (worth it at)", list(PRICE_BANDS),
+                        index=list(PRICE_BANDS).index("+300 to +599"),  # 12-30: ones that land at $2-3
                         key=f"ls_band_{sport}")
     lo_px, hi_px = PRICE_BANDS[psel]
     markets = ["All markets"] + sorted({r["market"] for r in rows})

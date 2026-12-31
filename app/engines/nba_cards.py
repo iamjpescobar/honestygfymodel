@@ -20,6 +20,7 @@ line); a window with no games shows "—", never 0%.
 Pure — no streamlit: card_data() builds the numbers, html() the markup,
 CSS the shared style (injected once by the page).
 """
+import math
 from html import escape
 
 WINDOWS = (("H2H", None), ("L5", 5), ("L10", 10), ("L20", 20), ("Season", None))
@@ -41,8 +42,16 @@ def hit_rate(values, line, side="Over"):
     return hits / len(vals), len(vals)
 
 
-def card_line(row, stat, his_line):
-    """(line, source): DraftKings' when the projection was pulled to it."""
+def card_line(row, stat, his_line, alt_under=None):
+    """(line, source): DraftKings' when the projection was pulled to it.
+    12-30: with alt_under (overs only), the half-point line that far under
+    his projection instead, source "ALT" — the line Izzy bets, and the one
+    the tested hit-rate setup was measured at (filters_probe.py)."""
+    if alt_under is not None:
+        mu = (row.get("mu") or {}).get(stat)
+        if mu is not None:
+            return max(0.5, math.floor(float(mu) - float(alt_under)) + 0.5), "ALT"
+        return None, None
     dk = ((row.get("line_pull") or {}).get(stat) or {}).get("line")
     if dk is not None:
         return float(dk), "DK"
@@ -64,6 +73,27 @@ def chips(trend_vals, h2h_vals, line, side="Over"):
 
 HIT_WINDOWS = ("L5", "L10", "L20", "Season", "H2H")
 HIT_MINS = (0.5, 0.6, 0.7, 0.8, 1.0)
+
+
+# 12-30 (Izzy: "do that for every league"): the cards open on the setup
+# that came closest to the price on 6,378 DK legs priced -200..-500
+# (Nov-Dec, filters_probe.py):
+# everything but a D matchup, L20 at 80%+. No filter: -3.9 points against
+# the price; this setup: -1.5. D alone: -8.8. A and C hit alike, so the
+# letter is not a ladder: only D is dropped.
+TESTED_GRADES = ("A", "B", "C", "F")
+TESTED_HIT = ("L20", 0.8)
+
+
+def grade_keep(letter, chosen):
+    """The grade filter. Nothing chosen keeps everyone. The tested setup
+    (every letter but D) drops D only, so a player with no grade yet stays
+    (missing is not a D). Any other choice keeps just those letters."""
+    if not chosen:
+        return True
+    if set(chosen) == set(TESTED_GRADES):
+        return letter != "D"
+    return letter in chosen
 
 
 def passes_hit_filter(chip_list, window, at_least):
@@ -162,8 +192,8 @@ def grade_tone(letter):
 
 
 def card_data(row, stat, side, his_line, chance, fair, trend_vals, h2h_vals, tags="",
-              grade_text="—", overall="—"):
-    line, src = card_line(row, stat, his_line)
+              grade_text="—", overall="—", alt_under=None):
+    line, src = card_line(row, stat, his_line, alt_under if side == "Over" else None)
     dk = ((row.get("line_pull") or {}).get(stat) or {}).get("line")
     model = chance
     basis = "model"
@@ -208,7 +238,8 @@ def html(c, stat_label):
            else "No line")
     if c.get("bet_text"):
         bet = e(c["bet_text"])
-    src = ' <span class="lc-c-src">DK line</span>' if c["line_src"] == "DK" else ""
+    src = {"DK": ' <span class="lc-c-src">DK line</span>',
+           "ALT": ' <span class="lc-c-src">alt line</span>'}.get(c["line_src"], "")
     ch = c["chance"]
     if c.get("pill_text"):
         # 12-11 (NFL): no book price to price against — the pill carries

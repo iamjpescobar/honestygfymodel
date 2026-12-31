@@ -72,13 +72,14 @@ else:
 
     c1, c2, c3 = st.columns([2, 2, 2])
     with c1:
-        wlab = st.segmented_control("Window", list(_WINDOWS), default="Season",
+        wlab = st.segmented_control("Window", list(_WINDOWS), default="Last 10",
                                     key="nhl_sl_win", label_visibility="collapsed")
     with c2:
         pos = st.segmented_control("Position", ["All", "F", "D"], default="All",
                                    key="nhl_sl_pos", label_visibility="collapsed")
     with c3:
-        min_gp = st.slider("Minimum GP", 1, 20, 1, key="nhl_sl_gp")
+        min_gp = st.slider("Minimum GP", 1, 20, 10, key="nhl_sl_gp",
+                           help="Under 10 games a shots rate is mostly noise.")
     matchups = ["All games"] + [f'{g.get("away_abbr")} @ {g.get("home_abbr")}' for g in games]
     m = st.selectbox("Game", matchups, key="nhl_sl_game")
     scope = games if m == "All games" else [

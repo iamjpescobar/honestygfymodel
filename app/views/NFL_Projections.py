@@ -190,8 +190,8 @@ else:
             # face, projection, season average, matchup, hit-rate chips
             from engines import nba_cards as _nc
             from engines import nfl_cards as _fc
-            _ncnt = st.selectbox("Cards to show", ["Top 12", "Top 24", "Everyone"],
-                                 key="nfl_proj_cards")
+            _ncnt = st.selectbox("Cards to show", ["Top 12", "Top 24", "Everyone"], index=2,
+                                 key="nfl_proj_cards")   # 12-30: role players sit at the bottom
             _cap = {"Top 12": 12, "Top 24": 24}.get(_ncnt)
             _crow = rows[:_cap] if _cap else rows
             st.markdown(_nc.css(COLOR) + '<div class="lc-cards">'

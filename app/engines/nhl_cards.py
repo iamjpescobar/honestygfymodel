@@ -26,6 +26,27 @@ MARKETS = (("sog2", "Shots on goal", 1.5, "sog", "sog2_rate"),
 LABELS = [f"{lab} over {ln:g}" for _k, lab, ln, _s, _r in MARKETS]
 
 
+# 12-30 (filters_probe.py, 1,024 NHL DK legs priced -500..-200): shots
+# legs with our projection 1+ over the line hit about at the price
+# (1-1.5 over: -1.6 points, 1.5+: +0.2); 0.5-1 over: -4.3. Points legs:
+# 0.5+ over: +1.2 (102 legs); under 0.5 over: -10.5 (57 legs, small).
+# Goals: not measured (no rule).
+CLEAR = {"sog": 1.0, "pts": 0.5}
+
+
+def clear_of_line(card, stat):
+    """True when the projection sits at least CLEAR[stat] over the card's
+    line. A stat with no measured rule passes; a missing projection does
+    not (missing is not a pass)."""
+    need = CLEAR.get(stat)
+    if need is None:
+        return True
+    proj, line = card.get("proj"), card.get("line")
+    if proj is None or line is None:
+        return False
+    return float(proj) - float(line) >= need - 1e-9
+
+
 def market(label):
     return next(m for m in MARKETS if f"{m[1]} over {m[2]:g}" == label)
 

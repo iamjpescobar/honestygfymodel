@@ -59,22 +59,37 @@ if view == "Cards":
     # and choose how many to show — the Game box above filters by game;
     # all three on one line so the first cards show without scrolling
     _gsel = v2.multiselect("Matchup grade", ["A", "B", "C", "D", "F"],
+                           default=list(_cards.TESTED_GRADES),
                            placeholder="All grades", key="nbap_grade_f")
-    _howmany = v3.selectbox("Show", ["Top 30", "Top 60", "Everyone"], key="nbap_count")
+    _howmany = v3.selectbox("Show", ["Top 30", "Top 60", "Everyone"], index=2,
+                            key="nbap_count")
     _crows = [r for r in nv.all_props(games) if gsel == "All games" or r["game"] == gsel]
     _crows = [r for r in _crows if not av.is_out(r.get("status"))]
     _crows.sort(key=lambda r: -((r.get("mu") or {}).get(stat) or 0))
     if _gsel:
-        _crows = [r for r in _crows if _cards.grade_letter(nv.grade(r, stat, side)) in _gsel]
+        _crows = [r for r in _crows
+                  if _cards.grade_keep(_cards.grade_letter(nv.grade(r, stat, side)), _gsel)]
     # 12-26: filter by a hit-rate chip (how often he cleared tonight's
     # card line in that window, the same number the chip shows)
     h1, h2, _h3 = st.columns([1, 1, 2])
-    _hwin = h1.selectbox("Hit rate window", ("Any",) + _cards.HIT_WINDOWS, key="nbap_hr_win")
-    _hmin = h2.selectbox("At least", _cards.HIT_MINS, index=1, key="nbap_hr_min",
+    # 12-30: the cards' line — the alt line (his projection minus the
+    # alt-line helper's cushion, 3.5 for points) is how Izzy bets and where
+    # the tested setup was measured; DK's line is one tap away. Overs only.
+    from engines import nba_alt_lines as _al0
+    _can_alt = side == "Over" and stat in _al0.DEFAULT_UNDER
+    _cl = _h3.segmented_control("Card line", ["Alt line", "DK line"], default="Alt line",
+                                key="nbap_card_line", disabled=not _can_alt) or "Alt line"
+    _alt_u = (float(ss.get(f"nbap_alt_u_{stat}", _al0.DEFAULT_UNDER[stat]))
+              if _can_alt and _cl == "Alt line" else None)
+    _hopts = ("Any",) + _cards.HIT_WINDOWS
+    _hwin = h1.selectbox("Hit rate window", _hopts, index=_hopts.index(_cards.TESTED_HIT[0]),
+                         key="nbap_hr_win")
+    _hmin = h2.selectbox("At least", _cards.HIT_MINS,
+                         index=_cards.HIT_MINS.index(_cards.TESTED_HIT[1]), key="nbap_hr_min",
                          format_func=lambda x: f"{100 * x:.0f}%", disabled=_hwin == "Any")
     if _hwin != "Any":
         def _hit_ok(r):
-            _ln0 = _cards.card_line(r, stat, nv.his_line(r, stat))[0]
+            _ln0 = _cards.card_line(r, stat, nv.his_line(r, stat), _alt_u)[0]
             if _ln0 is None:
                 return False
             return _cards.passes_hit_filter(
@@ -83,22 +98,34 @@ if view == "Cards":
         _crows = [r for r in _crows if _hit_ok(r)]
     _cap = {"Top 30": 30, "Top 60": 60}.get(_howmany)
     _shown_rows = _crows[:_cap] if _cap else _crows
+    _tested = (set(_gsel or ()) == set(_cards.TESTED_GRADES)
+               and (_hwin, _hmin) == _cards.TESTED_HIT)
     if not _shown_rows:
-        st.info("No players match these filters.")
+        st.info("No players match these filters."
+                + (" On a small slate, try Hit rate window L10 at 70%." if _tested else ""))
+    elif _tested and _alt_u is not None:
+        st.caption(f"Tested setup: no D matchups, cleared the alt line ({_alt_u:g} under his "
+                   "projection) in 80%+ of his last 20 — the closest to the price on 6,378 "
+                   "graded legs.")
     _html = []
     for r in _shown_rows:
         _hl = nv.his_line(r, stat)
-        _ln, _src = _cards.card_line(r, stat, _hl)
+        _ln, _src = _cards.card_line(r, stat, _hl, _alt_u)
         _ch = nv.chance(r, stat, _ln, model, side)[0] if (model and _ln is not None) else None
         _fair = (mm.fmt_american(mm.fair_american(_ch)) if _ch is not None and 0 < _ch < 1
                  else None)
         _html.append(_cards.html(_cards.card_data(
             r, stat, side, _hl, _ch, _fair, nv.trend_values(r, stat), nv.h2h_values(r, stat),
-            nv.tags(r), nv.grade(r, stat, side), nv.overall(r, stat)), slab))
+            nv.tags(r), nv.grade(r, stat, side), nv.overall(r, stat), alt_under=_alt_u), slab))
     st.markdown(_cards.css(COLOR) + f'<div class="lc-cards">{"".join(_html)}</div>',
                 unsafe_allow_html=True)
     st.caption(f"{len(_shown_rows)} of {len(_crows)} players, highest projection first (ruled-out "
-               f"players left out). Line = DraftKings' when posted (tagged DK line), else his usual line. At DK's "
+               f"players left out). "
+               + (f"Line = the alt line, {_alt_u:g} under his projection (tagged alt line; change "
+                  f"the cushion with the alt-line helper's slider below) — the pill is our model's "
+                  f"chance there. "
+                  if _alt_u is not None else "")
+               + f"Otherwise line = DraftKings' when posted (tagged DK line), else his usual line. At DK's "
                f"line the pill is DraftKings' fair chance (the vig taken out) — the book has beaten "
                f"our model there — with our model's in small print; beat its worth-it price at "
                f"your book. Chips = "

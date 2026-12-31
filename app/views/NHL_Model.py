@@ -168,6 +168,12 @@ if _live:
                              placeholder="All grades", key="nhlc_grade")
         _cnt = c4.selectbox("Show", ["Top 24", "Top 48", "Everyone"], key="nhlc_count")
         _mk = _hc.market(_ml)
+        _clear = st.toggle(
+            "Projection clear of the line", value=True, key="nhlc_clear",
+            disabled=_mk[3] not in _hc.CLEAR,
+            help="Shots: projection 1+ over the line. Points: 0.5+ over. Legs closer than that "
+                 "hit well under their price on the graded record (12-30); legs clear of it hit "
+                 "about at the price.")
         _bd = _nhl_board()
         _cards = []
         for i, g in enumerate(_live):
@@ -194,6 +200,11 @@ if _live:
                                            _keys, _bl))
         if _gr:
             _cards = [c for c in _cards if _nc.grade_letter(c["grade"]) in _gr]
+        _n_close = 0
+        if _clear and _mk[3] in _hc.CLEAR:
+            _keep = [c for c in _cards if _hc.clear_of_line(c, _mk[3])]
+            _n_close = len(_cards) - len(_keep)
+            _cards = _keep
         _cards.sort(key=lambda c: -(c["chance"] or 0))
         _n_all = len(_cards)
         _cap = {"Top 24": 24, "Top 48": 48}.get(_cnt)
@@ -204,6 +215,9 @@ if _live:
             st.markdown(_nc.css(COLOR) + '<div class="lc-cards">'
                         + "".join(_nc.html(c, _mk[1]) for c in _cards) + "</div>",
                         unsafe_allow_html=True)
+        if _n_close:
+            st.caption(f"{_n_close} skater{'s' if _n_close != 1 else ''} hidden: projection too "
+                       "close to the line (turn off \"Projection clear of the line\" to see them).")
         st.caption(f"{len(_cards)} of {_n_all} skaters, highest chance first. DK FAIR = "
                    "DraftKings' chance with the vig taken out when DK posts this exact line "
                    "(every NHL prop market has trailed DK on the graded record) — our model's "
