@@ -19,7 +19,17 @@ Negative controls, confirmed red by exit code when written (rule 4):
   - the game date not carried (every row on one day) -> "a row for
     tomorrow's game doesn't touch tonight's" fails
   - team names left in the line -> "a team name before the player is not
-    part of his name" fails
+    part of his name" fails (12-30 version; the 12-31 word-stream parser
+    never takes a word without a comma into a last name, so that control
+    is now: a suffix not joined -> "'Smith Jr., Jabari' is Jabari Smith Jr."
+    fails)
+  - (12-31) reading line by line again -> every check on row-per-line text
+    fails ("rows read: name -> status, on the right day" first)
+
+12-31 PROBE (Actions, the 04:15 AM report): pypdf hands the real report
+back ONE WORD PER LINE ("Fox," / "De'Aaron" / "Out"), so the line parser
+read 0 rows (the site stayed on ESPN, as designed). REAL_WORDS below is
+the start of that output, verbatim.
 """
 import sys
 from datetime import datetime
@@ -75,6 +85,82 @@ Dallas Mavericks NOT YET SUBMITTED
 01/28/2026 07:00 (ET) CHI@IND Chicago Bulls NOT YET SUBMITTED
 Indiana Pacers Haliburton, Tyrese Out Injury/Illness - Right Achilles; Tear
 """
+REAL_WORDS = """Injury
+Report:
+12/31/26
+04:15
+AM
+Page
+1
+of
+6
+Game
+Date
+Game
+Time
+Matchup
+Team
+Player
+Name
+Current
+Status
+Reason
+12/31/2026
+01:00
+(ET)
+SAS@CHA
+San
+Antonio
+Spurs
+Fox,
+De'Aaron
+Out
+Injury/Illness
+-
+Right
+Hamstring
+Strain
+Johnson,
+Keldon
+Out
+Injury/Illness
+-
+Left
+Ankle;
+Sprain
+Charlotte
+Hornets
+Ball,
+LaMelo
+Questionable
+Injury/Illness
+-
+Right
+Ankle;
+Sprain
+da
+Silva,
+Tristan
+Probable
+Rest
+Walker
+IV,
+Lonnie
+Doubtful
+Injury/Illness
+-
+Back;
+Spasms
+"""
+rw = noi.parse(REAL_WORDS).get("2026-12-31", {})
+check("the REAL report's text, one word per line (12-31 probe), reads",
+      rw.get("deaaronfox") == "Out" and rw.get("keldonjohnson") == "Out"
+      and rw.get("lameloball") == "Questionable" and len(rw) == 5)
+check("particles and suffixes stay in the last name ('da Silva,' 'Walker IV,')",
+      rw.get(av.name_key("Tristan da Silva")) == "Probable"
+      and rw.get(av.name_key("Lonnie Walker IV")) == "Doubtful")
+check("the header's two-digit date is not a game date", set(noi.parse(REAL_WORDS)) == {"2026-12-31"})
+
 rep = noi.parse(TEXT)
 d27, d28 = rep.get("2026-01-27", {}), rep.get("2026-01-28", {})
 check("rows read: name -> status, on the right day",

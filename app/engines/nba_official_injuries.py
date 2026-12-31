@@ -44,24 +44,10 @@ MIN_ROWS = 3              # fewer readable rows than this = treat as unreadable
 
 STATUSES = ("Available", "Probable", "Questionable", "Doubtful", "Out")
 
-TEAMS = ("Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets",
-         "Chicago Bulls", "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets",
-         "Detroit Pistons", "Golden State Warriors", "Houston Rockets", "Indiana Pacers",
-         "LA Clippers", "Los Angeles Clippers", "Los Angeles Lakers", "Memphis Grizzlies",
-         "Miami Heat", "Milwaukee Bucks", "Minnesota Timberwolves", "New Orleans Pelicans",
-         "New York Knicks", "Oklahoma City Thunder", "Orlando Magic", "Philadelphia 76ers",
-         "Phoenix Suns", "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs",
-         "Toronto Raptors", "Utah Jazz", "Washington Wizards")
-
-_DATE = re.compile(r"\b(\d{2})/(\d{2})/(\d{4})\b")
-_TIME = re.compile(r"\b\d{2}:\d{2}\s*\(ET\)\s*")
-_MATCHUP = re.compile(r"\b[A-Z]{2,3}@[A-Z]{2,3}\b\s*")
-_TEAM = re.compile("|".join(re.escape(t) for t in sorted(TEAMS, key=len, reverse=True)))
-# letters in any alphabet ("Dončić"), apostrophes, dots, hyphens, spaces
-_ROW = re.compile(r"^\s*(?P<last>[^\W\d_][\w'.\- ]*?), (?P<first>[^\W\d_][\w'.\- ]*?) "
-                  r"(?P<st>" + "|".join(STATUSES) + r")\b")
-_HEADER = re.compile(r"Injury Report:|Page \d+ of \d+|Game Date|Player Name")
-
+_DATE = re.compile(r"^(\d{2})/(\d{2})/(\d{4})$")
+_SUFFIX = {"jr.", "sr.", "ii", "iii", "iv", "v"}
+_PARTICLES = {"da", "de", "del", "della", "di", "du", "la", "le", "van", "von", "der", "st."}
+_FIRST_MAX = 3            # first names run 1-3 words ("Karl-Anthony", "De'Aaron")
 
 def slot_urls(now=None, n=MAX_SLOTS):
     """The report addresses to try, newest first: the current 15-minute
@@ -83,26 +69,42 @@ def full_name(last, first):
 
 
 def parse(text):
-    """{ 'YYYY-MM-DD': {name_key: status} } from the report's text. The
-    game date is carried down from the last row that wrote one."""
-    out, day = {}, None
-    for raw in str(text or "").splitlines():
-        line = raw.strip()
-        if not line or _HEADER.search(line):
-            continue
-        m = _DATE.search(line)
+    """{ 'YYYY-MM-DD': {name_key: status} } from the report's text.
+
+    Reads it as one stream of words, so it works however the PDF text
+    comes out: one row per line, or (12-31 probe, the real report through
+    pypdf) ONE WORD PER LINE. A player is the word that ends in a comma
+    ("Fox,") — plus the word before it when that one is a suffix ("Smith
+    Jr.,") or a particle ("da Silva,") — then 1-3 first-name words, then a
+    status. The game date is carried down from the last one written; team
+    names, times, matchups and reasons never end in a comma, so they are
+    never part of a name."""
+    w = str(text or "").split()
+    out, day, i = {}, None, 0
+    while i < len(w):
+        m = _DATE.match(w[i])
         if m:
             day = f"{m.group(3)}-{m.group(1)}-{m.group(2)}"
-            line = line[m.end():]
-        line = _TIME.sub("", line)
-        line = _MATCHUP.sub("", line)
-        line = _TEAM.sub("", line).strip()
-        if not day or "NOT YET SUBMITTED" in line:
+            i += 1
             continue
-        r = _ROW.match(line)
-        if r:
-            out.setdefault(day, {})[av.name_key(full_name(r.group("last"), r.group("first")))] = \
-                r.group("st")
+        tok = w[i]
+        if day and tok.endswith(",") and len(tok) > 1:
+            last = [tok[:-1]]
+            if tok[:-1].lower() in _SUFFIX and i >= 1:
+                last.insert(0, w[i - 1])
+                if i >= 2 and w[i - 2].lower() in _PARTICLES:
+                    last.insert(0, w[i - 2])
+            elif i >= 1 and w[i - 1].lower() in _PARTICLES:
+                last.insert(0, w[i - 1])
+            for k in range(1, _FIRST_MAX + 1):
+                if i + k < len(w) and w[i + k] in STATUSES:
+                    first = " ".join(w[i + 1:i + k])
+                    if first:
+                        out.setdefault(day, {})[av.name_key(full_name(" ".join(last), first))] = \
+                            w[i + k]
+                    i += k
+                    break
+        i += 1
     return out
 
 

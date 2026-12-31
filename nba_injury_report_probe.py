@@ -32,9 +32,10 @@ for url in noi.slot_urls():
             print(f"{day}: {len(rows)} players  {st}")
             for k, v in sorted(rows.items()):
                 print(f"   {v:13s} {k}")
-        n_lines = sum(1 for ln in text.splitlines()
-                      if any(f" {s}" in ln for s in noi.STATUSES) and "," in ln)
-        print(f"\nlines that look like player rows: {n_lines}; parsed: "
+        w = text.split()
+        n_rows = sum(1 for i, t in enumerate(w) if t in noi.STATUSES
+                     and any(x.endswith(",") for x in w[max(0, i - 4):i]))
+        print(f"\nstatus words with a 'Last,' name just before them: {n_rows}; parsed: "
               f"{sum(len(v) for v in rep.values())}")
         f, ok = li._fetch("nba")
         espn_out = {k for k, v in (f.get("by_name") or {}).items() if av.is_out(v)}

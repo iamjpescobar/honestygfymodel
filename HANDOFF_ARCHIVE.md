@@ -10,6 +10,35 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Public splits are GRADED now: the daytime job attaches ESPN finals to the archive and scores four fixed systems at DraftKings' own pre-game odds (data/splits/grade.json), shown on Home with an honest verdict ("too few" until 300 bets). 2026-12-23
+
+- CHECKED FIRST (12-13 -> 12-23 unattended): every job ran (51 slate-picks, 33 NFL logs, 33
+  prop snapshots, 10 calibration grades). NFL fixes held: one QB per team on every board; the
+  nightly now fits this season's priors (ypa [7.188, 304.4], ypc [4.183, 100.6], ypt [7.527,
+  67.6]). Splits archive: 82 NBA / 81 NHL / 46 NFL games, ALL snapshots pre-game (DK drops a
+  game once it starts).
+- app/engines/splits_grade.py (pure): start_time / pre_game (DK's "Sat 12/12 · 7:00 PM ET",
+  year rollover), final_from (ESPN events matched by splits.match), outcome (ML / spread incl.
+  push / total), profit (units at the snapshot's odds), picks, report. SYSTEMS FIXED IN
+  ADVANCE (never tuned on results): money_dog (ML underdog, money - bets >= 10 pts; favourites
+  draw money by price alone), money_lead (spread / total side, money - bets >= 10), fade_public
+  (ML side with <= 25% of bets), every_dog (baseline the dog systems must beat). Verdict:
+  "too few" under MIN_N = 300; "edge" / "loses" only when ROI is 2 SE clear of zero.
+- splits_grade.py: in slate-picks.yml BEFORE splits_log (morning run grades last night);
+  one ESPN scoreboard per league-date (espn_feed.fetch_scoreboard), graded games never
+  re-fetched, always exits 0. Writes data/splits/grade.json.
+- splits_log.merge_archive: an at/after-start snapshot never replaces a pre-game one; a
+  result already attached is kept.
+- Home: one caption line under the splits ("Graded so far ... Needs 300+ bets").
+- Pace (from the archive): money_lead has 300 bets already (verdict on the first run),
+  every_dog ~5 days, fade_public ~2 weeks, money_dog ~1 month.
+- tests/test_splits_grade.py (controls: money_dog taking favourites -> red; profit at
+  negative odds as odds/100 -> red). ESPN faked; the first real run is the live check —
+  read its "splits: N games graded" log line.
+- Only a system whose verdict reads "edge" may ever colour the Home bars.
+
+---
+
 ## PICK UP HERE — Yards per carry and per target now shrunk toward the league like yards per attempt — shipped only after a 2025 walk-forward showed it predicts better (rushing RMSE 19.27 -> 17.26, receiving 20.50 -> 19.09). Closes the 12-13 open item. 2026-12-13 (2)
 
 - WALK-FORWARD (2025 logs in the repo): each week 4-18 predicted from earlier weeks only, the

@@ -154,6 +154,26 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — NBA official injury report, fixed after the real-PDF probe: pypdf returns the report ONE WORD PER LINE, so the row parser read 0 players (the site stayed on ESPN, as designed). parse() now reads a word stream. Run the probe once more to confirm. 2026-12-31 (3)
+
+- PROBE (Actions, 12-31 8 AM, nba-injury-report-probe.yml): 200 on Injury-Report_2026-12-31_
+  04_15AM.pdf (the 15-minute address scheme is right), but the extracted text is one word per
+  line ("Fox," / "De'Aaron" / "Out") -> "parsed: 0", fetch() -> None (MIN_ROWS), ESPN alone.
+- engines/nba_official_injuries.parse: splits the whole text into words. A player = the word
+  ending in "," (+ the word before when it is a suffix Jr./Sr./II/III/IV/V, or a particle
+  da/de/van/von/...), then 1-3 first-name words, then a status word. Game date = the last
+  MM/DD/YYYY word (the header's 12/31/26 never matches). Team names, times, matchups and reasons
+  never end in a comma, so the TEAMS list / line regexes are gone. Works for row-per-line text
+  too (the old fixtures still pass).
+- tests: REAL_WORDS = the probe's output verbatim (+ three rows in the same shape for Ball /
+  "da Silva," / "Walker IV,"). Controls: suffix not joined -> red; splitlines instead of words ->
+  red; date not carried -> red.
+- nba_injury_report_probe.py counts "status words with a 'Last,' name just before them" vs parsed
+  (the old line count meant nothing on word-per-line text). Re-run it: parsed should be about
+  that count, and the DIFFER lines show where the NBA and ESPN disagree on OUT.
+
+---
+
 ## PICK UP HERE — The NBA's OFFICIAL injury report (the league's PDF, reposted every 15 minutes) is now a second source for the live injury check: it wins for that day's game, ESPN covers everyone it doesn't list. NOT YET PROVEN ON A REAL PDF — run "NBA injury report probe" once. 2026-12-31 (2)
 
 - Izzy (12-31): "can we get injury reports from realsports.io?" realsports.io is only a pointer to
@@ -487,34 +507,5 @@ shuffled last season earns nothing.
 - tests/test_reliability.py (controls: _shown_row never pulling -> red; basis never switching
   -> red). test_book_grade / test_matchup_grade shape checks updated (8 captured fields; graded
   row [.., letter, mu, actual, shown]).
-
----
-
-## PICK UP HERE — Public splits are GRADED now: the daytime job attaches ESPN finals to the archive and scores four fixed systems at DraftKings' own pre-game odds (data/splits/grade.json), shown on Home with an honest verdict ("too few" until 300 bets). 2026-12-23
-
-- CHECKED FIRST (12-13 -> 12-23 unattended): every job ran (51 slate-picks, 33 NFL logs, 33
-  prop snapshots, 10 calibration grades). NFL fixes held: one QB per team on every board; the
-  nightly now fits this season's priors (ypa [7.188, 304.4], ypc [4.183, 100.6], ypt [7.527,
-  67.6]). Splits archive: 82 NBA / 81 NHL / 46 NFL games, ALL snapshots pre-game (DK drops a
-  game once it starts).
-- app/engines/splits_grade.py (pure): start_time / pre_game (DK's "Sat 12/12 · 7:00 PM ET",
-  year rollover), final_from (ESPN events matched by splits.match), outcome (ML / spread incl.
-  push / total), profit (units at the snapshot's odds), picks, report. SYSTEMS FIXED IN
-  ADVANCE (never tuned on results): money_dog (ML underdog, money - bets >= 10 pts; favourites
-  draw money by price alone), money_lead (spread / total side, money - bets >= 10), fade_public
-  (ML side with <= 25% of bets), every_dog (baseline the dog systems must beat). Verdict:
-  "too few" under MIN_N = 300; "edge" / "loses" only when ROI is 2 SE clear of zero.
-- splits_grade.py: in slate-picks.yml BEFORE splits_log (morning run grades last night);
-  one ESPN scoreboard per league-date (espn_feed.fetch_scoreboard), graded games never
-  re-fetched, always exits 0. Writes data/splits/grade.json.
-- splits_log.merge_archive: an at/after-start snapshot never replaces a pre-game one; a
-  result already attached is kept.
-- Home: one caption line under the splits ("Graded so far ... Needs 300+ bets").
-- Pace (from the archive): money_lead has 300 bets already (verdict on the first run),
-  every_dog ~5 days, fade_public ~2 weeks, money_dog ~1 month.
-- tests/test_splits_grade.py (controls: money_dog taking favourites -> red; profit at
-  negative odds as odds/100 -> red). ESPN faked; the first real run is the live check —
-  read its "splits: N games graded" log line.
-- Only a system whose verdict reads "edge" may ever colour the Home bars.
 
 ---
