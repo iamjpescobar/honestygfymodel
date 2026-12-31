@@ -214,12 +214,19 @@ else:
                         "How safe", [0.75, 0.80, 0.85], default=0.80, key="nfl_safe_tgt",
                         format_func=lambda t: f"{100 * t:.0f}%", width="content") or 0.80
                     _cush, _n, _src = _ng.need(_cushions(), market, _tgt)
+                    _pct = (((_cushions() or {}).get(market) or {}).get("need_pct") or {}).get(str(_tgt))
+                    _new = st.toggle("Include players with under 3 games", value=False,
+                                     key="nfl_safe_new",
+                                     help="With fewer than 3 earlier games the safe line cleared "
+                                          "only 55-68% of the time (12-31, graded this season).")
                     if _cush is None:
                         st.caption("Not measured yet for this market.")
                     else:
                         _fair = _ng.fair_american(_tgt)
+                        _how = (f"**{100 * _pct:.0f}% under** his projection" if _pct is not None
+                                and _src == "record" else f"**{_cush:g} under** his projection")
                         st.markdown(
-                            f"Lines **{_cush:g} under** his projection cleared "
+                            f"Lines {_how} cleared "
                             f"**{100 * _tgt:.0f}%** of the time "
                             f"({_n:,} graded games{' this season' if _src == 'record' else ', measured 12-27'}). "
                             f"At that rate a leg breaks even at **{_mm.fmt_american(_fair)}** — "
@@ -227,8 +234,13 @@ else:
                             f"(e.g. {_mm.fmt_american(_fair + 60)} is better, "
                             f"{_mm.fmt_american(_fair - 100)} loses over time).")
                         _alts = []
+                        _skipped_new = 0
                         for r in rows[:30]:
-                            ln = _ng.alt_line(r.get("Proj"), _cush)
+                            if (not _new and r.get("GP") is not None
+                                    and float(r.get("GP") or 0) < _ng.MIN_GAMES):
+                                _skipped_new += 1
+                                continue
+                            ln = _ng.safe_line(_cushions(), market, _tgt, r.get("Proj"))[0]
                             if ln is None:
                                 continue
                             # 12-29: FanDuel's rung at or under the safe line, and
@@ -245,6 +257,9 @@ else:
                         if _alts:
                             st.dataframe(pd.DataFrame(_alts), hide_index=True, width="stretch",
                                          height=36 * (min(len(_alts), 14) + 1) + 4)
+                        if _skipped_new:
+                            st.caption(f"{_skipped_new} player{'s' if _skipped_new != 1 else ''} "
+                                       "with under 3 games left out.")
                         st.caption("A QB's yards and his receivers' yards rise and fall "
                                    "together — two legs from one passing game can miss together. "
                                    "One leg per passing game is safer.")

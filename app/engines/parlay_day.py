@@ -225,7 +225,10 @@ def nfl_candidates(games, league, bd, graded_rows, cushions=None, fd_bd=None):
                 continue
             team, proj = r.get("Team"), float(r["Proj"])
             pid = pid_of.get((r.get("Player"), team))
-            safe = ng.alt_line(proj, cush)
+            safe = ng.safe_line(cushions or {}, mk, NFL_SAFE, proj)[0]
+            # 12-31: under 3 earlier games the safe line cleared 55-68%
+            if r.get("GP") is not None and float(r.get("GP") or 0) < ng.MIN_GAMES:
+                continue
             if not pid or team not in eid_of or safe is None:
                 continue
             base = {"league": "nfl", "eid": eid_of[team], "game": game_of[team], "start": "",

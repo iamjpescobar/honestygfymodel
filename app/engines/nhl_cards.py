@@ -47,6 +47,20 @@ def clear_of_line(card, stat):
     return float(proj) - float(line) >= need - 1e-9
 
 
+# 12-31 (filters_probe.py): a player who cleared the line in 0-2 of his
+# last 5 hit 6.8 points under the price (129 NHL legs); 3+ of 5: -1.6 to
+# -2.9. Needs all 5 games: fewer is not "cold" (missing is not a miss).
+COLD_L5 = 0.5
+
+
+def is_cold(card):
+    """True when the card's L5 chip has 5 games and under half cleared."""
+    for lab, r, k in card.get("chips") or []:
+        if lab == "L5":
+            return r is not None and (k or 0) >= 5 and r < COLD_L5
+    return False
+
+
 def market(label):
     return next(m for m in MARKETS if f"{m[1]} over {m[2]:g}" == label)
 

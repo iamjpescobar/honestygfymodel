@@ -174,6 +174,11 @@ if _live:
             help="Shots: projection 1+ over the line. Points: 0.5+ over. Legs closer than that "
                  "hit well under their price on the graded record (12-30); legs clear of it hit "
                  "about at the price.")
+        _skip_cold = st.toggle(
+            "Skip cold players (0-2 of his last 5)", value=True, key="nhlc_cold",
+            help="Players who cleared the line in 0-2 of their last 5 hit 6.8 points under "
+                 "their price on the graded record (12-31). Shots legs: B and F grades ran "
+                 "weakest too, but on too few legs to hide them — use them as a tiebreaker.")
         _bd = _nhl_board()
         _cards = []
         for i, g in enumerate(_live):
@@ -200,6 +205,11 @@ if _live:
                                            _keys, _bl))
         if _gr:
             _cards = [c for c in _cards if _nc.grade_letter(c["grade"]) in _gr]
+        _n_cold = 0
+        if _skip_cold:
+            _keep = [c for c in _cards if not _hc.is_cold(c)]
+            _n_cold = len(_cards) - len(_keep)
+            _cards = _keep
         _n_close = 0
         if _clear and _mk[3] in _hc.CLEAR:
             _keep = [c for c in _cards if _hc.clear_of_line(c, _mk[3])]
@@ -215,6 +225,9 @@ if _live:
             st.markdown(_nc.css(COLOR) + '<div class="lc-cards">'
                         + "".join(_nc.html(c, _mk[1]) for c in _cards) + "</div>",
                         unsafe_allow_html=True)
+        if _n_cold:
+            st.caption(f"{_n_cold} cold skater{'s' if _n_cold != 1 else ''} hidden (0-2 of his "
+                       "last 5 at this line).")
         if _n_close:
             st.caption(f"{_n_close} skater{'s' if _n_close != 1 else ''} hidden: projection too "
                        "close to the line (turn off \"Projection clear of the line\" to see them).")

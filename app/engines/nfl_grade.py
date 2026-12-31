@@ -129,6 +129,13 @@ def cushions(rows):
             "mae_proj": round(sum(abs(r[5] - r[4]) for r in Ra) / len(Ra), 2) if Ra else None,
             "mae_avg": round(sum(abs(r[5] - r[6]) for r in Ra) / len(Ra), 2) if Ra else None,
             "need": {str(t): round(_q(d, t), 1) for t in TARGETS},
+            # 12-31: the same cushion as a SHARE of the projection. A fixed
+            # number of yards is small next to a star's projection: walk-
+            # forward (fit on earlier weeks, tested on the next), the fixed
+            # 80% line cleared 72-78% for the bigger half of projections and
+            # 87-93% for the smaller half; the share version 77-87% for both.
+            "need_pct": {str(t): round(_q(sorted((r[4] - r[5]) / r[4] for r in R if r[4] > 0), t), 3)
+                         for t in TARGETS},
             "at": {f"{c:g}": round(sum(r[5] > r[4] - c for r in R) / len(R), 3) for c in step},
             "weeks": [min(r[1] for r in R), max(r[1] for r in R)],
         }
@@ -147,6 +154,24 @@ def need(table, market, target):
     if m and key in m["need"]:
         return m["need"][key], m["n"], "12-27"
     return None, 0, None
+
+
+MIN_GAMES = 3        # 12-31: under 3 earlier games (no season average)
+                     # the 80% line cleared only 55-68% in 5 of 6 markets
+
+
+def safe_line(table, market, target, proj):
+    """(line, n, source, how) — the half-point line for `target` under this
+    projection. The nightly's own record (n >= MIN_N) with a share cushion
+    when it has one (how "pct": proj x (1 - share)); else the fixed yards
+    (how "fixed", from the record or the 12-27 measurement)."""
+    t = (table or {}).get(market) or {}
+    key = str(target)
+    pct = (t.get("need_pct") or {}).get(key)
+    if t.get("n", 0) >= MIN_N and pct is not None and proj is not None:
+        return alt_line(proj, float(proj) * pct), t["n"], "record", "pct"
+    c, n, src = need(table, market, target)
+    return alt_line(proj, c), n, src, "fixed"
 
 
 def alt_line(proj, cushion):

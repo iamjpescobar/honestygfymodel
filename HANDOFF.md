@@ -154,6 +154,37 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — NHL Model skips cold players (0-2 of last 5) by default; the NFL safe line is now a SHARE of the projection (stars no longer under-covered) and players with under 3 games are left out of the safe lines and the Parlay of the Day. 2026-12-31 (4)
+
+- Izzy (12-31): "set those settings up for me please and also do the same for nfl as well".
+- NHL (filters_probe.py legs): L5 0-2 of 5 -> -6.8 points vs price (129 legs); 3+ of 5 -1.6..-2.9.
+  nhl_cards.COLD_L5 0.5 / is_cold(card) (needs all 5 games; fewer is not cold). NHL Model toggle
+  "Skip cold players (0-2 of his last 5)" (nhlc_cold, on) + "N cold skaters hidden" caption.
+  Letters NOT filtered: shots B -5.2 / F -7.1 vs A -0.7 / C -0.5 / D +0.9, but 120-170 legs
+  each (+-3.7 points of noise) and the opposite of the NBA's D -> tiebreaker only (toggle help).
+  NHL hit-rate windows don't help (L20 80%+ still -2.8). NOT DONE: the parlay picker's NHL
+  legs can't use the cold rule — NHL props in the payload carry no game log (the cards get
+  logs from the skater table); wire that through if it matters.
+- NFL (data/nfl/graded_props.json, 2,979 rows; walk-forward fit-before / test-next, 80%):
+  FIXED cushion: big half of projections 72-78%, small half 87-93%. SHARE cushion: 77-87%
+  for both (rush+rec 80/81, passing 77/78, rushing 84/77, rec yds 87/81, receptions 84/89,
+  pass att 74/87). nfl_grade.cushions() adds need_pct (quantile of (proj-actual)/proj, proj >
+  0); safe_line(table, market, target, proj) -> (line, n, source, "pct"|"fixed") uses the share
+  once the record has MIN_N rows, else the fixed 12-27 cushion. 80% shares today: pass yds
+  0.314, rush 0.558, rec 0.500, rec yds 0.637, R+R 0.503, pass att 0.245. data/nfl/
+  cushions.json regenerated in this batch (need unchanged, need_pct added); the nightly writes
+  it the same way from now on. Receptions / rec yds overshoot (84-87%): safe direction, costs
+  price — worth a look if the alt prices get too heavy.
+- Under 3 earlier games (no season average): 80% line cleared 55-68% in 5 of 6 markets
+  (receptions 85%, 26 rows). ng.MIN_GAMES 3. NFL Projections safe-lines table leaves them out
+  ("Include players with under 3 games" toggle, nfl_safe_new, off) + count caption; parlay_day
+  NFL legs skip GP < 3; both use ng.safe_line.
+- tests/test_nhl_nfl_defaults.py (controls: is_cold without the 5-game rule -> red; safe_line
+  ignoring the share -> red; the page's under-3 skip removed -> red). NHL Model rendered with
+  AppTest, no exceptions.
+
+---
+
 ## PICK UP HERE — NBA official injury report, fixed after the real-PDF probe: pypdf returns the report ONE WORD PER LINE, so the row parser read 0 players (the site stayed on ESPN, as designed). parse() now reads a word stream. Run the probe once more to confirm. 2026-12-31 (3)
 
 - PROBE (Actions, 12-31 8 AM, nba-injury-report-probe.yml): 200 on Injury-Report_2026-12-31_
@@ -481,31 +512,5 @@ shuffled last season earns nothing.
 - tests/test_url_state.py on the real app.py (controls: same-day check removed -> red; PERSIST
   matching everything -> red).
 - New widget on a research page? Give it a key with that page's prefix and it is remembered.
-
----
-
-## PICK UP HERE — Relying on the numbers: the chance the page SHOWS (NBA, after the line pull) is now captured + graded, a correction is fitted on it nightly (recal_shown, used by the Bet Finder for pulled projections once it beats on unseen nights), and a "How reliable are these chances?" panel sits on NBA Props and NHL Model. 2026-12-23 (2)
-
-- MEASURED on the graded record (main lines, 10-24 -> 12-22): NHL chances HONEST (said 24 / 35
-  / 45 / 55 / 63% -> hit 26 / 38 / 46 / 53 / 63%, n 21,848). NBA pre-pull chances
-  OVERCONFIDENT (said 25 / 36 / 63% -> hit 43 / 46 / 54%, n 33,787); DK's fair chance
-  calibrated. Projection miss ~= DK's line miss everywhere (NBA pts +-5.1 vs 5.0; NHL sog
-  +-1.2 vs 1.2). Rest / back-to-backs TESTED on 2025 (walk, 18,882 player-games): B2B
-  actual/projected 1.03, 2+ days 0.98 — ~1 point on 25, NOT worth adding (selection: stars sit,
-  teammates soak minutes, which the out-bump already carries).
-- THE GAP: graded rows held the PRE-pull chance; the NBA pages show the pulled one (12-11), so
-  what Izzy sees was never graded. book_grade.capture now adds the shown chance (8th field;
-  _shown_row = the page's own line_pull.apply_rows on the nightly board); grade_event appends
-  it LAST -> graded rows index 13 (readers all use len >= 13: safe). NHL / NFL: shown = delivered.
-- record_calibration.fit(col=SHOWN) -> scorecard "recal_shown"; weights(..., shown=True);
-  Bet Finder _rc_side(pulled=...) uses it for pulled rows (never the raw fit — no double
-  correction), only when its walk-forward test beats (z >= 2, 300+ lines).
-- app/engines/reliability.py: summary (bands, DK beside, Brier, typical miss, verdict honest /
-  overconfident / underconfident / mixed), html, load. Basis switches to the SHOWN chance at
-  MIN_SHOWN = 2,000 main lines (~4 NBA nights), saying which it uses. book_props_grade writes
-  data/props/reliability.json nightly; today's ships with the batch.
-- tests/test_reliability.py (controls: _shown_row never pulling -> red; basis never switching
-  -> red). test_book_grade / test_matchup_grade shape checks updated (8 captured fields; graded
-  row [.., letter, mu, actual, shown]).
 
 ---
