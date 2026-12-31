@@ -92,8 +92,10 @@ def _now_out(legs, league):
         f, ok, _ = li.feed(league)
         if not ok:
             return set()
+        obd = f.get("official_by_day") or {}          # 12-31: the NBA's own report first
         return {x["pid"] for x in legs or []
-                if av.is_out(li._status({"pid": x["pid"], "name": x["name"]}, f))}
+                if av.is_out(li._status({"pid": x["pid"], "name": x["name"]}, f,
+                                        obd.get(str(x.get("start") or "")[:10])))}
     except Exception:  # noqa: BLE001
         return set()
 

@@ -10,6 +10,29 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Yards per carry and per target now shrunk toward the league like yards per attempt — shipped only after a 2025 walk-forward showed it predicts better (rushing RMSE 19.27 -> 17.26, receiving 20.50 -> 19.09). Closes the 12-13 open item. 2026-12-13 (2)
+
+- WALK-FORWARD (2025 logs in the repo): each week 4-18 predicted from earlier weeks only, the
+  prior refitted on those weeks, ACTUAL volume (so only the rate is judged). Raw vs shrunk vs
+  league: rushing 19.27 / 17.26 / 17.28; receiving 20.50 / 19.09 / 19.44; passing (the 12-13
+  ypa fix) 56.85 / 50.12 / 51.12. Shrunk wins in every evidence band incl. 100+ carries /
+  targets. ypc is nearly pure noise (shrunk ~= league) — a known NFL result.
+- nfl_precompute: rate_prior(logs, sec, nk, yk, min_n) (the normal-normal fit, generalised;
+  qb_ypa_prior unchanged), skill_rate_priors -> league["rate_priors"] {"ypc", "ypt"} nightly;
+  merge_prior ships ypc_n / yards_per_target_n (evidence at each rate's own fitted weight).
+- app/engines/nfl_projection: shrink_rate (shared with ypa), _evidence (x_n, else this
+  season's tot.car / tot.tgt), RATE_PRIOR_2025 = {"ypc": (4.357, 277.7), "ypt": (7.369, 74.1)}
+  = skill_rate_priors on 2025 (fallback until a file carries the fit). Applied BEFORE the
+  matchup multiplier; rows carry ypc_raw / ypc_n / ypt_raw / ypt_n; why() says it.
+- EFFECT: top backs' rushing projections come down a few yards (a 5+ ypc back is pulled
+  toward 4.36), small samples stop producing outliers; receivers move less (k = 74 targets).
+- tests/test_nfl_rate_shrink.py re-runs the walk-forward as a guard (controls: raw ypc in the
+  projection -> red; shrink_rate returning raw -> red). test_nfl_projection's rushing
+  mechanics checks start from the shrunk rate (fixture carries ypc_n); so does
+  test_defense_matchup's "failed multiplier" check (its own control still red).
+
+---
+
 ## PICK UP HERE — NFL QB projections fixed: only the STARTER gets his team's pass attempts, and yards per attempt is shrunk toward the league (Flacco was projected for 839.5 passing yards). 2026-12-13
 
 - Izzy's screenshot: Flacco 839.5, Rudolph 284.9 (season avg 107.5), Sanders 282.1 (101.6).

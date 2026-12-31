@@ -36,3 +36,7 @@ requests==2.34.2
 streamlit-authenticator==0.4.2
 PyYAML==6.0.3
 altair==6.2.2
+# 12-31: reads the NBA's official injury report (a PDF the league reposts
+# every 15 minutes) for the live injury check — engines/nba_official_injuries.
+# Pure Python, no system libraries.
+pypdf==5.4.0

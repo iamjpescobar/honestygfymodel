@@ -154,6 +154,38 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — The NBA's OFFICIAL injury report (the league's PDF, reposted every 15 minutes) is now a second source for the live injury check: it wins for that day's game, ESPN covers everyone it doesn't list. NOT YET PROVEN ON A REAL PDF — run "NBA injury report probe" once. 2026-12-31 (2)
+
+- Izzy (12-31): "can we get injury reports from realsports.io?" realsports.io is only a pointer to
+  realapp.com (Real Vault LLC's social sports app): no public feed, so no. The league's own report
+  is where that news starts: https://ak-static.cms.nba.com/referee/injury/Injury-Report_
+  YYYY-MM-DD_HH_MM{AM|PM}.pdf, every 15 minutes all day (official.nba.com lists 12:00, 12:15 ...).
+  Rows: Game Date | Game Time | Matchup | Team | "Last, First" | Available / Probable /
+  Questionable / Doubtful / Out | Reason; date/time/matchup/team written once and carried down;
+  "NOT YET SUBMITTED" for teams that haven't filed.
+- engines/nba_official_injuries.py: slot_urls (newest 15-minute slot first, 8 back = 2 h), fetch
+  (first report with >= MIN_ROWS 3 readable rows; BUDGET 9 s for all tries so a page never hangs),
+  parse -> {game date: {name_key: status}} (team names / times / matchups stripped from the line;
+  "Smith Jr., Jabari" -> Jabari Smith Jr.; any alphabet), pdf_text (pypdf==5.4.0, pure Python,
+  pinned in requirements.txt), slot_label.
+- engines/live_injuries: feed("nba") adds official_by_day + official_at (only when _get is not a
+  test stub, or _oget is given — tests never reach the network); ok when EITHER source read.
+  _status(p, f, off) = the report for that game's date first, then ESPN by id, then by name.
+  overlay picks off by each game's start_et date, so a back-to-back's tomorrow row never touches
+  tonight. "Available" replaces an ESPN Out (he plays; no tag). note(): "(ESPN + the NBA's 4:45 PM
+  report)". Parlay page's OUT flag reads the report by the leg's start date. NBA pages, the parlay
+  log's live check and the late-out bump all get it through the same feed.
+- MEASURED: only on report text copied from real 01/27/26 + 02/27/26 reports and a reportlab PDF
+  of it — my workspace can't reach nba.com. nba_injury_report_probe.py + workflow
+  nba-injury-report-probe.yml (manual, touches nothing) print the address that answered, the
+  first 40 extracted lines, every parsed row, "lines that look like player rows" vs parsed, and
+  where the NBA and ESPN disagree on OUT. If parsed << row-like lines, pypdf is splitting cells:
+  fix parse() before trusting it.
+- tests/test_nba_official_injuries.py (controls: ESPN read before the report -> red; the game
+  date not carried -> red; team names left in -> red).
+
+---
+
 ## PICK UP HERE — Early slates: the Parlay of the Day never uses a game that already started (a late build covers only the games still to come and says so on the page), and the nightly runs moved off the top of the hour + a new 1:23 AM ET run for the day's first look at its slate. 2026-12-31
 
 - Izzy (12-31, 3:31 AM): "how do we handle the slates that start earlier than usual?" (NYE: NBA
@@ -484,28 +516,5 @@ shuffled last season earns nothing.
   negative odds as odds/100 -> red). ESPN faked; the first real run is the live check —
   read its "splits: N games graded" log line.
 - Only a system whose verdict reads "edge" may ever colour the Home bars.
-
----
-
-## PICK UP HERE — Yards per carry and per target now shrunk toward the league like yards per attempt — shipped only after a 2025 walk-forward showed it predicts better (rushing RMSE 19.27 -> 17.26, receiving 20.50 -> 19.09). Closes the 12-13 open item. 2026-12-13 (2)
-
-- WALK-FORWARD (2025 logs in the repo): each week 4-18 predicted from earlier weeks only, the
-  prior refitted on those weeks, ACTUAL volume (so only the rate is judged). Raw vs shrunk vs
-  league: rushing 19.27 / 17.26 / 17.28; receiving 20.50 / 19.09 / 19.44; passing (the 12-13
-  ypa fix) 56.85 / 50.12 / 51.12. Shrunk wins in every evidence band incl. 100+ carries /
-  targets. ypc is nearly pure noise (shrunk ~= league) — a known NFL result.
-- nfl_precompute: rate_prior(logs, sec, nk, yk, min_n) (the normal-normal fit, generalised;
-  qb_ypa_prior unchanged), skill_rate_priors -> league["rate_priors"] {"ypc", "ypt"} nightly;
-  merge_prior ships ypc_n / yards_per_target_n (evidence at each rate's own fitted weight).
-- app/engines/nfl_projection: shrink_rate (shared with ypa), _evidence (x_n, else this
-  season's tot.car / tot.tgt), RATE_PRIOR_2025 = {"ypc": (4.357, 277.7), "ypt": (7.369, 74.1)}
-  = skill_rate_priors on 2025 (fallback until a file carries the fit). Applied BEFORE the
-  matchup multiplier; rows carry ypc_raw / ypc_n / ypt_raw / ypt_n; why() says it.
-- EFFECT: top backs' rushing projections come down a few yards (a 5+ ypc back is pulled
-  toward 4.36), small samples stop producing outliers; receivers move less (k = 74 targets).
-- tests/test_nfl_rate_shrink.py re-runs the walk-forward as a guard (controls: raw ypc in the
-  projection -> red; shrink_rate returning raw -> red). test_nfl_projection's rushing
-  mechanics checks start from the shrunk rate (fixture carries ypc_n); so does
-  test_defense_matchup's "failed multiplier" check (its own control still red).
 
 ---

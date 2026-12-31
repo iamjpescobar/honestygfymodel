@@ -1,0 +1,23 @@
+name: NBA injury report probe
+
+# Manual only (12-31). Reads the NBA's official injury report (the PDF the
+# league reposts every 15 minutes) the way the site will: the address that
+# answered, the extracted text, every parsed row, and a comparison with
+# ESPN's list (nba_injury_report_probe.py). Proves the parser on real PDFs.
+#
+# Touches nothing: no commit, no release, no deploy hook.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -c requirements.txt requests pypdf
+      - name: Probe the NBA injury report
+        run: python nba_injury_report_probe.py

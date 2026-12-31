@@ -54,26 +54,47 @@ def _fetch(league, _get=None):
     return {"by_id": {}, "by_name": {}}, False
 
 
-def feed(league, now=None, _get=None):
-    """(feed, ok, read_at) — cached LIVE_TTL seconds (FAIL_TTL on failure)."""
+def _official(_oget=None):
+    """12-31: the NBA's own report (engines/nba_official_injuries) —
+    ({game date: {name_key: status}}, '4:45 PM' or '')."""
+    try:
+        from engines import nba_official_injuries as noi
+        rep, url = noi.fetch(_get=_oget)
+        return rep, noi.slot_label(url)
+    except Exception:  # noqa: BLE001 — ESPN alone, as before
+        return {}, ""
+
+
+def feed(league, now=None, _get=None, _oget=None):
+    """(feed, ok, read_at) — cached LIVE_TTL seconds (FAIL_TTL on failure).
+    NBA: the league's own report rides along as feed["official_by_day"]
+    (read for real only when _get is not a test stub, or _oget is given)."""
     now = now if now is not None else time.time()
     hit = _CACHE.get(league)
     if hit and now - hit[0] < (LIVE_TTL if hit[2] else FAIL_TTL):
         return hit[1], hit[2], hit[0]
     f, ok = _fetch(league, _get)
+    if league == "nba" and (_get is None or _oget is not None):
+        rep, at = _official(_oget)
+        if rep:
+            f = dict(f, official_by_day=rep, official_at=at)
+            ok = True
     _CACHE[league] = (now, f, ok)
     return f, ok, now
 
 
-def _status(p, f):
-    return ((f.get("by_id") or {}).get(str(p.get("pid") or p.get("id") or ""))
-            or (f.get("by_name") or {}).get(av.name_key(p.get("name"))))
+def _status(p, f, off=None):
+    """The league's report first (that day's game), then ESPN's list."""
+    nk = av.name_key(p.get("name"))
+    return ((off or {}).get(nk)
+            or (f.get("by_id") or {}).get(str(p.get("pid") or p.get("id") or ""))
+            or (f.get("by_name") or {}).get(nk))
 
 
-def _apply(rows, f, newly_out, label, removed=None):
+def _apply(rows, f, newly_out, label, removed=None, off=None):
     keep = []
     for p in rows or []:
-        st = _status(p, f)
+        st = _status(p, f, off)
         if st and av.is_out(st):
             if not av.is_out(p.get("status")):
                 newly_out.append(f"{p.get('name')} ({st})")
@@ -94,13 +115,15 @@ def overlay(games, f, league):
              "nba": ("props",)}.get(league, ("players",))
     total = []
     for g in games:
+        off = ((f.get("official_by_day") or {})
+               .get(str(g.get("start_et") or g.get("kickoff_et") or "")[:10]))
         for side in ("away", "home"):
             newly = []
             removed = []
             for k in lists:
                 key = f"{side}_{k}"
                 if key in g:
-                    g[key] = _apply(g[key], f, newly, k, removed if k == "props" else None)
+                    g[key] = _apply(g[key], f, newly, k, removed if k == "props" else None, off)
             if removed and league == "nba":
                 # the rows themselves (minutes, projection) — what the NBA
                 # teammate-out bump needs (engines/nba_view.load, 10-30)
@@ -128,7 +151,7 @@ def load_slate_live(league="nhl"):
         return games, d, cur
     f, ok, at = feed(league)
     games, out = overlay(games, f, league) if ok else (games, [])
-    LAST[league] = {"ok": ok, "read_at": at, "out": out}
+    LAST[league] = {"ok": ok, "read_at": at, "out": out, "official_at": f.get("official_at")}
     return games, d, cur
 
 
@@ -153,9 +176,13 @@ def note(league):
     t = datetime.fromtimestamp(x["read_at"], ZoneInfo("America/New_York")).strftime("%-I:%M %p")
     if not x["ok"]:
         return f"Live injury check unavailable right now ({t}) — showing this morning's report."
+    if x.get("official_at"):
+        t = f"{t} ET (ESPN + the NBA's {x['official_at']} report)"
+    else:
+        t = f"{t} ET"
     if not x["out"]:
-        return f"Live injury check {t} ET: nobody ruled out since this morning's build."
-    return (f"Live injury check {t} ET: ruled out since this morning — "
+        return f"Live injury check {t}: nobody ruled out since this morning's build."
+    return (f"Live injury check {t}: ruled out since this morning — "
             + ", ".join(x["out"]) + ". Removed from every board.")
 
 
