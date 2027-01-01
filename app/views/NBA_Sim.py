@@ -65,6 +65,8 @@ labels = [f"{g.get('away_abbr')} @ {g.get('home_abbr')}  {g.get('time_et') or ''
 gi = st.selectbox("Game", range(len(games)), format_func=lambda i: labels[i], key="nbs_game")
 g = games[gi]
 pj = g["model"]
+from engines import nba_blowout as _nb          # 01-01: blowout risk on P+R / PRA overs
+_spreads = _nb.team_spreads([g])
 links = sim_meta.get("links") or ns.DEFAULT_LINKS
 sd_m, sd_t = (sim_meta.get("sds") or [pj.get("sd_margin"), pj.get("sd_total")])
 players = []
@@ -342,7 +344,9 @@ with card("nbs_sgp"):
         show.append((f"{p['name']} {sd} {ln:g} {slab}", ch))
         _g = nv.grade(p["row"], st_, sd)                 # 12-31: the matchup letter per leg
         a.caption(f"Matchup: **{_g}**" + ("  ⚠ a D — the grade that loses on the record"
-                                         if _g.startswith("D") else ""))
+                                         if _g.startswith("D") else "")
+                  + ("  ⚠ BLOWOUT RISK: his team is a 12+ point underdog"
+                     if _nb.at_risk(p["row"], st_, sd, _spreads, p["team"]) else ""))
     with st.spinner(f"Playing this parlay {ns.SGP_SIMS:,} times…"):
         j = _legs_run(f"{g.get('event_id')}|{_json.dumps(legs, sort_keys=True)}",
                       pj["mu_home"], pj["mu_away"], sd_m, sd_t,

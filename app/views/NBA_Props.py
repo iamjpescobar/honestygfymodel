@@ -34,6 +34,8 @@ ver = nv.verdicts(model)
 
 c1, c2, c3 = st.columns(3)
 labels = sorted({f"{g.get('away_abbr')} @ {g.get('home_abbr')}" for g in games})
+from engines import nba_blowout as _nb          # 01-01: blowout risk on P+R / PRA overs
+_spreads = _nb.team_spreads(games)
 gsel = c1.selectbox("Game", ["All games"] + labels, key="nbap_game")
 _stats = [(s_, l_) for s_, l_ in nm.PAGE_STATS if s_ in nm.LABEL and (
     s_ != "q1pts" or ((model or {}).get("test") or {}).get("q1pts"))]
@@ -116,7 +118,8 @@ if view == "Cards":
                  else None)
         _html.append(_cards.html(_cards.card_data(
             r, stat, side, _hl, _ch, _fair, nv.trend_values(r, stat), nv.h2h_values(r, stat),
-            nv.tags(r), nv.grade(r, stat, side), nv.overall(r, stat), alt_under=_alt_u), slab))
+            nv.tags(r) + _nb.tag(r, stat, side, _spreads), nv.grade(r, stat, side),
+            nv.overall(r, stat), alt_under=_alt_u), slab))
     st.markdown(_cards.css(COLOR) + f'<div class="lc-cards">{"".join(_html)}</div>',
                 unsafe_allow_html=True)
     st.caption(f"{len(_shown_rows)} of {len(_crows)} players, highest projection first (ruled-out "
@@ -131,6 +134,8 @@ if view == "Cards":
                f"your book. Chips = "
                f"how often he went {side.lower()} it: vs tonight's opponent, last 5 / 10 / 20 and "
                f"all season (regular games). Switch to Table to type your book's prices.")
+    if any(_nb.at_risk(r, stat, side, _spreads) for r in _shown_rows):
+        st.warning("⚠ " + _nb.NOTE)
 
 def _reliability_panel(league):
     """12-23 (engines/reliability): how the site's chances have come out on
@@ -152,7 +157,7 @@ with (card("nbap_board") if view == "Table" else
                 unsafe_allow_html=True)
     base = pd.DataFrame([{
         "Player": r["name"] + (f" ⚠ {r['status']}" if av.maybe_label(r.get("status")) else "")
-        + nv.tags(r),
+        + nv.tags(r) + _nb.tag(r, stat, side, _spreads),
         "Team": r["team"], "Def vs pos": nv.grade(r, stat, side),
         "Overall D": nv.overall(r, stat), "Min": round(r["min"]),
         "Proj": round(r["mu"][stat], 1),

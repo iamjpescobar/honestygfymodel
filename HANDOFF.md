@@ -154,6 +154,33 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — BLOWOUT RISK tag on NBA P+R / PRA overs for starters on 12+ point underdogs (cards, table, simulator legs). A label only — no number changes. 2027-01-01 (3)
+
+- data/market_lines/nba_2025-26.json landed (Market history, sports: nba): 979 of 1,235 finals
+  with a pre-game spread (959 from the summary fallback). blowout_probe.py on it, STARTERS (28+
+  avg min), alt hit (avg - 3.5 / 1.5) vs close games (|spread| < 5):
+    12+ underdog: P+R -8 (first half, Oct-Jan, n=127) / -10 (second, n=140); PRA -4 / -10;
+      reb -2 / -14; R+A -3 / -10; pts 0 / -6
+    9-11.5 underdog: ~0 first half, -8 / -11 second
+    12+ favorite: minutes -2.6 but alt -1 to -3, not steady (+5 / -4 on pts)
+  ROTATION (18-28): +7..+9 pooled on big underdogs BUT ~0 in the first half, +8..+14 in the
+  second — late-season tanking (bad teams resting starters), not a blowout effect: NOT used.
+  The starter penalty is also mostly second-half; only P+R / PRA on 12+ dogs held in both.
+- engines/nba_blowout.py: team_spreads(games) (ESPN odds.spread is the HOME spread; away =
+  flipped — checked on the 12-31 slate: "ATL -10.5" -> ATL -10.5, "LAL -12.5" -> NO +12.5),
+  at_risk(row, stat, side, spreads, team) = Over, stat in (pr, pra), projected min >= 28, team
+  spread >= +12; tag() " · BLOWOUT RISK"; NOTE. NBA Props: cards' and table's flags +
+  st.warning(NOTE) when any shown card is flagged. NBA Sim: the leg caption adds the warning.
+  12-31 would have flagged NO's Zion / Fears / Porter Jr. / Jalen Green on P+R.
+- NOT vs the book yet: the penalty is against his own average; DK's alt prices may already
+  carry it. NEXT: add "nba_2026-27" to market_history.SEASONS (2026-10-20 .. a fixed past date)
+  and grade flagged legs on data/props/graded/nba.json against DK's price; if they lose vs the
+  price, skip them in parlay_day (like SKIP_GRADES) and fit a spread term into the minutes.
+- tests/test_nba_blowout.py (controls: away spread not flipped -> red; favorites flagged too ->
+  red).
+
+---
+
 ## PICK UP HERE — Blowouts: the NBA joins the market-history job (2025-26 spreads) and blowout_probe.py measures what a big spread does to starters' minutes and alt lines. NOTHING in the numbers changes until that runs and the result beats on unseen games. 2027-01-01 (2)
 
 - Izzy (01-01, 1 AM): "blowouts was the main reason why i lost today ... the simulators are
@@ -515,33 +542,5 @@ shuffled last season earns nothing.
 - NBA alt helper "Your price" help now says FanDuel or DraftKings (read() is book-neutral).
 - tests/test_nfl_grade.py (controls: first projection kept -> red; safe line rounded past the
   cushion -> red; need() ignoring MIN_N -> red; probe raising on a failed request -> red).
-
----
-
-## PICK UP HERE — Parlay of the Day (NBA + NHL pages): Izzy's 14-leg ticket of DK overs priced -500..-800 plus a 5-leg one from the same ranking, picked by MEASURED stat cost (not our projection), logged by the pick job until the first game and graded next night. 2026-12-27
-
-- MEASURED (data/props/<lg>/ ladders 12-13..12-26 x graded actuals, overs -450..-800, one per
-  player-game-stat-line): NBA 3,149 legs hit 81.3% vs DK 85.4% (-4.8%/leg), NHL sog 537 83.1% vs
-  85.5% (-2.9%). Projection quartiles (mu-line)/sqrt(mu) do NOT sort them (NBA 80.5/81.9/81.8/
-  81.1%). Stat does, both halves: R+A -1.9|+0.1%, ast -3.1|+1.8%, reb -2.6|-3.6%, pts combos
-  -3..-9%. Heavier is cheaper (-450..-550 -5.7%, -651..-800 -3.6%).
-- Walk-forward replay (stat costs from earlier nights only, Dec 16-26): NBA 14-leg 3-7 +5.73u,
-  legs 110/124 = 88.7% vs DK 87.2%; 5-leg 6-4 +1.07u; a no-ranking control did about the same
-  (14-leg 3-7 -0.64u). No edge shown — 10 tickets says nothing. NHL 14-leg 1-6, 5-leg 3-4.
-- engines/parlay_day: LEG_COST (measured; unmeasured stats never used), candidates (rung
-  nearest -500 inside -800..-500, Active/Probable only, needs our mu so it gets graded, skips
-  started games), pick (cost, then heavier; 1 per player, MAX_PER_GAME 3), ticket (dk vs est =
-  prod((1+cost) x implied)), grade (DNP = void), record.
-- parlay_day_log.py in slate-picks.yml after splits_log (commits data/parlay): grades days whose
-  events are all in data/props/graded (or after GIVE_UP_DAYS 3), logs today from
-  app/data/<lg>/games.json + data/props/<lg>/, rebuilt each run until the first start_et, then
-  frozen. views/Parlay_Of_The_Day.py reads data/parlay/log.json only.
-- NOT in it (said on the page): alt spreads / NHL +2.5 puck line (no saved DK prices), NFL props
-  (DK saved since 12-26, not graded), NHL points (too few heavy legs). Re-measure LEG_COST in a
-  few weeks with the same script approach (one price per player-game-stat-line).
-- Also: tests/test_reliability.py no longer pins one night's verdict (NBA went "honest" on the
-  shown basis 12-26 and the test went red on main) — checks verdict + basis are valid words.
-- tests/test_parlay_day.py (controls: no one-per-player -> red; window to -450 -> red; no freeze ->
-  red; grading before the games are graded -> red). Reliability: verdict "bogus" -> red.
 
 ---
