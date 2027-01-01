@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01 03:07",
+ "at": "2027-01-01 09:29",
  "leagues": {
   "nba": {
    "tries": [
     {
      "status": 200,
-     "bytes": 1696448,
-     "secs": 0.4,
+     "bytes": 1713131,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -249,7 +249,7 @@
        {
         "runnerName": "Boston Celtics",
         "handicap": 0,
-        "american": 220,
+        "american": 210,
         "keys": [
          "handicap",
          "logo",
@@ -266,7 +266,7 @@
        {
         "runnerName": "Philadelphia 76ers",
         "handicap": 0,
-        "american": 420,
+        "american": 410,
         "keys": [
          "handicap",
          "logo",
@@ -384,7 +384,7 @@
        {
         "runnerName": "Minnesota Timberwolves",
         "handicap": 0,
-        "american": 750,
+        "american": 700,
         "keys": [
          "handicap",
          "logo",
@@ -401,7 +401,7 @@
        {
         "runnerName": "Oklahoma City Thunder",
         "handicap": 0,
-        "american": 900,
+        "american": 850,
         "keys": [
          "handicap",
          "logo",
@@ -467,9 +467,9 @@
         "runnerName": "Brooklyn Nets",
         "selectionId": 6500320,
         "handicap": 0,
-        "american": -20000,
+        "american": -10000,
         "result": {},
-        "runnerStatus": "SUSPENDED"
+        "runnerStatus": "ACTIVE"
        },
        {
         "runnerName": "Phoenix Suns",
@@ -742,7 +742,7 @@
         "runnerName": "Brooklyn Nets",
         "selectionId": 6500320,
         "handicap": 0,
-        "american": -450,
+        "american": -475,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -750,7 +750,7 @@
         "runnerName": "Utah Jazz",
         "selectionId": 237484,
         "handicap": 0,
-        "american": -360,
+        "american": -350,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -809,9 +809,9 @@
         "runnerName": "Phoenix Suns",
         "selectionId": 237487,
         "handicap": 0,
-        "american": -20000,
+        "american": -10000,
         "result": {},
-        "runnerStatus": "SUSPENDED"
+        "runnerStatus": "ACTIVE"
        },
        {
         "runnerName": "New York Knicks",
@@ -913,7 +913,7 @@
         "runnerName": "Cleveland Cavaliers",
         "selectionId": 60424,
         "handicap": 0,
-        "american": -50000,
+        "american": -100000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -969,7 +969,7 @@
         "runnerName": "Chicago Bulls",
         "selectionId": 237494,
         "handicap": 0,
-        "american": -210,
+        "american": -220,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -977,7 +977,7 @@
         "runnerName": "Brooklyn Nets",
         "selectionId": 6500320,
         "handicap": 0,
-        "american": 130,
+        "american": 135,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1009,7 +1009,7 @@
         "runnerName": "Los Angeles Clippers",
         "selectionId": 6023845,
         "handicap": 0,
-        "american": 3000,
+        "american": 2700,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1017,7 +1017,7 @@
         "runnerName": "Milwaukee Bucks",
         "selectionId": 237477,
         "handicap": 0,
-        "american": 6500,
+        "american": 7500,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1108,9 +1108,9 @@
         "runnerName": "Memphis Grizzlies",
         "selectionId": 237491,
         "handicap": 0,
-        "american": -20000,
+        "american": -10000,
         "result": {},
-        "runnerStatus": "SUSPENDED"
+        "runnerStatus": "ACTIVE"
        },
        {
         "runnerName": "Los Angeles Lakers",
@@ -1180,7 +1180,7 @@
         "runnerName": "Toronto Raptors",
         "selectionId": 237476,
         "handicap": 0,
-        "american": -600,
+        "american": -550,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1188,7 +1188,7 @@
         "runnerName": "Indiana Pacers",
         "selectionId": 237481,
         "handicap": 0,
-        "american": -320,
+        "american": -330,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1196,7 +1196,7 @@
         "runnerName": "Charlotte Hornets",
         "selectionId": 8622709,
         "handicap": 0,
-        "american": -165,
+        "american": -160,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1204,7 +1204,7 @@
         "runnerName": "Chicago Bulls",
         "selectionId": 237494,
         "handicap": 0,
-        "american": 230,
+        "american": 220,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1220,7 +1220,7 @@
         "runnerName": "Utah Jazz",
         "selectionId": 237484,
         "handicap": 0,
-        "american": 800,
+        "american": 850,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1228,7 +1228,7 @@
         "runnerName": "Washington Wizards",
         "selectionId": 237485,
         "handicap": 0,
-        "american": 1700,
+        "american": 1800,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1244,7 +1244,7 @@
         "runnerName": "Los Angeles Clippers",
         "selectionId": 6023845,
         "handicap": 0,
-        "american": 35000,
+        "american": 40000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1252,7 +1252,7 @@
         "runnerName": "Milwaukee Bucks",
         "selectionId": 237477,
         "handicap": 0,
-        "american": 100000,
+        "american": 200000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1404,18 +1404,18 @@
         "runnerStatus": "ACTIVE"
        },
        {
-        "runnerName": "Cleveland Cavaliers",
-        "selectionId": 60424,
+        "runnerName": "Orlando Magic",
+        "selectionId": 237475,
         "handicap": 0,
         "american": -330,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
        {
-        "runnerName": "Orlando Magic",
-        "selectionId": 237475,
+        "runnerName": "Cleveland Cavaliers",
+        "selectionId": 60424,
         "handicap": 0,
-        "american": -320,
+        "american": -330,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1431,7 +1431,7 @@
         "runnerName": "Phoenix Suns",
         "selectionId": 237487,
         "handicap": 0,
-        "american": -120,
+        "american": -115,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1447,7 +1447,7 @@
         "runnerName": "Charlotte Hornets",
         "selectionId": 8622709,
         "handicap": 0,
-        "american": 300,
+        "american": 310,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1455,7 +1455,7 @@
         "runnerName": "Chicago Bulls",
         "selectionId": 237494,
         "handicap": 0,
-        "american": 1300,
+        "american": 1200,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1471,7 +1471,7 @@
         "runnerName": "Utah Jazz",
         "selectionId": 237484,
         "handicap": 0,
-        "american": 6000,
+        "american": 7000,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1479,21 +1479,21 @@
         "runnerName": "Washington Wizards",
         "selectionId": 237485,
         "handicap": 0,
-        "american": 15000,
-        "result": {},
-        "runnerStatus": "SUSPENDED"
-       },
-       {
-        "runnerName": "New Orleans Pelicans",
-        "selectionId": 7379341,
-        "handicap": 0,
-        "american": 200000,
+        "american": 17500,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
        {
         "runnerName": "Milwaukee Bucks",
         "selectionId": 237477,
+        "handicap": 0,
+        "american": 500000,
+        "result": {},
+        "runnerStatus": "SUSPENDED"
+       },
+       {
+        "runnerName": "New Orleans Pelicans",
+        "selectionId": 7379341,
         "handicap": 0,
         "american": 500000,
         "result": {},
@@ -1546,9 +1546,9 @@
         "runnerName": "Houston Rockets",
         "selectionId": 237488,
         "handicap": 0,
-        "american": -20000,
+        "american": -10000,
         "result": {},
-        "runnerStatus": "SUSPENDED"
+        "runnerStatus": "ACTIVE"
        },
        {
         "runnerName": "Los Angeles Lakers",
@@ -1610,7 +1610,7 @@
         "runnerName": "New York Knicks",
         "selectionId": 237482,
         "handicap": 0,
-        "american": -200,
+        "american": -210,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1618,7 +1618,7 @@
         "runnerName": "Portland Trail Blazers",
         "selectionId": 237480,
         "handicap": 0,
-        "american": -185,
+        "american": -190,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1634,7 +1634,7 @@
         "runnerName": "Memphis Grizzlies",
         "selectionId": 237491,
         "handicap": 0,
-        "american": -125,
+        "american": -130,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1642,7 +1642,7 @@
         "runnerName": "Dallas Mavericks",
         "selectionId": 237472,
         "handicap": 0,
-        "american": -110,
+        "american": -105,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1650,7 +1650,7 @@
         "runnerName": "Golden State Warriors",
         "selectionId": 237493,
         "handicap": 0,
-        "american": 110,
+        "american": 105,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1658,7 +1658,7 @@
         "runnerName": "Orlando Magic",
         "selectionId": 237475,
         "handicap": 0,
-        "american": 145,
+        "american": 140,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1666,7 +1666,7 @@
         "runnerName": "Cleveland Cavaliers",
         "selectionId": 60424,
         "handicap": 0,
-        "american": 155,
+        "american": 150,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1674,7 +1674,7 @@
         "runnerName": "Toronto Raptors",
         "selectionId": 237476,
         "handicap": 0,
-        "american": 360,
+        "american": 380,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1682,7 +1682,7 @@
         "runnerName": "Phoenix Suns",
         "selectionId": 237487,
         "handicap": 0,
-        "american": 450,
+        "american": 480,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1698,7 +1698,7 @@
         "runnerName": "Charlotte Hornets",
         "selectionId": 8622709,
         "handicap": 0,
-        "american": 1900,
+        "american": 2000,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1722,7 +1722,7 @@
         "runnerName": "Utah Jazz",
         "selectionId": 237484,
         "handicap": 0,
-        "american": 100000,
+        "american": 200000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1730,7 +1730,7 @@
         "runnerName": "Washington Wizards",
         "selectionId": 237485,
         "handicap": 0,
-        "american": 500000,
+        "american": 250000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1777,8 +1777,8 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 198387,
-     "secs": 0.3,
+     "bytes": 201448,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 41,
      "names": [
@@ -1977,7 +1977,7 @@
         {
          "runnerName": "Victor Wembanyama",
          "handicap": 0,
-         "american": 240,
+         "american": 230,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -1996,7 +1996,7 @@
         {
          "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": 1700,
+         "american": 1500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2013,9 +2013,9 @@
          ]
         },
         {
-         "runnerName": "Trae Young",
+         "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": 1800,
+         "american": 1500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2034,7 +2034,7 @@
         {
          "runnerName": "AJ Dybantsa",
          "handicap": 0,
-         "american": 2200,
+         "american": 1500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2085,7 +2085,7 @@
         {
          "runnerName": "Alex Sarr Over",
          "handicap": 3.5,
-         "american": -106,
+         "american": -108,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2104,7 +2104,7 @@
         {
          "runnerName": "Alex Sarr Under",
          "handicap": 3.5,
-         "american": -125,
+         "american": -122,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2155,7 +2155,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -110,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -2170,7 +2170,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -110,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -2239,8 +2239,8 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 115654,
-     "secs": 0.3,
+     "bytes": 116339,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 22,
      "names": [
@@ -2405,7 +2405,7 @@
         {
          "runnerName": "AJ Dybantsa",
          "handicap": 0,
-         "american": 2500,
+         "american": 1700,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2456,7 +2456,7 @@
         {
          "runnerName": "Bilal Coulibaly Over",
          "handicap": 3.5,
-         "american": -136,
+         "american": -132,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2475,7 +2475,7 @@
         {
          "runnerName": "Bilal Coulibaly Under",
          "handicap": 3.5,
-         "american": 102,
+         "american": 100,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2596,7 +2596,7 @@
         {
          "runnerName": "Victor Wembanyama",
          "handicap": 0,
-         "american": -1000,
+         "american": -950,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2615,7 +2615,7 @@
         {
          "runnerName": "Alex Sarr",
          "handicap": 0,
-         "american": 112,
+         "american": 116,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2634,7 +2634,7 @@
         {
          "runnerName": "AJ Dybantsa",
          "handicap": 0,
-         "american": 150,
+         "american": 144,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2675,7 +2675,7 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 91324,
+     "bytes": 92814,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 17,
@@ -2781,9 +2781,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Trae Young",
+         "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": -430,
+         "american": -440,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2800,9 +2800,9 @@
          ]
         },
         {
-         "runnerName": "Stephon Castle",
+         "runnerName": "Trae Young",
          "handicap": 0,
-         "american": -430,
+         "american": -400,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2891,7 +2891,7 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": 210,
+         "american": 220,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2910,7 +2910,7 @@
         {
          "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": 235,
+         "american": 230,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2929,7 +2929,7 @@
         {
          "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": 600,
+         "american": 630,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2980,7 +2980,7 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": 1400,
+         "american": 1500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3050,7 +3050,7 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": 560,
+         "american": 600,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3069,7 +3069,7 @@
         {
          "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": 680,
+         "american": 630,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3110,8 +3110,8 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 310495,
-     "secs": 0.3,
+     "bytes": 318103,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 75,
      "names": [
@@ -3310,7 +3310,7 @@
         {
          "runnerName": "AJ Dybantsa",
          "handicap": 0,
-         "american": -128,
+         "american": -130,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3329,7 +3329,7 @@
         {
          "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": -122,
+         "american": -118,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3348,7 +3348,7 @@
         {
          "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": 138,
+         "american": -102,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3367,7 +3367,7 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": 190,
+         "american": 186,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3435,6 +3435,25 @@
          ]
         },
         {
+         "runnerName": "Stephon Castle",
+         "handicap": 0,
+         "american": -700,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
          "runnerName": "Dylan Harper",
          "handicap": 0,
          "american": -550,
@@ -3455,25 +3474,6 @@
         },
         {
          "runnerName": "Trae Young",
-         "handicap": 0,
-         "american": -550,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Stephon Castle",
          "handicap": 0,
          "american": -500,
          "keys": [
@@ -3543,9 +3543,9 @@
          ]
         },
         {
-         "runnerName": "Dylan Harper",
+         "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": -158,
+         "american": -188,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3562,9 +3562,9 @@
          ]
         },
         {
-         "runnerName": "Stephon Castle",
+         "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": -132,
+         "american": -156,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3653,7 +3653,7 @@
         {
          "runnerName": "AJ Dybantsa",
          "handicap": 0,
-         "american": -6000,
+         "american": -5000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3672,7 +3672,7 @@
         {
          "runnerName": "Alex Sarr",
          "handicap": 0,
-         "american": -770,
+         "american": -900,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3691,7 +3691,7 @@
         {
          "runnerName": "Devin Vassell",
          "handicap": 0,
-         "american": -310,
+         "american": -340,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3713,7 +3713,7 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 54352,
+     "bytes": 55064,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -3785,7 +3785,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3909,7 +3909,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -110,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3924,7 +3924,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -110,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3971,7 +3971,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -820,
+         "american": -720,
          "keys": [
           "handicap",
           "logo",
@@ -3988,7 +3988,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 570,
+         "american": 520,
          "keys": [
           "handicap",
           "logo",
@@ -4008,7 +4008,7 @@
     },
     "points": {
      "status": 200,
-     "bytes": 54352,
+     "bytes": 55064,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4080,7 +4080,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4204,7 +4204,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -110,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4219,7 +4219,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -110,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4266,7 +4266,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -820,
+         "american": -720,
          "keys": [
           "handicap",
           "logo",
@@ -4283,7 +4283,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 570,
+         "american": 520,
          "keys": [
           "handicap",
           "logo",
@@ -4303,8 +4303,8 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 54352,
-     "secs": 0.2,
+     "bytes": 55064,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -4375,7 +4375,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4499,7 +4499,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -110,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4514,7 +4514,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -110,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4561,7 +4561,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -820,
+         "american": -720,
          "keys": [
           "handicap",
           "logo",
@@ -4578,7 +4578,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 570,
+         "american": 520,
          "keys": [
           "handicap",
           "logo",
@@ -4598,8 +4598,8 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 54352,
-     "secs": 0.2,
+     "bytes": 55064,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -4670,7 +4670,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4794,7 +4794,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -110,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4809,7 +4809,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -110,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4856,7 +4856,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -820,
+         "american": -720,
          "keys": [
           "handicap",
           "logo",
@@ -4873,7 +4873,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 570,
+         "american": 520,
          "keys": [
           "handicap",
           "logo",
@@ -4893,8 +4893,8 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 54352,
-     "secs": 0.3,
+     "bytes": 55064,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -4965,7 +4965,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5089,7 +5089,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -110,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5104,7 +5104,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -110,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5151,7 +5151,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -820,
+         "american": -720,
          "keys": [
           "handicap",
           "logo",
@@ -5168,7 +5168,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 570,
+         "american": 520,
          "keys": [
           "handicap",
           "logo",
@@ -5188,8 +5188,8 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 54352,
-     "secs": 0.3,
+     "bytes": 55064,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -5260,7 +5260,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5384,7 +5384,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -110,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5399,7 +5399,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -110,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5446,7 +5446,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -820,
+         "american": -720,
          "keys": [
           "handicap",
           "logo",
@@ -5463,7 +5463,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 570,
+         "american": 520,
          "keys": [
           "handicap",
           "logo",
@@ -5487,8 +5487,8 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 1110360,
-     "secs": 0.3,
+     "bytes": 1117009,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -5533,7 +5533,7 @@
     }
    ],
    "league_page_markets": {
-    "n_markets": 164,
+    "n_markets": 165,
     "names": [
      [
       "Total Goals",
@@ -5866,7 +5866,7 @@
        {
         "runnerName": "Vegas Golden Knights",
         "handicap": 0,
-        "american": 470,
+        "american": 460,
         "keys": [
          "handicap",
          "logo",
@@ -5925,7 +5925,7 @@
         "runnerName": "Pittsburgh Penguins 90+ Points",
         "selectionId": 100446435,
         "handicap": 0,
-        "american": 950,
+        "american": 1000,
         "result": {},
         "runnerStatus": "ACTIVE"
        }
@@ -5998,7 +5998,7 @@
         "runnerName": "Florida Panthers 110+ Points",
         "selectionId": 100446452,
         "handicap": 0,
-        "american": 135,
+        "american": 140,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -6006,7 +6006,7 @@
         "runnerName": "Florida Panthers 120+ Points",
         "selectionId": 100446436,
         "handicap": 0,
-        "american": 1500,
+        "american": 1600,
         "result": {},
         "runnerStatus": "ACTIVE"
        }
@@ -6075,8 +6075,8 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 33997,
-     "secs": 0.2,
+     "bytes": 38527,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -6135,7 +6135,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": 0,
-         "american": -205,
+         "american": -215,
          "keys": [
           "handicap",
           "logo",
@@ -6152,7 +6152,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 0,
-         "american": 168,
+         "american": 176,
          "keys": [
           "handicap",
           "logo",
@@ -6201,7 +6201,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 350,
+         "american": 360,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6216,7 +6216,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -600,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6263,7 +6263,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": -1.5,
-         "american": 124,
+         "american": 120,
          "keys": [
           "handicap",
           "logo",
@@ -6280,7 +6280,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 1.5,
-         "american": -152,
+         "american": -148,
          "keys": [
           "handicap",
           "logo",
@@ -6362,8 +6362,8 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 33997,
-     "secs": 0.3,
+     "bytes": 38527,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -6422,7 +6422,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": 0,
-         "american": -205,
+         "american": -215,
          "keys": [
           "handicap",
           "logo",
@@ -6439,7 +6439,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 0,
-         "american": 168,
+         "american": 176,
          "keys": [
           "handicap",
           "logo",
@@ -6488,7 +6488,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 350,
+         "american": 360,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6503,7 +6503,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -600,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6550,7 +6550,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": -1.5,
-         "american": 124,
+         "american": 120,
          "keys": [
           "handicap",
           "logo",
@@ -6567,7 +6567,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 1.5,
-         "american": -152,
+         "american": -148,
          "keys": [
           "handicap",
           "logo",
@@ -6649,8 +6649,8 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 33997,
-     "secs": 0.2,
+     "bytes": 38527,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -6709,7 +6709,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": 0,
-         "american": -205,
+         "american": -215,
          "keys": [
           "handicap",
           "logo",
@@ -6726,7 +6726,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 0,
-         "american": 168,
+         "american": 176,
          "keys": [
           "handicap",
           "logo",
@@ -6775,7 +6775,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 350,
+         "american": 360,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6790,7 +6790,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -600,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6837,7 +6837,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": -1.5,
-         "american": 124,
+         "american": 120,
          "keys": [
           "handicap",
           "logo",
@@ -6854,7 +6854,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 1.5,
-         "american": -152,
+         "american": -148,
          "keys": [
           "handicap",
           "logo",
@@ -6936,8 +6936,8 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 33997,
-     "secs": 0.2,
+     "bytes": 38527,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -6996,7 +6996,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": 0,
-         "american": -205,
+         "american": -215,
          "keys": [
           "handicap",
           "logo",
@@ -7013,7 +7013,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 0,
-         "american": 168,
+         "american": 176,
          "keys": [
           "handicap",
           "logo",
@@ -7062,7 +7062,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 350,
+         "american": 360,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -7077,7 +7077,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -600,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -7124,7 +7124,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": -1.5,
-         "american": 124,
+         "american": 120,
          "keys": [
           "handicap",
           "logo",
@@ -7141,7 +7141,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 1.5,
-         "american": -152,
+         "american": -148,
          "keys": [
           "handicap",
           "logo",
@@ -7223,8 +7223,8 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 126420,
-     "secs": 0.2,
+     "bytes": 133882,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 21,
      "names": [
@@ -7347,7 +7347,7 @@
         {
          "runnerName": "Matt Boldy",
          "handicap": 0,
-         "american": -260,
+         "american": -250,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7367,7 +7367,7 @@
         {
          "runnerName": "Kirill Kaprizov",
          "handicap": 0,
-         "american": -188,
+         "american": -178,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7387,7 +7387,7 @@
         {
          "runnerName": "Joel Eriksson Ek",
          "handicap": 0,
-         "american": -168,
+         "american": -178,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7407,7 +7407,7 @@
         {
          "runnerName": "Quinn Hughes",
          "handicap": 0,
-         "american": -140,
+         "american": -144,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7459,7 +7459,7 @@
         {
          "runnerName": "Matt Boldy",
          "handicap": 0,
-         "american": -240,
+         "american": -250,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7479,7 +7479,7 @@
         {
          "runnerName": "Joel Eriksson Ek",
          "handicap": 0,
-         "american": -168,
+         "american": -188,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7499,7 +7499,7 @@
         {
          "runnerName": "Kirill Kaprizov",
          "handicap": 0,
-         "american": -168,
+         "american": -174,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7519,7 +7519,7 @@
         {
          "runnerName": "Quinn Hughes",
          "handicap": 0,
-         "american": -140,
+         "american": -154,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7589,9 +7589,9 @@
          ]
         },
         {
-         "runnerName": "Joel Eriksson Ek",
+         "runnerName": "Kirill Kaprizov",
          "handicap": 0,
-         "american": -440,
+         "american": -460,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7609,9 +7609,9 @@
          ]
         },
         {
-         "runnerName": "Kirill Kaprizov",
+         "runnerName": "Joel Eriksson Ek",
          "handicap": 0,
-         "american": -450,
+         "american": -460,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7631,7 +7631,7 @@
         {
          "runnerName": "Quinn Hughes",
          "handicap": 0,
-         "american": -330,
+         "american": -345,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7683,7 +7683,7 @@
         {
          "runnerName": "Matt Boldy",
          "handicap": 0,
-         "american": 450,
+         "american": 430,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7706,8 +7706,8 @@
     },
     "points": {
      "status": 200,
-     "bytes": 33997,
-     "secs": 0.2,
+     "bytes": 38527,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -7766,7 +7766,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": 0,
-         "american": -205,
+         "american": -215,
          "keys": [
           "handicap",
           "logo",
@@ -7783,7 +7783,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 0,
-         "american": 168,
+         "american": 176,
          "keys": [
           "handicap",
           "logo",
@@ -7832,7 +7832,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 350,
+         "american": 360,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -7847,7 +7847,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -600,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -7894,7 +7894,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": -1.5,
-         "american": 124,
+         "american": 120,
          "keys": [
           "handicap",
           "logo",
@@ -7911,7 +7911,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 1.5,
-         "american": -152,
+         "american": -148,
          "keys": [
           "handicap",
           "logo",
@@ -7993,8 +7993,8 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 33997,
-     "secs": 0.2,
+     "bytes": 38527,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -8053,7 +8053,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": 0,
-         "american": -205,
+         "american": -215,
          "keys": [
           "handicap",
           "logo",
@@ -8070,7 +8070,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 0,
-         "american": 168,
+         "american": 176,
          "keys": [
           "handicap",
           "logo",
@@ -8119,7 +8119,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 350,
+         "american": 360,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8134,7 +8134,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -600,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8181,7 +8181,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": -1.5,
-         "american": 124,
+         "american": 120,
          "keys": [
           "handicap",
           "logo",
@@ -8198,7 +8198,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 1.5,
-         "american": -152,
+         "american": -148,
          "keys": [
           "handicap",
           "logo",
@@ -8280,8 +8280,8 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 33997,
-     "secs": 0.2,
+     "bytes": 38527,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -8340,7 +8340,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": 0,
-         "american": -205,
+         "american": -215,
          "keys": [
           "handicap",
           "logo",
@@ -8357,7 +8357,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 0,
-         "american": 168,
+         "american": 176,
          "keys": [
           "handicap",
           "logo",
@@ -8406,7 +8406,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 350,
+         "american": 360,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8421,7 +8421,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -600,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8468,7 +8468,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": -1.5,
-         "american": 124,
+         "american": 120,
          "keys": [
           "handicap",
           "logo",
@@ -8485,7 +8485,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 1.5,
-         "american": -152,
+         "american": -148,
          "keys": [
           "handicap",
           "logo",
@@ -8567,8 +8567,8 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 33997,
-     "secs": 0.2,
+     "bytes": 38527,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -8627,7 +8627,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": 0,
-         "american": -205,
+         "american": -215,
          "keys": [
           "handicap",
           "logo",
@@ -8644,7 +8644,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 0,
-         "american": 168,
+         "american": 176,
          "keys": [
           "handicap",
           "logo",
@@ -8693,7 +8693,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 350,
+         "american": 360,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8708,7 +8708,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -600,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8755,7 +8755,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": -1.5,
-         "american": 124,
+         "american": 120,
          "keys": [
           "handicap",
           "logo",
@@ -8772,7 +8772,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 1.5,
-         "american": -152,
+         "american": -148,
          "keys": [
           "handicap",
           "logo",
@@ -8854,8 +8854,8 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 33997,
-     "secs": 0.2,
+     "bytes": 38527,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -8914,7 +8914,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": 0,
-         "american": -205,
+         "american": -215,
          "keys": [
           "handicap",
           "logo",
@@ -8931,7 +8931,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 0,
-         "american": 168,
+         "american": 176,
          "keys": [
           "handicap",
           "logo",
@@ -8980,7 +8980,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 350,
+         "american": 360,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8995,7 +8995,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -600,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -9042,7 +9042,7 @@
         {
          "runnerName": "Minnesota Wild",
          "handicap": -1.5,
-         "american": 124,
+         "american": 120,
          "keys": [
           "handicap",
           "logo",
@@ -9059,7 +9059,7 @@
         {
          "runnerName": "Pittsburgh Penguins",
          "handicap": 1.5,
-         "american": -152,
+         "american": -148,
          "keys": [
           "handicap",
           "logo",
@@ -9145,8 +9145,8 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 810529,
-     "secs": 0.3,
+     "bytes": 809967,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -9519,8 +9519,8 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 82155,
-     "secs": 0.2,
+     "bytes": 82295,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -9591,7 +9591,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": -1.5,
-         "american": 112,
+         "american": 110,
          "keys": [
           "handicap",
           "logo",
@@ -9689,7 +9689,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 135,
+         "american": 140,
          "keys": [
           "handicap",
           "logo",
@@ -9738,7 +9738,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": -168,
+         "american": -172,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -9753,7 +9753,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": 132,
+         "american": 134,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -9800,7 +9800,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": 0,
-         "american": -142,
+         "american": -144,
          "keys": [
           "handicap",
           "logo",
@@ -9817,7 +9817,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 116,
+         "american": 118,
          "keys": [
           "handicap",
           "logo",
@@ -9837,8 +9837,8 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 82155,
-     "secs": 0.2,
+     "bytes": 82295,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -9909,7 +9909,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": -1.5,
-         "american": 112,
+         "american": 110,
          "keys": [
           "handicap",
           "logo",
@@ -10007,7 +10007,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 135,
+         "american": 140,
          "keys": [
           "handicap",
           "logo",
@@ -10056,7 +10056,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": -168,
+         "american": -172,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -10071,7 +10071,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": 132,
+         "american": 134,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -10118,7 +10118,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": 0,
-         "american": -142,
+         "american": -144,
          "keys": [
           "handicap",
           "logo",
@@ -10135,7 +10135,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 116,
+         "american": 118,
          "keys": [
           "handicap",
           "logo",
@@ -10155,8 +10155,8 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 82155,
-     "secs": 0.2,
+     "bytes": 82295,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -10227,7 +10227,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": -1.5,
-         "american": 112,
+         "american": 110,
          "keys": [
           "handicap",
           "logo",
@@ -10325,7 +10325,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 135,
+         "american": 140,
          "keys": [
           "handicap",
           "logo",
@@ -10374,7 +10374,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": -168,
+         "american": -172,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -10389,7 +10389,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": 132,
+         "american": 134,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -10436,7 +10436,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": 0,
-         "american": -142,
+         "american": -144,
          "keys": [
           "handicap",
           "logo",
@@ -10453,7 +10453,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 116,
+         "american": 118,
          "keys": [
           "handicap",
           "logo",
@@ -10473,8 +10473,8 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 82155,
-     "secs": 0.2,
+     "bytes": 82295,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -10545,7 +10545,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": -1.5,
-         "american": 112,
+         "american": 110,
          "keys": [
           "handicap",
           "logo",
@@ -10643,7 +10643,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 135,
+         "american": 140,
          "keys": [
           "handicap",
           "logo",
@@ -10692,7 +10692,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": -168,
+         "american": -172,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -10707,7 +10707,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": 132,
+         "american": 134,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -10754,7 +10754,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": 0,
-         "american": -142,
+         "american": -144,
          "keys": [
           "handicap",
           "logo",
@@ -10771,7 +10771,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 116,
+         "american": 118,
          "keys": [
           "handicap",
           "logo",
@@ -10791,8 +10791,8 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 82155,
-     "secs": 0.2,
+     "bytes": 82295,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -10863,7 +10863,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": -1.5,
-         "american": 112,
+         "american": 110,
          "keys": [
           "handicap",
           "logo",
@@ -10961,7 +10961,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 135,
+         "american": 140,
          "keys": [
           "handicap",
           "logo",
@@ -11010,7 +11010,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": -168,
+         "american": -172,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -11025,7 +11025,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": 132,
+         "american": 134,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -11072,7 +11072,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": 0,
-         "american": -142,
+         "american": -144,
          "keys": [
           "handicap",
           "logo",
@@ -11089,7 +11089,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 116,
+         "american": 118,
          "keys": [
           "handicap",
           "logo",
@@ -11109,8 +11109,8 @@
     },
     "points": {
      "status": 200,
-     "bytes": 82155,
-     "secs": 0.2,
+     "bytes": 82295,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -11181,7 +11181,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": -1.5,
-         "american": 112,
+         "american": 110,
          "keys": [
           "handicap",
           "logo",
@@ -11279,7 +11279,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 135,
+         "american": 140,
          "keys": [
           "handicap",
           "logo",
@@ -11328,7 +11328,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": -168,
+         "american": -172,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -11343,7 +11343,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": 132,
+         "american": 134,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -11390,7 +11390,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": 0,
-         "american": -142,
+         "american": -144,
          "keys": [
           "handicap",
           "logo",
@@ -11407,7 +11407,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 116,
+         "american": 118,
          "keys": [
           "handicap",
           "logo",
@@ -11427,8 +11427,8 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 106927,
-     "secs": 0.2,
+     "bytes": 107214,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 12,
      "names": [
@@ -11515,7 +11515,7 @@
         {
          "runnerName": "Bryce Young 150+ Yards",
          "handicap": 0,
-         "american": -1800,
+         "american": -1200,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -11534,7 +11534,7 @@
         {
          "runnerName": "Bryce Young 175+ Yards",
          "handicap": 0,
-         "american": -670,
+         "american": -550,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -11553,7 +11553,7 @@
         {
          "runnerName": "Bryce Young 200+ Yards",
          "handicap": 0,
-         "american": -320,
+         "american": -270,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -11572,7 +11572,7 @@
         {
          "runnerName": "Bryce Young 225+ Yards",
          "handicap": 0,
-         "american": -172,
+         "american": -144,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -11642,7 +11642,7 @@
         {
          "runnerName": "Sam Darnold 2+ Passing Touchdowns",
          "handicap": 0,
-         "american": -104,
+         "american": -106,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -11731,7 +11731,7 @@
         {
          "runnerName": "Bryce Young Over",
          "handicap": 1.5,
-         "american": 102,
+         "american": 106,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -11750,7 +11750,7 @@
         {
          "runnerName": "Bryce Young Under",
          "handicap": 1.5,
-         "american": -136,
+         "american": -140,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -11800,7 +11800,7 @@
        "runners": [
         {
          "runnerName": "Bryce Young Over",
-         "handicap": 240.5,
+         "handicap": 233.5,
          "american": -114,
          "keys": [
           "handicap",
@@ -11819,7 +11819,7 @@
         },
         {
          "runnerName": "Bryce Young Under",
-         "handicap": 240.5,
+         "handicap": 233.5,
          "american": -114,
          "keys": [
           "handicap",
@@ -11842,10 +11842,10 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 120246,
+     "bytes": 124826,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 16,
+     "n_markets": 18,
      "names": [
       [
        "Bryce Young - Alt Rushing Yds",
@@ -11892,7 +11892,15 @@
        1
       ],
       [
+       "Emanuel Wilson - Rushing + Receiving Yds",
+       1
+      ],
+      [
        "Zach Charbonnet - Rushing + Receiving Yds",
+       1
+      ],
+      [
+       "Jonathon Brooks - Rushing + Receiving Yds",
        1
       ],
       [
@@ -11965,7 +11973,7 @@
         {
          "runnerName": "Bryce Young 10+ Yards",
          "handicap": 0,
-         "american": 205,
+         "american": 200,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -11984,7 +11992,7 @@
         {
          "runnerName": "Bryce Young 15+ Yards",
          "handicap": 0,
-         "american": 390,
+         "american": 370,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12054,7 +12062,7 @@
         {
          "runnerName": "Jonathon Brooks 5+ Yards",
          "handicap": 0,
-         "american": -400,
+         "american": -380,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12092,7 +12100,7 @@
         {
          "runnerName": "Jonathon Brooks 15+ Yards",
          "handicap": 0,
-         "american": 130,
+         "american": 128,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12111,7 +12119,7 @@
         {
          "runnerName": "Jonathon Brooks 20+ Yards",
          "handicap": 0,
-         "american": 225,
+         "american": 210,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12181,7 +12189,7 @@
         {
          "runnerName": "Chuba Hubbard 50+ Yards",
          "handicap": 0,
-         "american": -350,
+         "american": -360,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12200,7 +12208,7 @@
         {
          "runnerName": "Chuba Hubbard 60+ Yards",
          "handicap": 0,
-         "american": -205,
+         "american": -210,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12219,7 +12227,7 @@
         {
          "runnerName": "Chuba Hubbard 70+ Yards",
          "handicap": 0,
-         "american": -122,
+         "american": -120,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12311,10 +12319,10 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 252494,
-     "secs": 0.2,
+     "bytes": 275228,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 42,
+     "n_markets": 50,
      "names": [
       [
        "AJ Barner - Alt Receiving Yds",
@@ -12329,27 +12337,7 @@
        1
       ],
       [
-       "Tetairoa McMillan - Total Receptions",
-       1
-      ],
-      [
-       "Jalen Coker - Alt Receptions",
-       1
-      ],
-      [
-       "Jaxon Smith-Njigba - Alt Receiving Yds",
-       1
-      ],
-      [
-       "Rashid Shaheed - Alt Receiving Yds",
-       1
-      ],
-      [
        "Chuba Hubbard - Rushing + Receiving Yds",
-       1
-      ],
-      [
-       "Player To Record a 30+ Yard Reception",
        1
       ],
       [
@@ -12357,15 +12345,7 @@
        1
       ],
       [
-       "Cooper Kupp - Receiving Yds",
-       1
-      ],
-      [
-       "Rashid Shaheed - Receiving Yds",
-       1
-      ],
-      [
-       "Chuba Hubbard - Alt Receiving Yds",
+       "Jalen Coker - Alt Receiving Yds",
        1
       ],
       [
@@ -12373,39 +12353,11 @@
        1
       ],
       [
-       "Jalen Coker - Alt Receiving Yds",
-       1
-      ],
-      [
-       "Jaxon Smith-Njigba - Alt Receptions",
-       1
-      ],
-      [
        "Jalen Coker - Receiving Yds",
        1
       ],
       [
-       "Cooper Kupp - Total Receptions",
-       1
-      ],
-      [
-       "Player to Record a 15+ Yard Reception",
-       1
-      ],
-      [
-       "Player To Record a 20+ Yard Reception",
-       1
-      ],
-      [
        "Player to Record a 10+ Yard Reception",
-       1
-      ],
-      [
-       "Jalen Coker - Total Receptions",
-       1
-      ],
-      [
-       "AJ Barner - Receiving Yds",
        1
       ],
       [
@@ -12421,18 +12373,6 @@
        1
       ],
       [
-       "Tetairoa McMillan - Alt Receiving Yds",
-       1
-      ],
-      [
-       "Tetairoa McMillan - Alt Receptions",
-       1
-      ],
-      [
-       "Zach Charbonnet - Alt Receptions",
-       1
-      ],
-      [
        "Cooper Kupp - Alt Receptions",
        1
       ],
@@ -12442,10 +12382,6 @@
       ],
       [
        "Chuba Hubbard - Alt Receptions",
-       1
-      ],
-      [
-       "Jaxon Smith-Njigba - Total Receptions",
        1
       ],
       [
@@ -12465,7 +12401,7 @@
        1
       ],
       [
-       "AJ Barner - Total Receptions",
+       "John Metchie III - Total Receptions",
        1
       ],
       [
@@ -12473,7 +12409,79 @@
        1
       ],
       [
-       "Rashid Shaheed - Total Receptions",
+       "John Metchie III - Receiving Yds",
+       1
+      ],
+      [
+       "Tetairoa McMillan - Total Receptions",
+       1
+      ],
+      [
+       "Jalen Coker - Alt Receptions",
+       1
+      ],
+      [
+       "Jaxon Smith-Njigba - Alt Receiving Yds",
+       1
+      ],
+      [
+       "Rashid Shaheed - Alt Receiving Yds",
+       1
+      ],
+      [
+       "Emanuel Wilson - Receiving Yds",
+       1
+      ],
+      [
+       "Player To Record a 30+ Yard Reception",
+       1
+      ],
+      [
+       "Emanuel Wilson - Rushing + Receiving Yds",
+       1
+      ],
+      [
+       "Cooper Kupp - Receiving Yds",
+       1
+      ],
+      [
+       "Rashid Shaheed - Receiving Yds",
+       1
+      ],
+      [
+       "Chuba Hubbard - Alt Receiving Yds",
+       1
+      ],
+      [
+       "Jaxon Smith-Njigba - Alt Receptions",
+       1
+      ],
+      [
+       "Cooper Kupp - Total Receptions",
+       1
+      ],
+      [
+       "Player to Record a 15+ Yard Reception",
+       1
+      ],
+      [
+       "Emanuel Wilson - Total Receptions",
+       1
+      ],
+      [
+       "Player To Record a 20+ Yard Reception",
+       1
+      ],
+      [
+       "Jalen Coker - Total Receptions",
+       1
+      ],
+      [
+       "AJ Barner - Receiving Yds",
+       1
+      ],
+      [
+       "Jonathon Brooks - Total Receptions",
        1
       ]
      ],
@@ -12511,7 +12519,7 @@
         {
          "runnerName": "AJ Barner 5+ Yards",
          "handicap": 0,
-         "american": -1100,
+         "american": -1200,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12530,7 +12538,7 @@
         {
          "runnerName": "AJ Barner 10+ Yards",
          "handicap": 0,
-         "american": -440,
+         "american": -450,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12568,7 +12576,7 @@
         {
          "runnerName": "AJ Barner 20+ Yards",
          "handicap": 0,
-         "american": -154,
+         "american": -152,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12619,7 +12627,7 @@
         {
          "runnerName": "Rashid Shaheed 1+ Receptions",
          "handicap": 0,
-         "american": -700,
+         "american": -600,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12638,7 +12646,7 @@
         {
          "runnerName": "Rashid Shaheed 2+ Receptions",
          "handicap": 0,
-         "american": -152,
+         "american": -130,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12657,7 +12665,7 @@
         {
          "runnerName": "Rashid Shaheed 3+ Receptions",
          "handicap": 0,
-         "american": 200,
+         "american": 235,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12676,7 +12684,7 @@
         {
          "runnerName": "Rashid Shaheed 4+ Receptions",
          "handicap": 0,
-         "american": 490,
+         "american": 630,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12725,21 +12733,6 @@
        ],
        "runners": [
         {
-         "runnerName": "Each of Jaxon Smith-Njigba & Tetairoa McMillan to record 20+ Receiving Yards in Each Half",
-         "handicap": 0,
-         "american": 140,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
          "runnerName": "Jaxon Smith-Njigba to record 1+ Receptions in Each Quarter",
          "handicap": 0,
          "american": -110,
@@ -12757,7 +12750,22 @@
         {
          "runnerName": "Jaxon Smith-Njigba to record 5+ Receiving Yards in Each Quarter",
          "handicap": 0,
-         "american": 120,
+         "american": 115,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Each of Jaxon Smith-Njigba & Tetairoa McMillan to record 20+ Receiving Yards in Each Half",
+         "handicap": 0,
+         "american": 140,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -12787,8 +12795,8 @@
        ]
       },
       {
-       "marketName": "Tetairoa McMillan - Total Receptions",
-       "marketType": "PLAYER_X_RECEPTIONS_HIGH",
+       "marketName": "Chuba Hubbard - Rushing + Receiving Yds",
+       "marketType": "PLAYER_X_RUSHING_+_RECEIVING_YARDS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -12817,9 +12825,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Tetairoa McMillan Over",
-         "handicap": 5.5,
-         "american": -104,
+         "runnerName": "Chuba Hubbard Over",
+         "handicap": 92.5,
+         "american": -114,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12836,9 +12844,9 @@
          ]
         },
         {
-         "runnerName": "Tetairoa McMillan Under",
-         "handicap": 5.5,
-         "american": -128,
+         "runnerName": "Chuba Hubbard Under",
+         "handicap": 92.5,
+         "american": -114,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12860,8 +12868,8 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 82155,
-     "secs": 0.2,
+     "bytes": 82295,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -12932,7 +12940,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": -1.5,
-         "american": 112,
+         "american": 110,
          "keys": [
           "handicap",
           "logo",
@@ -13030,7 +13038,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 135,
+         "american": 140,
          "keys": [
           "handicap",
           "logo",
@@ -13079,7 +13087,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": -168,
+         "american": -172,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -13094,7 +13102,7 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": 132,
+         "american": 134,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -13141,7 +13149,7 @@
         {
          "runnerName": "Seattle Seahawks",
          "handicap": 0,
-         "american": -142,
+         "american": -144,
          "keys": [
           "handicap",
           "logo",
@@ -13158,7 +13166,7 @@
         {
          "runnerName": "Carolina Panthers",
          "handicap": 0,
-         "american": 116,
+         "american": 118,
          "keys": [
           "handicap",
           "logo",
