@@ -186,7 +186,8 @@ def long_shots(games, model):
     for g in games or []:
         if g.get("status") == "final":
             continue
-        label = f"{g.get('away_abbr')} @ {g.get('home_abbr')}"
+        from engines import game_times as _gt  # 01-01: the start time rides in the game name
+        label = _gt.show(f"{g.get('away_abbr')} @ {g.get('home_abbr')}", _gt.times([g]))
         for side, other in (("away", "home"), ("home", "away")):
             players = []
             for r in g.get(side + "_props") or []:

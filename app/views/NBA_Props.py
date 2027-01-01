@@ -33,10 +33,13 @@ ss = st.session_state
 ver = nv.verdicts(model)
 
 c1, c2, c3 = st.columns(3)
-labels = sorted({f"{g.get('away_abbr')} @ {g.get('home_abbr')}" for g in games})
+from engines import game_times as _gt          # 01-01: start times in the picker
+labels = _gt.by_start(sorted({f"{g.get('away_abbr')} @ {g.get('home_abbr')}" for g in games}), games)
+_tm = _gt.times(games)
 from engines import nba_blowout as _nb          # 01-01: blowout risk on P+R / PRA overs
 _spreads = _nb.team_spreads(games)
-gsel = c1.selectbox("Game", ["All games"] + labels, key="nbap_game")
+gsel = c1.selectbox("Game", ["All games"] + labels, key="nbap_game",
+                    format_func=lambda x: _gt.show(x, _tm))
 _stats = [(s_, l_) for s_, l_ in nm.PAGE_STATS if s_ in nm.LABEL and (
     s_ != "q1pts" or ((model or {}).get("test") or {}).get("q1pts"))]
 slab = c2.selectbox("Stat", [lab for _s, lab in _stats], key="nbap_stat")

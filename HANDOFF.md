@@ -154,6 +154,29 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Start times in every Game picker, like the simulators ("SA @ WSH  5:00 PM"), in start order. 2027-01-01 (4)
+
+- Izzy (01-01): "add the start times in the games picker for all leagues just like it shows
+  on the simulator". Already had them: NBA / NHL / NFL Sim, Live, First Basket, Bet Finder.
+- engines/game_times.py: time_of(g) (time_et; NFL kick_date_et + kick_time_et as "Sat 1/2
+  4:30 PM", or kickoff_label; else from start_et; '' when none), matchup, times(games), show
+  (label, tmap), by_start(labels, games), by_time_in_label(labels).
+- NBA Props / NHL Model / Goal Edge / NHL Shots / NFL Props: format_func shows the time; the
+  VALUE stays "AWAY @ HOME" (filters, url state, test_nba_cards' filter check unchanged); NBA
+  Props and Goal Edge list games in start order. Long Shots: the NHL and NBA game NAMES carry the
+  time (picker and table share the string), sorted by it (by_time_in_label). MLB Sim / Long
+  Shots MLB / NFL TD rows unchanged (MLB is off-season; NFL Long Shots rows are "TEAM vs OPP").
+- Rendered on the 01-01 published slate with AppTest (real clock): NBA Props 3.0 s 'SA @ WSH
+  5:00 PM'..., NHL Model / Goal Edge / Shots 'FLA @ NSH 2:00 PM'..., NFL Props 'WSH @ JAX Sat
+  1/2 4:30 PM', Long Shots in time order; no exceptions. (A freezegun-frozen clock hangs the
+  page — the live-injury thread's join under a frozen monotonic clock — a test-tool artifact:
+  the same pages on the real clock run in 0.3-3 s. Don't freeze time around feed().)
+- NOTICED, not changed: NFL Props' picker still lists Thursday's final game (BAL @ CIN).
+- tests/test_game_times.py (controls: NBA Props picker without format_func -> red; time_of
+  ignoring the NFL kick time -> red).
+
+---
+
 ## PICK UP HERE — BLOWOUT RISK tag on NBA P+R / PRA overs for starters on 12+ point underdogs (cards, table, simulator legs). A label only — no number changes. 2027-01-01 (3)
 
 - data/market_lines/nba_2025-26.json landed (Market history, sports: nba): 979 of 1,235 finals
@@ -517,30 +540,5 @@ shuffled last season earns nothing.
   12-27: NBA 14 and 5 lost, NHL 14 and 5 lost.
 - parlay_day_log's [verify] record line now counts its own league only (was all leagues).
 - tests/test_nfl_grade.py (control: first event opened again -> red).
-
----
-
-## PICK UP HERE — NFL projections graded nightly + "Safe alt lines" on NFL Projections (cushions for 75/80/85% from the record, worth-it price beside them); FanDuel probe rides the nightly (Izzy bets FanDuel only). 2026-12-27 (2)
-
-- MEASURED (data/nfl/projections, last projection before each game, vs this season's game logs
-  in the nightly archive's nfl/games.json, weeks 3-16, 2,576 rows): the site misses by about a
-  season average (pass yds 65.0 vs 66.4, rush 27.1 vs 25.4, rec 1.9 vs 1.9, rec yds 29.0 vs
-  29.6, R+R 32.9 vs 32.5). Cushion for 80% (what -400 needs): pass 68.2, rush 28.2, rec 2.1, rec
-  yds 31.8, R+R 35.9; 75%: 56.3 / 23.3 / 1.8 / 26.6 / 28.3. His rules were thin (pass 40 under
-  70.7%, rush 15-20 under 67-72%, R+R 20 under 65%). 2025 logs (season avg as base) agreed.
-- engines/nfl_grade (grade / merge / cushions / need / alt_line / fair_american; MIN_N 150, else
-  MEASURED_12_27). nfl_props_grade.py in nightly-data after nfl_precompute: merges into
-  data/nfl/graded_props.json (seeded with the 2,576 rows), writes data/nfl/cushions.json; both
-  committed with the NFL projection log. NFL_Projections: "Safe alt lines" card (75/80/85%,
-  rows[:30], one-leg-per-passing-game note); the "Measured against outcomes" help text updated.
-- fd_probe.py in nightly-data after book_props_grade: FanDuel's public sbapi (ny, then nj; the
-  web page's _ak), league page per nba/nhl/nfl, then one event's tabs; SUMMARY only (market
-  names, 4 sample markets x 4 runners) -> data/fd_probe/latest.json + dated (14 kept), committed
-  with data/props. NEXT: read latest.json — if a tab returns player markets, build
-  engines/fd_props (parse -> board in book_props' shape), save like data/props/<lg>, show FD
-  next to DK, grade it. If every try is 403/geo-blocked, say so; no paid API (rule).
-- NBA alt helper "Your price" help now says FanDuel or DraftKings (read() is book-neutral).
-- tests/test_nfl_grade.py (controls: first projection kept -> red; safe line rounded past the
-  cushion -> red; need() ignoring MIN_N -> red; probe raising on a failed request -> red).
 
 ---

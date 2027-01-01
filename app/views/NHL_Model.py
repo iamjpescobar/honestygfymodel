@@ -162,7 +162,9 @@ if _live:
         _labels = ["All games"] + [f"{g.get('away_abbr') or g.get('away')} @ "
                                    f"{g.get('home_abbr') or g.get('home')}" for g in _live]
         c1, c2, c3, c4 = st.columns([2, 2, 2, 1])
-        _gl = c1.selectbox("Game", _labels, key="nhlc_game")
+        from engines import game_times as _gt  # 01-01: start times in the picker
+        _tm = _gt.times(_live)
+        _gl = c1.selectbox("Game", _labels, key="nhlc_game", format_func=lambda x: _gt.show(x, _tm))
         _ml = c2.selectbox("Market", _hc.LABELS, index=1, key="nhlc_mkt")
         _gr = c3.multiselect("Matchup grade", ["A", "B", "C", "D", "F"],
                              placeholder="All grades", key="nhlc_grade")

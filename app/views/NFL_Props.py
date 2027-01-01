@@ -70,7 +70,9 @@ else:
     window = _WINDOWS.get(win_lab or "Season", "season")
 
     matchups = ["All games"] + [f'{g.get("away_abbr")} @ {g.get("home_abbr")}' for g in games]
-    m = st.selectbox("Game", matchups, key="nfl_pl_game")
+    from engines import game_times as _gt      # 01-01: start times in the picker
+    _tm = _gt.times(games)
+    m = st.selectbox("Game", matchups, key="nfl_pl_game", format_func=lambda x: _gt.show(x, _tm))
     scope = games if m == "All games" else [
         g for g in games if f'{g.get("away_abbr")} @ {g.get("home_abbr")}' == m]
 

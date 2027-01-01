@@ -81,7 +81,9 @@ else:
         min_gp = st.slider("Minimum GP", 1, 20, 10, key="nhl_sl_gp",
                            help="Under 10 games a shots rate is mostly noise.")
     matchups = ["All games"] + [f'{g.get("away_abbr")} @ {g.get("home_abbr")}' for g in games]
-    m = st.selectbox("Game", matchups, key="nhl_sl_game")
+    from engines import game_times as _gt      # 01-01: start times in the picker
+    _tm = _gt.times(games)
+    m = st.selectbox("Game", matchups, key="nhl_sl_game", format_func=lambda x: _gt.show(x, _tm))
     scope = games if m == "All games" else [
         g for g in games if f'{g.get("away_abbr")} @ {g.get("home_abbr")}' == m]
 

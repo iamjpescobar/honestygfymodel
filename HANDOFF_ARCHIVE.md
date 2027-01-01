@@ -10,6 +10,31 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — NFL projections graded nightly + "Safe alt lines" on NFL Projections (cushions for 75/80/85% from the record, worth-it price beside them); FanDuel probe rides the nightly (Izzy bets FanDuel only). 2026-12-27 (2)
+
+- MEASURED (data/nfl/projections, last projection before each game, vs this season's game logs
+  in the nightly archive's nfl/games.json, weeks 3-16, 2,576 rows): the site misses by about a
+  season average (pass yds 65.0 vs 66.4, rush 27.1 vs 25.4, rec 1.9 vs 1.9, rec yds 29.0 vs
+  29.6, R+R 32.9 vs 32.5). Cushion for 80% (what -400 needs): pass 68.2, rush 28.2, rec 2.1, rec
+  yds 31.8, R+R 35.9; 75%: 56.3 / 23.3 / 1.8 / 26.6 / 28.3. His rules were thin (pass 40 under
+  70.7%, rush 15-20 under 67-72%, R+R 20 under 65%). 2025 logs (season avg as base) agreed.
+- engines/nfl_grade (grade / merge / cushions / need / alt_line / fair_american; MIN_N 150, else
+  MEASURED_12_27). nfl_props_grade.py in nightly-data after nfl_precompute: merges into
+  data/nfl/graded_props.json (seeded with the 2,576 rows), writes data/nfl/cushions.json; both
+  committed with the NFL projection log. NFL_Projections: "Safe alt lines" card (75/80/85%,
+  rows[:30], one-leg-per-passing-game note); the "Measured against outcomes" help text updated.
+- fd_probe.py in nightly-data after book_props_grade: FanDuel's public sbapi (ny, then nj; the
+  web page's _ak), league page per nba/nhl/nfl, then one event's tabs; SUMMARY only (market
+  names, 4 sample markets x 4 runners) -> data/fd_probe/latest.json + dated (14 kept), committed
+  with data/props. NEXT: read latest.json — if a tab returns player markets, build
+  engines/fd_props (parse -> board in book_props' shape), save like data/props/<lg>, show FD
+  next to DK, grade it. If every try is 403/geo-blocked, say so; no paid API (rule).
+- NBA alt helper "Your price" help now says FanDuel or DraftKings (read() is book-neutral).
+- tests/test_nfl_grade.py (controls: first projection kept -> red; safe line rounded past the
+  cushion -> red; need() ignoring MIN_N -> red; probe raising on a failed request -> red).
+
+---
+
 ## PICK UP HERE — Parlay of the Day (NBA + NHL pages): Izzy's 14-leg ticket of DK overs priced -500..-800 plus a 5-leg one from the same ranking, picked by MEASURED stat cost (not our projection), logged by the pick job until the first game and graded next night. 2026-12-27
 
 - MEASURED (data/props/<lg>/ ladders 12-13..12-26 x graded actuals, overs -450..-800, one per

@@ -121,8 +121,10 @@ def _pp(r):
 
 _stk = mv.staking_controls("nhl_goal_edge")
 c1, c2 = st.columns([2, 1])
-gsel = c1.selectbox("Game", ["All games"] + sorted({r["game"] for r in rows}),
-                    key="ge_game")
+from engines import game_times as _gt          # 01-01: start times in the picker
+_tm = _gt.times(games)
+gsel = c1.selectbox("Game", ["All games"] + _gt.by_start(sorted({r["game"] for r in rows}), games),
+                    key="ge_game", format_func=lambda x: _gt.show(x, _tm))
 fwd_only = c2.toggle("Forwards only", value=True, key="ge_fwd")
 show = [r for r in rows if (gsel == "All games" or r["game"] == gsel)
         and (not fwd_only or nm.group(r["pos"]) == "F")]

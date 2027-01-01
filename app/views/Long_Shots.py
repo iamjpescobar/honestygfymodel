@@ -57,7 +57,8 @@ def _nhl(_day):
     for g in games or []:
         if g.get("game_type") == "preseason" or g.get("status") == "final":
             continue
-        label = f"{g.get('away_abbr')} @ {g.get('home_abbr')}"
+        from engines import game_times as _gt  # 01-01: the start time rides in the game name
+        label = _gt.show(f"{g.get('away_abbr')} @ {g.get('home_abbr')}", _gt.times([g]))
         rows += ls.rows_from_markets(ls.nhl_players(g, model), nm.MARKETS, cal, label, "NHL")
     return rows
 
@@ -160,7 +161,8 @@ else:
     lo_px, hi_px = PRICE_BANDS[psel]
     markets = ["All markets"] + sorted({r["market"] for r in rows})
     msel = c1.selectbox("Market", markets, key=f"ls_mkt_{sport}")
-    games = ["All games"] + sorted({r["game"] for r in rows})
+    from engines import game_times as _gt      # 01-01: in start order
+    games = ["All games"] + _gt.by_time_in_label({r["game"] for r in rows})
     gsel = c2.selectbox("Game", games, key=f"ls_game_{sport}")
     show = [r for r in rows if (msel == "All markets" or r["market"] == msel)
             and (gsel == "All games" or r["game"] == gsel)
