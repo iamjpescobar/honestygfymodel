@@ -31,6 +31,11 @@ Negative controls, confirmed red by exit code when written (rule 4):
     after the first game uses only the games not started" fails
   - (12-31) a nightly cron back on the hour -> "no nightly cron sits on
     the top of the hour" fails
+  - (01-01) the 4-a-stat cap removed -> "no more than 4 legs of one stat
+    a ticket" fails
+  - (01-01) FanDuel pricing a player heavier than -500 still turned into
+    an unpriced -400 leg -> "a player FanDuel prices only heavier than
+    -500 is no leg" fails
 """
 import sys
 from datetime import datetime
@@ -153,19 +158,24 @@ def cand(i, stat, price, cost, league="nba", game=None, team=None):
             "price": price, "cost": cost}
 
 
-light = [cand(i, "tpm", -200, 0.0) for i in range(20)]
+_ST = ("tpm", "ast", "pa", "pts", "pr")                       # 01-01: 4-a-stat cap
+light = [cand(i, _ST[i % 5], -200, 0.0) for i in range(20)]
 t20 = pdy.pick_target(light)
 check("+2000: legs are added only until the ticket pays +2000",
       len(t20) == 8 and pdy.ticket(t20)["american"] >= 2000
       and pdy.ticket(t20[:7])["american"] < 2000)
-heavy = [cand(i, "ast", -500, -0.004) for i in range(30)]     # 16 at -500 = +1749
+heavy = [cand(i, _ST[i % 5], -500, -0.004) for i in range(30)]  # 16 at -500 = +1749
 t16 = pdy.pick_target(heavy)
 check("never more than 16 legs, even when 16 can't reach +2000",
       len(t16) == 16 and pdy.ticket(t16)["american"] < 2000)
 mixed = [cand(i, "reb", -200, -0.096) for i in range(10)] + \
         [cand(i + 10, "tpm", -200, 0.0) for i in range(10)]
+_mx = [x["stat"] for x in pdy.pick_target(mixed)]
 check("the cheaper stat goes first at the same price",
-      [x["stat"] for x in pdy.pick_target(mixed)][:8] == ["tpm"] * 8)
+      _mx[:4] == ["tpm"] * 4 and _mx[4:8] == ["reb"] * 4)
+check("no more than 4 legs of one stat a ticket (01-01)",
+      max(_mx.count(s_) for s_ in set(_mx)) <= pdy.MAX_PER_STAT == 4
+      and max([x["stat"] for x in pdy.pick(mixed, 5)].count(s_) for s_ in ("tpm", "reb")) <= 4)
 
 # ---- NFL: the 80% safe line, one leg per team, unpriced until FanDuel ----
 import engines.nfl_projection as _np  # noqa: E402
@@ -304,6 +314,16 @@ _nc = [(int(m), int(h)) for m, h in _re.findall(
 check("no nightly cron sits on the top of the hour", bool(_nc) and all(m != 0 for m, _ in _nc))
 check("a nightly run lands between midnight and 3 AM ET (the day's first look at its slate)",
       any(5 <= h < 8 for _, h in _nc))
+
+# ---- 01-01: FanDuel's price breaks the -500 rule -> no leg (not "unpriced")
+import engines.fd_props as _fdp  # noqa: E402
+_real_lookup = _fdp.lookup
+_fdp.lookup = lambda bd_, name, st: ({"ladder": {149.5: -700, 174.5: -600}, "line": 240.5,
+                                      "over": -114} if name == "QB A" else None)
+_c = pdy.nfl_candidates(nfl_games, {"_week": 16}, nbd, graded, {}, {"x": 1})
+_fdp.lookup = _real_lookup
+check("a player FanDuel prices only heavier than -500 is no leg (01-01)",
+      not any(x["pid"] == "q1" for x in _c) and any(x["pid"] == "r1" for x in _c))
 
 print(f"\n{len(fails)} failed" if fails else "\nall passed")
 sys.exit(1 if fails else 0)

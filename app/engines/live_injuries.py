@@ -73,9 +73,20 @@ def feed(league, now=None, _get=None, _oget=None):
     hit = _CACHE.get(league)
     if hit and now - hit[0] < (LIVE_TTL if hit[2] else FAIL_TTL):
         return hit[1], hit[2], hit[0]
+    want_off = league == "nba" and (_get is None or _oget is not None)
+    box = {}
+    th = None
+    if want_off:
+        # 01-01: read the NBA's report WHILE ESPN is read, not after it —
+        # the worst-case wait on a page was ESPN's (2 x 6 s) PLUS the
+        # report's (up to ~14 s); now it is the longer of the two.
+        import threading
+        th = threading.Thread(target=lambda: box.update(r=_official(_oget)), daemon=True)
+        th.start()
     f, ok = _fetch(league, _get)
-    if league == "nba" and (_get is None or _oget is not None):
-        rep, at = _official(_oget)
+    if th is not None:
+        th.join(timeout=16)
+        rep, at = box.get("r") or ({}, "")
         if rep:
             f = dict(f, official_by_day=rep, official_at=at)
             ok = True
@@ -200,8 +211,11 @@ def render_note(league):
         from html import escape
         from styles.kc_theme import COLOR
         n = len(x["out"]) if hasattr(x["out"], "__len__") else None
-        head = (f"\u26a0 {n} ruled out since this morning \u2014 removed from every board"
-                if n else "\u26a0 Ruled out since this morning \u2014 removed from every board")
+        # 01-01: "since this morning" read as new news; it is anyone OUT now
+        # whom the morning build still had on the board (12-31: Fox, out for
+        # weeks, was listed because the build had no status for him).
+        head = (f"\u26a0 {n} out that the morning numbers still had \u2014 removed from every board"
+                if n else "\u26a0 Out, but still in the morning numbers \u2014 removed from every board")
         st.markdown(
             f'<details style="border:1px solid {COLOR["warn_border"]};border-radius:8px;'
             f'padding:6px 12px;margin:2px 0 10px;background:{COLOR["warn_dim"]};">'

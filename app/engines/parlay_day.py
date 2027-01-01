@@ -63,9 +63,16 @@ LEG_COST = {          # DK overs priced -450..-800 ("heavy")
 # player-game-stat-line: NBA 5,754 legs hit 70.5% vs 74.4% (-5.2%); NHL
 # 799, 71.3% vs 73.2% (-2.6%). Threes measured +0.6% — kept at 0, never
 # an edge (no false STRONG). NHL saves (62 legs) too few: left out.
+# 01-01 RE-MEASURED on every saved night 12-18..12-31 (-200..-449, one per
+# player-game-stat-line): NBA ast -0.3% (512 legs), tpm -0.8% (595), pa
+# -3.4%, pts -5.3%, pr -5.8%, ra -6.1%, pra -7.2%, reb -8.4%. The 12-28
+# table had assists at -2.4%, so threes (0.0) took EVERY NBA leg on the
+# 12-29..12-31 tickets; assists and threes now tie at the -1% floor and
+# the tickets mix them. The ranking of the rest held. NHL points NOT
+# changed: -3.3% on the nights to 12-27, +8.4% after — not steady.
 LIGHT_COST = {
-    "nba": {"tpm": 0.0, "pa": -0.017, "ast": -0.024, "pts": -0.049, "pr": -0.052,
-            "pra": -0.071, "ra": -0.074, "reb": -0.096},
+    "nba": {"ast": -0.003, "tpm": -0.008, "pa": -0.034, "pts": -0.053, "pr": -0.058,
+            "ra": -0.061, "pra": -0.072, "reb": -0.084},
     "nhl": {"sog": -0.013, "pts": -0.078},
 }
 STAT_LABEL = {"ast": "Assists", "ra": "Reb + Ast", "reb": "Rebounds", "pts": "Points",
@@ -82,6 +89,12 @@ TARGET_AMERICAN = 2000
 MAX_LEGS = 16
 SIZES = ("2000", "5")
 MAX_PER_GAME = 3                          # legs from one game move together
+# 01-01: no more than 4 legs of one stat a ticket. Not a measured edge:
+# legs in different games are independent whatever the stat. It limits
+# how much of a ticket rides on ONE stat's cost estimate — threes measured
+# -0.8% over 12-18..12-31 but -2.9% on the newest nights alone; 8 of 9
+# legs on that one number (the 12-29..12-31 tickets) is a bet on it.
+MAX_PER_STAT = 4
 MIN_COST = 0.01                           # a leg is never treated as cheaper than -1%
 _OK_STATUS = {"", "active", "probable"}
 # 12-30 (Izzy: "check if anything else works aside from just aiming for the
@@ -237,6 +250,12 @@ def nfl_candidates(games, league, bd, graded_rows, cushions=None, fd_bd=None):
             fbk = fdp.lookup(fd_bd, r.get("Player"), st) if fd_bd else None
             book, bk = ("FD", fbk) if fbk else ("DK", bp.lookup(bd, "nfl", pid, st))
             rungs = [(ln, pr) for ln, pr in (_rungs(bk) if bk else []) if ln <= safe]
+            # 01-01: FanDuel prices this player-stat but no rung at or under
+            # the safe line is -500 or shorter (12-31: Burrow's went on the
+            # ticket "unpriced at -400" while FanDuel priced it heavier).
+            # The book's own price breaks Izzy's -500 rule: no leg.
+            if fbk and not rungs:
+                continue
             for ln, pr in rungs:
                 gap = proj - ln
                 p_hit = sum(1 for x in d if x < gap) / len(d)
@@ -265,6 +284,8 @@ def fair_80():
 def _caps_ok(c, players, per_game, per_team):
     if c["pid"] in players or per_game.get(c["eid"], 0) >= MAX_PER_GAME:
         return False
+    if per_team.get(("stat", c["stat"]), 0) >= MAX_PER_STAT:
+        return False
     return not (c["league"] == "nfl" and per_team.get(c["team"], 0) >= NFL_PER_TEAM)
 
 
@@ -273,6 +294,7 @@ def _take(c, out, players, per_game, per_team):
     players.add(c["pid"])
     per_game[c["eid"]] = per_game.get(c["eid"], 0) + 1
     per_team[c["team"]] = per_team.get(c["team"], 0) + 1
+    per_team[("stat", c["stat"])] = per_team.get(("stat", c["stat"]), 0) + 1
 
 
 def pick(cands, n):

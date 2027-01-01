@@ -10,6 +10,24 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — NBA cards: the "TEAM vs OPP · ~min" line is back (the pill's model note had overwritten it and showed as raw "<i>model 44%</i>"), and the cards filter by a hit-rate chip (window L5 / L10 / L20 / Season / H2H, at least 50-100%). 2026-12-26
+
+- Izzy, 12-26 screenshot: no minutes on the cards and "<i>model x%</i>" under each bet. Cause:
+  nba_cards.html() reused the name `sub` for the pill's small-print note (since 57e766e5, the
+  DK fair pill), so every card with a chance lost its sub line — NHL cards too (they share
+  html()). Now `model_note`.
+- nba_cards.passes_hit_filter(chips, window, at_least): the SAME chip the card shows (tonight's
+  card line, side picked); fewer than MIN_CHIP_GAMES or no games is NOT a pass. NBA Props
+  (Cards view): "Hit rate window" (Any default) + "At least" (60% default), keys nbap_hr_win /
+  nbap_hr_min, so the URL keeps them (url_state's nbap_ prefix).
+- MEASURED before shipping (graded NBA main lines, 10+ earlier graded games): L5 4-5 & L10 8-10
+  went over 52.4% vs DK's 52.4%; the 3.5-under cushion hit 72.6% hot vs 72.4% in between, 77.0%
+  cold. The filter narrows the list; it is not an edge — say so if asked.
+- tests/test_nba_cards.py (controls: model note back in `sub` -> red; too-few-games passing ->
+  red). AppTest of the real page with fake rows: 12 -> 2 (L10 60%+) -> 0 (80%+).
+
+---
+
 ## PICK UP HERE — The research boxes survive a page reload: game / stat / side / market / kickoff / the parlay legs ride in the URL (?w=<json>&d=<ET date>) and a new session restores them the same day. 2026-12-23 (3)
 
 - Izzy, 12-23: after switching apps the page came back (12-12's ?sport=&page=) "but it's like

@@ -23,6 +23,8 @@ Negative controls, confirmed red by exit code when written (rule 4):
     never takes a word without a comma into a last name, so that control
     is now: a suffix not joined -> "'Smith Jr., Jabari' is Jabari Smith Jr."
     fails)
+  - (01-01) the report read after ESPN instead of alongside -> "ESPN and
+    the league's report are read at the same time" fails
   - (12-31) reading line by line again -> every check on row-per-line text
     fails ("rows read: name -> status, on the right day" first)
 
@@ -250,6 +252,18 @@ li.LAST["nba"] = {"ok": True, "read_at": 0, "out": [], "official_at": "3:45 PM"}
 check("the page's line says the report was read", "the NBA's 3:45 PM report" in li.note("nba"))
 li._CACHE.clear()
 li.LAST.clear()
+
+# 01-01: both sources at once — a page waits for the slower, not the sum
+import time as _time  # noqa: E402
+li._CACHE.clear()
+_t0 = _time.time()
+f5, ok5, _ = li.feed("nba", now=5000.0,
+                     _get=lambda u: (_time.sleep(0.8), espn)[1],
+                     _oget=lambda u: (_time.sleep(0.8), TEXT)[1])
+_dt = _time.time() - _t0
+check("ESPN and the league's report are read at the same time (01-01)",
+      ok5 and f5.get("official_by_day") and _dt < 1.5)
+li._CACHE.clear()
 
 req = (ROOT / "requirements.txt").read_text()
 check("pypdf is pinned", "\npypdf==" in req)

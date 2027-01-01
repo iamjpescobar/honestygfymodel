@@ -43,7 +43,7 @@ li.render_note("nba")
 at = AppTest.from_string(script, default_timeout=30).run()
 md = " ".join(m.value for m in at.markdown)
 check("ruled out since this morning: one line that opens to the names",
-      "<details" in md and "2 ruled out since this morning" in md and "Al Able (Out)" in md
+      "<details" in md and "2 out that the morning numbers still had" in md and "Al Able (Out)" in md
       and not at.warning)
 check("names are escaped", "Bo &lt;Bee&gt;" in md)
 script2 = script.replace('"out": ["Al Able (Out)", "Bo <Bee> (Out)"]', '"out": []')

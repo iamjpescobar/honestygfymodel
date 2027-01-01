@@ -154,6 +154,48 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — New-year audit: Parlay of the Day NBA costs re-measured (assists were mispriced, so every NBA leg had been a three) + 4-legs-a-stat cap; NFL legs FanDuel prices past -500 are dropped, not "unpriced -400"; ESPN + the NBA report read at the same time; clearer "out" banner. 2027-01-01
+
+- Izzy (01-01, 12:40 AM): "look in depth at the site ... numbers ... data as updated as possible
+  ... hangs". Checked: published data (release Last-Modified 01-01 02:41 UTC = 12-31 slate, as
+  it should be before the 1:23 AM run), every research page rendered with AppTest on it with the
+  clock frozen at 12-31 5:30 PM ET (freezegun; all 0.3-4 s, no exceptions), NBA numbers (no
+  duplicates, no OUT on boards, no bad projections; raw team minutes 192-285 are PRE-scale —
+  vol scaling is on, vol_test z 12.5), NHL numbers (probabilities in range, ordered), the parlay
+  log 12-29..12-31.
+- FOUND 1: every NBA leg on the +2000 ticket 12-29, 12-30 and 12-31 was a 3-pointers-made
+  leg. LIGHT_COST had ast -2.4%; re-measured on 12-18..12-31 (-200..-449): ast -0.3% (512),
+  tpm -0.8% (595), pa -3.4, pts -5.3, pr -5.8, ra -6.1, pra -7.2, reb -8.4 (1,301 pts legs).
+  Table updated (NBA only; NHL pts -3.3% to 12-27 / +8.4% after: not steady, not changed).
+  Rebuilt 12-31 with the new costs: still 8 of 9 threes (assists and threes both sit at the
+  -1% floor; threes come lighter) -> MAX_PER_STAT 4 (_caps_ok / _take count ("stat", s) in
+  per_team): NOT an edge — it limits how much of a ticket rides on one stat's cost estimate
+  (threes -2.9% on the newest nights alone). Rebuilt: 4 ast + 4 tpm + 2 R+A, +2323, est
+  return 0.904/$.
+- FOUND 2: 12-31 NFL "5" ticket had Burrow pass yds "unpriced at -400" while FanDuel priced
+  him (only heavier than -500 at or under the safe line). nfl_candidates: FanDuel lists the
+  player-stat but no rung -500..-200 at or under the safe line -> no leg. Unpriced -400 stays
+  only when no book prices the player-stat. (FanDuel DOES offer 1+ rec / 4.5+ rec yds rungs —
+  Cuevas / Iosivas were real, priced legs.)
+- FOUND 3: worst-case page wait on the live injury check was ESPN (2 hosts x 6 s) + the NBA
+  report (~14 s) in a row. feed("nba") now reads the report in a thread while ESPN is read
+  (join 16 s).
+- FOUND 4: the banner "N ruled out since this morning" read as new news (12-31: Fox, out for
+  weeks, was in it because the build had no status for him) -> "N out that the morning numbers
+  still had — removed from every board".
+- NOT FIXED, needs Izzy: scheduled runs on this repo land hours late (12-31: the 10:17 UTC
+  nightly committed props at 18:28; the 21:35 one at 02:33; slate-picks crons 5-6 h late).
+  Actions API needs the repo attached with credentials; not done. The reliable fix is an
+  external trigger (cron-job.org POSTing workflow_dispatch with a fine-grained token, actions:
+  write on this repo only) at 1:30 AM / 9:30 AM / 4:30 PM ET.
+- NOT FIXED: "Terrence Jr." name read from the report (1 of 72): needs the raw PDF text.
+- tests: test_parlay_day (fixtures mix 5 stats for the cap; controls: cap removed -> red; a
+  FanDuel-priced-past--500 player back as unpriced -> red), test_nba_official_injuries (both
+  read at once <1.5 s with 0.8 s each; control: join before ESPN -> red), test_compact_top
+  reads the new banner.
+
+---
+
 ## PICK UP HERE — Matchup letters on the NBA and NHL simulators (every-player table + each same-game-parlay leg). 2026-12-31 (5)
 
 - Izzy (12-31): "is there a way to show matchup grades on the simulators?"
@@ -490,23 +532,5 @@ shuffled last season earns nothing.
 - Not built (Izzy chose the fix only): a DK price column from the board's ladder, and a nightly
   per-stat cushion scoreboard. Re-run the measurement by hand in a few weeks.
 - tests/test_line_pull.py (controls: cheap/usual swapped -> red; page back on _al.verdict -> red).
-
----
-
-## PICK UP HERE — NBA cards: the "TEAM vs OPP · ~min" line is back (the pill's model note had overwritten it and showed as raw "<i>model 44%</i>"), and the cards filter by a hit-rate chip (window L5 / L10 / L20 / Season / H2H, at least 50-100%). 2026-12-26
-
-- Izzy, 12-26 screenshot: no minutes on the cards and "<i>model x%</i>" under each bet. Cause:
-  nba_cards.html() reused the name `sub` for the pill's small-print note (since 57e766e5, the
-  DK fair pill), so every card with a chance lost its sub line — NHL cards too (they share
-  html()). Now `model_note`.
-- nba_cards.passes_hit_filter(chips, window, at_least): the SAME chip the card shows (tonight's
-  card line, side picked); fewer than MIN_CHIP_GAMES or no games is NOT a pass. NBA Props
-  (Cards view): "Hit rate window" (Any default) + "At least" (60% default), keys nbap_hr_win /
-  nbap_hr_min, so the URL keeps them (url_state's nbap_ prefix).
-- MEASURED before shipping (graded NBA main lines, 10+ earlier graded games): L5 4-5 & L10 8-10
-  went over 52.4% vs DK's 52.4%; the 3.5-under cushion hit 72.6% hot vs 72.4% in between, 77.0%
-  cold. The filter narrows the list; it is not an edge — say so if asked.
-- tests/test_nba_cards.py (controls: model note back in `sub` -> red; too-few-games passing ->
-  red). AppTest of the real page with fake rows: 12 -> 2 (L10 60%+) -> 0 (80%+).
 
 ---
