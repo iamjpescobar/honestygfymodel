@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01 10:43",
+ "at": "2027-01-01 11:32",
  "leagues": {
   "nba": {
    "tries": [
     {
      "status": 200,
-     "bytes": 1714862,
-     "secs": 0.3,
+     "bytes": 1714280,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -1777,7 +1777,7 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 201357,
+     "bytes": 199130,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 41,
@@ -1994,25 +1994,6 @@
          ]
         },
         {
-         "runnerName": "Stephon Castle",
-         "handicap": 0,
-         "american": 1500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
          "runnerName": "AJ Dybantsa",
          "handicap": 0,
          "american": 1500,
@@ -2032,9 +2013,28 @@
          ]
         },
         {
-         "runnerName": "Trae Young",
+         "runnerName": "Stephon Castle",
          "handicap": 0,
          "american": 1700,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Dylan Harper",
+         "handicap": 0,
+         "american": 1800,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2155,7 +2155,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -118,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -2170,7 +2170,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -104,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -2217,7 +2217,7 @@
         {
          "runnerName": "Victor Wembanyama",
          "handicap": 0,
-         "american": 1300,
+         "american": 1200,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2239,8 +2239,8 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 116296,
-     "secs": 0.2,
+     "bytes": 117110,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 22,
      "names": [
@@ -2367,7 +2367,7 @@
         {
          "runnerName": "Victor Wembanyama",
          "handicap": 0,
-         "american": 186,
+         "american": 180,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2456,7 +2456,7 @@
         {
          "runnerName": "Bilal Coulibaly Over",
          "handicap": 3.5,
-         "american": -138,
+         "american": -136,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2475,7 +2475,7 @@
         {
          "runnerName": "Bilal Coulibaly Under",
          "handicap": 3.5,
-         "american": 104,
+         "american": 102,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2615,7 +2615,7 @@
         {
          "runnerName": "Alex Sarr",
          "handicap": 0,
-         "american": 114,
+         "american": 112,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2634,7 +2634,7 @@
         {
          "runnerName": "AJ Dybantsa",
          "handicap": 0,
-         "american": 146,
+         "american": 144,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2675,8 +2675,8 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 92744,
-     "secs": 0.3,
+     "bytes": 92069,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 17,
      "names": [
@@ -2821,7 +2821,7 @@
         {
          "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": -154,
+         "american": -156,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2910,7 +2910,7 @@
         {
          "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": 230,
+         "american": 220,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2980,7 +2980,7 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": 1300,
+         "american": 1400,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2999,7 +2999,7 @@
         {
          "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": 1400,
+         "american": 1500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3069,7 +3069,7 @@
         {
          "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": 600,
+         "american": 630,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3110,7 +3110,7 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 318848,
+     "bytes": 318868,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 75,
@@ -3310,7 +3310,7 @@
         {
          "runnerName": "AJ Dybantsa",
          "handicap": 0,
-         "american": -128,
+         "american": -132,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3329,7 +3329,7 @@
         {
          "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": -106,
+         "american": -104,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3367,7 +3367,7 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": 180,
+         "american": 196,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3456,7 +3456,7 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": -550,
+         "american": -500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3545,7 +3545,7 @@
         {
          "runnerName": "Stephon Castle",
          "handicap": 0,
-         "american": -162,
+         "american": -164,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3564,7 +3564,7 @@
         {
          "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": -132,
+         "american": -138,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3583,7 +3583,7 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": -106,
+         "american": 102,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3672,7 +3672,7 @@
         {
          "runnerName": "Alex Sarr",
          "handicap": 0,
-         "american": -1000,
+         "american": -950,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3713,7 +3713,7 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 55024,
+     "bytes": 55074,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -3785,7 +3785,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3800,7 +3800,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -110,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3847,7 +3847,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3862,7 +3862,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3909,7 +3909,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -118,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3924,7 +3924,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -104,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4008,7 +4008,7 @@
     },
     "points": {
      "status": 200,
-     "bytes": 55024,
+     "bytes": 55074,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4080,7 +4080,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4095,7 +4095,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -110,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4142,7 +4142,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4157,7 +4157,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4204,7 +4204,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -118,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4219,7 +4219,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -104,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4303,7 +4303,7 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 55024,
+     "bytes": 55074,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4375,7 +4375,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4390,7 +4390,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -110,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4437,7 +4437,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4452,7 +4452,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4499,7 +4499,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -118,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4514,7 +4514,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -104,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4598,8 +4598,8 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 55024,
-     "secs": 0.3,
+     "bytes": 55074,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -4670,7 +4670,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4685,7 +4685,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -110,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4732,7 +4732,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4747,7 +4747,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4794,7 +4794,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -118,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4809,7 +4809,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -104,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4893,7 +4893,7 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 55024,
+     "bytes": 55074,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4965,7 +4965,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4980,7 +4980,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -110,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5027,7 +5027,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5042,7 +5042,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5089,7 +5089,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -118,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5104,7 +5104,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -104,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5188,7 +5188,7 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 55024,
+     "bytes": 55074,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -5260,7 +5260,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5275,7 +5275,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -110,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5322,7 +5322,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5337,7 +5337,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -114,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5384,7 +5384,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -118,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5399,7 +5399,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -104,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5487,8 +5487,8 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 1116987,
-     "secs": 0.3,
+     "bytes": 1117054,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -5998,7 +5998,7 @@
         "runnerName": "Florida Panthers 110+ Points",
         "selectionId": 100446452,
         "handicap": 0,
-        "american": 140,
+        "american": 135,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -6076,7 +6076,7 @@
     "player-points": {
      "status": 200,
      "bytes": 37233,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -6650,7 +6650,7 @@
     "player-assists": {
      "status": 200,
      "bytes": 37233,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -6937,7 +6937,7 @@
     "player-combos": {
      "status": 200,
      "bytes": 37233,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -7224,7 +7224,7 @@
     "shots": {
      "status": 200,
      "bytes": 143011,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 24,
      "names": [
@@ -8307,7 +8307,7 @@
     "rushing-props": {
      "status": 200,
      "bytes": 37233,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -8594,7 +8594,7 @@
     "receiving-props": {
      "status": 200,
      "bytes": 37233,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -8881,7 +8881,7 @@
     "(none)": {
      "status": 200,
      "bytes": 37233,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -9171,8 +9171,8 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 809371,
-     "secs": 0.3,
+     "bytes": 810550,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -9545,8 +9545,8 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 82295,
-     "secs": 0.5,
+     "bytes": 82535,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -9863,7 +9863,7 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 82295,
+     "bytes": 82535,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -10181,8 +10181,8 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 82295,
-     "secs": 0.3,
+     "bytes": 82535,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -10499,7 +10499,7 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 82295,
+     "bytes": 82535,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -10817,7 +10817,7 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 82295,
+     "bytes": 82535,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -11135,7 +11135,7 @@
     },
     "points": {
      "status": 200,
-     "bytes": 82295,
+     "bytes": 82535,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -11453,7 +11453,7 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 107214,
+     "bytes": 107454,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 12,
@@ -11687,7 +11687,7 @@
         {
          "runnerName": "Sam Darnold 3+ Passing Touchdowns",
          "handicap": 0,
-         "american": 370,
+         "american": 360,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -11868,10 +11868,10 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 125588,
-     "secs": 0.3,
+     "bytes": 138021,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 18,
+     "n_markets": 19,
      "names": [
       [
        "Bryce Young - Alt Rushing Yds",
@@ -11887,6 +11887,10 @@
       ],
       [
        "Jonathon Brooks - Rushing Yds",
+       1
+      ],
+      [
+       "Most Rushing Yards",
        1
       ],
       [
@@ -11918,7 +11922,7 @@
        1
       ],
       [
-       "Emanuel Wilson - Rushing + Receiving Yds",
+       "Emanuel Wilson - Alt Rushing Yds",
        1
       ],
       [
@@ -12126,7 +12130,7 @@
         {
          "runnerName": "Jonathon Brooks 15+ Yards",
          "handicap": 0,
-         "american": 128,
+         "american": 126,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12145,7 +12149,7 @@
         {
          "runnerName": "Jonathon Brooks 20+ Yards",
          "handicap": 0,
-         "american": 210,
+         "american": 205,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12345,10 +12349,10 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 275228,
-     "secs": 0.3,
+     "bytes": 275621,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 50,
+     "n_markets": 48,
      "names": [
       [
        "AJ Barner - Alt Receiving Yds",
@@ -12371,11 +12375,11 @@
        1
       ],
       [
-       "Jalen Coker - Alt Receiving Yds",
+       "Chuba Hubbard - Receiving Yds",
        1
       ],
       [
-       "Chuba Hubbard - Receiving Yds",
+       "Jalen Coker - Alt Receiving Yds",
        1
       ],
       [
@@ -12396,6 +12400,10 @@
       ],
       [
        "Spread",
+       1
+      ],
+      [
+       "Most Receiving Yards",
        1
       ],
       [
@@ -12427,11 +12435,11 @@
        1
       ],
       [
-       "John Metchie III - Total Receptions",
+       "Tetairoa McMillan - Receiving Yds",
        1
       ],
       [
-       "Tetairoa McMillan - Receiving Yds",
+       "John Metchie III - Total Receptions",
        1
       ],
       [
@@ -12455,15 +12463,7 @@
        1
       ],
       [
-       "Emanuel Wilson - Receiving Yds",
-       1
-      ],
-      [
        "Player To Record a 30+ Yard Reception",
-       1
-      ],
-      [
-       "Emanuel Wilson - Rushing + Receiving Yds",
        1
       ],
       [
@@ -12491,10 +12491,6 @@
        1
       ],
       [
-       "Emanuel Wilson - Total Receptions",
-       1
-      ],
-      [
        "Player To Record a 20+ Yard Reception",
        1
       ],
@@ -12508,6 +12504,14 @@
       ],
       [
        "Jonathon Brooks - Total Receptions",
+       1
+      ],
+      [
+       "Jonathon Brooks - Receiving Yds",
+       1
+      ],
+      [
+       "Tetairoa McMillan - Alt Receiving Yds",
        1
       ]
      ],
@@ -12545,7 +12549,7 @@
         {
          "runnerName": "AJ Barner 5+ Yards",
          "handicap": 0,
-         "american": -1200,
+         "american": -1100,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12564,7 +12568,7 @@
         {
          "runnerName": "AJ Barner 10+ Yards",
          "handicap": 0,
-         "american": -450,
+         "american": -440,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12602,7 +12606,7 @@
         {
          "runnerName": "AJ Barner 20+ Yards",
          "handicap": 0,
-         "american": -152,
+         "american": -154,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12653,7 +12657,7 @@
         {
          "runnerName": "Rashid Shaheed 1+ Receptions",
          "handicap": 0,
-         "american": -600,
+         "american": -700,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12672,7 +12676,7 @@
         {
          "runnerName": "Rashid Shaheed 2+ Receptions",
          "handicap": 0,
-         "american": -130,
+         "american": -148,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12691,7 +12695,7 @@
         {
          "runnerName": "Rashid Shaheed 3+ Receptions",
          "handicap": 0,
-         "american": 235,
+         "american": 205,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12710,7 +12714,7 @@
         {
          "runnerName": "Rashid Shaheed 4+ Receptions",
          "handicap": 0,
-         "american": 630,
+         "american": 520,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12894,7 +12898,7 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 82295,
+     "bytes": 82535,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
