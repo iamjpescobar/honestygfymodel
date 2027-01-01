@@ -2,7 +2,8 @@ name: Market history
 
 # Manual, run ONCE (and again only if a file is lost or the parser
 # changes). Records ESPN's line for every final the game models are
-# fitted on — NFL 2025, NHL 2025-26, MLB 2026 regular season — into
+# fitted on — NFL 2025, NHL 2025-26, MLB 2026, NBA 2025-26 (01-01, for
+# blowout_probe.py) regular season — into
 # data/market_lines/, and commits it. The nightly reads these files to
 # measure how much say each model has earned against the market
 # (engines/market_blend). Until this has run, every Final % on the model
@@ -19,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       sports:
-        description: "Which sports (space separated): nfl nhl mlb"
+        description: "Which sports (space separated): nfl nhl mlb nba"
         required: false
         default: "nfl nhl mlb"
 

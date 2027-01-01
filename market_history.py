@@ -12,6 +12,7 @@ final's line:
 
     nfl   2025 regular season   -> data/market_lines/nfl_2025.json
     nhl   2025-26 regular season -> data/market_lines/nhl_2025-26.json
+    nba   2025-26 regular season -> data/market_lines/nba_2025-26.json (01-01)
     mlb   2026 regular season   -> data/market_lines/mlb_2026.json
 
 The line is read off the scoreboard event (espn_feed.odds_of — every
@@ -57,6 +58,11 @@ SEASONS = {
     "nfl": ("nfl_2025", date(2025, 9, 4), date(2026, 1, 4)),
     "nhl": ("nhl_2025-26", date(2025, 10, 7), date(2026, 4, 16)),
     "mlb": ("mlb_2026", date(2026, 3, 25), date(2026, 9, 28)),
+    # 01-01 (Izzy: "blowouts was the main reason why i lost today"): the
+    # NBA's 2025-26 regular season, so blowout_probe.py can measure what a
+    # big spread does to a starter's minutes and lines. Keys match
+    # data/nba/prior_season.json's finals (scoreboard date | home | away).
+    "nba": ("nba_2025-26", date(2025, 10, 21), date(2026, 4, 12)),
 }
 
 

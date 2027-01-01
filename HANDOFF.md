@@ -154,6 +154,37 @@ shuffled last season earns nothing.
 
 ---
 
+## PICK UP HERE — Blowouts: the NBA joins the market-history job (2025-26 spreads) and blowout_probe.py measures what a big spread does to starters' minutes and alt lines. NOTHING in the numbers changes until that runs and the result beats on unseen games. 2027-01-01 (2)
+
+- Izzy (01-01, 1 AM): "blowouts was the main reason why i lost today ... the simulators are
+  missing something, the numbers feel too default". The NBA model names rest / back-to-backs /
+  the coach's rotation as NOT in a projection, and the spread is not in it either. Points are
+  pulled most of the way to DK's line (which prices some of it); alt lines 3-4 under are the
+  exposed part: a starter sitting the 4th fattens the low tail.
+- No NBA spreads were saved anywhere (market_lines had NFL / NHL / MLB only; the payload's
+  vs_book keeps only the verdicts). market_history.SEASONS["nba"] = ("nba_2025-26", 2025-10-21,
+  2026-04-12); keys match data/nba/prior_season.json finals (date | home id | away id). The
+  workflow's sports box now lists nba. RUN: Actions -> Market history -> sports: nba.
+- blowout_probe.py (prints only): every 2025-26 player-game with 10+ earlier games, his average
+  so far, his team's pre-game spread (home spread flipped for the away team) and the final
+  margin; starters (28+ min) and rotation (18-28) by |spread| 0-5 / 5-9 / 9-12 / 12+, favored /
+  underdog: minutes vs average, each stat vs average, and the alt-line hit rate (average minus
+  3.5 for pts / PRA / P+R, 1.5 for reb / ast / R+A) vs close games; both halves of the season.
+  Dry-run on stand-in spreads only (made from the finals — numbers meaningless).
+- NEXT, in order: read the real run; if big spreads move starters' minutes / alt hits steadily
+  in both halves, fit a spread term into the NBA minutes (or the alt cushion) on 2025-26 and
+  test it on 2026-27's graded props (needs this season's spreads too: add "nba_2026-27" to
+  SEASONS with an end date, or ride the nightly's own finals). Then the simulator (it draws from
+  the same minutes) and a "blowout risk" note on cards.
+- Freshness (not code): scheduled runs land hours late. Suggested to Izzy: cron-job.org POSTing
+  /repos/iamjpescobar/honestygfymodel/actions/workflows/nightly-data.yml/dispatches {"ref":
+  "main"} with a fine-grained token (this repo only, Actions: read and write) at 1:30 AM,
+  9:00 AM and 4:30 PM ET.
+- tests/test_blowout_probe.py (controls: away spread not flipped -> red; games counted before
+  10 earlier games -> red).
+
+---
+
 ## PICK UP HERE — New-year audit: Parlay of the Day NBA costs re-measured (assists were mispriced, so every NBA leg had been a three) + 4-legs-a-stat cap; NFL legs FanDuel prices past -500 are dropped, not "unpriced -400"; ESPN + the NBA report read at the same time; clearer "out" banner. 2027-01-01
 
 - Izzy (01-01, 12:40 AM): "look in depth at the site ... numbers ... data as updated as possible
@@ -512,25 +543,5 @@ shuffled last season earns nothing.
   shown basis 12-26 and the test went red on main) — checks verdict + basis are valid words.
 - tests/test_parlay_day.py (controls: no one-per-player -> red; window to -450 -> red; no freeze ->
   red; grading before the games are graded -> red). Reliability: verdict "bogus" -> red.
-
----
-
-## PICK UP HERE — Alt-line helper no longer says "Worth it": a price CHEAPER than the record's fair price is now a warning ("check the news first"), because on DraftKings' own saved alt prices those legs lost on unseen nights. 2026-12-26 (2)
-
-- MEASURED on data/props/nba (DK's full ladders, 12-13..12-25) + graded actuals, one price per
-  player-game-stat at the default cushion and one rung further (6,769 legs): every stat loses
-  at DK's price — threes 1 under -1.0%, assists 1.5 -2.0%, points 3.5 -4.7%, R+A 2 -4.4%, P+A
-  3.5 -9.2%, rebounds 1.5 -11.1% (PRA 3.5 +1.3% on 194). Walk-forward selection "DK price beats
-  the record's fair price" (record = earlier nights, by stat x projection band): 2,102 legs hit
-  63.7% vs 75.0% expected, -5.2%; 6+ pts cheaper: 1,004 legs, 55.8%, -7.4%. Cheap = news.
-- engines/nba_alt_lines.read(record_hit, price) -> "cheap" (more than CHEAP_BY 0.02 under the
-  record's hit rate: a WARNING) | "usual" (DK's price, its cut in it). verdict() is kept for
-  nothing on the page; don't wire it back.
-- NBA Props alt helper: the table is Player / Proj / Alt line / Your price (the model-chance and
-  "Worth it at" columns are gone — the model's alt chances were overconfident too); the record
-  line says these legs steady a ticket, they are not an edge.
-- Not built (Izzy chose the fix only): a DK price column from the board's ladder, and a nightly
-  per-stat cushion scoreboard. Re-run the measurement by hand in a few weeks.
-- tests/test_line_pull.py (controls: cheap/usual swapped -> red; page back on _al.verdict -> red).
 
 ---

@@ -10,6 +10,26 @@ the state is accurate. For what is true now, read `HANDOFF.md`.
 
 ---
 
+## PICK UP HERE — Alt-line helper no longer says "Worth it": a price CHEAPER than the record's fair price is now a warning ("check the news first"), because on DraftKings' own saved alt prices those legs lost on unseen nights. 2026-12-26 (2)
+
+- MEASURED on data/props/nba (DK's full ladders, 12-13..12-25) + graded actuals, one price per
+  player-game-stat at the default cushion and one rung further (6,769 legs): every stat loses
+  at DK's price — threes 1 under -1.0%, assists 1.5 -2.0%, points 3.5 -4.7%, R+A 2 -4.4%, P+A
+  3.5 -9.2%, rebounds 1.5 -11.1% (PRA 3.5 +1.3% on 194). Walk-forward selection "DK price beats
+  the record's fair price" (record = earlier nights, by stat x projection band): 2,102 legs hit
+  63.7% vs 75.0% expected, -5.2%; 6+ pts cheaper: 1,004 legs, 55.8%, -7.4%. Cheap = news.
+- engines/nba_alt_lines.read(record_hit, price) -> "cheap" (more than CHEAP_BY 0.02 under the
+  record's hit rate: a WARNING) | "usual" (DK's price, its cut in it). verdict() is kept for
+  nothing on the page; don't wire it back.
+- NBA Props alt helper: the table is Player / Proj / Alt line / Your price (the model-chance and
+  "Worth it at" columns are gone — the model's alt chances were overconfident too); the record
+  line says these legs steady a ticket, they are not an edge.
+- Not built (Izzy chose the fix only): a DK price column from the board's ladder, and a nightly
+  per-stat cushion scoreboard. Re-run the measurement by hand in a few weeks.
+- tests/test_line_pull.py (controls: cheap/usual swapped -> red; page back on _al.verdict -> red).
+
+---
+
 ## PICK UP HERE — NBA cards: the "TEAM vs OPP · ~min" line is back (the pill's model note had overwritten it and showed as raw "<i>model 44%</i>"), and the cards filter by a hit-rate chip (window L5 / L10 / L20 / Season / H2H, at least 50-100%). 2026-12-26
 
 - Izzy, 12-26 screenshot: no minutes on the cards and "<i>model x%</i>" under each bet. Cause:
