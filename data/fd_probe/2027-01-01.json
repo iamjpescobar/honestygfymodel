@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01 11:32",
+ "at": "2027-01-01 13:41",
  "leagues": {
   "nba": {
    "tries": [
     {
      "status": 200,
-     "bytes": 1714280,
-     "secs": 0.2,
+     "bytes": 1718963,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -734,7 +734,7 @@
         "runnerName": "Chicago Bulls",
         "selectionId": 237494,
         "handicap": 0,
-        "american": -2000,
+        "american": -1500,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1009,7 +1009,7 @@
         "runnerName": "Los Angeles Clippers",
         "selectionId": 6023845,
         "handicap": 0,
-        "american": 2700,
+        "american": 3000,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1228,7 +1228,7 @@
         "runnerName": "Washington Wizards",
         "selectionId": 237485,
         "handicap": 0,
-        "american": 1800,
+        "american": 1700,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1719,16 +1719,16 @@
         "runnerStatus": "SUSPENDED"
        },
        {
-        "runnerName": "Washington Wizards",
-        "selectionId": 237485,
+        "runnerName": "Utah Jazz",
+        "selectionId": 237484,
         "handicap": 0,
-        "american": 250000,
+        "american": 200000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
        {
-        "runnerName": "Utah Jazz",
-        "selectionId": 237484,
+        "runnerName": "Washington Wizards",
+        "selectionId": 237485,
         "handicap": 0,
         "american": 250000,
         "result": {},
@@ -1777,17 +1777,17 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 199130,
-     "secs": 0.2,
+     "bytes": 383292,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 41,
+     "n_markets": 52,
      "names": [
       [
-       "35+ Points",
+       "Trae Young - Alt Points",
        1
       ],
       [
-       "Alex Sarr - 1st Qtr Points",
+       "Carter Bryant - Alt Points",
        1
       ],
       [
@@ -1799,6 +1799,118 @@
        1
       ],
       [
+       "Will Riley - Alt Points",
+       1
+      ],
+      [
+       "Carter Bryant - Points",
+       1
+      ],
+      [
+       "Victor Wembanyama - Alt Points",
+       1
+      ],
+      [
+       "Victor Wembanyama - 1st Qtr Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 4+ Points",
+       1
+      ],
+      [
+       "Dylan Harper - Points",
+       1
+      ],
+      [
+       "AJ Dybantsa - 1st Qtr Points",
+       1
+      ],
+      [
+       "Bub Carrington - Alt Points",
+       1
+      ],
+      [
+       "Devin Vassell - Alt Points",
+       1
+      ],
+      [
+       "AJ Dybantsa - Points",
+       1
+      ],
+      [
+       "10+ Points",
+       1
+      ],
+      [
+       "Devin Vassell - Points",
+       1
+      ],
+      [
+       "AJ Dybantsa - Alt Points",
+       1
+      ],
+      [
+       "Devin Vassell - 1st Qtr Points",
+       1
+      ],
+      [
+       "Trae Young - Points",
+       1
+      ],
+      [
+       "Tre Johnson - Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 6+ Points",
+       1
+      ],
+      [
+       "30+ Points",
+       1
+      ],
+      [
+       "Victor Wembanyama - Points",
+       1
+      ],
+      [
+       "Alex Sarr - Alt Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 10+ Points",
+       1
+      ],
+      [
+       "5+ Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 20+ Points",
+       1
+      ],
+      [
+       "Tobias Harris - Alt Points",
+       1
+      ],
+      [
+       "35+ Points",
+       1
+      ],
+      [
+       "Tobias Harris - Points",
+       1
+      ],
+      [
+       "Carter Bryant - 1st Qtr Points",
+       1
+      ],
+      [
+       "Alex Sarr - 1st Qtr Points",
+       1
+      ],
+      [
        "Alex Sarr - Points",
        1
       ],
@@ -1807,7 +1919,7 @@
        1
       ],
       [
-       "Stephon Castle - Points",
+       "Tre Johnson - Alt Points",
        1
       ],
       [
@@ -1827,126 +1939,14 @@
        1
       ],
       [
-       "Victor Wembanyama - 1st Qtr Points",
-       1
-      ],
-      [
-       "1st Quarter - To Score 4+ Points",
-       1
-      ],
-      [
        "Will Riley - Points",
-       1
-      ],
-      [
-       "Dylan Harper - Points",
-       1
-      ],
-      [
-       "50+ Points",
-       1
-      ],
-      [
-       "Bilal Coulibaly - Points",
-       1
-      ],
-      [
-       "AJ Dybantsa - 1st Qtr Points",
-       1
-      ],
-      [
-       "1st Quarter - To Score 2+ Points",
-       1
-      ],
-      [
-       "15+ Points",
-       1
-      ],
-      [
-       "AJ Dybantsa - Points",
-       1
-      ],
-      [
-       "10+ Points",
-       1
-      ],
-      [
-       "Devin Vassell - Points",
-       1
-      ],
-      [
-       "Julian Champagnie - Points",
-       1
-      ],
-      [
-       "Devin Vassell - 1st Qtr Points",
-       1
-      ],
-      [
-       "20+ Points",
-       1
-      ],
-      [
-       "Julian Champagnie - 1st Qtr Points",
-       1
-      ],
-      [
-       "25+ Points",
-       1
-      ],
-      [
-       "Stephon Castle - 1st Qtr Points",
-       1
-      ],
-      [
-       "Bub Carrington - Points",
-       1
-      ],
-      [
-       "Tre Johnson - Points",
-       1
-      ],
-      [
-       "Trae Young - Points",
-       1
-      ],
-      [
-       "1st Quarter - To Score 12+ Points",
-       1
-      ],
-      [
-       "30+ Points",
-       1
-      ],
-      [
-       "Victor Wembanyama - Points",
-       1
-      ],
-      [
-       "1st Quarter - To Score 6+ Points",
-       1
-      ],
-      [
-       "1st Quarter - To Score 10+ Points",
-       1
-      ],
-      [
-       "5+ Points",
-       1
-      ],
-      [
-       "1st Quarter - To Score 20+ Points",
-       1
-      ],
-      [
-       "1st Quarter - To Score 8+ Points",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "35+ Points",
-       "marketType": "TO_SCORE_35+_POINTS",
+       "marketName": "Trae Young - Alt Points",
+       "marketType": "PLAYER_C_ALT_TOTAL_POINTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -1975,9 +1975,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Victor Wembanyama",
+         "runnerName": "Trae Young Over 8.5",
          "handicap": 0,
-         "american": 230,
+         "american": -3000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -1994,9 +1994,9 @@
          ]
         },
         {
-         "runnerName": "AJ Dybantsa",
+         "runnerName": "Trae Young Over 9.5",
          "handicap": 0,
-         "american": 1500,
+         "american": -1450,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2013,9 +2013,9 @@
          ]
         },
         {
-         "runnerName": "Stephon Castle",
+         "runnerName": "Trae Young Over 10.5",
          "handicap": 0,
-         "american": 1700,
+         "american": -1000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2032,9 +2032,9 @@
          ]
         },
         {
-         "runnerName": "Dylan Harper",
+         "runnerName": "Trae Young Over 11.5",
          "handicap": 0,
-         "american": 1800,
+         "american": -650,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2053,8 +2053,8 @@
        ]
       },
       {
-       "marketName": "Alex Sarr - 1st Qtr Points",
-       "marketType": "PLAYER_E_1ST_QUARTER_POINTS",
+       "marketName": "Carter Bryant - Alt Points",
+       "marketType": "PLAYER_M_ALT_TOTAL_POINTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2083,9 +2083,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Alex Sarr Over",
-         "handicap": 3.5,
-         "american": -112,
+         "runnerName": "Carter Bryant Over 3.5",
+         "handicap": 0,
+         "american": -1450,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2102,9 +2102,47 @@
          ]
         },
         {
-         "runnerName": "Alex Sarr Under",
-         "handicap": 3.5,
-         "american": -118,
+         "runnerName": "Carter Bryant Over 4.5",
+         "handicap": 0,
+         "american": -1000,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Carter Bryant Over 5.5",
+         "handicap": 0,
+         "american": -490,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Carter Bryant Over 6.5",
+         "handicap": 0,
+         "american": -320,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2155,7 +2193,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -108,
+         "american": -105,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -2170,7 +2208,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -112,
+         "american": -115,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -2217,7 +2255,7 @@
         {
          "runnerName": "Victor Wembanyama",
          "handicap": 0,
-         "american": 1200,
+         "american": 1000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2239,37 +2277,29 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 117110,
+     "bytes": 207171,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 22,
+     "n_markets": 34,
      "names": [
-      [
-       "14+ Rebounds",
-       1
-      ],
       [
        "Bilal Coulibaly - Rebounds",
        1
       ],
       [
-       "Victor Wembanyama - Rebounds",
+       "Devin Vassell - Alt Rebounds",
        1
       ],
       [
-       "8+ Rebounds",
+       "AJ Dybantsa - Alt Rebounds",
        1
       ],
       [
-       "Julian Champagnie - Rebounds",
+       "Bilal Coulibaly - Alt Rebounds",
        1
       ],
       [
-       "Trae Young - Rebounds",
-       1
-      ],
-      [
-       "Alex Sarr - Rebounds",
+       "Tobias Harris - Rebounds",
        1
       ],
       [
@@ -2277,31 +2307,15 @@
        1
       ],
       [
-       "10+ Rebounds",
-       1
-      ],
-      [
        "AJ Dybantsa - Rebounds",
        1
       ],
       [
-       "Stephon Castle - Rebounds",
-       1
-      ],
-      [
-       "Bub Carrington - Rebounds",
+       "Victor Wembanyama - Alt Rebounds",
        1
       ],
       [
        "6+ Rebounds",
-       1
-      ],
-      [
-       "12+ Rebounds",
-       1
-      ],
-      [
-       "Tre Johnson - Rebounds",
        1
       ],
       [
@@ -2314,6 +2328,78 @@
       ],
       [
        "Spread",
+       1
+      ],
+      [
+       "Bub Carrington - Alt Rebounds",
+       1
+      ],
+      [
+       "Alex Sarr - Alt Rebounds",
+       1
+      ],
+      [
+       "14+ Rebounds",
+       1
+      ],
+      [
+       "Will Riley - Alt Rebounds",
+       1
+      ],
+      [
+       "Victor Wembanyama - Rebounds",
+       1
+      ],
+      [
+       "8+ Rebounds",
+       1
+      ],
+      [
+       "Tre Johnson - Alt Rebounds",
+       1
+      ],
+      [
+       "Trae Young - Rebounds",
+       1
+      ],
+      [
+       "Alex Sarr - Rebounds",
+       1
+      ],
+      [
+       "Trae Young - Alt Rebounds",
+       1
+      ],
+      [
+       "10+ Rebounds",
+       1
+      ],
+      [
+       "Carter Bryant - Alt Rebounds",
+       1
+      ],
+      [
+       "Bub Carrington - Rebounds",
+       1
+      ],
+      [
+       "12+ Rebounds",
+       1
+      ],
+      [
+       "Tre Johnson - Rebounds",
+       1
+      ],
+      [
+       "Dylan Harper - Alt Rebounds",
+       1
+      ],
+      [
+       "Carter Bryant - Rebounds",
+       1
+      ],
+      [
+       "Tobias Harris - Alt Rebounds",
        1
       ],
       [
@@ -2334,95 +2420,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "14+ Rebounds",
-       "marketType": "TO_RECORD_14+_REBOUNDS",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Victor Wembanyama",
-         "handicap": 0,
-         "american": 180,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Alex Sarr",
-         "handicap": 0,
-         "american": 1500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "AJ Dybantsa",
-         "handicap": 0,
-         "american": 1700,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Bilal Coulibaly - Rebounds",
        "marketType": "PLAYER_I_TOTAL_REBOUNDS",
@@ -2456,7 +2453,7 @@
         {
          "runnerName": "Bilal Coulibaly Over",
          "handicap": 3.5,
-         "american": -136,
+         "american": -120,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2475,7 +2472,7 @@
         {
          "runnerName": "Bilal Coulibaly Under",
          "handicap": 3.5,
-         "american": 102,
+         "american": -106,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2494,8 +2491,8 @@
        ]
       },
       {
-       "marketName": "Victor Wembanyama - Rebounds",
-       "marketType": "PLAYER_A_TOTAL_REBOUNDS",
+       "marketName": "Devin Vassell - Alt Rebounds",
+       "marketType": "PLAYER_G_ALT_TOTAL_REBOUNDS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2524,9 +2521,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Victor Wembanyama Over",
-         "handicap": 11.5,
-         "american": -136,
+         "runnerName": "Devin Vassell Over 1.5",
+         "handicap": 0,
+         "american": -2000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2543,9 +2540,47 @@
          ]
         },
         {
-         "runnerName": "Victor Wembanyama Under",
-         "handicap": 11.5,
-         "american": 102,
+         "runnerName": "Devin Vassell Over 2.5",
+         "handicap": 0,
+         "american": -450,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Devin Vassell Over 3.5",
+         "handicap": 0,
+         "american": -182,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Devin Vassell Over 4.5",
+         "handicap": 0,
+         "american": 122,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2564,8 +2599,8 @@
        ]
       },
       {
-       "marketName": "8+ Rebounds",
-       "marketType": "TO_RECORD_8+_REBOUNDS",
+       "marketName": "AJ Dybantsa - Alt Rebounds",
+       "marketType": "PLAYER_F_ALT_TOTAL_REBOUNDS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2594,9 +2629,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Victor Wembanyama",
+         "runnerName": "AJ Dybantsa Over 3.5",
          "handicap": 0,
-         "american": -1000,
+         "american": -1200,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2613,9 +2648,9 @@
          ]
         },
         {
-         "runnerName": "Alex Sarr",
+         "runnerName": "AJ Dybantsa Over 4.5",
          "handicap": 0,
-         "american": 112,
+         "american": -470,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2632,9 +2667,9 @@
          ]
         },
         {
-         "runnerName": "AJ Dybantsa",
+         "runnerName": "AJ Dybantsa Over 5.5",
          "handicap": 0,
-         "american": 144,
+         "american": -225,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2651,9 +2686,117 @@
          ]
         },
         {
-         "runnerName": "Julian Champagnie",
+         "runnerName": "AJ Dybantsa Over 6.5",
          "handicap": 0,
-         "american": 340,
+         "american": -125,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Bilal Coulibaly - Alt Rebounds",
+       "marketType": "PLAYER_I_ALT_TOTAL_REBOUNDS",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Bilal Coulibaly Over 1.5",
+         "handicap": 0,
+         "american": -900,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Bilal Coulibaly Over 2.5",
+         "handicap": 0,
+         "american": -290,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Bilal Coulibaly Over 3.5",
+         "handicap": 0,
+         "american": -122,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Bilal Coulibaly Over 4.5",
+         "handicap": 0,
+         "american": 164,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2675,17 +2818,25 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 92069,
-     "secs": 0.2,
+     "bytes": 135470,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 17,
+     "n_markets": 23,
      "names": [
+      [
+       "Alex Sarr - Alt Assists",
+       1
+      ],
       [
        "6+ Assists",
        1
       ],
       [
        "10+ Assists",
+       1
+      ],
+      [
+       "Dylan Harper - Alt Assists",
        1
       ],
       [
@@ -2697,7 +2848,19 @@
        1
       ],
       [
+       "Trae Young - Alt Assists",
+       1
+      ],
+      [
        "Total Points",
+       1
+      ],
+      [
+       "Devin Vassell - Alt Assists",
+       1
+      ],
+      [
+       "AJ Dybantsa - Alt Assists",
        1
       ],
       [
@@ -2709,7 +2872,15 @@
        1
       ],
       [
+       "Victor Wembanyama - Alt Assists",
+       1
+      ],
+      [
        "2+ Assists",
+       1
+      ],
+      [
+       "Bub Carrington - Alt Assists",
        1
       ],
       [
@@ -2718,10 +2889,6 @@
       ],
       [
        "Spread",
-       1
-      ],
-      [
-       "Stephon Castle - Assists",
        1
       ],
       [
@@ -2750,6 +2917,114 @@
       ]
      ],
      "samples": [
+      {
+       "marketName": "Alex Sarr - Alt Assists",
+       "marketType": "PLAYER_E_ALT_TOTAL_ASSISTS",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Alex Sarr Over 0.5",
+         "handicap": 0,
+         "american": -700,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Alex Sarr Over 1.5",
+         "handicap": 0,
+         "american": -146,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Alex Sarr Over 2.5",
+         "handicap": 0,
+         "american": 200,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Alex Sarr Over 3.5",
+         "handicap": 0,
+         "american": 520,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
       {
        "marketName": "6+ Assists",
        "marketType": "TO_RECORD_6+_ASSISTS",
@@ -2783,25 +3058,6 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": -440,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Stephon Castle",
-         "handicap": 0,
          "american": -430,
          "keys": [
           "handicap",
@@ -2821,7 +3077,26 @@
         {
          "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": -156,
+         "american": -310,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Devin Vassell",
+         "handicap": 0,
+         "american": 560,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2840,7 +3115,7 @@
         {
          "runnerName": "AJ Dybantsa",
          "handicap": 0,
-         "american": 630,
+         "american": 600,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2891,26 +3166,7 @@
         {
          "runnerName": "Trae Young",
          "handicap": 0,
-         "american": 210,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Stephon Castle",
-         "handicap": 0,
-         "american": 220,
+         "american": 215,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2929,7 +3185,7 @@
         {
          "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": 630,
+         "american": 310,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2948,8 +3204,8 @@
        ]
       },
       {
-       "marketName": "14+ Assists",
-       "marketType": "TO_RECORD_14+_ASSISTS",
+       "marketName": "Dylan Harper - Alt Assists",
+       "marketType": "PLAYER_B_ALT_TOTAL_ASSISTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2978,9 +3234,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Trae Young",
+         "runnerName": "Dylan Harper Over 3.5",
          "handicap": 0,
-         "american": 1400,
+         "american": -2000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2997,60 +3253,9 @@
          ]
         },
         {
-         "runnerName": "Stephon Castle",
+         "runnerName": "Dylan Harper Over 4.5",
          "handicap": 0,
-         "american": 1500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "12+ Assists",
-       "marketType": "TO_RECORD_12+_ASSISTS",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Trae Young",
-         "handicap": 0,
-         "american": 560,
+         "american": -670,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3067,9 +3272,9 @@
          ]
         },
         {
-         "runnerName": "Stephon Castle",
+         "runnerName": "Dylan Harper Over 5.5",
          "handicap": 0,
-         "american": 630,
+         "american": -320,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3086,9 +3291,9 @@
          ]
         },
         {
-         "runnerName": "Dylan Harper",
+         "runnerName": "Dylan Harper Over 6.5",
          "handicap": 0,
-         "american": 1700,
+         "american": -162,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3110,17 +3315,17 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 318868,
+     "bytes": 912171,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 75,
+     "n_markets": 109,
      "names": [
       [
-       "25+ Pts + Reb",
+       "AJ Dybantsa - Alt Pts + Reb + Ast",
        1
       ],
       [
-       "20+ Pts + Ast",
+       "Tobias Harris - Pts + Reb",
        1
       ],
       [
@@ -3128,43 +3333,15 @@
        1
       ],
       [
-       "15+ Pts + Reb + Ast",
+       "Devin Vassell - Alt Pts + Reb",
        1
       ],
       [
-       "Total Points",
-       1
-      ],
-      [
-       "Dylan Harper - Reb + Ast",
-       1
-      ],
-      [
-       "65+ Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Dylan Harper - Pts + Reb",
-       1
-      ],
-      [
-       "20+ Reb + Ast",
-       1
-      ],
-      [
-       "Dylan Harper - Pts + Ast",
-       1
-      ],
-      [
-       "50+ Pts + Reb",
+       "Devin Vassell - Alt Pts + Reb + Ast",
        1
       ],
       [
        "Tre Johnson - Pts + Reb",
-       1
-      ],
-      [
-       "Trae Young - Pts + Reb",
        1
       ],
       [
@@ -3176,19 +3353,7 @@
        1
       ],
       [
-       "35+ Pts + Reb + Ast",
-       1
-      ],
-      [
-       "45+ Pts + Ast",
-       1
-      ],
-      [
        "Devin Vassell - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Trae Young - Reb + Ast",
        1
       ],
       [
@@ -3200,47 +3365,15 @@
        1
       ],
       [
-       "25+ Pts + Reb + Ast",
+       "AJ Dybantsa - Alt Pts + Reb",
        1
       ],
       [
-       "Alex Sarr - Pts + Reb",
+       "Devin Vassell - Alt Pts + Ast",
        1
       ],
       [
-       "55+ Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Alex Sarr - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "AJ Dybantsa - Pts + Reb",
-       1
-      ],
-      [
-       "15+ Reb + Ast",
-       1
-      ],
-      [
-       "AJ Dybantsa - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Stephon Castle - Pts + Ast",
-       1
-      ],
-      [
-       "Stephon Castle - Reb + Ast",
-       1
-      ],
-      [
-       "Stephon Castle - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Stephon Castle - Pts + Reb",
+       "Dylan Harper - Alt Pts + Ast",
        1
       ],
       [
@@ -3248,15 +3381,11 @@
        1
       ],
       [
-       "Victor Wembanyama - Pts + Ast",
-       1
-      ],
-      [
        "Player Double Double",
        1
       ],
       [
-       "25+ Reb + Ast",
+       "Alex Sarr - Alt Pts + Reb + Ast",
        1
       ],
       [
@@ -3274,12 +3403,88 @@
       [
        "70+ Pts + Reb + Ast",
        1
+      ],
+      [
+       "Victor Wembanyama - Alt Pts + Ast",
+       1
+      ],
+      [
+       "40+ Pts + Reb + Ast",
+       1
+      ],
+      [
+       "20+ Pts + Reb",
+       1
+      ],
+      [
+       "Trae Young - Alt Pts + Reb",
+       1
+      ],
+      [
+       "Player Triple Double",
+       1
+      ],
+      [
+       "35+ Pts + Reb",
+       1
+      ],
+      [
+       "Devin Vassell - Alt Reb + Ast",
+       1
+      ],
+      [
+       "45+ Pts + Reb",
+       1
+      ],
+      [
+       "Trae Young - Alt Pts + Ast",
+       1
+      ],
+      [
+       "30+ Pts + Ast",
+       1
+      ],
+      [
+       "10+ Pts + Reb + Ast",
+       1
+      ],
+      [
+       "Moneyline",
+       1
+      ],
+      [
+       "10+ Pts + Reb",
+       1
+      ],
+      [
+       "Alex Sarr - Alt Pts + Ast",
+       1
+      ],
+      [
+       "Spread",
+       1
+      ],
+      [
+       "Alex Sarr - Alt Pts + Reb",
+       1
+      ],
+      [
+       "60+ Pts + Reb + Ast",
+       1
+      ],
+      [
+       "15+ Pts + Reb",
+       1
+      ],
+      [
+       "10+ Reb + Ast",
+       1
       ]
      ],
      "samples": [
       {
-       "marketName": "25+ Pts + Reb",
-       "marketType": "TO_RECORD_25+_PTS_+_REB",
+       "marketName": "AJ Dybantsa - Alt Pts + Reb + Ast",
+       "marketType": "PLAYER_F_ALT_TOTAL_PTS_+_REB_+_AST",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3308,9 +3513,9 @@
        ],
        "runners": [
         {
-         "runnerName": "AJ Dybantsa",
+         "runnerName": "AJ Dybantsa Over 15.5",
          "handicap": 0,
-         "american": -132,
+         "american": -3500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3327,96 +3532,7 @@
          ]
         },
         {
-         "runnerName": "Dylan Harper",
-         "handicap": 0,
-         "american": -104,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Stephon Castle",
-         "handicap": 0,
-         "american": 112,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Trae Young",
-         "handicap": 0,
-         "american": 196,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "20+ Pts + Ast",
-       "marketType": "TO_RECORD_20+_PTS_+_AST",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Victor Wembanyama",
+         "runnerName": "AJ Dybantsa Over 16.5",
          "handicap": 0,
          "american": -3000,
          "keys": [
@@ -3435,9 +3551,9 @@
          ]
         },
         {
-         "runnerName": "Stephon Castle",
+         "runnerName": "AJ Dybantsa Over 17.5",
          "handicap": 0,
-         "american": -600,
+         "american": -1800,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3454,9 +3570,60 @@
          ]
         },
         {
-         "runnerName": "Trae Young",
+         "runnerName": "AJ Dybantsa Over 18.5",
          "handicap": 0,
-         "american": -500,
+         "american": -1200,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Tobias Harris - Pts + Reb",
+       "marketType": "PLAYER_N_TOTAL_POINTS_+_REBOUNDS",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Tobias Harris Over",
+         "handicap": 18.5,
+         "american": -102,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3473,9 +3640,9 @@
          ]
         },
         {
-         "runnerName": "Dylan Harper",
-         "handicap": 0,
-         "american": -475,
+         "runnerName": "Tobias Harris Under",
+         "handicap": 18.5,
+         "american": -125,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3526,26 +3693,7 @@
         {
          "runnerName": "Victor Wembanyama",
          "handicap": 0,
-         "american": -2500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Stephon Castle",
-         "handicap": 0,
-         "american": -164,
+         "american": -3000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3564,7 +3712,7 @@
         {
          "runnerName": "Dylan Harper",
          "handicap": 0,
-         "american": -138,
+         "american": -280,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3598,12 +3746,31 @@
           "teamAbbr",
           "winRunnerOdds"
          ]
+        },
+        {
+         "runnerName": "AJ Dybantsa",
+         "handicap": 0,
+         "american": 112,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
         }
        ]
       },
       {
-       "marketName": "15+ Pts + Reb + Ast",
-       "marketType": "TO_RECORD_15+_PTS_+_REB_+_AST",
+       "marketName": "Devin Vassell - Alt Pts + Reb",
+       "marketType": "PLAYER_G_ALT_TOTAL_PTS_+_REB",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3632,9 +3799,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Trae Young",
+         "runnerName": "Devin Vassell Over 8.5",
          "handicap": 0,
-         "american": -7000,
+         "american": -3500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3651,9 +3818,9 @@
          ]
         },
         {
-         "runnerName": "AJ Dybantsa",
+         "runnerName": "Devin Vassell Over 9.5",
          "handicap": 0,
-         "american": -5000,
+         "american": -2000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3670,9 +3837,9 @@
          ]
         },
         {
-         "runnerName": "Alex Sarr",
+         "runnerName": "Devin Vassell Over 10.5",
          "handicap": 0,
-         "american": -950,
+         "american": -1100,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3689,9 +3856,9 @@
          ]
         },
         {
-         "runnerName": "Devin Vassell",
+         "runnerName": "Devin Vassell Over 11.5",
          "handicap": 0,
-         "american": -340,
+         "american": -700,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3713,7 +3880,7 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 55074,
+     "bytes": 58987,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -3785,7 +3952,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3800,7 +3967,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3847,7 +4014,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3862,7 +4029,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3909,7 +4076,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -108,
+         "american": -105,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3924,7 +4091,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -112,
+         "american": -115,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3971,7 +4138,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -700,
+         "american": -590,
          "keys": [
           "handicap",
           "logo",
@@ -3988,7 +4155,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 500,
+         "american": 440,
          "keys": [
           "handicap",
           "logo",
@@ -4008,7 +4175,7 @@
     },
     "points": {
      "status": 200,
-     "bytes": 55074,
+     "bytes": 58987,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4080,7 +4247,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4095,7 +4262,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4142,7 +4309,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4157,7 +4324,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4204,7 +4371,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -108,
+         "american": -105,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4219,7 +4386,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -112,
+         "american": -115,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4266,7 +4433,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -700,
+         "american": -590,
          "keys": [
           "handicap",
           "logo",
@@ -4283,7 +4450,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 500,
+         "american": 440,
          "keys": [
           "handicap",
           "logo",
@@ -4303,7 +4470,7 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 55074,
+     "bytes": 58987,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4375,7 +4542,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4390,7 +4557,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4437,7 +4604,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4452,7 +4619,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4499,7 +4666,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -108,
+         "american": -105,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4514,7 +4681,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -112,
+         "american": -115,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4561,7 +4728,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -700,
+         "american": -590,
          "keys": [
           "handicap",
           "logo",
@@ -4578,7 +4745,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 500,
+         "american": 440,
          "keys": [
           "handicap",
           "logo",
@@ -4598,7 +4765,7 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 55074,
+     "bytes": 58987,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4670,7 +4837,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4685,7 +4852,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4732,7 +4899,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4747,7 +4914,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4794,7 +4961,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -108,
+         "american": -105,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4809,7 +4976,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -112,
+         "american": -115,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4856,7 +5023,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -700,
+         "american": -590,
          "keys": [
           "handicap",
           "logo",
@@ -4873,7 +5040,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 500,
+         "american": 440,
          "keys": [
           "handicap",
           "logo",
@@ -4893,7 +5060,7 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 55074,
+     "bytes": 58987,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4965,7 +5132,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4980,7 +5147,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5027,7 +5194,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5042,7 +5209,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5089,7 +5256,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -108,
+         "american": -105,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5104,7 +5271,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -112,
+         "american": -115,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5151,7 +5318,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -700,
+         "american": -590,
          "keys": [
           "handicap",
           "logo",
@@ -5168,7 +5335,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 500,
+         "american": 440,
          "keys": [
           "handicap",
           "logo",
@@ -5188,7 +5355,7 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 55074,
+     "bytes": 58987,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -5260,7 +5427,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5275,7 +5442,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5322,7 +5489,7 @@
         {
          "runnerName": "Odd",
          "handicap": 0,
-         "american": -106,
+         "american": -108,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5337,7 +5504,7 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -114,
+         "american": -112,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5384,7 +5551,7 @@
         {
          "runnerName": "Over",
          "handicap": 217.5,
-         "american": -108,
+         "american": -105,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5399,7 +5566,7 @@
         {
          "runnerName": "Under",
          "handicap": 217.5,
-         "american": -112,
+         "american": -115,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -5446,7 +5613,7 @@
         {
          "runnerName": "San Antonio Spurs",
          "handicap": 0,
-         "american": -700,
+         "american": -590,
          "keys": [
           "handicap",
           "logo",
@@ -5463,7 +5630,7 @@
         {
          "runnerName": "Washington Wizards",
          "handicap": 0,
-         "american": 500,
+         "american": 440,
          "keys": [
           "handicap",
           "logo",
@@ -5487,7 +5654,7 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 1117054,
+     "bytes": 1236231,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
@@ -5505,6 +5672,16 @@
      "eventId": "34419401",
      "name": "NHL Futures",
      "openDate": "2026-06-13T21:03:24.000Z"
+    },
+    {
+     "eventId": "36479805",
+     "name": "Edmonton Oilers @ Detroit Red Wings",
+     "openDate": "2027-01-02T20:30:00.000Z"
+    },
+    {
+     "eventId": "36479806",
+     "name": "Montreal Canadiens @ Florida Panthers",
+     "openDate": "2027-01-02T18:00:00.000Z"
     },
     {
      "eventId": "36479807",
@@ -5533,39 +5710,39 @@
     }
    ],
    "league_page_markets": {
-    "n_markets": 165,
+    "n_markets": 181,
     "names": [
      [
       "Total Goals",
-      5
+      7
      ],
      [
       "Moneyline",
-      5
+      7
      ],
      [
       "Puck Line",
-      5
+      7
      ],
      [
       "First Goal Scorer",
-      5
+      7
      ],
      [
       "Anytime Goal Scorer",
-      5
+      7
      ],
      [
       "1+ Points",
-      5
+      7
      ],
      [
       "2+ Points",
-      5
+      7
      ],
      [
       "3+ Points",
-      5
+      7
      ],
      [
       "2026-27 Eastern Conference - Winner",
@@ -5902,7 +6079,7 @@
     ]
    },
    "league_page_ladders": {
-    "n": 46,
+    "n": 52,
     "samples": [
      {
       "marketId": "736.175576936",
@@ -5971,7 +6148,7 @@
         "runnerName": "Tampa Bay Lightning 100+ Points",
         "selectionId": 100446308,
         "handicap": 0,
-        "american": 130,
+        "american": 145,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -5979,7 +6156,7 @@
         "runnerName": "Tampa Bay Lightning 110+ Points",
         "selectionId": 100446463,
         "handicap": 0,
-        "american": 1500,
+        "american": 1600,
         "result": {},
         "runnerStatus": "ACTIVE"
        }
@@ -6006,7 +6183,7 @@
         "runnerName": "Florida Panthers 120+ Points",
         "selectionId": 100446436,
         "handicap": 0,
-        "american": 1600,
+        "american": 1500,
         "result": {},
         "runnerStatus": "ACTIVE"
        }
@@ -6069,23 +6246,23 @@
     ]
    },
    "event_opened": {
-    "eventId": "36479807",
-    "name": "Minnesota Wild @ Pittsburgh Penguins"
+    "eventId": "36479805",
+    "name": "Edmonton Oilers @ Detroit Red Wings"
    },
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 37233,
+     "bytes": 33249,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
       [
-       "Moneyline",
+       "Will There be Overtime?",
        1
       ],
       [
-       "Will There be Overtime?",
+       "Moneyline",
        1
       ],
       [
@@ -6102,72 +6279,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Minnesota Wild",
-         "handicap": 0,
-         "american": -225,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Pittsburgh Penguins",
-         "handicap": 0,
-         "american": 184,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Will There be Overtime?",
        "marketType": "WILL_THERE_BE_OVERTIME",
@@ -6201,7 +6312,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 360,
+         "american": 310,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6216,9 +6327,75 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -475,
          "keys": [
           "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Edmonton Oilers",
+         "handicap": 0,
+         "american": -137,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Detroit Red Wings",
+         "handicap": 0,
+         "american": 114,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -6261,9 +6438,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": -1.5,
-         "american": 114,
+         "american": 194,
          "keys": [
           "handicap",
           "logo",
@@ -6278,9 +6455,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 1.5,
-         "american": -140,
+         "american": -245,
          "keys": [
           "handicap",
           "logo",
@@ -6328,8 +6505,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6343,8 +6520,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6362,17 +6539,17 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 37233,
-     "secs": 0.2,
+     "bytes": 33249,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
       [
-       "Moneyline",
+       "Will There be Overtime?",
        1
       ],
       [
-       "Will There be Overtime?",
+       "Moneyline",
        1
       ],
       [
@@ -6389,72 +6566,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Minnesota Wild",
-         "handicap": 0,
-         "american": -225,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Pittsburgh Penguins",
-         "handicap": 0,
-         "american": 184,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Will There be Overtime?",
        "marketType": "WILL_THERE_BE_OVERTIME",
@@ -6488,7 +6599,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 360,
+         "american": 310,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6503,9 +6614,75 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -475,
          "keys": [
           "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Edmonton Oilers",
+         "handicap": 0,
+         "american": -137,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Detroit Red Wings",
+         "handicap": 0,
+         "american": 114,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -6548,9 +6725,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": -1.5,
-         "american": 114,
+         "american": 194,
          "keys": [
           "handicap",
           "logo",
@@ -6565,9 +6742,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 1.5,
-         "american": -140,
+         "american": -245,
          "keys": [
           "handicap",
           "logo",
@@ -6615,8 +6792,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6630,8 +6807,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6649,17 +6826,17 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 37233,
-     "secs": 0.1,
+     "bytes": 33249,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
       [
-       "Moneyline",
+       "Will There be Overtime?",
        1
       ],
       [
-       "Will There be Overtime?",
+       "Moneyline",
        1
       ],
       [
@@ -6676,72 +6853,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Minnesota Wild",
-         "handicap": 0,
-         "american": -225,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Pittsburgh Penguins",
-         "handicap": 0,
-         "american": 184,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Will There be Overtime?",
        "marketType": "WILL_THERE_BE_OVERTIME",
@@ -6775,7 +6886,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 360,
+         "american": 310,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6790,9 +6901,75 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -475,
          "keys": [
           "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Edmonton Oilers",
+         "handicap": 0,
+         "american": -137,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Detroit Red Wings",
+         "handicap": 0,
+         "american": 114,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -6835,9 +7012,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": -1.5,
-         "american": 114,
+         "american": 194,
          "keys": [
           "handicap",
           "logo",
@@ -6852,9 +7029,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 1.5,
-         "american": -140,
+         "american": -245,
          "keys": [
           "handicap",
           "logo",
@@ -6902,8 +7079,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6917,8 +7094,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -6936,17 +7113,17 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 37233,
+     "bytes": 33249,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
       [
-       "Moneyline",
+       "Will There be Overtime?",
        1
       ],
       [
-       "Will There be Overtime?",
+       "Moneyline",
        1
       ],
       [
@@ -6963,72 +7140,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Minnesota Wild",
-         "handicap": 0,
-         "american": -225,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Pittsburgh Penguins",
-         "handicap": 0,
-         "american": 184,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Will There be Overtime?",
        "marketType": "WILL_THERE_BE_OVERTIME",
@@ -7062,7 +7173,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 360,
+         "american": 310,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -7077,9 +7188,75 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -475,
          "keys": [
           "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Edmonton Oilers",
+         "handicap": 0,
+         "american": -137,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Detroit Red Wings",
+         "handicap": 0,
+         "american": 114,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -7122,9 +7299,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": -1.5,
-         "american": 114,
+         "american": 194,
          "keys": [
           "handicap",
           "logo",
@@ -7139,9 +7316,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 1.5,
-         "american": -140,
+         "american": -245,
          "keys": [
           "handicap",
           "logo",
@@ -7189,8 +7366,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -7204,8 +7381,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -7223,17 +7400,17 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 143011,
-     "secs": 0.1,
+     "bytes": 148509,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
-     "n_markets": 24,
+     "n_markets": 28,
      "names": [
       [
-       "1st Period 1+ Shots on Goal",
+       "1st Period 2+ Shots on Goal",
        1
       ],
       [
-       "2+ Shots on Goal",
+       "Ryan Nugent-Hopkins Shots on Goal",
        1
       ],
       [
@@ -7245,51 +7422,27 @@
        1
       ],
       [
-       "1st Period 3+ Shots on Goal",
-       1
-      ],
-      [
-       "4+ Shots on Goal",
-       1
-      ],
-      [
-       "Game Specials - Shots on Goal",
-       1
-      ],
-      [
-       "Player 1+ Shots on Goal Each Period (60 Min)",
-       1
-      ],
-      [
-       "3+ Shots on Goal",
-       1
-      ],
-      [
-       "3rd Period Player 2+ Shots on Goal",
-       1
-      ],
-      [
-       "2nd Period Player 2+ Shots on Goal",
-       1
-      ],
-      [
-       "Total Shots On Goal",
-       1
-      ],
-      [
-       "Shots On Goal Spread",
-       1
-      ],
-      [
-       "3rd Period Player 1+ Shots on Goal",
-       1
-      ],
-      [
        "6+ Shots on Goal",
        1
       ],
       [
-       "1+ Shots on Goal",
+       "Evan Bouchard Shots on Goal",
+       1
+      ],
+      [
+       "Connor McDavid Shots on Goal",
+       1
+      ],
+      [
+       "Leon Draisaitl Shots on Goal",
+       1
+      ],
+      [
+       "Vasily Podkolzin Shots on Goal",
+       1
+      ],
+      [
+       "Lucas Raymond Shots on Goal",
        1
       ],
       [
@@ -7297,19 +7450,43 @@
        1
       ],
       [
+       "4+ Shots on Goal",
+       1
+      ],
+      [
+       "Moritz Seider Shots on Goal",
+       1
+      ],
+      [
+       "2nd Period Player 2+ Shots on Goal",
+       1
+      ],
+      [
+       "Alex DeBrincat Shots on Goal",
+       1
+      ],
+      [
+       "Emmitt Finnie Shots on Goal",
+       1
+      ],
+      [
+       "Total Goals",
+       1
+      ],
+      [
        "7+ Shots on Goal",
        1
       ],
       [
-       "1st Period 2+ Shots on Goal",
+       "3rd Period Player 2+ Shots on Goal",
        1
       ],
       [
-       "2nd Period Player 3+ Shots on Goal",
+       "1+ Shots on Goal",
        1
       ],
       [
-       "Shots on Goal Moneyline",
+       "1st Period 1+ Shots on Goal",
        1
       ],
       [
@@ -7317,18 +7494,34 @@
        1
       ],
       [
+       "3rd Period Player 1+ Shots on Goal",
+       1
+      ],
+      [
        "Puck Line",
        1
       ],
       [
-       "Total Goals",
+       "3+ Shots on Goal",
+       1
+      ],
+      [
+       "1st Period 3+ Shots on Goal",
+       1
+      ],
+      [
+       "2nd Period Player 3+ Shots on Goal",
+       1
+      ],
+      [
+       "2+ Shots on Goal",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "1st Period 1+ Shots on Goal",
-       "marketType": "1ST_PERIOD_PLAYER_1+_SHOTS_ON_GOAL",
+       "marketName": "1st Period 2+ Shots on Goal",
+       "marketType": "1ST_PERIOD_PLAYER_2+_SHOTS_ON_GOAL",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -7357,9 +7550,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Matt Boldy",
+         "runnerName": "Alex DeBrincat",
          "handicap": 0,
-         "american": -260,
+         "american": 178,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7377,9 +7570,9 @@
          ]
         },
         {
-         "runnerName": "Joel Eriksson Ek",
+         "runnerName": "Leon Draisaitl",
          "handicap": 0,
-         "american": -176,
+         "american": 215,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7397,9 +7590,9 @@
          ]
         },
         {
-         "runnerName": "Kirill Kaprizov",
+         "runnerName": "Connor McDavid",
          "handicap": 0,
-         "american": -170,
+         "american": 235,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7417,9 +7610,9 @@
          ]
         },
         {
-         "runnerName": "Quinn Hughes",
+         "runnerName": "Evan Bouchard",
          "handicap": 0,
-         "american": -146,
+         "american": 280,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7439,8 +7632,8 @@
        ]
       },
       {
-       "marketName": "2+ Shots on Goal",
-       "marketType": "PLAYER_TO_RECORD_2+_SHOTS_ON_GOAL",
+       "marketName": "Ryan Nugent-Hopkins Shots on Goal",
+       "marketType": "PLAYER_TOTAL_SHOTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -7469,9 +7662,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Matt Boldy",
-         "handicap": 0,
-         "american": -850,
+         "runnerName": "Ryan Nugent-Hopkins - Over",
+         "handicap": 1.5,
+         "american": -114,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7489,49 +7682,9 @@
          ]
         },
         {
-         "runnerName": "Joel Eriksson Ek",
-         "handicap": 0,
-         "american": -460,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Kirill Kaprizov",
-         "handicap": 0,
-         "american": -450,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Quinn Hughes",
-         "handicap": 0,
-         "american": -310,
+         "runnerName": "Ryan Nugent-Hopkins - Under",
+         "handicap": 1.5,
+         "american": -114,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7581,9 +7734,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Matt Boldy",
+         "runnerName": "Alex DeBrincat",
          "handicap": 0,
-         "american": -265,
+         "american": -310,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7601,9 +7754,9 @@
          ]
         },
         {
-         "runnerName": "Joel Eriksson Ek",
+         "runnerName": "Leon Draisaitl",
          "handicap": 0,
-         "american": -198,
+         "american": -260,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7621,29 +7774,29 @@
          ]
         },
         {
-         "runnerName": "Kirill Kaprizov",
+         "runnerName": "Connor McDavid",
+         "handicap": 0,
+         "american": -230,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Evan Bouchard",
          "handicap": 0,
          "american": -188,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Quinn Hughes",
-         "handicap": 0,
-         "american": -160,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7693,9 +7846,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": 0,
-         "american": -225,
+         "american": -137,
          "keys": [
           "handicap",
           "logo",
@@ -7710,9 +7863,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 0,
-         "american": 184,
+         "american": 114,
          "keys": [
           "handicap",
           "logo",
@@ -7732,17 +7885,17 @@
     },
     "points": {
      "status": 200,
-     "bytes": 37233,
+     "bytes": 33249,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
       [
-       "Moneyline",
+       "Will There be Overtime?",
        1
       ],
       [
-       "Will There be Overtime?",
+       "Moneyline",
        1
       ],
       [
@@ -7759,72 +7912,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Minnesota Wild",
-         "handicap": 0,
-         "american": -225,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Pittsburgh Penguins",
-         "handicap": 0,
-         "american": 184,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Will There be Overtime?",
        "marketType": "WILL_THERE_BE_OVERTIME",
@@ -7858,7 +7945,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 360,
+         "american": 310,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -7873,9 +7960,75 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -475,
          "keys": [
           "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Edmonton Oilers",
+         "handicap": 0,
+         "american": -137,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Detroit Red Wings",
+         "handicap": 0,
+         "american": 114,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -7918,9 +8071,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": -1.5,
-         "american": 114,
+         "american": 194,
          "keys": [
           "handicap",
           "logo",
@@ -7935,9 +8088,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 1.5,
-         "american": -140,
+         "american": -245,
          "keys": [
           "handicap",
           "logo",
@@ -7985,8 +8138,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8000,8 +8153,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8019,17 +8172,17 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 37233,
-     "secs": 0.2,
+     "bytes": 33249,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
       [
-       "Moneyline",
+       "Will There be Overtime?",
        1
       ],
       [
-       "Will There be Overtime?",
+       "Moneyline",
        1
       ],
       [
@@ -8046,72 +8199,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Minnesota Wild",
-         "handicap": 0,
-         "american": -225,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Pittsburgh Penguins",
-         "handicap": 0,
-         "american": 184,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Will There be Overtime?",
        "marketType": "WILL_THERE_BE_OVERTIME",
@@ -8145,7 +8232,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 360,
+         "american": 310,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8160,9 +8247,75 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -475,
          "keys": [
           "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Edmonton Oilers",
+         "handicap": 0,
+         "american": -137,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Detroit Red Wings",
+         "handicap": 0,
+         "american": 114,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -8205,9 +8358,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": -1.5,
-         "american": 114,
+         "american": 194,
          "keys": [
           "handicap",
           "logo",
@@ -8222,9 +8375,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 1.5,
-         "american": -140,
+         "american": -245,
          "keys": [
           "handicap",
           "logo",
@@ -8272,8 +8425,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8287,8 +8440,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8306,17 +8459,17 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 37233,
+     "bytes": 33249,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
       [
-       "Moneyline",
+       "Will There be Overtime?",
        1
       ],
       [
-       "Will There be Overtime?",
+       "Moneyline",
        1
       ],
       [
@@ -8333,72 +8486,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Minnesota Wild",
-         "handicap": 0,
-         "american": -225,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Pittsburgh Penguins",
-         "handicap": 0,
-         "american": 184,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Will There be Overtime?",
        "marketType": "WILL_THERE_BE_OVERTIME",
@@ -8432,7 +8519,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 360,
+         "american": 310,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8447,9 +8534,75 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -475,
          "keys": [
           "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Edmonton Oilers",
+         "handicap": 0,
+         "american": -137,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Detroit Red Wings",
+         "handicap": 0,
+         "american": 114,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -8492,9 +8645,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": -1.5,
-         "american": 114,
+         "american": 194,
          "keys": [
           "handicap",
           "logo",
@@ -8509,9 +8662,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 1.5,
-         "american": -140,
+         "american": -245,
          "keys": [
           "handicap",
           "logo",
@@ -8559,8 +8712,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8574,8 +8727,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8593,17 +8746,17 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 37233,
-     "secs": 0.1,
+     "bytes": 33249,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
       [
-       "Moneyline",
+       "Will There be Overtime?",
        1
       ],
       [
-       "Will There be Overtime?",
+       "Moneyline",
        1
       ],
       [
@@ -8620,72 +8773,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Minnesota Wild",
-         "handicap": 0,
-         "american": -225,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Pittsburgh Penguins",
-         "handicap": 0,
-         "american": 184,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Will There be Overtime?",
        "marketType": "WILL_THERE_BE_OVERTIME",
@@ -8719,7 +8806,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 360,
+         "american": 310,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8734,9 +8821,75 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -475,
          "keys": [
           "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Edmonton Oilers",
+         "handicap": 0,
+         "american": -137,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Detroit Red Wings",
+         "handicap": 0,
+         "american": 114,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -8779,9 +8932,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": -1.5,
-         "american": 114,
+         "american": 194,
          "keys": [
           "handicap",
           "logo",
@@ -8796,9 +8949,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 1.5,
-         "american": -140,
+         "american": -245,
          "keys": [
           "handicap",
           "logo",
@@ -8846,8 +8999,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8861,8 +9014,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -8880,17 +9033,17 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 37233,
+     "bytes": 33249,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
       [
-       "Moneyline",
+       "Will There be Overtime?",
        1
       ],
       [
-       "Will There be Overtime?",
+       "Moneyline",
        1
       ],
       [
@@ -8907,72 +9060,6 @@
       ]
      ],
      "samples": [
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Minnesota Wild",
-         "handicap": 0,
-         "american": -225,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Pittsburgh Penguins",
-         "handicap": 0,
-         "american": 184,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Will There be Overtime?",
        "marketType": "WILL_THERE_BE_OVERTIME",
@@ -9006,7 +9093,7 @@
         {
          "runnerName": "Yes",
          "handicap": 0,
-         "american": 360,
+         "american": 310,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -9021,9 +9108,75 @@
         {
          "runnerName": "No",
          "handicap": 0,
-         "american": -550,
+         "american": -475,
          "keys": [
           "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Edmonton Oilers",
+         "handicap": 0,
+         "american": -137,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Detroit Red Wings",
+         "handicap": 0,
+         "american": 114,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -9066,9 +9219,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Minnesota Wild",
+         "runnerName": "Edmonton Oilers",
          "handicap": -1.5,
-         "american": 114,
+         "american": 194,
          "keys": [
           "handicap",
           "logo",
@@ -9083,9 +9236,9 @@
          ]
         },
         {
-         "runnerName": "Pittsburgh Penguins",
+         "runnerName": "Detroit Red Wings",
          "handicap": 1.5,
-         "american": -140,
+         "american": -245,
          "keys": [
           "handicap",
           "logo",
@@ -9133,8 +9286,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -118,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -9148,8 +9301,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -110,
+         "handicap": 5.5,
+         "american": -104,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -9171,7 +9324,7 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 810550,
+     "bytes": 809931,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
