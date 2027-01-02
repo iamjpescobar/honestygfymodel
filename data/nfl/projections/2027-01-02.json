@@ -1,5 +1,5 @@
 {
-  "generated_at_et": "2027-01-02 01:39",
+  "generated_at_et": "2027-01-02 09:01",
   "week": 17,
   "league": {
     "team_games": 480,
@@ -1107,7 +1107,7 @@
         "opp": "DET",
         "pos": "RB",
         "gp": 14,
-        "proj": 59,
+        "proj": 58,
         "window": "Sunday Late"
       },
       {
@@ -1116,7 +1116,7 @@
         "opp": "CHI",
         "pos": "RB",
         "gp": 14,
-        "proj": 58,
+        "proj": 57,
         "window": "Sunday Late"
       },
       {
@@ -1143,7 +1143,7 @@
         "opp": "PHI",
         "pos": "TE",
         "gp": 15,
-        "proj": 53,
+        "proj": 52,
         "window": "Sunday Late"
       },
       {
@@ -4987,15 +4987,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "D'Andre Swift",
-        "team": "CHI",
-        "opp": "DET",
-        "pos": "RB",
-        "gp": 14,
-        "proj": 22.6,
-        "window": "Sunday Late"
-      },
-      {
         "player": "Javonte Williams",
         "team": "DAL",
         "opp": "NYG",
@@ -5005,12 +4996,21 @@
         "window": "Sunday Early"
       },
       {
+        "player": "D'Andre Swift",
+        "team": "CHI",
+        "opp": "DET",
+        "pos": "RB",
+        "gp": 14,
+        "proj": 21.8,
+        "window": "Sunday Late"
+      },
+      {
         "player": "Jahmyr Gibbs",
         "team": "DET",
         "opp": "CHI",
         "pos": "RB",
         "gp": 14,
-        "proj": 21.8,
+        "proj": 20.9,
         "window": "Sunday Late"
       },
       {
@@ -5037,7 +5037,7 @@
         "opp": "PHI",
         "pos": "TE",
         "gp": 15,
-        "proj": 17.6,
+        "proj": 17.1,
         "window": "Sunday Late"
       },
       {
@@ -5149,15 +5149,6 @@
         "window": "Sunday Early"
       },
       {
-        "player": "Kaelon Black",
-        "team": "SF",
-        "opp": "PHI",
-        "pos": "RB",
-        "gp": 15,
-        "proj": 9.9,
-        "window": "Sunday Late"
-      },
-      {
         "player": "Bhayshul Tuten",
         "team": "JAX",
         "opp": "WSH",
@@ -5165,6 +5156,15 @@
         "gp": 13,
         "proj": 9.8,
         "window": "Saturday"
+      },
+      {
+        "player": "Kaelon Black",
+        "team": "SF",
+        "opp": "PHI",
+        "pos": "RB",
+        "gp": 15,
+        "proj": 9.6,
+        "window": "Sunday Late"
       },
       {
         "player": "Rhamondre Stevenson",
@@ -5311,24 +5311,6 @@
         "window": "Sunday Late"
       },
       {
-        "player": "Rome Odunze",
-        "team": "CHI",
-        "opp": "DET",
-        "pos": "WR",
-        "gp": 15,
-        "proj": 5.9,
-        "window": "Sunday Late"
-      },
-      {
-        "player": "Keenan Allen",
-        "team": "SF",
-        "opp": "PHI",
-        "pos": "WR",
-        "gp": 15,
-        "proj": 5.9,
-        "window": "Sunday Late"
-      },
-      {
         "player": "J.K. Dobbins",
         "team": "JAX",
         "opp": "WSH",
@@ -5336,6 +5318,24 @@
         "gp": 13,
         "proj": 5.8,
         "window": "Saturday"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "opp": "TEN",
+        "pos": "RB",
+        "gp": 12,
+        "proj": 5.8,
+        "window": "Sunday Early"
+      },
+      {
+        "player": "Tre Tucker",
+        "team": "LV",
+        "opp": "ARI",
+        "pos": "WR",
+        "gp": 15,
+        "proj": 5.8,
+        "window": "Sunday Late"
       }
     ]
   }
