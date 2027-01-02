@@ -1,11 +1,11 @@
 {
- "at": "2027-01-01 21:32",
+ "at": "2027-01-02 02:00",
  "leagues": {
   "nba": {
    "tries": [
     {
      "status": 200,
-     "bytes": 1837015,
+     "bytes": 2103766,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
@@ -20,34 +20,14 @@
      "openDate": "2026-06-10T19:55:00.000Z"
     },
     {
-     "eventId": "36483905",
-     "name": "Dallas Mavericks @ Houston Rockets",
-     "openDate": "2027-01-02T01:41:00.000Z"
-    },
-    {
-     "eventId": "36483906",
-     "name": "Orlando Magic @ Detroit Pistons",
-     "openDate": "2027-01-02T00:41:00.000Z"
-    },
-    {
-     "eventId": "36483907",
-     "name": "Philadelphia 76ers @ Milwaukee Bucks",
-     "openDate": "2027-01-02T01:11:00.000Z"
-    },
-    {
-     "eventId": "36483908",
-     "name": "Boston Celtics @ Utah Jazz",
-     "openDate": "2027-01-02T02:40:00.000Z"
-    },
-    {
-     "eventId": "36483909",
-     "name": "Los Angeles Clippers @ Toronto Raptors",
-     "openDate": "2027-01-02T00:42:00.000Z"
-    },
-    {
      "eventId": "36486328",
      "name": "Sacramento Kings @ Phoenix Suns",
      "openDate": "2027-01-03T02:10:00.000Z"
+    },
+    {
+     "eventId": "36486329",
+     "name": "Boston Celtics @ Portland Trail Blazers",
+     "openDate": "2027-01-03T03:10:00.000Z"
     },
     {
      "eventId": "36486330",
@@ -60,9 +40,19 @@
      "openDate": "2027-01-02T22:10:00.000Z"
     },
     {
+     "eventId": "36486332",
+     "name": "Utah Jazz @ Oklahoma City Thunder",
+     "openDate": "2027-01-03T01:10:00.000Z"
+    },
+    {
      "eventId": "36486333",
      "name": "Los Angeles Lakers @ Chicago Bulls",
      "openDate": "2027-01-03T01:10:00.000Z"
+    },
+    {
+     "eventId": "36486334",
+     "name": "Dallas Mavericks @ Atlanta Hawks",
+     "openDate": "2027-01-03T00:40:00.000Z"
     },
     {
      "eventId": "36486335",
@@ -73,82 +63,87 @@
      "eventId": "36486336",
      "name": "Miami Heat @ New Orleans Pelicans",
      "openDate": "2027-01-03T00:10:00.000Z"
+    },
+    {
+     "eventId": "36486337",
+     "name": "Brooklyn Nets @ Golden State Warriors",
+     "openDate": "2027-01-03T01:40:00.000Z"
     }
    ],
    "league_page_markets": {
-    "n_markets": 335,
+    "n_markets": 360,
     "names": [
      [
-      "Moneyline",
-      12
+      "Total Points",
+      10
      ],
      [
-      "Total Points",
-      12
+      "Moneyline",
+      10
      ],
      [
       "Spread",
-      12
+      10
      ],
      [
       "10+ Points",
-      8
+      10
      ],
      [
       "15+ Points",
-      8
+      10
      ],
      [
       "20+ Points",
-      8
+      10
      ],
      [
       "25+ Points",
-      8
+      10
      ],
      [
       "30+ Points",
-      8
+      10
      ],
      [
       "2+ Threes",
-      8
+      10
      ],
      [
       "3+ Threes",
-      8
+      10
      ],
      [
       "4+ Threes",
-      8
+      10
      ],
      [
       "5+ Threes",
-      8
-     ],
-     [
-      "4+ Assists",
-      8
-     ],
-     [
-      "6+ Assists",
-      8
-     ],
-     [
-      "4+ Rebounds",
-      8
-     ],
-     [
-      "6+ Rebounds",
-      8
-     ],
-     [
-      "8+ Rebounds",
-      8
+      10
      ],
      [
       "6+ Threes",
-      6
+      10
+     ],
+     [
+      "4+ Assists",
+      10
+     ],
+     [
+      "6+ Assists",
+      10
+     ],
+     [
+      "4+ Rebounds",
+      10
+     ],
+     [
+      "6+ Rebounds",
+      10
+     ],
+     [
+      "8+ Rebounds",
+      10
      ],
      [
       "26-27 NBA Eastern Conference Winner",
@@ -291,7 +286,7 @@
        {
         "runnerName": "Philadelphia 76ers",
         "handicap": 0,
-        "american": 410,
+        "american": 430,
         "keys": [
          "handicap",
          "logo",
@@ -375,7 +370,7 @@
        {
         "runnerName": "San Antonio Spurs",
         "handicap": 0,
-        "american": 125,
+        "american": 120,
         "keys": [
          "handicap",
          "logo",
@@ -445,7 +440,7 @@
     ]
    },
    "league_page_ladders": {
-    "n": 136,
+    "n": 168,
     "samples": [
      {
       "marketId": "736.173581976",
@@ -588,7 +583,7 @@
         "runnerName": "New Orleans Pelicans",
         "selectionId": 7379341,
         "handicap": 0,
-        "american": -280,
+        "american": -270,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -604,7 +599,7 @@
         "runnerName": "Milwaukee Bucks",
         "selectionId": 237477,
         "handicap": 0,
-        "american": 120,
+        "american": 140,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -759,7 +754,7 @@
         "runnerName": "Chicago Bulls",
         "selectionId": 237494,
         "handicap": 0,
-        "american": -2000,
+        "american": -1500,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -767,7 +762,7 @@
         "runnerName": "Brooklyn Nets",
         "selectionId": 6500320,
         "handicap": 0,
-        "american": -450,
+        "american": -475,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -775,7 +770,7 @@
         "runnerName": "Utah Jazz",
         "selectionId": 237484,
         "handicap": 0,
-        "american": -350,
+        "american": -330,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -783,7 +778,7 @@
         "runnerName": "Washington Wizards",
         "selectionId": 237485,
         "handicap": 0,
-        "american": -220,
+        "american": -230,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -799,7 +794,7 @@
         "runnerName": "Los Angeles Clippers",
         "selectionId": 6023845,
         "handicap": 0,
-        "american": 430,
+        "american": 450,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -807,7 +802,7 @@
         "runnerName": "Milwaukee Bucks",
         "selectionId": 237477,
         "handicap": 0,
-        "american": 750,
+        "american": 850,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -815,7 +810,7 @@
         "runnerName": "Sacramento Kings",
         "selectionId": 237470,
         "handicap": 0,
-        "american": 6500,
+        "american": 7500,
         "result": {},
         "runnerStatus": "ACTIVE"
        }
@@ -834,9 +829,9 @@
         "runnerName": "Phoenix Suns",
         "selectionId": 237487,
         "handicap": 0,
-        "american": -20000,
+        "american": -10000,
         "result": {},
-        "runnerStatus": "SUSPENDED"
+        "runnerStatus": "ACTIVE"
        },
        {
         "runnerName": "New York Knicks",
@@ -1002,7 +997,7 @@
         "runnerName": "Brooklyn Nets",
         "selectionId": 6500320,
         "handicap": 0,
-        "american": 140,
+        "american": 130,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1010,7 +1005,7 @@
         "runnerName": "Utah Jazz",
         "selectionId": 237484,
         "handicap": 0,
-        "american": 150,
+        "american": 170,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1026,7 +1021,7 @@
         "runnerName": "New Orleans Pelicans",
         "selectionId": 7379341,
         "handicap": 0,
-        "american": 1600,
+        "american": 1700,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1034,7 +1029,7 @@
         "runnerName": "Los Angeles Clippers",
         "selectionId": 6023845,
         "handicap": 0,
-        "american": 3300,
+        "american": 3500,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1042,9 +1037,9 @@
         "runnerName": "Milwaukee Bucks",
         "selectionId": 237477,
         "handicap": 0,
-        "american": 6000,
+        "american": 8000,
         "result": {},
-        "runnerStatus": "ACTIVE"
+        "runnerStatus": "SUSPENDED"
        },
        {
         "runnerName": "Sacramento Kings",
@@ -1093,9 +1088,9 @@
         "runnerName": "Dallas Mavericks",
         "selectionId": 237472,
         "handicap": 0,
-        "american": -7000,
+        "american": -20000,
         "result": {},
-        "runnerStatus": "ACTIVE"
+        "runnerStatus": "SUSPENDED"
        },
        {
         "runnerName": "Houston Rockets",
@@ -1173,15 +1168,7 @@
         "runnerName": "Golden State Warriors",
         "selectionId": 237493,
         "handicap": 0,
-        "american": -5000,
-        "result": {},
-        "runnerStatus": "ACTIVE"
-       },
-       {
-        "runnerName": "Orlando Magic",
-        "selectionId": 237475,
-        "handicap": 0,
-        "american": -2500,
+        "american": -4000,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1190,6 +1177,14 @@
         "selectionId": 60424,
         "handicap": 0,
         "american": -2500,
+        "result": {},
+        "runnerStatus": "ACTIVE"
+       },
+       {
+        "runnerName": "Orlando Magic",
+        "selectionId": 237475,
+        "handicap": 0,
+        "american": -2000,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1213,7 +1208,7 @@
         "runnerName": "Indiana Pacers",
         "selectionId": 237481,
         "handicap": 0,
-        "american": -340,
+        "american": -350,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1237,7 +1232,7 @@
         "runnerName": "Brooklyn Nets",
         "selectionId": 6500320,
         "handicap": 0,
-        "american": 800,
+        "american": 750,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1245,7 +1240,7 @@
         "runnerName": "Utah Jazz",
         "selectionId": 237484,
         "handicap": 0,
-        "american": 850,
+        "american": 950,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1261,7 +1256,7 @@
         "runnerName": "New Orleans Pelicans",
         "selectionId": 7379341,
         "handicap": 0,
-        "american": 15000,
+        "american": 20000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1269,7 +1264,7 @@
         "runnerName": "Los Angeles Clippers",
         "selectionId": 6023845,
         "handicap": 0,
-        "american": 40000,
+        "american": 50000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1277,7 +1272,7 @@
         "runnerName": "Milwaukee Bucks",
         "selectionId": 237477,
         "handicap": 0,
-        "american": 75000,
+        "american": 150000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1397,6 +1392,14 @@
         "runnerStatus": "ACTIVE"
        },
        {
+        "runnerName": "Dallas Mavericks",
+        "selectionId": 237472,
+        "handicap": 0,
+        "american": -900,
+        "result": {},
+        "runnerStatus": "ACTIVE"
+       },
+       {
         "runnerName": "Atlanta Hawks",
         "selectionId": 237490,
         "handicap": 0,
@@ -1408,15 +1411,7 @@
         "runnerName": "Memphis Grizzlies",
         "selectionId": 237491,
         "handicap": 0,
-        "american": -700,
-        "result": {},
-        "runnerStatus": "ACTIVE"
-       },
-       {
-        "runnerName": "Dallas Mavericks",
-        "selectionId": 237472,
-        "handicap": 0,
-        "american": -600,
+        "american": -650,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1424,7 +1419,7 @@
         "runnerName": "Golden State Warriors",
         "selectionId": 237493,
         "handicap": 0,
-        "american": -475,
+        "american": -450,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1432,7 +1427,7 @@
         "runnerName": "Cleveland Cavaliers",
         "selectionId": 60424,
         "handicap": 0,
-        "american": -330,
+        "american": -340,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1440,7 +1435,7 @@
         "runnerName": "Orlando Magic",
         "selectionId": 237475,
         "handicap": 0,
-        "american": -310,
+        "american": -290,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1488,7 +1483,7 @@
         "runnerName": "Brooklyn Nets",
         "selectionId": 6500320,
         "handicap": 0,
-        "american": 6000,
+        "american": 5500,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1496,29 +1491,29 @@
         "runnerName": "Utah Jazz",
         "selectionId": 237484,
         "handicap": 0,
-        "american": 7000,
+        "american": 8000,
         "result": {},
-        "runnerStatus": "ACTIVE"
+        "runnerStatus": "SUSPENDED"
        },
        {
         "runnerName": "Washington Wizards",
         "selectionId": 237485,
         "handicap": 0,
-        "american": 20000,
-        "result": {},
-        "runnerStatus": "SUSPENDED"
-       },
-       {
-        "runnerName": "New Orleans Pelicans",
-        "selectionId": 7379341,
-        "handicap": 0,
-        "american": 250000,
+        "american": 22500,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
        {
         "runnerName": "Milwaukee Bucks",
         "selectionId": 237477,
+        "handicap": 0,
+        "american": 500000,
+        "result": {},
+        "runnerStatus": "SUSPENDED"
+       },
+       {
+        "runnerName": "New Orleans Pelicans",
+        "selectionId": 7379341,
         "handicap": 0,
         "american": 500000,
         "result": {},
@@ -1563,7 +1558,7 @@
         "runnerName": "Boston Celtics",
         "selectionId": 60427,
         "handicap": 0,
-        "american": -50000,
+        "american": -100000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1571,7 +1566,7 @@
         "runnerName": "Houston Rockets",
         "selectionId": 237488,
         "handicap": 0,
-        "american": -10000,
+        "american": -7000,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1611,7 +1606,7 @@
         "runnerName": "Philadelphia 76ers",
         "selectionId": 40274538,
         "handicap": 0,
-        "american": -600,
+        "american": -700,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1627,7 +1622,7 @@
         "runnerName": "Oklahoma City Thunder",
         "selectionId": 3319741,
         "handicap": 0,
-        "american": -300,
+        "american": -310,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1643,23 +1638,7 @@
         "runnerName": "Portland Trail Blazers",
         "selectionId": 237480,
         "handicap": 0,
-        "american": -185,
-        "result": {},
-        "runnerStatus": "ACTIVE"
-       },
-       {
-        "runnerName": "Atlanta Hawks",
-        "selectionId": 237490,
-        "handicap": 0,
-        "american": -165,
-        "result": {},
-        "runnerStatus": "ACTIVE"
-       },
-       {
-        "runnerName": "Memphis Grizzlies",
-        "selectionId": 237491,
-        "handicap": 0,
-        "american": -130,
+        "american": -180,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1667,7 +1646,23 @@
         "runnerName": "Dallas Mavericks",
         "selectionId": 237472,
         "handicap": 0,
-        "american": -120,
+        "american": -175,
+        "result": {},
+        "runnerStatus": "ACTIVE"
+       },
+       {
+        "runnerName": "Atlanta Hawks",
+        "selectionId": 237490,
+        "handicap": 0,
+        "american": -160,
+        "result": {},
+        "runnerStatus": "ACTIVE"
+       },
+       {
+        "runnerName": "Memphis Grizzlies",
+        "selectionId": 237491,
+        "handicap": 0,
+        "american": -125,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1675,7 +1670,7 @@
         "runnerName": "Golden State Warriors",
         "selectionId": 237493,
         "handicap": 0,
-        "american": 105,
+        "american": 110,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1691,7 +1686,7 @@
         "runnerName": "Orlando Magic",
         "selectionId": 237475,
         "handicap": 0,
-        "american": 155,
+        "american": 165,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1699,7 +1694,7 @@
         "runnerName": "Toronto Raptors",
         "selectionId": 237476,
         "handicap": 0,
-        "american": 360,
+        "american": 370,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1707,7 +1702,7 @@
         "runnerName": "Phoenix Suns",
         "selectionId": 237487,
         "handicap": 0,
-        "american": 470,
+        "american": 460,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1731,7 +1726,7 @@
         "runnerName": "Chicago Bulls",
         "selectionId": 237494,
         "handicap": 0,
-        "american": 12500,
+        "american": 10000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1739,7 +1734,7 @@
         "runnerName": "Brooklyn Nets",
         "selectionId": 6500320,
         "handicap": 0,
-        "american": 100000,
+        "american": 75000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1747,7 +1742,7 @@
         "runnerName": "Utah Jazz",
         "selectionId": 237484,
         "handicap": 0,
-        "american": 200000,
+        "american": 150000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1796,67 +1791,39 @@
     ]
    },
    "event_opened": {
-    "eventId": "36483905",
-    "name": "Dallas Mavericks @ Houston Rockets"
+    "eventId": "36486328",
+    "name": "Sacramento Kings @ Phoenix Suns"
    },
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 121739,
-     "secs": 0.2,
+     "bytes": 200395,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 25,
+     "n_markets": 43,
      "names": [
       [
-       "Max Christie - Points",
+       "Ryan Dunn - 1st Qtr Points",
        1
       ],
       [
-       "Moussa Cisse - Points",
+       "Domantas Sabonis - 1st Qtr Points",
        1
       ],
       [
-       "Zaccharie Risacher - Points",
+       "30+ Points",
        1
       ],
       [
-       "Naji Marshall - Points",
+       "45+ Points",
        1
       ],
       [
-       "15+ Points",
+       "Dejounte Murray - 1st Qtr Points",
        1
       ],
       [
-       "Jabari Smith - Points",
-       1
-      ],
-      [
-       "Moneyline",
-       1
-      ],
-      [
-       "Santi Aldama - Points",
-       1
-      ],
-      [
-       "Fred VanVleet - Points",
-       1
-      ],
-      [
-       "Alperen Sengun - Points",
-       1
-      ],
-      [
-       "35+ Points",
-       1
-      ],
-      [
-       "Kevin Durant - Points",
-       1
-      ],
-      [
-       "Amen Thompson - Points",
+       "Khaman Maluach - 1st Qtr Points",
        1
       ],
       [
@@ -1864,39 +1831,7 @@
        1
       ],
       [
-       "25+ Points",
-       1
-      ],
-      [
-       "Morez Johnson Jr. - Points",
-       1
-      ],
-      [
-       "Total Points",
-       1
-      ],
-      [
-       "Spread",
-       1
-      ],
-      [
-       "10+ Points",
-       1
-      ],
-      [
-       "Tari Eason - Points",
-       1
-      ],
-      [
-       "20+ Points",
-       1
-      ],
-      [
-       "Reed Sheppard - Points",
-       1
-      ],
-      [
-       "Sergio De Larrea - Points",
+       "Dejounte Murray - Points",
        1
       ],
       [
@@ -1904,14 +1839,134 @@
        1
       ],
       [
-       "30+ Points",
+       "Domantas Sabonis - Points",
+       1
+      ],
+      [
+       "Spread",
+       1
+      ],
+      [
+       "1st Quarter - To Score 2+ Points",
+       1
+      ],
+      [
+       "Darius Acuff Jr. - Points",
+       1
+      ],
+      [
+       "De'Andre Hunter - 1st Qtr Points",
+       1
+      ],
+      [
+       "25+ Points",
+       1
+      ],
+      [
+       "20+ Points",
+       1
+      ],
+      [
+       "Devin Booker - 1st Qtr Points",
+       1
+      ],
+      [
+       "35+ Points",
+       1
+      ],
+      [
+       "Zach LaVine - Points",
+       1
+      ],
+      [
+       "Moneyline",
+       1
+      ],
+      [
+       "Zach LaVine - 1st Qtr Points",
+       1
+      ],
+      [
+       "Keegan Murray - 1st Qtr Points",
+       1
+      ],
+      [
+       "Khaman Maluach - Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 15+ Points",
+       1
+      ],
+      [
+       "Ryan Dunn - Points",
+       1
+      ],
+      [
+       "Total Points",
+       1
+      ],
+      [
+       "Keegan Murray - Points",
+       1
+      ],
+      [
+       "De'Andre Hunter - Points",
+       1
+      ],
+      [
+       "Darius Acuff Jr. - 1st Qtr Points",
+       1
+      ],
+      [
+       "15+ Points",
+       1
+      ],
+      [
+       "Jordan Goodwin - Points",
+       1
+      ],
+      [
+       "50+ Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 6+ Points",
+       1
+      ],
+      [
+       "Collin Gillespie - Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 20+ Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 8+ Points",
+       1
+      ],
+      [
+       "10+ Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 12+ Points",
+       1
+      ],
+      [
+       "1st Quarter - To Score 10+ Points",
+       1
+      ],
+      [
+       "Devin Booker - Points",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Max Christie - Points",
-       "marketType": "PLAYER_J_TOTAL_POINTS",
+       "marketName": "Ryan Dunn - 1st Qtr Points",
+       "marketType": "PLAYER_D_1ST_QUARTER_POINTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -1940,110 +1995,48 @@
        ],
        "runners": [
         {
-         "runnerName": "Max Christie Over",
-         "handicap": 7.5,
-         "american": -102,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Max Christie Under",
-         "handicap": 7.5,
-         "american": -130,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moussa Cisse - Points",
-       "marketType": "PLAYER_N_TOTAL_POINTS",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Moussa Cisse Over",
-         "handicap": 7.5,
-         "american": -106,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Moussa Cisse Under",
-         "handicap": 7.5,
+         "runnerName": "Ryan Dunn Over",
+         "handicap": 1.5,
          "american": -125,
          "keys": [
           "handicap",
+          "isPlayerSelection",
+          "logo",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
           "runnerStatus",
+          "secondaryLogo",
           "selectionId",
           "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Ryan Dunn Under",
+         "handicap": 1.5,
+         "american": -106,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
           "winRunnerOdds"
          ]
         }
        ]
       },
       {
-       "marketName": "Zaccharie Risacher - Points",
-       "marketType": "PLAYER_I_TOTAL_POINTS",
+       "marketName": "Domantas Sabonis - 1st Qtr Points",
+       "marketType": "PLAYER_G_1ST_QUARTER_POINTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2072,9 +2065,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Zaccharie Risacher Over",
-         "handicap": 15.5,
-         "american": 100,
+         "runnerName": "Domantas Sabonis Over",
+         "handicap": 3.5,
+         "american": -104,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2091,9 +2084,9 @@
          ]
         },
         {
-         "runnerName": "Zaccharie Risacher Under",
-         "handicap": 15.5,
-         "american": -132,
+         "runnerName": "Domantas Sabonis Under",
+         "handicap": 3.5,
+         "american": -128,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2112,8 +2105,8 @@
        ]
       },
       {
-       "marketName": "Naji Marshall - Points",
-       "marketType": "PLAYER_H_TOTAL_POINTS",
+       "marketName": "30+ Points",
+       "marketType": "TO_SCORE_30+_POINTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2142,9 +2135,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Naji Marshall Over",
-         "handicap": 10.5,
-         "american": 100,
+         "runnerName": "Devin Booker",
+         "handicap": 0,
+         "american": -156,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2161,9 +2154,117 @@
          ]
         },
         {
-         "runnerName": "Naji Marshall Under",
-         "handicap": 10.5,
-         "american": -132,
+         "runnerName": "Darius Acuff Jr.",
+         "handicap": 0,
+         "american": 285,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Zach LaVine",
+         "handicap": 0,
+         "american": 830,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Miles Bridges",
+         "handicap": 0,
+         "american": 1400,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "45+ Points",
+       "marketType": "TO_SCORE_45+_POINTS",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Devin Booker",
+         "handicap": 0,
+         "american": 1060,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Darius Acuff Jr.",
+         "handicap": 0,
+         "american": 3500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2185,89 +2286,13 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 113439,
-     "secs": 0.2,
+     "bytes": 117733,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 24,
+     "n_markets": 22,
      "names": [
       [
-       "Santi Aldama - Rebounds",
-       1
-      ],
-      [
-       "Moussa Cisse - Rebounds",
-       1
-      ],
-      [
-       "Naji Marshall - Rebounds",
-       1
-      ],
-      [
-       "Kevin Durant - Rebounds",
-       1
-      ],
-      [
-       "Jabari Smith - Rebounds",
-       1
-      ],
-      [
-       "Reed Sheppard - Rebounds",
-       1
-      ],
-      [
-       "16+ Rebounds",
-       1
-      ],
-      [
-       "8+ Rebounds",
-       1
-      ],
-      [
-       "14+ Rebounds",
-       1
-      ],
-      [
-       "Moneyline",
-       1
-      ],
-      [
-       "Amen Thompson - Rebounds",
-       1
-      ],
-      [
-       "Morez Johnson Jr. - Rebounds",
-       1
-      ],
-      [
-       "Tari Eason - Rebounds",
-       1
-      ],
-      [
-       "Alperen Sengun - Rebounds",
-       1
-      ],
-      [
-       "Total Points",
-       1
-      ],
-      [
-       "Spread",
-       1
-      ],
-      [
-       "6+ Rebounds",
-       1
-      ],
-      [
-       "12+ Rebounds",
-       1
-      ],
-      [
-       "Fred VanVleet - Rebounds",
-       1
-      ],
-      [
-       "Zaccharie Risacher - Rebounds",
+       "Keegan Murray - Rebounds",
        1
       ],
       [
@@ -2275,153 +2300,89 @@
        1
       ],
       [
-       "Max Christie - Rebounds",
-       1
-      ],
-      [
-       "Sergio De Larrea - Rebounds",
-       1
-      ],
-      [
        "4+ Rebounds",
+       1
+      ],
+      [
+       "Devin Booker - Rebounds",
+       1
+      ],
+      [
+       "Total Points",
+       1
+      ],
+      [
+       "8+ Rebounds",
+       1
+      ],
+      [
+       "Khaman Maluach - Rebounds",
+       1
+      ],
+      [
+       "Collin Gillespie - Rebounds",
+       1
+      ],
+      [
+       "16+ Rebounds",
+       1
+      ],
+      [
+       "Ryan Dunn - Rebounds",
+       1
+      ],
+      [
+       "De'Andre Hunter - Rebounds",
+       1
+      ],
+      [
+       "12+ Rebounds",
+       1
+      ],
+      [
+       "6+ Rebounds",
+       1
+      ],
+      [
+       "Jordan Goodwin - Rebounds",
+       1
+      ],
+      [
+       "Spread",
+       1
+      ],
+      [
+       "Domantas Sabonis - Rebounds",
+       1
+      ],
+      [
+       "Dejounte Murray - Rebounds",
+       1
+      ],
+      [
+       "14+ Rebounds",
+       1
+      ],
+      [
+       "Darius Acuff Jr. - Rebounds",
+       1
+      ],
+      [
+       "Miles Bridges - Rebounds",
+       1
+      ],
+      [
+       "Zach LaVine - Rebounds",
+       1
+      ],
+      [
+       "Moneyline",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Santi Aldama - Rebounds",
-       "marketType": "PLAYER_F_TOTAL_REBOUNDS",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Santi Aldama Over",
-         "handicap": 7.5,
-         "american": -180,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Santi Aldama Under",
-         "handicap": 7.5,
-         "american": 134,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moussa Cisse - Rebounds",
-       "marketType": "PLAYER_N_TOTAL_REBOUNDS",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Moussa Cisse Over",
-         "handicap": 10.5,
-         "american": 118,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Moussa Cisse Under",
-         "handicap": 10.5,
-         "american": -158,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Naji Marshall - Rebounds",
+       "marketName": "Keegan Murray - Rebounds",
        "marketType": "PLAYER_H_TOTAL_REBOUNDS",
        "keys": [
         "associatedMarkets",
@@ -2451,9 +2412,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Naji Marshall Over",
-         "handicap": 1.5,
-         "american": -158,
+         "runnerName": "Keegan Murray Over",
+         "handicap": 4.5,
+         "american": -110,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2470,9 +2431,9 @@
          ]
         },
         {
-         "runnerName": "Naji Marshall Under",
-         "handicap": 1.5,
-         "american": 120,
+         "runnerName": "Keegan Murray Under",
+         "handicap": 4.5,
+         "american": -120,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2491,7 +2452,223 @@
        ]
       },
       {
-       "marketName": "Kevin Durant - Rebounds",
+       "marketName": "10+ Rebounds",
+       "marketType": "TO_RECORD_10+_REBOUNDS",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Domantas Sabonis",
+         "handicap": 0,
+         "american": -220,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Khaman Maluach",
+         "handicap": 0,
+         "american": 285,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Miles Bridges",
+         "handicap": 0,
+         "american": 450,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Jordan Goodwin",
+         "handicap": 0,
+         "american": 830,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "4+ Rebounds",
+       "marketType": "TO_RECORD_4+_REBOUNDS",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Khaman Maluach",
+         "handicap": 0,
+         "american": -1600,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Miles Bridges",
+         "handicap": 0,
+         "american": -1100,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Ryan Dunn",
+         "handicap": 0,
+         "american": -330,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Jordan Goodwin",
+         "handicap": 0,
+         "american": -280,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Devin Booker - Rebounds",
        "marketType": "PLAYER_A_TOTAL_REBOUNDS",
        "keys": [
         "associatedMarkets",
@@ -2521,9 +2698,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Kevin Durant Over",
-         "handicap": 4.5,
-         "american": 106,
+         "runnerName": "Devin Booker Over",
+         "handicap": 3.5,
+         "american": 124,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2540,9 +2717,9 @@
          ]
         },
         {
-         "runnerName": "Kevin Durant Under",
-         "handicap": 4.5,
-         "american": -140,
+         "runnerName": "Devin Booker Under",
+         "handicap": 3.5,
+         "american": -166,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2564,21 +2741,17 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 95023,
-     "secs": 0.2,
+     "bytes": 93525,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 20,
+     "n_markets": 17,
      "names": [
       [
-       "Zaccharie Risacher - Assists",
+       "14+ Assists",
        1
       ],
       [
-       "Alperen Sengun - Assists",
-       1
-      ],
-      [
-       "Santi Aldama - Assists",
+       "12+ Assists",
        1
       ],
       [
@@ -2586,23 +2759,11 @@
        1
       ],
       [
-       "Max Christie - Assists",
+       "10+ Assists",
        1
       ],
       [
-       "Morez Johnson Jr. - Assists",
-       1
-      ],
-      [
-       "Spread",
-       1
-      ],
-      [
-       "Reed Sheppard - Assists",
-       1
-      ],
-      [
-       "2+ Assists",
+       "Collin Gillespie - Assists",
        1
       ],
       [
@@ -2614,11 +2775,11 @@
        1
       ],
       [
-       "Moneyline",
+       "2+ Assists",
        1
       ],
       [
-       "Fred VanVleet - Assists",
+       "Darius Acuff Jr. - Assists",
        1
       ],
       [
@@ -2626,34 +2787,38 @@
        1
       ],
       [
-       "Kevin Durant - Assists",
+       "Spread",
        1
       ],
       [
-       "Sergio De Larrea - Assists",
+       "Dejounte Murray - Assists",
        1
       ],
       [
-       "12+ Assists",
+       "Devin Booker - Assists",
        1
       ],
       [
-       "10+ Assists",
+       "Zach LaVine - Assists",
        1
       ],
       [
-       "Amen Thompson - Assists",
+       "Miles Bridges - Assists",
        1
       ],
       [
-       "Naji Marshall - Assists",
+       "Domantas Sabonis - Assists",
+       1
+      ],
+      [
+       "Moneyline",
        1
       ]
      ],
      "samples": [
       {
-       "marketName": "Zaccharie Risacher - Assists",
-       "marketType": "PLAYER_I_TOTAL_ASSISTS",
+       "marketName": "14+ Assists",
+       "marketType": "TO_RECORD_14+_ASSISTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2682,28 +2847,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Zaccharie Risacher Over",
-         "handicap": 0.5,
-         "american": -154,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Zaccharie Risacher Under",
-         "handicap": 0.5,
-         "american": 116,
+         "runnerName": "Darius Acuff Jr.",
+         "handicap": 0,
+         "american": 2500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2722,8 +2868,8 @@
        ]
       },
       {
-       "marketName": "Alperen Sengun - Assists",
-       "marketType": "PLAYER_B_TOTAL_ASSISTS",
+       "marketName": "12+ Assists",
+       "marketType": "TO_RECORD_12+_ASSISTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -2752,9 +2898,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Alperen Sengun Over",
-         "handicap": 5.5,
-         "american": -154,
+         "runnerName": "Darius Acuff Jr.",
+         "handicap": 0,
+         "american": 900,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2771,79 +2917,9 @@
          ]
         },
         {
-         "runnerName": "Alperen Sengun Under",
-         "handicap": 5.5,
-         "american": 116,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Santi Aldama - Assists",
-       "marketType": "PLAYER_F_TOTAL_ASSISTS",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Santi Aldama Over",
-         "handicap": 5.5,
-         "american": -106,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Santi Aldama Under",
-         "handicap": 5.5,
-         "american": -125,
+         "runnerName": "Devin Booker",
+         "handicap": 0,
+         "american": 3500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2893,8 +2969,8 @@
        "runners": [
         {
          "runnerName": "Over",
-         "handicap": 218.5,
-         "american": -122,
+         "handicap": 225.5,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -2908,8 +2984,8 @@
         },
         {
          "runnerName": "Under",
-         "handicap": 218.5,
-         "american": -108,
+         "handicap": 225.5,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -2922,181 +2998,10 @@
          ]
         }
        ]
-      }
-     ]
-    },
-    "player-combos": {
-     "status": 200,
-     "bytes": 343376,
-     "secs": 0.3,
-     "type": "application/json; charset=utf-8",
-     "n_markets": 86,
-     "names": [
-      [
-       "Jabari Smith - Pts + Reb",
-       1
-      ],
-      [
-       "Naji Marshall - Pts + Ast",
-       1
-      ],
-      [
-       "15+ Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Naji Marshall - Pts + Reb",
-       1
-      ],
-      [
-       "Jabari Smith - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "10+ Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Naji Marshall - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Zaccharie Risacher - Reb + Ast",
-       1
-      ],
-      [
-       "Player Triple Double",
-       1
-      ],
-      [
-       "Amen Thompson - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "20+ Reb + Ast",
-       1
-      ],
-      [
-       "Amen Thompson - Pts + Reb",
-       1
-      ],
-      [
-       "35+ Pts + Reb",
-       1
-      ],
-      [
-       "Santi Aldama - Pts + Ast",
-       1
-      ],
-      [
-       "Amen Thompson - Pts + Ast",
-       1
-      ],
-      [
-       "20+ Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Amen Thompson - Reb + Ast",
-       1
-      ],
-      [
-       "25+ Pts + Reb",
-       1
-      ],
-      [
-       "15+ Pts + Reb",
-       1
-      ],
-      [
-       "Santi Aldama - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Morez Johnson Jr. - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Fred VanVleet - Reb + Ast",
-       1
-      ],
-      [
-       "Morez Johnson Jr. - Pts + Ast",
-       1
-      ],
-      [
-       "Morez Johnson Jr. - Reb + Ast",
-       1
-      ],
-      [
-       "Fred VanVleet - Pts + Reb",
-       1
-      ],
-      [
-       "45+ Pts + Reb",
-       1
-      ],
-      [
-       "Fred VanVleet - Pts + Ast",
-       1
-      ],
-      [
-       "Morez Johnson Jr. - Pts + Reb",
-       1
-      ],
-      [
-       "Spread",
-       1
-      ],
-      [
-       "Reed Sheppard - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Tari Eason - Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Reed Sheppard - Reb + Ast",
-       1
-      ],
-      [
-       "Reed Sheppard - Pts + Ast",
-       1
-      ],
-      [
-       "50+ Pts + Reb + Ast",
-       1
-      ],
-      [
-       "Sergio De Larrea - Reb + Ast",
-       1
-      ],
-      [
-       "Reed Sheppard - Pts + Reb",
-       1
-      ],
-      [
-       "20+ Pts + Ast",
-       1
-      ],
-      [
-       "45+ Pts + Reb + Ast",
-       1
-      ],
-      [
-       "30+ Pts + Reb",
-       1
-      ],
-      [
-       "Player Double Double",
-       1
-      ]
-     ],
-     "samples": [
+      },
       {
-       "marketName": "Jabari Smith - Pts + Reb",
-       "marketType": "PLAYER_D_TOTAL_POINTS_+_REBOUNDS",
+       "marketName": "10+ Assists",
+       "marketType": "TO_RECORD_10+_ASSISTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3125,8 +3030,287 @@
        ],
        "runners": [
         {
-         "runnerName": "Jabari Smith Over",
-         "handicap": 19.5,
+         "runnerName": "Darius Acuff Jr.",
+         "handicap": 0,
+         "american": 320,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Devin Booker",
+         "handicap": 0,
+         "american": 1200,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Collin Gillespie",
+         "handicap": 0,
+         "american": 1700,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Domantas Sabonis",
+         "handicap": 0,
+         "american": 2500,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "player-combos": {
+     "status": 200,
+     "bytes": 311529,
+     "secs": 0.1,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 72,
+     "names": [
+      [
+       "Devin Booker - Reb + Ast",
+       1
+      ],
+      [
+       "45+ Pts + Ast",
+       1
+      ],
+      [
+       "45+ Pts + Reb + Ast",
+       1
+      ],
+      [
+       "Dejounte Murray - Pts + Ast",
+       1
+      ],
+      [
+       "Dejounte Murray - Reb + Ast",
+       1
+      ],
+      [
+       "20+ Reb + Ast",
+       1
+      ],
+      [
+       "20+ Pts + Ast",
+       1
+      ],
+      [
+       "Domantas Sabonis - Pts + Ast",
+       1
+      ],
+      [
+       "Dejounte Murray - Pts + Reb",
+       1
+      ],
+      [
+       "Spread",
+       1
+      ],
+      [
+       "20+ Pts + Reb",
+       1
+      ],
+      [
+       "Domantas Sabonis - Pts + Reb",
+       1
+      ],
+      [
+       "25+ Pts + Reb + Ast",
+       1
+      ],
+      [
+       "Domantas Sabonis - Reb + Ast",
+       1
+      ],
+      [
+       "Domantas Sabonis - Pts + Reb + Ast",
+       1
+      ],
+      [
+       "Moneyline",
+       1
+      ],
+      [
+       "Keegan Murray - Pts + Reb",
+       1
+      ],
+      [
+       "Player Double Double",
+       1
+      ],
+      [
+       "30+ Pts + Ast",
+       1
+      ],
+      [
+       "40+ Pts + Ast",
+       1
+      ],
+      [
+       "15+ Pts + Ast",
+       1
+      ],
+      [
+       "25+ Pts + Ast",
+       1
+      ],
+      [
+       "Jordan Goodwin - Pts + Reb + Ast",
+       1
+      ],
+      [
+       "Ryan Dunn - Pts + Reb",
+       1
+      ],
+      [
+       "Devin Booker - Pts + Reb",
+       1
+      ],
+      [
+       "Dejounte Murray - Pts + Reb + Ast",
+       1
+      ],
+      [
+       "Collin Gillespie - Pts + Reb",
+       1
+      ],
+      [
+       "60+ Pts + Reb + Ast",
+       1
+      ],
+      [
+       "Collin Gillespie - Reb + Ast",
+       1
+      ],
+      [
+       "Miles Bridges - Reb + Ast",
+       1
+      ],
+      [
+       "Miles Bridges - Pts + Ast",
+       1
+      ],
+      [
+       "Miles Bridges - Pts + Reb",
+       1
+      ],
+      [
+       "Miles Bridges - Pts + Reb + Ast",
+       1
+      ],
+      [
+       "50+ Pts + Reb + Ast",
+       1
+      ],
+      [
+       "35+ Pts + Reb",
+       1
+      ],
+      [
+       "30+ Pts + Reb + Ast",
+       1
+      ],
+      [
+       "35+ Pts + Ast",
+       1
+      ],
+      [
+       "10+ Pts + Reb",
+       1
+      ],
+      [
+       "10+ Pts + Ast",
+       1
+      ],
+      [
+       "35+ Pts + Reb + Ast",
+       1
+      ]
+     ],
+     "samples": [
+      {
+       "marketName": "Devin Booker - Reb + Ast",
+       "marketType": "PLAYER_A_TOTAL_REBOUNDS_+_ASSISTS",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Devin Booker Over",
+         "handicap": 8.5,
          "american": -106,
          "keys": [
           "handicap",
@@ -3144,8 +3328,8 @@
          ]
         },
         {
-         "runnerName": "Jabari Smith Under",
-         "handicap": 19.5,
+         "runnerName": "Devin Booker Under",
+         "handicap": 8.5,
          "american": -125,
          "keys": [
           "handicap",
@@ -3165,8 +3349,8 @@
        ]
       },
       {
-       "marketName": "Naji Marshall - Pts + Ast",
-       "marketType": "PLAYER_H_TOTAL_POINTS_+_ASSISTS",
+       "marketName": "45+ Pts + Ast",
+       "marketType": "TO_RECORD_45+_PTS_+_AST",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3195,9 +3379,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Naji Marshall Over",
-         "handicap": 12.5,
-         "american": 110,
+         "runnerName": "Devin Booker",
+         "handicap": 0,
+         "american": 380,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3214,9 +3398,9 @@
          ]
         },
         {
-         "runnerName": "Naji Marshall Under",
-         "handicap": 12.5,
-         "american": -146,
+         "runnerName": "Darius Acuff Jr.",
+         "handicap": 0,
+         "american": 1000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3235,8 +3419,8 @@
        ]
       },
       {
-       "marketName": "15+ Pts + Reb + Ast",
-       "marketType": "TO_RECORD_15+_PTS_+_REB_+_AST",
+       "marketName": "45+ Pts + Reb + Ast",
+       "marketType": "TO_RECORD_45+_PTS_+_REB_+_AST",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3265,9 +3449,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Zaccharie Risacher",
+         "runnerName": "Devin Booker",
          "handicap": 0,
-         "american": -5000,
+         "american": 210,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3284,9 +3468,9 @@
          ]
         },
         {
-         "runnerName": "Jabari Smith",
+         "runnerName": "Darius Acuff Jr.",
          "handicap": 0,
-         "american": -800,
+         "american": 480,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3303,9 +3487,9 @@
          ]
         },
         {
-         "runnerName": "Morez Johnson Jr.",
+         "runnerName": "Domantas Sabonis",
          "handicap": 0,
-         "american": -2200,
+         "american": 1500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3322,9 +3506,9 @@
          ]
         },
         {
-         "runnerName": "Sergio De Larrea",
+         "runnerName": "Zach LaVine",
          "handicap": 0,
-         "american": -260,
+         "american": 2500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3343,8 +3527,8 @@
        ]
       },
       {
-       "marketName": "Naji Marshall - Pts + Reb",
-       "marketType": "PLAYER_H_TOTAL_POINTS_+_REBOUNDS",
+       "marketName": "Dejounte Murray - Pts + Ast",
+       "marketType": "PLAYER_F_TOTAL_POINTS_+_ASSISTS",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3373,9 +3557,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Naji Marshall Over",
-         "handicap": 12.5,
-         "american": 100,
+         "runnerName": "Dejounte Murray Over",
+         "handicap": 15.5,
+         "american": -122,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3392,9 +3576,9 @@
          ]
         },
         {
-         "runnerName": "Naji Marshall Under",
-         "handicap": 12.5,
-         "american": -132,
+         "runnerName": "Dejounte Murray Under",
+         "handicap": 15.5,
+         "american": -108,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3416,11 +3600,27 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 48423,
-     "secs": 0.2,
+     "bytes": 54399,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 7,
+     "n_markets": 8,
      "names": [
+      [
+       "Spread",
+       1
+      ],
+      [
+       "4th Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "1st Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "2nd Quarter Total Points Odd / Even",
+       1
+      ],
       [
        "Total Points",
        1
@@ -3430,30 +3630,18 @@
        1
       ],
       [
-       "Spread",
+       "3rd Quarter Total Points Odd / Even",
        1
       ],
       [
        "Moneyline",
        1
-      ],
-      [
-       "3rd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "2nd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "4th Quarter Total Points Odd / Even",
-       1
       ]
      ],
      "samples": [
       {
-       "marketName": "Total Points",
-       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
+       "marketName": "Spread",
+       "marketType": "MATCH_HANDICAP_(2-WAY)",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3482,9 +3670,75 @@
        ],
        "runners": [
         {
-         "runnerName": "Over",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Sacramento Kings",
+         "handicap": 13.5,
+         "american": -115,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Phoenix Suns",
+         "handicap": -13.5,
+         "american": -105,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "4th Quarter Total Points Odd / Even",
+       "marketType": "4TH_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3497,9 +3751,9 @@
          ]
         },
         {
-         "runnerName": "Under",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3514,8 +3768,70 @@
        ]
       },
       {
-       "marketName": "Total Points Odd / Even",
-       "marketType": "TOTAL_POINTS_ODD/EVEN",
+       "marketName": "1st Quarter Total Points Odd / Even",
+       "marketType": "1ST_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "2nd Quarter Total Points Odd / Even",
+       "marketType": "2ND_QUARTER_POINTS_ODD/EVEN",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3561,141 +3877,9 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -110,
          "keys": [
           "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Spread",
-       "marketType": "MATCH_HANDICAP_(2-WAY)",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": -1.5,
-         "american": -132,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 1.5,
-         "american": 100,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": 0,
-         "american": -142,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 0,
-         "american": 112,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -3711,11 +3895,27 @@
     },
     "points": {
      "status": 200,
-     "bytes": 48423,
-     "secs": 0.2,
+     "bytes": 54399,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 7,
+     "n_markets": 8,
      "names": [
+      [
+       "Spread",
+       1
+      ],
+      [
+       "4th Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "1st Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "2nd Quarter Total Points Odd / Even",
+       1
+      ],
       [
        "Total Points",
        1
@@ -3725,30 +3925,18 @@
        1
       ],
       [
-       "Spread",
+       "3rd Quarter Total Points Odd / Even",
        1
       ],
       [
        "Moneyline",
        1
-      ],
-      [
-       "3rd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "2nd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "4th Quarter Total Points Odd / Even",
-       1
       ]
      ],
      "samples": [
       {
-       "marketName": "Total Points",
-       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
+       "marketName": "Spread",
+       "marketType": "MATCH_HANDICAP_(2-WAY)",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3777,9 +3965,75 @@
        ],
        "runners": [
         {
-         "runnerName": "Over",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Sacramento Kings",
+         "handicap": 13.5,
+         "american": -115,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Phoenix Suns",
+         "handicap": -13.5,
+         "american": -105,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "4th Quarter Total Points Odd / Even",
+       "marketType": "4TH_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3792,9 +4046,9 @@
          ]
         },
         {
-         "runnerName": "Under",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -3809,8 +4063,70 @@
        ]
       },
       {
-       "marketName": "Total Points Odd / Even",
-       "marketType": "TOTAL_POINTS_ODD/EVEN",
+       "marketName": "1st Quarter Total Points Odd / Even",
+       "marketType": "1ST_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "2nd Quarter Total Points Odd / Even",
+       "marketType": "2ND_QUARTER_POINTS_ODD/EVEN",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -3856,141 +4172,9 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -110,
          "keys": [
           "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Spread",
-       "marketType": "MATCH_HANDICAP_(2-WAY)",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": -1.5,
-         "american": -132,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 1.5,
-         "american": 100,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": 0,
-         "american": -142,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 0,
-         "american": 112,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -4006,11 +4190,27 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 48423,
-     "secs": 0.2,
+     "bytes": 54399,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 7,
+     "n_markets": 8,
      "names": [
+      [
+       "Spread",
+       1
+      ],
+      [
+       "4th Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "1st Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "2nd Quarter Total Points Odd / Even",
+       1
+      ],
       [
        "Total Points",
        1
@@ -4020,30 +4220,18 @@
        1
       ],
       [
-       "Spread",
+       "3rd Quarter Total Points Odd / Even",
        1
       ],
       [
        "Moneyline",
        1
-      ],
-      [
-       "3rd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "2nd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "4th Quarter Total Points Odd / Even",
-       1
       ]
      ],
      "samples": [
       {
-       "marketName": "Total Points",
-       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
+       "marketName": "Spread",
+       "marketType": "MATCH_HANDICAP_(2-WAY)",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -4072,9 +4260,75 @@
        ],
        "runners": [
         {
-         "runnerName": "Over",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Sacramento Kings",
+         "handicap": 13.5,
+         "american": -115,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Phoenix Suns",
+         "handicap": -13.5,
+         "american": -105,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "4th Quarter Total Points Odd / Even",
+       "marketType": "4TH_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4087,9 +4341,9 @@
          ]
         },
         {
-         "runnerName": "Under",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4104,8 +4358,70 @@
        ]
       },
       {
-       "marketName": "Total Points Odd / Even",
-       "marketType": "TOTAL_POINTS_ODD/EVEN",
+       "marketName": "1st Quarter Total Points Odd / Even",
+       "marketType": "1ST_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "2nd Quarter Total Points Odd / Even",
+       "marketType": "2ND_QUARTER_POINTS_ODD/EVEN",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -4151,141 +4467,9 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -110,
          "keys": [
           "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Spread",
-       "marketType": "MATCH_HANDICAP_(2-WAY)",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": -1.5,
-         "american": -132,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 1.5,
-         "american": 100,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": 0,
-         "american": -142,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 0,
-         "american": 112,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -4301,11 +4485,27 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 48423,
-     "secs": 0.2,
+     "bytes": 54399,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 7,
+     "n_markets": 8,
      "names": [
+      [
+       "Spread",
+       1
+      ],
+      [
+       "4th Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "1st Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "2nd Quarter Total Points Odd / Even",
+       1
+      ],
       [
        "Total Points",
        1
@@ -4315,30 +4515,18 @@
        1
       ],
       [
-       "Spread",
+       "3rd Quarter Total Points Odd / Even",
        1
       ],
       [
        "Moneyline",
        1
-      ],
-      [
-       "3rd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "2nd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "4th Quarter Total Points Odd / Even",
-       1
       ]
      ],
      "samples": [
       {
-       "marketName": "Total Points",
-       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
+       "marketName": "Spread",
+       "marketType": "MATCH_HANDICAP_(2-WAY)",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -4367,9 +4555,75 @@
        ],
        "runners": [
         {
-         "runnerName": "Over",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Sacramento Kings",
+         "handicap": 13.5,
+         "american": -115,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Phoenix Suns",
+         "handicap": -13.5,
+         "american": -105,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "4th Quarter Total Points Odd / Even",
+       "marketType": "4TH_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4382,9 +4636,9 @@
          ]
         },
         {
-         "runnerName": "Under",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4399,8 +4653,70 @@
        ]
       },
       {
-       "marketName": "Total Points Odd / Even",
-       "marketType": "TOTAL_POINTS_ODD/EVEN",
+       "marketName": "1st Quarter Total Points Odd / Even",
+       "marketType": "1ST_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "2nd Quarter Total Points Odd / Even",
+       "marketType": "2ND_QUARTER_POINTS_ODD/EVEN",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -4446,141 +4762,9 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -110,
          "keys": [
           "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Spread",
-       "marketType": "MATCH_HANDICAP_(2-WAY)",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": -1.5,
-         "american": -132,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 1.5,
-         "american": 100,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": 0,
-         "american": -142,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 0,
-         "american": 112,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -4596,11 +4780,27 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 48423,
+     "bytes": 54399,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 7,
+     "n_markets": 8,
      "names": [
+      [
+       "Spread",
+       1
+      ],
+      [
+       "4th Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "1st Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "2nd Quarter Total Points Odd / Even",
+       1
+      ],
       [
        "Total Points",
        1
@@ -4610,30 +4810,18 @@
        1
       ],
       [
-       "Spread",
+       "3rd Quarter Total Points Odd / Even",
        1
       ],
       [
        "Moneyline",
        1
-      ],
-      [
-       "3rd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "2nd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "4th Quarter Total Points Odd / Even",
-       1
       ]
      ],
      "samples": [
       {
-       "marketName": "Total Points",
-       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
+       "marketName": "Spread",
+       "marketType": "MATCH_HANDICAP_(2-WAY)",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -4662,9 +4850,75 @@
        ],
        "runners": [
         {
-         "runnerName": "Over",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Sacramento Kings",
+         "handicap": 13.5,
+         "american": -115,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Phoenix Suns",
+         "handicap": -13.5,
+         "american": -105,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "4th Quarter Total Points Odd / Even",
+       "marketType": "4TH_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4677,9 +4931,9 @@
          ]
         },
         {
-         "runnerName": "Under",
-         "handicap": 216.5,
-         "american": -114,
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -4694,8 +4948,70 @@
        ]
       },
       {
-       "marketName": "Total Points Odd / Even",
-       "marketType": "TOTAL_POINTS_ODD/EVEN",
+       "marketName": "1st Quarter Total Points Odd / Even",
+       "marketType": "1ST_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "2nd Quarter Total Points Odd / Even",
+       "marketType": "2ND_QUARTER_POINTS_ODD/EVEN",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -4741,141 +5057,9 @@
         {
          "runnerName": "Even",
          "handicap": 0,
-         "american": -112,
+         "american": -110,
          "keys": [
           "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Spread",
-       "marketType": "MATCH_HANDICAP_(2-WAY)",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": -1.5,
-         "american": -132,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 1.5,
-         "american": 100,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Dallas Mavericks",
-         "handicap": 0,
-         "american": -142,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Houston Rockets",
-         "handicap": 0,
-         "american": 112,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -4891,11 +5075,27 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 48512,
-     "secs": 0.2,
+     "bytes": 54399,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 7,
+     "n_markets": 8,
      "names": [
+      [
+       "Spread",
+       1
+      ],
+      [
+       "4th Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "1st Quarter Total Points Odd / Even",
+       1
+      ],
+      [
+       "2nd Quarter Total Points Odd / Even",
+       1
+      ],
       [
        "Total Points",
        1
@@ -4905,151 +5105,15 @@
        1
       ],
       [
-       "Spread",
+       "3rd Quarter Total Points Odd / Even",
        1
       ],
       [
        "Moneyline",
        1
-      ],
-      [
-       "3rd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "2nd Quarter Total Points Odd / Even",
-       1
-      ],
-      [
-       "4th Quarter Total Points Odd / Even",
-       1
       ]
      ],
      "samples": [
-      {
-       "marketName": "Total Points",
-       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Over",
-         "handicap": 218.5,
-         "american": -122,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Under",
-         "handicap": 218.5,
-         "american": -108,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Total Points Odd / Even",
-       "marketType": "TOTAL_POINTS_ODD/EVEN",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Odd",
-         "handicap": 0,
-         "american": -120,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Even",
-         "handicap": 0,
-         "american": -106,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
       {
        "marketName": "Spread",
        "marketType": "MATCH_HANDICAP_(2-WAY)",
@@ -5081,9 +5145,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Dallas Mavericks",
-         "handicap": -1.5,
-         "american": -106,
+         "runnerName": "Sacramento Kings",
+         "handicap": 13.5,
+         "american": -115,
          "keys": [
           "handicap",
           "logo",
@@ -5098,9 +5162,9 @@
          ]
         },
         {
-         "runnerName": "Houston Rockets",
-         "handicap": 1.5,
-         "american": -125,
+         "runnerName": "Phoenix Suns",
+         "handicap": -13.5,
+         "american": -105,
          "keys": [
           "handicap",
           "logo",
@@ -5117,8 +5181,8 @@
        ]
       },
       {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
+       "marketName": "4th Quarter Total Points Odd / Even",
+       "marketType": "4TH_QUARTER_POINTS_ODD/EVEN",
        "keys": [
         "associatedMarkets",
         "bettingType",
@@ -5147,13 +5211,11 @@
        ],
        "runners": [
         {
-         "runnerName": "Dallas Mavericks",
+         "runnerName": "Odd",
          "handicap": 0,
-         "american": -122,
+         "american": -110,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -5164,13 +5226,135 @@
          ]
         },
         {
-         "runnerName": "Houston Rockets",
+         "runnerName": "Even",
          "handicap": 0,
-         "american": -104,
+         "american": -110,
          "keys": [
           "handicap",
-          "logo",
-          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "1st Quarter Total Points Odd / Even",
+       "marketType": "1ST_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "2nd Quarter Total Points Odd / Even",
+       "marketType": "2ND_QUARTER_POINTS_ODD/EVEN",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Odd",
+         "handicap": 0,
+         "american": -112,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Even",
+         "handicap": 0,
+         "american": -110,
+         "keys": [
+          "handicap",
           "previousWinRunnerOdds",
           "result",
           "runnerName",
@@ -5190,8 +5374,8 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 1701327,
-     "secs": 0.2,
+     "bytes": 1702726,
+     "secs": 0.0,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -5795,7 +5979,7 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 34258,
+     "bytes": 34145,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -6128,7 +6312,7 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 34258,
+     "bytes": 34145,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -6461,8 +6645,8 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 34258,
-     "secs": 0.2,
+     "bytes": 34145,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -6794,8 +6978,8 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 34258,
-     "secs": 0.2,
+     "bytes": 34145,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -7127,10 +7311,10 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 208276,
-     "secs": 0.2,
+     "bytes": 206548,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
-     "n_markets": 35,
+     "n_markets": 34,
      "names": [
       [
        "T.J. Hughes Shots on Goal",
@@ -7234,10 +7418,6 @@
       ],
       [
        "Cale Makar Shots on Goal",
-       1
-      ],
-      [
-       "7+ Shots on Goal",
        1
       ],
       [
@@ -7379,7 +7559,7 @@
         {
          "runnerName": "Nathan MacKinnon",
          "handicap": 0,
-         "american": -215,
+         "american": -205,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7561,9 +7741,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Nathan MacKinnon",
+         "runnerName": "Jack Eichel",
          "handicap": 0,
-         "american": 600,
+         "american": 630,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7581,7 +7761,7 @@
          ]
         },
         {
-         "runnerName": "Jack Eichel",
+         "runnerName": "Nathan MacKinnon",
          "handicap": 0,
          "american": 630,
          "keys": [
@@ -7646,7 +7826,7 @@
     },
     "points": {
      "status": 200,
-     "bytes": 34258,
+     "bytes": 34145,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -7979,8 +8159,8 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 34258,
-     "secs": 0.2,
+     "bytes": 34145,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -8312,7 +8492,7 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 34258,
+     "bytes": 34145,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -8645,7 +8825,7 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 34258,
+     "bytes": 34145,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -8978,7 +9158,7 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 34258,
+     "bytes": 34145,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -9315,8 +9495,8 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 812645,
-     "secs": 0.2,
+     "bytes": 812899,
+     "secs": 0.0,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
      "what": "league page"
@@ -9689,8 +9869,8 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 82535,
-     "secs": 0.2,
+     "bytes": 83935,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -10007,8 +10187,8 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 82535,
-     "secs": 0.2,
+     "bytes": 83935,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -10325,7 +10505,7 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 82535,
+     "bytes": 83935,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -10643,8 +10823,8 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 82535,
-     "secs": 0.2,
+     "bytes": 83935,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -10961,8 +11141,8 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 82535,
-     "secs": 0.2,
+     "bytes": 83935,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -11279,8 +11459,8 @@
     },
     "points": {
      "status": 200,
-     "bytes": 82535,
-     "secs": 0.2,
+     "bytes": 83935,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -11597,8 +11777,8 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 107453,
-     "secs": 0.2,
+     "bytes": 108853,
+     "secs": 0.0,
      "type": "application/json; charset=utf-8",
      "n_markets": 12,
      "names": [
@@ -11831,7 +12011,7 @@
         {
          "runnerName": "Sam Darnold 3+ Passing Touchdowns",
          "handicap": 0,
-         "american": 360,
+         "american": 370,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12012,8 +12192,8 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 140806,
-     "secs": 0.2,
+     "bytes": 142196,
+     "secs": 0.0,
      "type": "application/json; charset=utf-8",
      "n_markets": 20,
      "names": [
@@ -12151,7 +12331,7 @@
         {
          "runnerName": "Bryce Young 10+ Yards",
          "handicap": 0,
-         "american": 200,
+         "american": 198,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12240,7 +12420,7 @@
         {
          "runnerName": "Jonathon Brooks 5+ Yards",
          "handicap": 0,
-         "american": -360,
+         "american": -380,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12297,7 +12477,7 @@
         {
          "runnerName": "Jonathon Brooks 20+ Yards",
          "handicap": 0,
-         "american": 210,
+         "american": 205,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12348,7 +12528,7 @@
         {
          "runnerName": "Chuba Hubbard 40+ Yards",
          "handicap": 0,
-         "american": -750,
+         "american": -670,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12367,7 +12547,7 @@
         {
          "runnerName": "Chuba Hubbard 50+ Yards",
          "handicap": 0,
-         "american": -360,
+         "american": -320,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12386,7 +12566,7 @@
         {
          "runnerName": "Chuba Hubbard 60+ Yards",
          "handicap": 0,
-         "american": -205,
+         "american": -186,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12405,7 +12585,7 @@
         {
          "runnerName": "Chuba Hubbard 70+ Yards",
          "handicap": 0,
-         "american": -120,
+         "american": -110,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12497,11 +12677,15 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 348245,
-     "secs": 0.2,
+     "bytes": 378884,
+     "secs": 0.0,
      "type": "application/json; charset=utf-8",
-     "n_markets": 65,
+     "n_markets": 72,
      "names": [
+      [
+       "Cooper Kupp Drive 1 Receiving Yds SEA Seahawks",
+       1
+      ],
       [
        "AJ Barner - Alt Receiving Yds",
        1
@@ -12515,6 +12699,10 @@
        1
       ],
       [
+       "Jaxon Smith-Njigba Drive 1 Receiving Yds SEA Seahawks",
+       1
+      ],
+      [
        "Mitchell Evans - Alt Receptions",
        1
       ],
@@ -12523,11 +12711,19 @@
        1
       ],
       [
+       "Zach Charbonnet Drive 1 Receiving Yds SEA Seahawks",
+       1
+      ],
+      [
        "Cooper Kupp - Alt Receiving Yds",
        1
       ],
       [
        "Mitchell Evans - Receiving Yds",
+       1
+      ],
+      [
+       "AJ Barner Drive 1 Receiving Yds SEA Seahawks",
        1
       ],
       [
@@ -12623,6 +12819,10 @@
        1
       ],
       [
+       "Rashid Shaheed Drive 1 Receiving Yds SEA Seahawks",
+       1
+      ],
+      [
        "Tommy Tremble - Total Receptions",
        1
       ],
@@ -12641,29 +12841,79 @@
       [
        "Jalen Coker - Alt Receptions",
        1
-      ],
-      [
-       "Jaxon Smith-Njigba - Alt Receiving Yds",
-       1
-      ],
-      [
-       "Rashid Shaheed - Alt Receiving Yds",
-       1
-      ],
-      [
-       "Emanuel Wilson - Alt Receptions",
-       1
-      ],
-      [
-       "Emanuel Wilson - Receiving Yds",
-       1
-      ],
-      [
-       "Player To Record a 30+ Yard Reception",
-       1
       ]
      ],
      "samples": [
+      {
+       "marketName": "Cooper Kupp Drive 1 Receiving Yds SEA Seahawks",
+       "marketType": "AWAY_DRIVE_X_RECEIVING_YDS_-_PLAYER_Y",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Cooper Kupp 5+ Receiving Yards",
+         "handicap": 0,
+         "american": 450,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Cooper Kupp 10+ Receiving Yards",
+         "handicap": 0,
+         "american": 750,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
       {
        "marketName": "AJ Barner - Alt Receiving Yds",
        "marketType": "PLAYER_X_ALT_RECEIVING_YARDS_MEDIUM",
@@ -12735,7 +12985,7 @@
         {
          "runnerName": "AJ Barner 15+ Yards",
          "handicap": 0,
-         "american": -245,
+         "american": -250,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -12913,7 +13163,7 @@
         {
          "runnerName": "Jaxon Smith-Njigba to record 1+ Receptions in Each Quarter",
          "handicap": 0,
-         "american": -110,
+         "american": -115,
          "keys": [
           "handicap",
           "previousWinRunnerOdds",
@@ -12971,121 +13221,13 @@
          ]
         }
        ]
-      },
-      {
-       "marketName": "Mitchell Evans - Alt Receptions",
-       "marketType": "PLAYER_X_ALT_RECEPTIONS_LOW",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Mitchell Evans 1+ Receptions",
-         "handicap": 0,
-         "american": -420,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Mitchell Evans 2+ Receptions",
-         "handicap": 0,
-         "american": 114,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Mitchell Evans 3+ Receptions",
-         "handicap": 0,
-         "american": 320,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Mitchell Evans 4+ Receptions",
-         "handicap": 0,
-         "american": 850,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
       }
      ]
     },
     "(none)": {
      "status": 200,
-     "bytes": 82535,
-     "secs": 0.2,
+     "bytes": 83935,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
