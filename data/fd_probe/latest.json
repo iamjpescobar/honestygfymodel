@@ -1,11 +1,11 @@
 {
- "at": "2027-01-02 09:17",
+ "at": "2027-01-02 10:24",
  "leagues": {
   "nba": {
    "tries": [
     {
      "status": 200,
-     "bytes": 2132092,
+     "bytes": 2121768,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
@@ -1272,7 +1272,7 @@
         "runnerName": "Milwaukee Bucks",
         "selectionId": 237477,
         "handicap": 0,
-        "american": 250000,
+        "american": 200000,
         "result": {},
         "runnerStatus": "SUSPENDED"
        },
@@ -1638,7 +1638,7 @@
         "runnerName": "Portland Trail Blazers",
         "selectionId": 237480,
         "handicap": 0,
-        "american": -180,
+        "american": -185,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -1797,7 +1797,7 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 200196,
+     "bytes": 199411,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 43,
@@ -1997,7 +1997,7 @@
         {
          "runnerName": "Ryan Dunn Over",
          "handicap": 1.5,
-         "american": -120,
+         "american": -125,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2016,7 +2016,7 @@
         {
          "runnerName": "Ryan Dunn Under",
          "handicap": 1.5,
-         "american": -110,
+         "american": -106,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2067,7 +2067,7 @@
         {
          "runnerName": "Domantas Sabonis Over",
          "handicap": 3.5,
-         "american": -112,
+         "american": -104,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2086,7 +2086,7 @@
         {
          "runnerName": "Domantas Sabonis Under",
          "handicap": 3.5,
-         "american": -118,
+         "american": -128,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2156,7 +2156,7 @@
         {
          "runnerName": "Darius Acuff Jr.",
          "handicap": 0,
-         "american": 210,
+         "american": 215,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2286,7 +2286,7 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 115772,
+     "bytes": 114986,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 22,
@@ -2414,7 +2414,7 @@
         {
          "runnerName": "Keegan Murray Over",
          "handicap": 4.5,
-         "american": 100,
+         "american": -102,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2433,7 +2433,7 @@
         {
          "runnerName": "Keegan Murray Under",
          "handicap": 4.5,
-         "american": -132,
+         "american": -130,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2484,7 +2484,7 @@
         {
          "runnerName": "Domantas Sabonis",
          "handicap": 0,
-         "american": -220,
+         "american": -225,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2503,7 +2503,7 @@
         {
          "runnerName": "Khaman Maluach",
          "handicap": 0,
-         "american": 265,
+         "american": 300,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2522,7 +2522,7 @@
         {
          "runnerName": "Miles Bridges",
          "handicap": 0,
-         "american": 560,
+         "american": 540,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2592,7 +2592,7 @@
         {
          "runnerName": "Khaman Maluach",
          "handicap": 0,
-         "american": -1600,
+         "american": -1200,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2611,7 +2611,7 @@
         {
          "runnerName": "Miles Bridges",
          "handicap": 0,
-         "american": -950,
+         "american": -1000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2630,7 +2630,7 @@
         {
          "runnerName": "Ryan Dunn",
          "handicap": 0,
-         "american": -340,
+         "american": -320,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2649,7 +2649,7 @@
         {
          "runnerName": "Jordan Goodwin",
          "handicap": 0,
-         "american": -265,
+         "american": -280,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2700,7 +2700,7 @@
         {
          "runnerName": "Devin Booker Over",
          "handicap": 3.5,
-         "american": 132,
+         "american": 130,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2719,7 +2719,7 @@
         {
          "runnerName": "Devin Booker Under",
          "handicap": 3.5,
-         "american": -178,
+         "american": -174,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -2741,8 +2741,8 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 93047,
-     "secs": 0.1,
+     "bytes": 92209,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 17,
      "names": [
@@ -2919,7 +2919,7 @@
         {
          "runnerName": "Devin Booker",
          "handicap": 0,
-         "american": 3000,
+         "american": 3500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3032,7 +3032,7 @@
         {
          "runnerName": "Darius Acuff Jr.",
          "handicap": 0,
-         "american": 500,
+         "american": 520,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3070,26 +3070,7 @@
         {
          "runnerName": "Collin Gillespie",
          "handicap": 0,
-         "american": 1800,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Domantas Sabonis",
-         "handicap": 0,
-         "american": 3000,
+         "american": 1700,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3111,10 +3092,10 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 315023,
+     "bytes": 311123,
      "secs": 0.3,
      "type": "application/json; charset=utf-8",
-     "n_markets": 73,
+     "n_markets": 72,
      "names": [
       [
        "Devin Booker - Reb + Ast",
@@ -3311,7 +3292,7 @@
         {
          "runnerName": "Devin Booker Over",
          "handicap": 8.5,
-         "american": -110,
+         "american": -108,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3330,7 +3311,7 @@
         {
          "runnerName": "Devin Booker Under",
          "handicap": 8.5,
-         "american": -120,
+         "american": -122,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3470,7 +3451,7 @@
         {
          "runnerName": "Darius Acuff Jr.",
          "handicap": 0,
-         "american": 430,
+         "american": 440,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3489,7 +3470,7 @@
         {
          "runnerName": "Domantas Sabonis",
          "handicap": 0,
-         "american": 1400,
+         "american": 1500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3508,7 +3489,7 @@
         {
          "runnerName": "Miles Bridges",
          "handicap": 0,
-         "american": 2000,
+         "american": 1800,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3559,7 +3540,7 @@
         {
          "runnerName": "Dejounte Murray Over",
          "handicap": 15.5,
-         "american": -125,
+         "american": -128,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3578,7 +3559,7 @@
         {
          "runnerName": "Dejounte Murray Under",
          "handicap": 15.5,
-         "american": -106,
+         "american": -104,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -3600,7 +3581,7 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 54747,
+     "bytes": 54715,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -3895,7 +3876,7 @@
     },
     "points": {
      "status": 200,
-     "bytes": 54747,
+     "bytes": 54715,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4190,8 +4171,8 @@
     },
     "passing-props": {
      "status": 200,
-     "bytes": 54747,
-     "secs": 0.1,
+     "bytes": 54715,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -4485,7 +4466,7 @@
     },
     "rushing-props": {
      "status": 200,
-     "bytes": 54747,
+     "bytes": 54715,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -4780,7 +4761,7 @@
     },
     "receiving-props": {
      "status": 200,
-     "bytes": 54747,
+     "bytes": 54715,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -5075,7 +5056,7 @@
     },
     "(none)": {
      "status": 200,
-     "bytes": 54747,
+     "bytes": 54715,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
@@ -5374,7 +5355,7 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 1769288,
+     "bytes": 1769966,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
@@ -5694,7 +5675,7 @@
        {
         "runnerName": "Ottawa Senators",
         "handicap": 0,
-        "american": 800,
+        "american": 750,
         "keys": [
          "handicap",
          "logo",
@@ -5864,7 +5845,7 @@
         "runnerName": "Ottawa Senators 120+ Points",
         "selectionId": 100446546,
         "handicap": 0,
-        "american": 1400,
+        "american": 1300,
         "result": {},
         "runnerStatus": "ACTIVE"
        }
@@ -5883,7 +5864,7 @@
         "runnerName": "Tampa Bay Lightning 100+ Points",
         "selectionId": 100446308,
         "handicap": 0,
-        "american": 145,
+        "american": 170,
         "result": {},
         "runnerStatus": "ACTIVE"
        },
@@ -5891,7 +5872,7 @@
         "runnerName": "Tampa Bay Lightning 110+ Points",
         "selectionId": 100446463,
         "handicap": 0,
-        "american": 1700,
+        "american": 2000,
         "result": {},
         "runnerStatus": "ACTIVE"
        }
@@ -5979,8 +5960,8 @@
    "event_tabs": {
     "player-points": {
      "status": 200,
-     "bytes": 38545,
-     "secs": 0.1,
+     "bytes": 37764,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -6163,7 +6144,7 @@
         {
          "runnerName": "Colorado Avalanche",
          "handicap": 0,
-         "american": -137,
+         "american": -134,
          "keys": [
           "handicap",
           "logo",
@@ -6180,7 +6161,7 @@
         {
          "runnerName": "Vegas Golden Knights",
          "handicap": 0,
-         "american": 114,
+         "american": 112,
          "keys": [
           "handicap",
           "logo",
@@ -6229,7 +6210,7 @@
         {
          "runnerName": "Nathan MacKinnon",
          "handicap": 0,
-         "american": 4500,
+         "american": 4000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -6249,7 +6230,7 @@
         {
          "runnerName": "Jack Eichel",
          "handicap": 0,
-         "american": 5000,
+         "american": 5500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -6269,7 +6250,7 @@
         {
          "runnerName": "Martin Necas",
          "handicap": 0,
-         "american": 6500,
+         "american": 6000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -6287,7 +6268,7 @@
          ]
         },
         {
-         "runnerName": "Tomas Hertl",
+         "runnerName": "Trevor Connelly",
          "handicap": 0,
          "american": 6500,
          "keys": [
@@ -6312,8 +6293,8 @@
     },
     "player-rebounds": {
      "status": 200,
-     "bytes": 38545,
-     "secs": 0.1,
+     "bytes": 37764,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
      "names": [
@@ -6496,7 +6477,7 @@
         {
          "runnerName": "Colorado Avalanche",
          "handicap": 0,
-         "american": -137,
+         "american": -134,
          "keys": [
           "handicap",
           "logo",
@@ -6513,7 +6494,7 @@
         {
          "runnerName": "Vegas Golden Knights",
          "handicap": 0,
-         "american": 114,
+         "american": 112,
          "keys": [
           "handicap",
           "logo",
@@ -6562,7 +6543,7 @@
         {
          "runnerName": "Nathan MacKinnon",
          "handicap": 0,
-         "american": 4500,
+         "american": 4000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -6582,7 +6563,7 @@
         {
          "runnerName": "Jack Eichel",
          "handicap": 0,
-         "american": 5000,
+         "american": 5500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -6602,7 +6583,7 @@
         {
          "runnerName": "Martin Necas",
          "handicap": 0,
-         "american": 6500,
+         "american": 6000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -6620,7 +6601,7 @@
          ]
         },
         {
-         "runnerName": "Tomas Hertl",
+         "runnerName": "Trevor Connelly",
          "handicap": 0,
          "american": 6500,
          "keys": [
@@ -6645,7 +6626,7 @@
     },
     "player-assists": {
      "status": 200,
-     "bytes": 38545,
+     "bytes": 37764,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -6829,7 +6810,7 @@
         {
          "runnerName": "Colorado Avalanche",
          "handicap": 0,
-         "american": -137,
+         "american": -134,
          "keys": [
           "handicap",
           "logo",
@@ -6846,7 +6827,7 @@
         {
          "runnerName": "Vegas Golden Knights",
          "handicap": 0,
-         "american": 114,
+         "american": 112,
          "keys": [
           "handicap",
           "logo",
@@ -6895,7 +6876,7 @@
         {
          "runnerName": "Nathan MacKinnon",
          "handicap": 0,
-         "american": 4500,
+         "american": 4000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -6915,7 +6896,7 @@
         {
          "runnerName": "Jack Eichel",
          "handicap": 0,
-         "american": 5000,
+         "american": 5500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -6935,7 +6916,7 @@
         {
          "runnerName": "Martin Necas",
          "handicap": 0,
-         "american": 6500,
+         "american": 6000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -6953,7 +6934,7 @@
          ]
         },
         {
-         "runnerName": "Tomas Hertl",
+         "runnerName": "Trevor Connelly",
          "handicap": 0,
          "american": 6500,
          "keys": [
@@ -6978,7 +6959,7 @@
     },
     "player-combos": {
      "status": 200,
-     "bytes": 38545,
+     "bytes": 37764,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -7162,7 +7143,7 @@
         {
          "runnerName": "Colorado Avalanche",
          "handicap": 0,
-         "american": -137,
+         "american": -134,
          "keys": [
           "handicap",
           "logo",
@@ -7179,7 +7160,7 @@
         {
          "runnerName": "Vegas Golden Knights",
          "handicap": 0,
-         "american": 114,
+         "american": 112,
          "keys": [
           "handicap",
           "logo",
@@ -7228,7 +7209,7 @@
         {
          "runnerName": "Nathan MacKinnon",
          "handicap": 0,
-         "american": 4500,
+         "american": 4000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7248,7 +7229,7 @@
         {
          "runnerName": "Jack Eichel",
          "handicap": 0,
-         "american": 5000,
+         "american": 5500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7268,7 +7249,7 @@
         {
          "runnerName": "Martin Necas",
          "handicap": 0,
-         "american": 6500,
+         "american": 6000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7286,7 +7267,7 @@
          ]
         },
         {
-         "runnerName": "Tomas Hertl",
+         "runnerName": "Trevor Connelly",
          "handicap": 0,
          "american": 6500,
          "keys": [
@@ -7311,7 +7292,7 @@
     },
     "shots": {
      "status": 200,
-     "bytes": 222925,
+     "bytes": 224768,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 36,
@@ -7495,7 +7476,7 @@
         {
          "runnerName": "T.J. Hughes - Over",
          "handicap": 1.5,
-         "american": -135,
+         "american": -128,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7515,7 +7496,7 @@
         {
          "runnerName": "T.J. Hughes - Under",
          "handicap": 1.5,
-         "american": 104,
+         "american": -102,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7565,9 +7546,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Jack Eichel",
+         "runnerName": "Nathan MacKinnon",
          "handicap": 0,
-         "american": -196,
+         "american": -205,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7585,9 +7566,9 @@
          ]
         },
         {
-         "runnerName": "Nathan MacKinnon",
+         "runnerName": "Jack Eichel",
          "handicap": 0,
-         "american": -188,
+         "american": -148,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7607,7 +7588,7 @@
         {
          "runnerName": "Cale Makar",
          "handicap": 0,
-         "american": 100,
+         "american": -102,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7627,7 +7608,7 @@
         {
          "runnerName": "Mitchell Marner",
          "handicap": 0,
-         "american": 112,
+         "american": 108,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7678,8 +7659,8 @@
        "runners": [
         {
          "runnerName": "Jack Eichel - Over",
-         "handicap": 3.5,
-         "american": 125,
+         "handicap": 2.5,
+         "american": -148,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7698,8 +7679,8 @@
         },
         {
          "runnerName": "Jack Eichel - Under",
-         "handicap": 3.5,
-         "american": -164,
+         "handicap": 2.5,
+         "american": 114,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7749,9 +7730,9 @@
        ],
        "runners": [
         {
-         "runnerName": "Jack Eichel",
+         "runnerName": "Nathan MacKinnon",
          "handicap": 0,
-         "american": 630,
+         "american": 680,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7769,9 +7750,9 @@
          ]
         },
         {
-         "runnerName": "Nathan MacKinnon",
+         "runnerName": "Jack Eichel",
          "handicap": 0,
-         "american": 670,
+         "american": 790,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -7834,1006 +7815,7 @@
     },
     "points": {
      "status": 200,
-     "bytes": 38545,
-     "secs": 0.1,
-     "type": "application/json; charset=utf-8",
-     "n_markets": 5,
-     "names": [
-      [
-       "Total Goals",
-       1
-      ],
-      [
-       "Will There be Overtime?",
-       1
-      ],
-      [
-       "Moneyline",
-       1
-      ],
-      [
-       "Game to Reach Overtime & OT Goal Scorer",
-       1
-      ],
-      [
-       "Puck Line",
-       1
-      ]
-     ],
-     "samples": [
-      {
-       "marketName": "Total Goals",
-       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -102,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -120,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Will There be Overtime?",
-       "marketType": "WILL_THERE_BE_OVERTIME",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Yes",
-         "handicap": 0,
-         "american": 330,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "No",
-         "handicap": 0,
-         "american": -475,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Colorado Avalanche",
-         "handicap": 0,
-         "american": -137,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Vegas Golden Knights",
-         "handicap": 0,
-         "american": 114,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Game to Reach Overtime & OT Goal Scorer",
-       "marketType": "OVERTIME_GOAL_SCORER",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Nathan MacKinnon",
-         "handicap": 0,
-         "american": 4500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Jack Eichel",
-         "handicap": 0,
-         "american": 5000,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Martin Necas",
-         "handicap": 0,
-         "american": 6500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Tomas Hertl",
-         "handicap": 0,
-         "american": 6500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "passing-props": {
-     "status": 200,
-     "bytes": 38545,
-     "secs": 0.1,
-     "type": "application/json; charset=utf-8",
-     "n_markets": 5,
-     "names": [
-      [
-       "Total Goals",
-       1
-      ],
-      [
-       "Will There be Overtime?",
-       1
-      ],
-      [
-       "Moneyline",
-       1
-      ],
-      [
-       "Game to Reach Overtime & OT Goal Scorer",
-       1
-      ],
-      [
-       "Puck Line",
-       1
-      ]
-     ],
-     "samples": [
-      {
-       "marketName": "Total Goals",
-       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -102,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -120,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Will There be Overtime?",
-       "marketType": "WILL_THERE_BE_OVERTIME",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Yes",
-         "handicap": 0,
-         "american": 330,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "No",
-         "handicap": 0,
-         "american": -475,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Colorado Avalanche",
-         "handicap": 0,
-         "american": -137,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Vegas Golden Knights",
-         "handicap": 0,
-         "american": 114,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Game to Reach Overtime & OT Goal Scorer",
-       "marketType": "OVERTIME_GOAL_SCORER",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Nathan MacKinnon",
-         "handicap": 0,
-         "american": 4500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Jack Eichel",
-         "handicap": 0,
-         "american": 5000,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Martin Necas",
-         "handicap": 0,
-         "american": 6500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Tomas Hertl",
-         "handicap": 0,
-         "american": 6500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "rushing-props": {
-     "status": 200,
-     "bytes": 38545,
-     "secs": 0.1,
-     "type": "application/json; charset=utf-8",
-     "n_markets": 5,
-     "names": [
-      [
-       "Total Goals",
-       1
-      ],
-      [
-       "Will There be Overtime?",
-       1
-      ],
-      [
-       "Moneyline",
-       1
-      ],
-      [
-       "Game to Reach Overtime & OT Goal Scorer",
-       1
-      ],
-      [
-       "Puck Line",
-       1
-      ]
-     ],
-     "samples": [
-      {
-       "marketName": "Total Goals",
-       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Over",
-         "handicap": 6.5,
-         "american": -102,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Under",
-         "handicap": 6.5,
-         "american": -120,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Will There be Overtime?",
-       "marketType": "WILL_THERE_BE_OVERTIME",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Yes",
-         "handicap": 0,
-         "american": 330,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "No",
-         "handicap": 0,
-         "american": -475,
-         "keys": [
-          "handicap",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Moneyline",
-       "marketType": "MONEY_LINE",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Colorado Avalanche",
-         "handicap": 0,
-         "american": -137,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Vegas Golden Knights",
-         "handicap": 0,
-         "american": 114,
-         "keys": [
-          "handicap",
-          "logo",
-          "nameAbbr",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "selectionId",
-          "sortPriority",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      },
-      {
-       "marketName": "Game to Reach Overtime & OT Goal Scorer",
-       "marketType": "OVERTIME_GOAL_SCORER",
-       "keys": [
-        "associatedMarkets",
-        "bettingType",
-        "bspMarket",
-        "canTurnInPlay",
-        "competitionId",
-        "eachwayAvailable",
-        "eventId",
-        "eventTypeId",
-        "inPlay",
-        "isBetProtectEligible",
-        "isSuperSubEnabled",
-        "legTypes",
-        "marketId",
-        "marketName",
-        "marketStatus",
-        "marketTime",
-        "marketType",
-        "numberOfActiveRunners",
-        "numberOfRunners",
-        "numberOfWinners",
-        "runners",
-        "sgmMarket",
-        "shouldDisplayStatsInRunner",
-        "sortPriority"
-       ],
-       "runners": [
-        {
-         "runnerName": "Nathan MacKinnon",
-         "handicap": 0,
-         "american": 4500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Jack Eichel",
-         "handicap": 0,
-         "american": 5000,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Martin Necas",
-         "handicap": 0,
-         "american": 6500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        },
-        {
-         "runnerName": "Tomas Hertl",
-         "handicap": 0,
-         "american": 6500,
-         "keys": [
-          "handicap",
-          "isPlayerSelection",
-          "jersey",
-          "logo",
-          "previousWinRunnerOdds",
-          "result",
-          "runnerName",
-          "runnerStatus",
-          "secondaryLogo",
-          "selectionId",
-          "sortPriority",
-          "teamAbbr",
-          "winRunnerOdds"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "receiving-props": {
-     "status": 200,
-     "bytes": 38545,
+     "bytes": 37764,
      "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -9017,7 +7999,7 @@
         {
          "runnerName": "Colorado Avalanche",
          "handicap": 0,
-         "american": -137,
+         "american": -134,
          "keys": [
           "handicap",
           "logo",
@@ -9034,7 +8016,7 @@
         {
          "runnerName": "Vegas Golden Knights",
          "handicap": 0,
-         "american": 114,
+         "american": 112,
          "keys": [
           "handicap",
           "logo",
@@ -9083,7 +8065,7 @@
         {
          "runnerName": "Nathan MacKinnon",
          "handicap": 0,
-         "american": 4500,
+         "american": 4000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -9103,7 +8085,7 @@
         {
          "runnerName": "Jack Eichel",
          "handicap": 0,
-         "american": 5000,
+         "american": 5500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -9123,7 +8105,7 @@
         {
          "runnerName": "Martin Necas",
          "handicap": 0,
-         "american": 6500,
+         "american": 6000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -9141,7 +8123,7 @@
          ]
         },
         {
-         "runnerName": "Tomas Hertl",
+         "runnerName": "Trevor Connelly",
          "handicap": 0,
          "american": 6500,
          "keys": [
@@ -9164,9 +8146,342 @@
       }
      ]
     },
-    "(none)": {
+    "passing-props": {
      "status": 200,
-     "bytes": 38545,
+     "bytes": 37764,
+     "secs": 0.2,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 5,
+     "names": [
+      [
+       "Total Goals",
+       1
+      ],
+      [
+       "Will There be Overtime?",
+       1
+      ],
+      [
+       "Moneyline",
+       1
+      ],
+      [
+       "Game to Reach Overtime & OT Goal Scorer",
+       1
+      ],
+      [
+       "Puck Line",
+       1
+      ]
+     ],
+     "samples": [
+      {
+       "marketName": "Total Goals",
+       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Over",
+         "handicap": 6.5,
+         "american": -102,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Under",
+         "handicap": 6.5,
+         "american": -120,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Will There be Overtime?",
+       "marketType": "WILL_THERE_BE_OVERTIME",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Yes",
+         "handicap": 0,
+         "american": 330,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "No",
+         "handicap": 0,
+         "american": -475,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Colorado Avalanche",
+         "handicap": 0,
+         "american": -134,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Vegas Golden Knights",
+         "handicap": 0,
+         "american": 112,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Game to Reach Overtime & OT Goal Scorer",
+       "marketType": "OVERTIME_GOAL_SCORER",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Nathan MacKinnon",
+         "handicap": 0,
+         "american": 4000,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Jack Eichel",
+         "handicap": 0,
+         "american": 5500,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Martin Necas",
+         "handicap": 0,
+         "american": 6000,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Trevor Connelly",
+         "handicap": 0,
+         "american": 6500,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "rushing-props": {
+     "status": 200,
+     "bytes": 37764,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 5,
@@ -9350,7 +8665,7 @@
         {
          "runnerName": "Colorado Avalanche",
          "handicap": 0,
-         "american": -137,
+         "american": -134,
          "keys": [
           "handicap",
           "logo",
@@ -9367,7 +8682,7 @@
         {
          "runnerName": "Vegas Golden Knights",
          "handicap": 0,
-         "american": 114,
+         "american": 112,
          "keys": [
           "handicap",
           "logo",
@@ -9416,7 +8731,7 @@
         {
          "runnerName": "Nathan MacKinnon",
          "handicap": 0,
-         "american": 4500,
+         "american": 4000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -9436,7 +8751,7 @@
         {
          "runnerName": "Jack Eichel",
          "handicap": 0,
-         "american": 5000,
+         "american": 5500,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -9456,7 +8771,7 @@
         {
          "runnerName": "Martin Necas",
          "handicap": 0,
-         "american": 6500,
+         "american": 6000,
          "keys": [
           "handicap",
           "isPlayerSelection",
@@ -9474,7 +8789,673 @@
          ]
         },
         {
-         "runnerName": "Tomas Hertl",
+         "runnerName": "Trevor Connelly",
+         "handicap": 0,
+         "american": 6500,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "receiving-props": {
+     "status": 200,
+     "bytes": 37764,
+     "secs": 0.2,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 5,
+     "names": [
+      [
+       "Total Goals",
+       1
+      ],
+      [
+       "Will There be Overtime?",
+       1
+      ],
+      [
+       "Moneyline",
+       1
+      ],
+      [
+       "Game to Reach Overtime & OT Goal Scorer",
+       1
+      ],
+      [
+       "Puck Line",
+       1
+      ]
+     ],
+     "samples": [
+      {
+       "marketName": "Total Goals",
+       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Over",
+         "handicap": 6.5,
+         "american": -102,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Under",
+         "handicap": 6.5,
+         "american": -120,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Will There be Overtime?",
+       "marketType": "WILL_THERE_BE_OVERTIME",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Yes",
+         "handicap": 0,
+         "american": 330,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "No",
+         "handicap": 0,
+         "american": -475,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Colorado Avalanche",
+         "handicap": 0,
+         "american": -134,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Vegas Golden Knights",
+         "handicap": 0,
+         "american": 112,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Game to Reach Overtime & OT Goal Scorer",
+       "marketType": "OVERTIME_GOAL_SCORER",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Nathan MacKinnon",
+         "handicap": 0,
+         "american": 4000,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Jack Eichel",
+         "handicap": 0,
+         "american": 5500,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Martin Necas",
+         "handicap": 0,
+         "american": 6000,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Trevor Connelly",
+         "handicap": 0,
+         "american": 6500,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "(none)": {
+     "status": 200,
+     "bytes": 37764,
+     "secs": 0.2,
+     "type": "application/json; charset=utf-8",
+     "n_markets": 5,
+     "names": [
+      [
+       "Total Goals",
+       1
+      ],
+      [
+       "Will There be Overtime?",
+       1
+      ],
+      [
+       "Moneyline",
+       1
+      ],
+      [
+       "Game to Reach Overtime & OT Goal Scorer",
+       1
+      ],
+      [
+       "Puck Line",
+       1
+      ]
+     ],
+     "samples": [
+      {
+       "marketName": "Total Goals",
+       "marketType": "TOTAL_POINTS_(OVER/UNDER)",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Over",
+         "handicap": 6.5,
+         "american": -102,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Under",
+         "handicap": 6.5,
+         "american": -120,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Will There be Overtime?",
+       "marketType": "WILL_THERE_BE_OVERTIME",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Yes",
+         "handicap": 0,
+         "american": 330,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "No",
+         "handicap": 0,
+         "american": -475,
+         "keys": [
+          "handicap",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Moneyline",
+       "marketType": "MONEY_LINE",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Colorado Avalanche",
+         "handicap": 0,
+         "american": -134,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Vegas Golden Knights",
+         "handicap": 0,
+         "american": 112,
+         "keys": [
+          "handicap",
+          "logo",
+          "nameAbbr",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "selectionId",
+          "sortPriority",
+          "winRunnerOdds"
+         ]
+        }
+       ]
+      },
+      {
+       "marketName": "Game to Reach Overtime & OT Goal Scorer",
+       "marketType": "OVERTIME_GOAL_SCORER",
+       "keys": [
+        "associatedMarkets",
+        "bettingType",
+        "bspMarket",
+        "canTurnInPlay",
+        "competitionId",
+        "eachwayAvailable",
+        "eventId",
+        "eventTypeId",
+        "inPlay",
+        "isBetProtectEligible",
+        "isSuperSubEnabled",
+        "legTypes",
+        "marketId",
+        "marketName",
+        "marketStatus",
+        "marketTime",
+        "marketType",
+        "numberOfActiveRunners",
+        "numberOfRunners",
+        "numberOfWinners",
+        "runners",
+        "sgmMarket",
+        "shouldDisplayStatsInRunner",
+        "sortPriority"
+       ],
+       "runners": [
+        {
+         "runnerName": "Nathan MacKinnon",
+         "handicap": 0,
+         "american": 4000,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Jack Eichel",
+         "handicap": 0,
+         "american": 5500,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Martin Necas",
+         "handicap": 0,
+         "american": 6000,
+         "keys": [
+          "handicap",
+          "isPlayerSelection",
+          "jersey",
+          "logo",
+          "previousWinRunnerOdds",
+          "result",
+          "runnerName",
+          "runnerStatus",
+          "secondaryLogo",
+          "selectionId",
+          "sortPriority",
+          "teamAbbr",
+          "winRunnerOdds"
+         ]
+        },
+        {
+         "runnerName": "Trevor Connelly",
          "handicap": 0,
          "american": 6500,
          "keys": [
@@ -9503,7 +9484,7 @@
    "tries": [
     {
      "status": 200,
-     "bytes": 812899,
+     "bytes": 813497,
      "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "host": "https://sbapi.ny.sportsbook.fanduel.com",
@@ -9878,7 +9859,7 @@
     "player-points": {
      "status": 200,
      "bytes": 83935,
-     "secs": 0.2,
+     "secs": 0.3,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -10196,7 +10177,7 @@
     "player-rebounds": {
      "status": 200,
      "bytes": 83935,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -10832,7 +10813,7 @@
     "player-combos": {
      "status": 200,
      "bytes": 83935,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
@@ -12201,7 +12182,7 @@
     "rushing-props": {
      "status": 200,
      "bytes": 142196,
-     "secs": 0.2,
+     "secs": 0.1,
      "type": "application/json; charset=utf-8",
      "n_markets": 20,
      "names": [
@@ -12686,7 +12667,7 @@
     "receiving-props": {
      "status": 200,
      "bytes": 378884,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 72,
      "names": [
@@ -13235,7 +13216,7 @@
     "(none)": {
      "status": 200,
      "bytes": 83935,
-     "secs": 0.1,
+     "secs": 0.2,
      "type": "application/json; charset=utf-8",
      "n_markets": 8,
      "names": [
